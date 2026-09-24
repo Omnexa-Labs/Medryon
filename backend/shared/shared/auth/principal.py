@@ -61,6 +61,6 @@ async def get_current_principal(
             audience=audience,
             issuer=issuer,
         )
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid token") from exc
     return Principal(subject=str(claims["sub"]), role=str(claims["role"]))

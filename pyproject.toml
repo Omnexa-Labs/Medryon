@@ -1,13 +1,37 @@
+# Repo-wide tool configuration only. This is NOT a uv/PEP 621 project: each
+# backend service and the agents package has its own pyproject.toml, and local
+# development uses one root .venv built by `make install` (scripts/install-deps.sh).
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-extend-exclude = ["**/generated/**", "**/migrations/versions/**"]
+extend-exclude = ["**/generated/**", "**/migrations/versions/**", "**/alembic/versions/**"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 ignore = ["E501"]
 
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency-injection idiom is `param: T = Depends(...)` / `Query(...)`
+# in the signature. These are immutable sentinels, not the B008 footgun.
+extend-immutable-calls = [
+  "fastapi.Depends", "fastapi.Query", "fastapi.Header", "fastapi.Path",
+  "fastapi.Body", "fastapi.File", "fastapi.Form", "fastapi.Cookie",
+  "fastapi.Security", "fastapi.params.Depends",
+  "Depends", "Query", "Header", "Path", "Body", "File", "Form", "Cookie", "Security",
+  # hms_service role guard: `= require_hms_roles(...)` returns a Depends() sentinel.
+  "require_hms_roles", "app.deps.require_hms_roles",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Router packages re-export their submodules for `from .routers import x`.
+"**/routers/__init__.py" = ["F401"]
+
+# Root pytest settings apply only when pytest is launched from the repo root
+# without a nearer pyproject.toml. Backend suites are normally run per service
+# via scripts/service_tests.py so each service's own [tool.pytest.ini_options]
+# wins; agents suites are run with PYTHONPATH=. (see agents/README.md).
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
-testpaths = ["backend", "ml"]
+testpaths = ["backend", "agents"]
 addopts = "-ra --strict-markers --import-mode=importlib"

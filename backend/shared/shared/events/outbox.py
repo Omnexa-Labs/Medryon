@@ -26,7 +26,7 @@ empty (zero storage cost).
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -65,15 +65,13 @@ class OutboxEvent(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
     published_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True, index=True
     )
     attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
-    last_attempt_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    last_attempt_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     __table_args__ = (
@@ -155,9 +153,9 @@ async def drain_outbox(
         )
         try:
             await bus.publish(event, routing_key=row.routing_key)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             row.attempts += 1
-            row.last_attempt_at = datetime.now(timezone.utc)
+            row.last_attempt_at = datetime.now(UTC)
             row.last_error = str(exc)[:512]
             logger.warning(
                 "outbox.publish_failed event_type=%s attempts=%s error=%s",
@@ -167,7 +165,7 @@ async def drain_outbox(
             )
             await session.flush()
             continue
-        row.published_at = datetime.now(timezone.utc)
+        row.published_at = datetime.now(UTC)
         row.last_attempt_at = row.published_at
         row.last_error = None
         published += 1
@@ -178,4 +176,4 @@ async def drain_outbox(
     return published
 
 
-__all__ = ["OutboxEvent", "write_outbox_event", "drain_outbox"]
+__all__ = ["OutboxEvent", "drain_outbox", "write_outbox_event"]

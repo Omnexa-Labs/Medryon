@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -10,6 +10,6 @@ class DomainEvent(BaseModel):
     type: str
     source: str
     subject: str | None = None
-    time: datetime = Field(default_factory=lambda: datetime.now(tz=timezone.utc))
+    time: datetime = Field(default_factory=lambda: datetime.now(tz=UTC))
     data: dict[str, Any] = Field(default_factory=dict)
     specversion: str = "1.0"

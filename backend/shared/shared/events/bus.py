@@ -79,7 +79,11 @@ class EventBus:
         This makes the first successful publish do the connecting. Cheap: after
         the first call `_exchange` is set and this is two attribute reads.
         """
-        if self._exchange is not None and self._connection is not None and not self._connection.is_closed:
+        if (
+            self._exchange is not None
+            and self._connection is not None
+            and not self._connection.is_closed
+        ):
             return
         await self.connect()
 

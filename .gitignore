@@ -46,6 +46,15 @@ ml/models/*
 packages/clients/dart/lib/generated/
 packages/clients/typescript/src/generated/
 
+# Build / local-dev artifacts that have previously leaked into commits.
+*.tsbuildinfo
+*.db
+*.sqlite
+*.sqlite3
+# Root uv.lock: the repo root is not a uv project (see pyproject.toml);
+# services and agents keep their own lockfiles next to their pyproject.toml.
+/uv.lock
+
 # Transient verification screenshots. Design/build agents download Figma renders
 # to eyeball them; those belong in a scratch dir, not the repo root. Anything
 # genuinely needed as an asset goes under frontend/mobile/MedAPP/assets/.

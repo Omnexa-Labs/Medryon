@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import jwt
@@ -24,7 +24,7 @@ def issue_access_token(
     issuer: str = DEFAULT_ISSUER,
     session_id: str | None = None,
 ) -> str:
-    now = datetime.now(tz=timezone.utc)
+    now = datetime.now(tz=UTC)
     payload: dict[str, Any] = {
         "sub": subject,
         "role": role,
@@ -48,7 +48,7 @@ def issue_refresh_token(
     audience: str = DEFAULT_AUDIENCE,
     issuer: str = DEFAULT_ISSUER,
 ) -> str:
-    now = datetime.now(tz=timezone.utc)
+    now = datetime.now(tz=UTC)
     payload = {
         "sub": subject,
         "aud": audience,
