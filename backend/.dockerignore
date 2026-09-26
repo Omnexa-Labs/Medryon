@@ -1,5 +1,13 @@
 # Keep the build context small and reproducible. Anything Python or test
 # related that the image doesn't need at runtime stays out.
+#
+# SCOPE: Docker reads the .dockerignore at the build CONTEXT root. Every
+# real build of backend/Dockerfile uses the REPO ROOT as context (CI:
+# `context: .`; compose: `context: ../..`), so the file that actually
+# applies is /.dockerignore — keep the two in step. This one only takes
+# effect for a `docker build backend/` invocation, which would fail
+# anyway (the Dockerfile COPYs `backend/shared`). uv.lock must NOT be
+# ignored: `uv sync --frozen` needs it.
 
 # Python build/cache artefacts
 **/__pycache__/
