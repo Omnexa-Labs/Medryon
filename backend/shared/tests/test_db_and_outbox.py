@@ -1,0 +1,190 @@
+from __future__ import annotations
+
+import asyncio
+import logging
+
+import pytest
+from fastapi import Depends, FastAPI, HTTPException
+from httpx import ASGITransport, AsyncClient
+from shared.db import Base, TimestampMixin, make_get_db
+from shared.events import OutboxEvent, drain_outbox, run_outbox_drain_loop, write_outbox_event
+from shared.testing import (
+    SQLITE_MEMORY_URL,
+    fresh_schema,
+    make_test_engine,
+    temporary_database,
+    test_database_url,
+)
+from sqlalchemy import String, select
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import Mapped, mapped_column
+
+
+class Widget(TimestampMixin, Base):
+    __tablename__ = "shared_test_widgets"
+    name: Mapped[str] = mapped_column(String(32), nullable=False)
+    # Exercises the PGUUID → CHAR(36) shim on SQLite.
+    owner_id: Mapped[str | None] = mapped_column(PGUUID(as_uuid=False), nullable=True)
+
+
+class _FakeBus:
+    def __init__(self, fail_first_n: int = 0) -> None:
+        self.fail_first_n = fail_first_n
+        self.published: list[tuple[str, str]] = []
+        self.calls = 0
+
+    async def publish(self, event, routing_key=None):
+        self.calls += 1
+        if self.calls <= self.fail_first_n:
+            raise RuntimeError("simulated broker outage")
+        self.published.append((event.type, routing_key))
+
+
+# ── testing/db.py ─────────────────────────────────────────────────────────────
+
+
+def test_test_database_url_env_override(monkeypatch):
+    monkeypatch.delenv("MEDAPP_TEST_DATABASE_URL", raising=False)
+    assert test_database_url() == SQLITE_MEMORY_URL
+    monkeypatch.setenv("MEDAPP_TEST_DATABASE_URL", "postgresql+asyncpg://u:p@localhost/t ")
+    assert test_database_url() == "postgresql+asyncpg://u:p@localhost/t"
+
+
+async def test_fresh_schema_creates_and_drops(monkeypatch):
+    monkeypatch.delenv("MEDAPP_TEST_DATABASE_URL", raising=False)
+    engine = make_test_engine()
+    async with fresh_schema(engine, Base.metadata) as factory, factory() as session:
+        session.add(Widget(name="w", owner_id="0" * 8 + "-0000-4000-8000-000000000000"))
+        await session.commit()
+        assert (await session.scalars(select(Widget))).one().name == "w"
+    # Tables are gone after exit — the select must fail.
+    async with engine.connect() as conn:
+        with pytest.raises(Exception):  # noqa: B017 — driver-specific OperationalError
+            await conn.execute(select(Widget))
+    await engine.dispose()
+
+
+async def test_temporary_database_roundtrip():
+    async with temporary_database(Base.metadata) as factory:
+        async with factory() as session:
+            session.add(Widget(name="a"))
+            await session.commit()
+        async with factory() as session:
+            assert len((await session.scalars(select(Widget))).all()) == 1
+
+
+# ── make_get_db ───────────────────────────────────────────────────────────────
+
+
+async def test_make_get_db_commits_on_success_and_rolls_back_on_error():
+    async with temporary_database(Base.metadata) as factory:
+        get_db = make_get_db(factory)
+        app = FastAPI()
+
+        @app.post("/ok")
+        async def ok(db: AsyncSession = Depends(get_db)):
+            db.add(Widget(name="kept"))
+            return {"ok": True}
+
+        @app.post("/boom")
+        async def boom(db: AsyncSession = Depends(get_db)):
+            db.add(Widget(name="lost"))
+            await db.flush()
+            raise HTTPException(409, "nope")
+
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as client:
+            assert (await client.post("/ok")).status_code == 200
+            assert (await client.post("/boom")).status_code == 409
+
+        async with factory() as session:
+            names = (await session.scalars(select(Widget.name))).all()
+        assert names == ["kept"]
+
+
+# ── outbox ────────────────────────────────────────────────────────────────────
+
+
+async def test_drain_outbox_persists_failed_attempts_without_caller_commit():
+    async with temporary_database(Base.metadata) as factory:
+        async with factory() as session:
+            await write_outbox_event(
+                session, event_type="vitals.recorded", source="test", data={"x": 1}
+            )
+            await session.commit()
+
+        bus = _FakeBus(fail_first_n=1)
+        async with factory() as session:
+            # No commit by the caller: drain_outbox commits itself (default).
+            assert await drain_outbox(session, bus) == 0
+
+        async with factory() as session:
+            row = (await session.scalars(select(OutboxEvent))).one()
+            assert row.published_at is None
+            assert row.attempts == 1
+            assert "simulated broker outage" in row.last_error
+
+        async with factory() as session:
+            assert await drain_outbox(session, bus) == 1
+        async with factory() as session:
+            row = (await session.scalars(select(OutboxEvent))).one()
+            assert row.published_at is not None
+            assert row.last_error is None
+        assert bus.published == [("vitals.recorded", "vitals.recorded")]
+
+
+async def test_drain_outbox_commit_false_leaves_transaction_to_caller():
+    async with temporary_database(Base.metadata) as factory:
+        async with factory() as session:
+            await write_outbox_event(session, event_type="e", source="t")
+            await session.commit()
+        async with factory() as session:
+            assert await drain_outbox(session, _FakeBus(fail_first_n=5), commit=False) == 0
+            await session.rollback()
+        async with factory() as session:
+            assert (await session.scalars(select(OutboxEvent))).one().attempts == 0
+
+
+async def test_drain_outbox_skips_rows_past_max_attempts_and_respects_batch():
+    async with temporary_database(Base.metadata) as factory:
+        async with factory() as session:
+            for i in range(3):
+                await write_outbox_event(session, event_type=f"e{i}", source="t")
+            await session.commit()
+        bus = _FakeBus()
+        async with factory() as session:
+            assert await drain_outbox(session, bus, batch_size=2) == 2
+        async with factory() as session:
+            assert await drain_outbox(session, bus, max_attempts=0) == 0
+        async with factory() as session:
+            assert await drain_outbox(session, bus) == 1
+
+
+async def test_drain_outbox_on_sqlite_does_not_use_for_update():
+    """The SKIP LOCKED branch is Postgres-only; SQLite must not crash."""
+    async with temporary_database(Base.metadata) as factory, factory() as session:
+        assert session.bind.dialect.name == "sqlite"
+        assert await drain_outbox(session, _FakeBus()) == 0
+
+
+async def test_run_outbox_drain_loop_publishes_and_cancels():
+    async with temporary_database(Base.metadata) as factory:
+        async with factory() as session:
+            await write_outbox_event(session, event_type="loop.event", source="t")
+            await session.commit()
+
+        bus = _FakeBus()
+        buses = iter([None, bus])
+        task = asyncio.create_task(
+            run_outbox_drain_loop(
+                factory, lambda: next(buses, bus), 0.01, logging.getLogger("test.outbox")
+            )
+        )
+        for _ in range(100):
+            await asyncio.sleep(0.02)
+            if bus.published:
+                break
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+        assert bus.published == [("loop.event", "loop.event")]

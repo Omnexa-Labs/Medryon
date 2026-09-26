@@ -10,9 +10,11 @@ The transactional outbox pattern fixes that:
   1. Inside the same SQLAlchemy session as the business write, the
      service calls `write_outbox_event(session, ...)`. The row lands in
      `outbox_events` atomically with the rest of the transaction.
-  2. A background worker periodically calls `drain_outbox(session, bus)`.
-     It reads unpublished rows, publishes each to the broker, marks
-     them published on success, or increments `attempts` on failure.
+  2. A background worker (`run_outbox_drain_loop`) periodically calls
+     `drain_outbox(session, bus)`. It reads unpublished rows (`FOR UPDATE
+     SKIP LOCKED` on Postgres), publishes each to the broker, marks them
+     published on success or increments `attempts` on failure, and commits
+     either way so a failing row's attempt count survives.
   3. Broker hiccups don't lose events — they sit in the outbox until
      the worker retries. Crash recovery is automatic: on restart, the
      worker drains whatever wasn't published.
@@ -25,13 +27,15 @@ empty (zero storage cost).
 
 from __future__ import annotations
 
+import asyncio
 import logging
+from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID, uuid4
 
 from sqlalchemy import JSON, DateTime, Index, Integer, String, Text, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.orm import Mapped, mapped_column
 
 from shared.db import Base
@@ -39,7 +43,7 @@ from shared.db import Base
 from .bus import EventBus
 from .schema import DomainEvent
 
-logger = logging.getLogger(__name__)
+_module_logger = logging.getLogger(__name__)
 
 
 class OutboxEvent(Base):
@@ -108,32 +112,50 @@ async def write_outbox_event(
     return row
 
 
+def _dialect_name(session: AsyncSession) -> str | None:
+    """Dialect of the session's bind, or None when it cannot be determined."""
+    bind = session.bind
+    if bind is None:
+        try:
+            bind = session.get_bind()
+        except Exception:  # pragma: no cover - unbound session; nothing to ask
+            return None
+    dialect = getattr(bind, "dialect", None)
+    return getattr(dialect, "name", None)
+
+
 async def drain_outbox(
     session: AsyncSession,
     bus: EventBus,
     *,
     batch_size: int = 100,
     max_attempts: int = 10,
+    commit: bool = True,
 ) -> int:
     """Publish unpublished rows from the outbox. Returns count published.
 
     Loops through up to `batch_size` rows per call. For each row:
       - Construct a DomainEvent and publish via the bus.
-      - On success: stamp `published_at` and commit.
-      - On failure: increment `attempts`, record `last_error`, commit.
-        Rows with `attempts >= max_attempts` are skipped on future
-        calls until an operator intervenes (set `attempts` back to 0,
-        or delete).
+      - On success: stamp `published_at`, clear `last_error`.
+      - On failure: increment `attempts`, record `last_error` (512 chars),
+        move on. Rows with `attempts >= max_attempts` are skipped on future
+        calls until an operator intervenes (set `attempts` back to 0, or
+        delete).
 
-    Designed to be called from a background task — short call, no
-    blocking. Safe to run on multiple workers because each row is
-    selected `FOR UPDATE SKIP LOCKED` (Postgres) — see comment below.
+    With `commit=True` (the default) the session is committed once at the
+    end **whether or not anything was published**, so failed attempts are
+    persisted too. This is deliberate: wearable_sync used to commit only
+    `if published`, which rolled back `attempts`/`last_error` and retried a
+    poison row every 5 s forever (audit §3.2). Pass `commit=False` to manage
+    the transaction yourself — then you must commit after every call,
+    including ones that return 0.
+
+    On Postgres the batch is selected `FOR UPDATE SKIP LOCKED`, so several
+    drain workers (or replicas) can run concurrently without double-
+    publishing: each takes the rows nobody else holds. On SQLite (tests)
+    the plain select is used — SQLite has no row locks and the session's
+    write lock serialises drains anyway.
     """
-    # NOTE on concurrency: this implementation uses a simple ordered
-    # select. Running multiple drain workers against the same outbox
-    # could double-publish (each worker sees the same unpublished row).
-    # For single-worker deployments today that's fine; multi-worker
-    # needs `with_for_update(skip_locked=True)` once we scale out.
     stmt = (
         select(OutboxEvent)
         .where(OutboxEvent.published_at.is_(None))
@@ -141,6 +163,8 @@ async def drain_outbox(
         .order_by(OutboxEvent.created_at.asc())
         .limit(batch_size)
     )
+    if _dialect_name(session) == "postgresql":
+        stmt = stmt.with_for_update(skip_locked=True)
     rows = (await session.scalars(stmt)).all()
 
     published = 0
@@ -157,7 +181,7 @@ async def drain_outbox(
             row.attempts += 1
             row.last_attempt_at = datetime.now(UTC)
             row.last_error = str(exc)[:512]
-            logger.warning(
+            _module_logger.warning(
                 "outbox.publish_failed event_type=%s attempts=%s error=%s",
                 row.event_type,
                 row.attempts,
@@ -171,9 +195,61 @@ async def drain_outbox(
         published += 1
         await session.flush()
 
+    if commit:
+        await session.commit()
     if published > 0:
-        logger.info("outbox.drained published=%s of %s", published, len(rows))
+        _module_logger.info("outbox.drained published=%s of %s", published, len(rows))
     return published
 
 
-__all__ = ["OutboxEvent", "drain_outbox", "write_outbox_event"]
+async def run_outbox_drain_loop(
+    session_factory: async_sessionmaker[AsyncSession],
+    bus_getter: Callable[[], EventBus | None],
+    interval_seconds: float = 5.0,
+    logger: logging.Logger | None = None,
+    *,
+    batch_size: int = 100,
+    max_attempts: int = 10,
+) -> None:
+    """Drain the outbox every `interval_seconds` until cancelled.
+
+    Start it from the lifespan and cancel it on shutdown:
+
+        task = asyncio.create_task(
+            run_outbox_drain_loop(
+                SessionLocal, lambda: getattr(app.state, "event_bus", None), 5, logger
+            ),
+            name="outbox-drain",
+        )
+        ...
+        task.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await task
+
+    `bus_getter` is called each iteration so a bus that only connects after
+    boot (or is `None` while RabbitMQ is unreachable) is picked up on the
+    next tick — the rows stay in the outbox meanwhile. Any exception from a
+    drain is logged and the loop keeps going; `CancelledError` propagates.
+    """
+    log = logger if logger is not None else _module_logger
+    while True:
+        await asyncio.sleep(interval_seconds)
+        bus = bus_getter()
+        if bus is None:
+            continue
+        try:
+            async with session_factory() as session:
+                try:
+                    await drain_outbox(
+                        session, bus, batch_size=batch_size, max_attempts=max_attempts
+                    )
+                except Exception:
+                    await session.rollback()
+                    raise
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            log.exception("outbox.drain_loop.iteration_failed")
+
+
+__all__ = ["OutboxEvent", "drain_outbox", "run_outbox_drain_loop", "write_outbox_event"]

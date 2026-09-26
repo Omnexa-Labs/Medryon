@@ -1,4 +1,4 @@
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
@@ -19,3 +19,36 @@ async def get_session(sessionmaker: async_sessionmaker) -> AsyncIterator[AsyncSe
         except Exception:
             await session.rollback()
             raise
+
+
+def make_get_db(
+    session_factory: async_sessionmaker[AsyncSession],
+) -> Callable[[], AsyncIterator[AsyncSession]]:
+    """Build the per-request DB session dependency every service copy-pastes.
+
+    Commit after the route returns without raising; roll back on any
+    exception (including `HTTPException`) and re-raise. In `deps.py`:
+
+        from shared.db import make_get_db
+        from .db import SessionLocal
+
+        get_db = make_get_db(SessionLocal)
+        DbSession = Depends(get_db)
+
+    Tests override `get_db` exactly as before — the returned function is a
+    distinct object per call, so `app.dependency_overrides[get_db]` works.
+    Note the commit happens after the response body has been produced; any
+    event that must only be visible post-commit belongs in the outbox
+    (`shared.events.write_outbox_event`), not in the route.
+    """
+
+    async def get_db() -> AsyncIterator[AsyncSession]:
+        async with session_factory() as session:
+            try:
+                yield session
+                await session.commit()
+            except Exception:
+                await session.rollback()
+                raise
+
+    return get_db

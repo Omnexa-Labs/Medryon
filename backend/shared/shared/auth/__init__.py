@@ -1,16 +1,57 @@
-from .jwt import decode_token, issue_access_token, issue_refresh_token
-from .principal import Principal, get_current_principal
-from .rbac import Role, require_roles
-from .validation import WEAK_JWT_SECRETS, validate_jwt_secret
+from .jwt import (
+    DEFAULT_AUDIENCE,
+    DEFAULT_ISSUER,
+    SERVICE_ROLE,
+    TYP_ACCESS,
+    TYP_REFRESH,
+    TYP_SERVICE,
+    decode_token,
+    issue_access_token,
+    issue_refresh_token,
+    issue_service_token,
+)
+from .principal import (
+    Principal,
+    PrincipalDependency,
+    bearer_token,
+    get_current_principal,
+    make_principal_dependency,
+    principal_from_claims,
+    principal_uuid,
+)
+from .rbac import Role, require_roles, require_service
+from .validation import (
+    MIN_JWT_SECRET_LENGTH,
+    PRODUCTION_ENVS,
+    WEAK_JWT_SECRETS,
+    check_jwt_secret_at_boot,
+    validate_jwt_secret,
+)
 
 __all__ = [
+    "DEFAULT_AUDIENCE",
+    "DEFAULT_ISSUER",
+    "MIN_JWT_SECRET_LENGTH",
+    "PRODUCTION_ENVS",
+    "SERVICE_ROLE",
+    "TYP_ACCESS",
+    "TYP_REFRESH",
+    "TYP_SERVICE",
     "WEAK_JWT_SECRETS",
     "Principal",
+    "PrincipalDependency",
     "Role",
+    "bearer_token",
+    "check_jwt_secret_at_boot",
     "decode_token",
     "get_current_principal",
     "issue_access_token",
     "issue_refresh_token",
+    "issue_service_token",
+    "make_principal_dependency",
+    "principal_from_claims",
+    "principal_uuid",
     "require_roles",
+    "require_service",
     "validate_jwt_secret",
 ]
