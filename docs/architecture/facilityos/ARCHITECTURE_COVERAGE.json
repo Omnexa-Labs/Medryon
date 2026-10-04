@@ -1,0 +1,953 @@
+{
+  "version": "1.0",
+  "date": "2026-10-04",
+  "meaning": "Design ownership and acceptance traceability, not implemented or approved clinical capability. Specialty clinical protocols and actual partner profiles require their own approved detailed extensions.",
+  "requirements": [
+    {
+      "requirement": "F01",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f01",
+      "architecture_sections": [
+        2,
+        3,
+        4,
+        13,
+        17
+      ],
+      "decisions": [
+        "D01",
+        "D02",
+        "D05",
+        "D21",
+        "D29"
+      ],
+      "validation_gates": [
+        "G01"
+      ]
+    },
+    {
+      "requirement": "F02",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f02",
+      "architecture_sections": [
+        2,
+        4,
+        12,
+        13
+      ],
+      "decisions": [
+        "D04",
+        "D05",
+        "D24",
+        "D29"
+      ],
+      "validation_gates": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "requirement": "F03",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f03",
+      "architecture_sections": [
+        3,
+        5,
+        7,
+        16
+      ],
+      "decisions": [
+        "D05",
+        "D08",
+        "D23",
+        "D29"
+      ],
+      "validation_gates": [
+        "G02"
+      ]
+    },
+    {
+      "requirement": "F04",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f04",
+      "architecture_sections": [
+        3,
+        4,
+        6,
+        12,
+        14
+      ],
+      "decisions": [
+        "D05",
+        "D20",
+        "D24"
+      ],
+      "validation_gates": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "requirement": "F05",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f05",
+      "architecture_sections": [
+        3,
+        7,
+        9,
+        10
+      ],
+      "decisions": [
+        "D05",
+        "D15",
+        "D25"
+      ],
+      "validation_gates": [
+        "G02",
+        "G12",
+        "G13"
+      ]
+    },
+    {
+      "requirement": "F06",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f06",
+      "architecture_sections": [
+        4,
+        5,
+        7,
+        12,
+        14
+      ],
+      "decisions": [
+        "D06",
+        "D24"
+      ],
+      "validation_gates": [
+        "G03"
+      ]
+    },
+    {
+      "requirement": "F07",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f07",
+      "architecture_sections": [
+        2,
+        5,
+        11,
+        12,
+        13,
+        14
+      ],
+      "decisions": [
+        "D03",
+        "D04",
+        "D06",
+        "D20",
+        "D22",
+        "D24",
+        "D30"
+      ],
+      "validation_gates": [
+        "G04",
+        "G24",
+        "G27",
+        "G28",
+        "G29"
+      ]
+    },
+    {
+      "requirement": "F08",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f08",
+      "architecture_sections": [
+        4,
+        5,
+        7,
+        13,
+        14
+      ],
+      "decisions": [
+        "D08",
+        "D09",
+        "D21"
+      ],
+      "validation_gates": [
+        "G05"
+      ]
+    },
+    {
+      "requirement": "F09",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f09",
+      "architecture_sections": [
+        3,
+        5,
+        7
+      ],
+      "decisions": [
+        "D08",
+        "D17"
+      ],
+      "validation_gates": [
+        "G05",
+        "G06"
+      ]
+    },
+    {
+      "requirement": "F10",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f10",
+      "architecture_sections": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "decisions": [
+        "D07",
+        "D08",
+        "D17",
+        "D25"
+      ],
+      "validation_gates": [
+        "G02",
+        "G05"
+      ]
+    },
+    {
+      "requirement": "F11",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f11",
+      "architecture_sections": [
+        4,
+        5,
+        7,
+        9,
+        10,
+        12
+      ],
+      "decisions": [
+        "D08",
+        "D15",
+        "D24",
+        "D25"
+      ],
+      "validation_gates": [
+        "G04",
+        "G06",
+        "G12",
+        "G13"
+      ]
+    },
+    {
+      "requirement": "F12",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f12",
+      "architecture_sections": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "decisions": [
+        "D06",
+        "D08",
+        "D17",
+        "D22"
+      ],
+      "validation_gates": [
+        "G06"
+      ]
+    },
+    {
+      "requirement": "F13",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f13",
+      "architecture_sections": [
+        5,
+        6,
+        8,
+        12
+      ],
+      "decisions": [
+        "D10",
+        "D12",
+        "D27",
+        "D30"
+      ],
+      "validation_gates": [
+        "G06"
+      ]
+    },
+    {
+      "requirement": "F14",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f14",
+      "architecture_sections": [
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "decisions": [
+        "D01",
+        "D08",
+        "D11",
+        "D12",
+        "D23"
+      ],
+      "validation_gates": [
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "requirement": "F15",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f15",
+      "architecture_sections": [
+        4,
+        5,
+        8,
+        11
+      ],
+      "decisions": [
+        "D09",
+        "D11",
+        "D12",
+        "D13",
+        "D16"
+      ],
+      "validation_gates": [
+        "G07"
+      ]
+    },
+    {
+      "requirement": "F16",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f16",
+      "architecture_sections": [
+        3,
+        4,
+        5,
+        8,
+        14,
+        17
+      ],
+      "decisions": [
+        "D02",
+        "D10",
+        "D11",
+        "D13",
+        "D18",
+        "D27",
+        "D28"
+      ],
+      "validation_gates": [
+        "G08"
+      ]
+    },
+    {
+      "requirement": "F17",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f17",
+      "architecture_sections": [
+        3,
+        5,
+        8,
+        14,
+        16
+      ],
+      "decisions": [
+        "D11",
+        "D19",
+        "D23",
+        "D29"
+      ],
+      "validation_gates": [
+        "G09",
+        "G14"
+      ]
+    },
+    {
+      "requirement": "F18",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f18",
+      "architecture_sections": [
+        3,
+        4,
+        5,
+        9,
+        14
+      ],
+      "decisions": [
+        "D07",
+        "D14",
+        "D25"
+      ],
+      "validation_gates": [
+        "G10"
+      ]
+    },
+    {
+      "requirement": "F19",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f19",
+      "architecture_sections": [
+        3,
+        9,
+        13,
+        16
+      ],
+      "decisions": [
+        "D14",
+        "D21",
+        "D29"
+      ],
+      "validation_gates": [
+        "G11"
+      ]
+    },
+    {
+      "requirement": "F20",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f20",
+      "architecture_sections": [
+        3,
+        7,
+        10
+      ],
+      "decisions": [
+        "D15",
+        "D17",
+        "D24",
+        "D25"
+      ],
+      "validation_gates": [
+        "G12"
+      ]
+    },
+    {
+      "requirement": "F21",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f21",
+      "architecture_sections": [
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        13
+      ],
+      "decisions": [
+        "D07",
+        "D14",
+        "D25"
+      ],
+      "validation_gates": [
+        "G06",
+        "G12",
+        "G27"
+      ]
+    },
+    {
+      "requirement": "F22",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f22",
+      "architecture_sections": [
+        4,
+        5,
+        10,
+        13,
+        14
+      ],
+      "decisions": [
+        "D09",
+        "D12",
+        "D15",
+        "D20"
+      ],
+      "validation_gates": [
+        "G13"
+      ]
+    },
+    {
+      "requirement": "F23",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f23",
+      "architecture_sections": [
+        3,
+        5,
+        7,
+        10,
+        16
+      ],
+      "decisions": [
+        "D08",
+        "D15",
+        "D29"
+      ],
+      "validation_gates": [
+        "G09",
+        "G13",
+        "G14"
+      ]
+    },
+    {
+      "requirement": "F24",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f24",
+      "architecture_sections": [
+        7,
+        10,
+        12,
+        14,
+        16
+      ],
+      "decisions": [
+        "D15",
+        "D19",
+        "D24",
+        "D25",
+        "D29"
+      ],
+      "validation_gates": [
+        "G15"
+      ]
+    },
+    {
+      "requirement": "F25",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f25",
+      "architecture_sections": [
+        7,
+        8,
+        9,
+        16
+      ],
+      "decisions": [
+        "D11",
+        "D24",
+        "D29"
+      ],
+      "validation_gates": [
+        "G09",
+        "G14",
+        "G16"
+      ]
+    },
+    {
+      "requirement": "F26",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f26",
+      "architecture_sections": [
+        3,
+        11,
+        16
+      ],
+      "decisions": [
+        "D16",
+        "D23",
+        "D25",
+        "D29"
+      ],
+      "validation_gates": [
+        "G17"
+      ]
+    },
+    {
+      "requirement": "F27",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f27",
+      "architecture_sections": [
+        9,
+        11,
+        14,
+        16
+      ],
+      "decisions": [
+        "D16",
+        "D23",
+        "D25",
+        "D29"
+      ],
+      "validation_gates": [
+        "G15"
+      ]
+    },
+    {
+      "requirement": "F28",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f28",
+      "architecture_sections": [
+        8,
+        12,
+        13,
+        16
+      ],
+      "decisions": [
+        "D11",
+        "D12",
+        "D21",
+        "D29"
+      ],
+      "validation_gates": [
+        "G18"
+      ]
+    },
+    {
+      "requirement": "F29",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f29",
+      "architecture_sections": [
+        3,
+        5,
+        8,
+        12,
+        16
+      ],
+      "decisions": [
+        "D08",
+        "D11",
+        "D12",
+        "D23",
+        "D29"
+      ],
+      "validation_gates": [
+        "G19"
+      ]
+    },
+    {
+      "requirement": "F30",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f30",
+      "architecture_sections": [
+        5,
+        16
+      ],
+      "decisions": [
+        "D06",
+        "D23",
+        "D29"
+      ],
+      "validation_gates": [
+        "G20"
+      ]
+    },
+    {
+      "requirement": "F31",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f31",
+      "architecture_sections": [
+        3,
+        11,
+        12,
+        16
+      ],
+      "decisions": [
+        "D16",
+        "D22",
+        "D23",
+        "D29"
+      ],
+      "validation_gates": [
+        "G21"
+      ]
+    },
+    {
+      "requirement": "F32",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f32",
+      "architecture_sections": [
+        5,
+        8,
+        13,
+        16
+      ],
+      "decisions": [
+        "D11",
+        "D21",
+        "D23",
+        "D29"
+      ],
+      "validation_gates": [
+        "G22"
+      ]
+    },
+    {
+      "requirement": "F33",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f33",
+      "architecture_sections": [
+        5,
+        13,
+        16
+      ],
+      "decisions": [
+        "D21",
+        "D23",
+        "D29",
+        "D30"
+      ],
+      "validation_gates": [
+        "G23"
+      ]
+    },
+    {
+      "requirement": "F34",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f34",
+      "architecture_sections": [
+        5,
+        12,
+        16
+      ],
+      "decisions": [
+        "D12",
+        "D23",
+        "D24",
+        "D29"
+      ],
+      "validation_gates": [
+        "G18",
+        "G19",
+        "G24"
+      ]
+    },
+    {
+      "requirement": "F35",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f35",
+      "architecture_sections": [
+        5,
+        12,
+        13,
+        16
+      ],
+      "decisions": [
+        "D12",
+        "D22",
+        "D23",
+        "D27",
+        "D29"
+      ],
+      "validation_gates": [
+        "G24"
+      ]
+    },
+    {
+      "requirement": "F36",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f36",
+      "architecture_sections": [
+        13,
+        16
+      ],
+      "decisions": [
+        "D04",
+        "D21",
+        "D23",
+        "D29"
+      ],
+      "validation_gates": [
+        "G23"
+      ]
+    },
+    {
+      "requirement": "F37",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f37",
+      "architecture_sections": [
+        3,
+        5,
+        8,
+        11,
+        12,
+        16
+      ],
+      "decisions": [
+        "D12",
+        "D16",
+        "D23",
+        "D30"
+      ],
+      "validation_gates": [
+        "G25"
+      ]
+    },
+    {
+      "requirement": "F38",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f38",
+      "architecture_sections": [
+        3,
+        13,
+        16
+      ],
+      "decisions": [
+        "D21",
+        "D24",
+        "D29",
+        "D30"
+      ],
+      "validation_gates": [
+        "G26"
+      ]
+    },
+    {
+      "requirement": "F39",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f39",
+      "architecture_sections": [
+        3,
+        4,
+        8,
+        12,
+        16,
+        17
+      ],
+      "decisions": [
+        "D10",
+        "D27",
+        "D28"
+      ],
+      "validation_gates": [
+        "G08",
+        "G26"
+      ]
+    },
+    {
+      "requirement": "F40",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f40",
+      "architecture_sections": [
+        2,
+        4,
+        9,
+        11,
+        12,
+        13,
+        17
+      ],
+      "decisions": [
+        "D06",
+        "D10",
+        "D11",
+        "D22",
+        "D24",
+        "D27"
+      ],
+      "validation_gates": [
+        "G27"
+      ]
+    },
+    {
+      "requirement": "F41",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f41",
+      "architecture_sections": [
+        2,
+        3,
+        7,
+        11,
+        14
+      ],
+      "decisions": [
+        "D16",
+        "D17",
+        "D20",
+        "D29"
+      ],
+      "validation_gates": [
+        "G28"
+      ]
+    },
+    {
+      "requirement": "F42",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f42",
+      "architecture_sections": [
+        6,
+        8,
+        9,
+        11,
+        12,
+        14
+      ],
+      "decisions": [
+        "D12",
+        "D16",
+        "D20",
+        "D24",
+        "D29"
+      ],
+      "validation_gates": [
+        "G07",
+        "G28"
+      ]
+    },
+    {
+      "requirement": "F43",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f43",
+      "architecture_sections": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        13
+      ],
+      "decisions": [
+        "D09",
+        "D10",
+        "D13",
+        "D15",
+        "D21",
+        "D22"
+      ],
+      "validation_gates": [
+        "G01",
+        "G11",
+        "G23",
+        "G29"
+      ]
+    },
+    {
+      "requirement": "F44",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f44",
+      "architecture_sections": [
+        2,
+        5,
+        6,
+        12,
+        13,
+        14,
+        15
+      ],
+      "decisions": [
+        "D09",
+        "D18",
+        "D19",
+        "D20",
+        "D25"
+      ],
+      "validation_gates": [
+        "G29"
+      ]
+    },
+    {
+      "requirement": "F45",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f45",
+      "architecture_sections": [
+        7,
+        15,
+        16
+      ],
+      "decisions": [
+        "D17",
+        "D25",
+        "D26",
+        "D29"
+      ],
+      "validation_gates": [
+        "G30"
+      ]
+    },
+    {
+      "requirement": "F46",
+      "specification": "01_RECONCILED_SPECIFICATION.md#f46",
+      "architecture_sections": [
+        2,
+        3,
+        5,
+        6,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "decisions": [
+        "D01",
+        "D03",
+        "D04",
+        "D07",
+        "D09",
+        "D10",
+        "D18",
+        "D23",
+        "D26",
+        "D27",
+        "D29",
+        "D30"
+      ],
+      "validation_gates": [
+        "G29",
+        "G30"
+      ]
+    }
+  ]
+}

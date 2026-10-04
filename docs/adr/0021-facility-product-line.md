@@ -1,6 +1,6 @@
 # ADR 0021 — One facility product line: HMS/PMS evolve into FacilityOS packs
 
-- **Status**: Proposed
+- **Status**: Historical proposal; superseded for future FacilityOS design by [ADR 0028](0028-facilityos-reconciled-system-design.md), 2026-10-04. Existing HMS/PMS implementation remains unchanged.
 - **Date**: 2026-09-26
 
 ## Context
