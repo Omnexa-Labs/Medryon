@@ -1,0 +1,42 @@
+# Manual workspace visual reference
+
+[workspace-concept.png](workspace-concept.png) is an AI-generated **design concept**, produced before frontend implementation. It is not a screenshot of a running application.
+
+## Design contract
+
+A sober clinical workspace: white detail pane, pale blue-gray directory/navigation, navy text, teal action/accent, visible facility and active role, compact assigned-patient list, MRN/identity certainty next to patient name, visit summary, repeated observation table, documentation and continuing work. System sans-serif typography, strong hierarchy, generous readable spacing and clear borders. No decorative hero, card-heavy dashboard or fabricated real patient records.
+
+| Region | Reference intent | Implementation |
+| --- | --- | --- |
+| Header | FacilityOS, facility, role and sign-out | `workspace.tsx`, `.topbar`, `.session-controls` |
+| Navigation | Patients and owned work | `workspace.tsx`, `.sidebar` |
+| Directory | Assigned patients, name/MRN filter and selected teal edge | `patient-list.tsx`, `.patient-list`, `.patient-row` |
+| Chart | Patient/MRN/identity, visit overview, tabs | `patient-detail.tsx`, `.detail`, `.patient-heading`, `.tabs` |
+| Observations | Readable fact/value/time rows | `observations.tsx`, table rules |
+| Documentation | Manual editor and review/sign actions | `documentation.tsx`, `.documentation-grid` |
+| Continuing work | Explicit owned follow-up action | `follow-up.tsx`, `.continuing-work` |
+| Mobile | Stacked navigation, bounded queue and wrapping controls | 1200px/780px media rules; browser verification pending |
+
+Current CSS tokens are defined in `src/app/globals.css`; desktop uses a 228px navigation and 300px directory, scaling at 1200px and stacking at 780px. Interactive controls have labels, focus treatment, disabled/pending states, error regions and keyboard-native form elements. Sign review requires an explicit professional checkbox and becomes invalid after editing.
+
+## Intentional changes
+
+- Kojo Demo appears in the concept's clinician queue but is actually unassigned. The implementation excludes this patient from the clinician panel and exposes it to registration. Live scope takes precedence over illustrative mock content.
+- Queue rows show name/MRN rather than an invented clinical status badge. Patient/visit context uses server records.
+- Forms for registration, intake, visit assignment, frozen review, amendment, handoff, task completion and MFA are additional functional states needed for the executable workflow.
+- Date/time and canonical units are displayed from records instead of the concept's illustrative “Today” formatting.
+
+## Fidelity and interaction verification ledger
+
+| Check | Evidence | Status |
+| --- | --- | --- |
+| Generated concept inspected | Local reference opened visually | Complete |
+| Layout/color/type implemented | Source comparison with reference | Implemented; rendered comparison pending |
+| Frozen review/edit behavior | Component tests | Verified within JSDOM |
+| Lost response/key reuse and reload failure | Operation-hook tests | Verified within JSDOM |
+| Scope revocation clears selected chart | Workspace data tests | Verified at data/component boundary |
+| Server credential privacy, MFA and tab isolation | Server-session/route tests | Verified with mocked upstream contracts |
+| Desktop rendered journey | Browser tool denied local origin twice, including after chat approval | Pending saved permission change |
+| Responsive layouts/console/screenshot comparison | Requires the same blocked browser origin | Pending |
+
+No visual fidelity score or browser success is fabricated. On access restoration, inspect desktop and narrow layouts, walk registration → intake → clinician review/sign → follow-up → receiving-clinician handoff, capture actual screenshots, and update this ledger with observed differences and fixes.

@@ -1,0 +1,53 @@
+"""Ports used by application workflows; implementations live in infrastructure."""
+
+from collections.abc import Callable
+from datetime import datetime
+from typing import Any, Protocol
+
+from app.domain.policies import Actor
+from app.domain.records import Record
+
+
+class Repository(Protocol):
+    async def lock_memberships(self, ids: list[str]) -> None: ...
+    async def patient_page(self, member, *, after, limit) -> list[Record]: ...
+    async def accessible_visits(
+        self, member, patient_id, *, after=None, limit=None
+    ) -> list[Record]: ...
+    async def work_page(self, member, *, after, limit) -> list[Record]: ...
+    async def get(self, kind: str, id: str) -> Record: ...
+    async def find(self, kind: str, **filters: Any) -> list[Record]: ...
+    async def save(self, record: Record, *, new: bool = False) -> None: ...
+
+
+class UnitOfWork(Protocol):
+    records: Repository
+
+    async def __aenter__(self) -> "UnitOfWork": ...
+    async def __aexit__(self, *args: Any) -> None: ...
+    async def check_authority(self, actor: Actor) -> None: ...
+    async def lock_patient(self, patient_id: str, facility_id: str) -> None: ...
+    async def receipt(self, actor: Actor, action: str, key: str) -> dict | None: ...
+    async def commit_effect(
+        self, actor: Actor, action: str, key: str, payload_hash: str, record: Record, at: datetime
+    ) -> dict: ...
+    async def operation(self, actor: Actor, operation_id: str) -> dict: ...
+    async def audit_read(
+        self,
+        actor: Actor,
+        action: str,
+        resource_id: str,
+        version: int,
+        patient_id: str | None = None,
+    ) -> str: ...
+
+
+UowFactory = Callable[[], UnitOfWork]
+
+
+class Signer(Protocol):
+    key_id: str
+    scheme: str
+    approval_reference: str
+
+    async def sign(self, payload_hash: str) -> str: ...

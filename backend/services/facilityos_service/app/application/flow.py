@@ -1,0 +1,86 @@
+from app.domain.errors import require
+from app.domain.policies import eligible
+from app.domain.records import Encounter, Scope, Visit
+
+from .commands import Commands, Context
+
+
+async def create_visit(c: Context) -> Visit:
+    patient = await c.load("patient", c.command.payload["patient_id"])
+    visit = Visit(facility_id=patient.facility_id, **c.command.payload)
+    await c.uow.records.save(visit, new=True)
+    return visit
+
+
+async def assign_visit(c: Context) -> Scope:
+    visit = await c.load("visit", c.command.target_id)
+    require(visit.status == "registered", "visit_already_assigned", 409)
+    receiver = await c.load("membership", c.command.payload["receiver_id"])
+    eligible(receiver, c.at)
+    require(
+        receiver.role == "clinician"
+        and receiver.service == visit.service
+        and "encounter.start" in receiver.privileges,
+        "receiver_ineligible",
+        403,
+    )
+    existing = await c.uow.records.find(
+        "scope", visit_id=visit.id, service=visit.service, ended_at=None
+    )
+    require(not existing, "responsibility_already_exists", 409)
+    scope = Scope(
+        facility_id=visit.facility_id,
+        patient_id=visit.patient_id,
+        visit_id=visit.id,
+        service=visit.service,
+        holder_id=receiver.id,
+    )
+    await c.uow.records.save(scope, new=True)
+    visit.status = "active"
+    await c.change(visit)
+    return scope
+
+
+async def start_encounter(c: Context) -> Encounter:
+    visit = await c.load("visit", c.command.target_id)
+    require(visit.status == "active", "visit_not_active", 409)
+    scope = await c.owns(visit.id)
+    encounter = Encounter(
+        facility_id=visit.facility_id,
+        patient_id=visit.patient_id,
+        visit_id=visit.id,
+        scope_id=scope.id,
+        author_id=c.member.id,
+    )
+    await c.uow.records.save(encounter, new=True)
+    return encounter
+
+
+async def complete_visit(c: Context) -> Visit:
+    visit = await c.load("visit", c.command.target_id)
+    require(visit.status == "active", "visit_not_active", 409)
+    encounters = await c.uow.records.find("encounter", visit_id=visit.id)
+    require(
+        bool(encounters) and all(e.status == "signed" for e in encounters),
+        "signed_documentation_required",
+        409,
+    )
+    drafts = await c.uow.records.find("draft", visit_id=visit.id, status="draft")
+    require(not drafts, "unsigned_draft_remains", 409)
+    # Continuing work retains its named service/individual owner after disposition.
+    tasks = await c.uow.records.find("task", visit_id=visit.id)
+    for task in tasks:
+        if task.required and task.status != "completed":
+            owner = await c.load("membership", task.owner_id)
+            require(owner.active and bool(task.service), "continuing_work_unowned", 409)
+    visit.status = "completed"
+    visit.disposition = c.command.payload["disposition"]
+    await c.change(visit)
+    return visit
+
+
+def install(commands: Commands) -> None:
+    commands.register("visit.create", create_visit)
+    commands.register("visit.assign", assign_visit, "visit")
+    commands.register("encounter.start", start_encounter, "visit", scope_required=True)
+    commands.register("visit.complete", complete_visit, "visit", scope_required=True)

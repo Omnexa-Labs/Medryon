@@ -4,6 +4,8 @@
 
 This document makes the [specification](01_RECONCILED_SPECIFICATION.md), [architecture](02_SYSTEM_ARCHITECTURE.md), [decisions](03_DECISIONS_AND_TRADEOFFS.md) and [contracts](04_CONTRACTS_AND_STATE_MACHINES.md) reviewable through observable outcomes. Use requirement/profile IDs rather than conflicting source phase numbers.
 
+The evidence below records the pre-implementation design baseline. Subsequent executable work and current verification limits are tracked separately in the [implementation ledger](06_IMPLEMENTATION_STATUS.md).
+
 ## 1. What has and has not been verified
 
 This design task read all three sources, traced current relevant HMS/PMS/EHR/shared-platform implementation boundaries, reviewed their prior functional assessment, and checked selected PostgreSQL/FHIR/WHO/Ghana FDA primary references. Document validation checks source hashes, all numbered section mappings, requirement IDs, links, decision/profile references and whitespace. Tabletop analysis below checks logical failure handling against the documented transactions and guards.

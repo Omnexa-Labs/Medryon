@@ -1,0 +1,450 @@
+{
+  "version": "1.0",
+  "date": "2026-10-04",
+  "increment": "manual_outpatient_v0",
+  "baseline_specification_sha256": "c975a1fa2a0fb66f033d81374467c086080c1a826fc4b9d08624448d463cbd6c",
+  "meaning": "Engineering implementation evidence. No requirement family, release profile or clinical acceptance gate is declared fully complete.",
+  "requirements": [
+    {
+      "requirement": "F01",
+      "title": "Provider Network and participation",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F02",
+      "title": "Verification, eligibility and agreements",
+      "status": "partial",
+      "implemented": "Live eligibility dates, credential reference/version and privileges reject expired/off-duty/suspended actors.",
+      "remaining": "Credential evidence review, verifier decisions, facility agreements and restriction administration.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/domain/policies.py"
+      ]
+    },
+    {
+      "requirement": "F03",
+      "title": "Organization, bootstrap and readiness",
+      "status": "partial",
+      "implemented": "Explicit operator authority routing, isolated stores, migration-head readiness and bounded tenant pools.",
+      "remaining": "Organization/location/service configuration, bulk onboarding and readiness simulations.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/config.py",
+        "backend/services/facilityos_service/app/infrastructure/persistence/tenants.py"
+      ]
+    },
+    {
+      "requirement": "F04",
+      "title": "Workforce identity and professional authority",
+      "status": "partial",
+      "implemented": "Subject-bound local memberships distinct from professional action privileges; server-only session and MFA reuse.",
+      "remaining": "Canonical practitioner/credential workflow, invitations, leave/termination and cross-facility authority.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/domain/policies.py",
+        "frontend/facilityos_web/src/server/sign-in.ts"
+      ]
+    },
+    {
+      "requirement": "F05",
+      "title": "Teams, duty and coverage",
+      "status": "partial",
+      "implemented": "Live on-duty eligibility and accepted same-facility successor.",
+      "remaining": "Structural/operational/patient teams, schedules, service inboxes and escalation/absence coverage.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/care.py"
+      ]
+    },
+    {
+      "requirement": "F06",
+      "title": "Patient identity and controlled linking",
+      "status": "partial",
+      "implemented": "Local walk-in patient/MRN with identity certainty, independent of MedAPP login.",
+      "remaining": "Reviewed linking/merging, identifier history, duplicate resolution and cross-origin identity.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/registry.py"
+      ]
+    },
+    {
+      "requirement": "F07",
+      "title": "Authorization, privacy and disclosure",
+      "status": "partial",
+      "implemented": "JWT session-bound opaque context, current membership, list/direct/receipt scope guards, read/write audit, private BFF.",
+      "remaining": "Break-glass approval, sensitive segmentation, approved disclosure policies, retention and full authorization matrix.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/access.py",
+        "backend/services/facilityos_service/app/application/queries.py",
+        "frontend/facilityos_web/src/server/sessions.ts"
+      ]
+    },
+    {
+      "requirement": "F08",
+      "title": "Scheduling, availability and appointments",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F09",
+      "title": "Front door, arrival and visit",
+      "status": "partial",
+      "implemented": "Register local patient, create outpatient visit, assign eligible responsibility and persist receipt/event.",
+      "remaining": "Appointments/check-in/priority queue, locations, routing/escalation and broader arrival channels.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/flow.py",
+        "frontend/facilityos_web/src/features/patients/visit-flow.tsx"
+      ]
+    },
+    {
+      "requirement": "F10",
+      "title": "Intake, triage and clinical routing",
+      "status": "partial",
+      "implemented": "Repeated manual observations with approved concept-unit pairs, fact times and linked corrections; nursing scope.",
+      "remaining": "Approved triage scoring/routing, history/allergy intake, risk escalation and service-specific protocols.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/clinical.py",
+        "frontend/facilityos_web/src/features/clinical/observations.tsx"
+      ]
+    },
+    {
+      "requirement": "F11",
+      "title": "Responsibility and practitioner panels",
+      "status": "partial",
+      "implemented": "Distinct visit/encounter and active service responsibility, assigned panel, exact scope revocation and accepted transfer.",
+      "remaining": "Parallel service panels, delegated CareTeams, consult participation and location/interval policies.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/flow.py",
+        "backend/services/facilityos_service/app/application/care.py"
+      ]
+    },
+    {
+      "requirement": "F12",
+      "title": "Structured clinical chart",
+      "status": "partial",
+      "implemented": "Explicit relational observations, encounters, drafts and signed documentation with composite patient-context references.",
+      "remaining": "Problems, diagnoses, allergies, medication reconciliation, complete longitudinal/history projection and terminology integration.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/domain/records.py",
+        "backend/services/facilityos_service/app/infrastructure/persistence/models.py"
+      ]
+    },
+    {
+      "requirement": "F13",
+      "title": "Documentation, signature and amendment",
+      "status": "partial",
+      "implemented": "Frozen exact-content review, challenge/hash, professional confirmation, authority/approval binding, immutable signed notes and linked amendments.",
+      "remaining": "Clinical/legal approval of signature scheme, key lifecycle, full document/version/template/retention governance and hosted signer qualification.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/clinical.py",
+        "backend/services/facilityos_service/app/application/signing.py",
+        "frontend/facilityos_web/src/features/clinical/documentation.tsx"
+      ]
+    },
+    {
+      "requirement": "F14",
+      "title": "Orders and fulfillment",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F15",
+      "title": "Prescribing and medication safety",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F16",
+      "title": "Pharmacy operations and patient supply",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F17",
+      "title": "Nursing and medication administration",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F18",
+      "title": "Laboratory and closed-loop results",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F19",
+      "title": "Imaging and diagnostic integration",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F20",
+      "title": "Clinical collaboration and consults",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F21",
+      "title": "Tasks, care plans and continuing work",
+      "status": "partial",
+      "implemented": "Named continuing-care tasks, due date, completion evidence and visit completion requiring signed encounters and retained owners.",
+      "remaining": "Durable timers/escalations, service inboxes, care-plan activities, dependency closure and broad reassignment/recall.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/care.py",
+        "frontend/facilityos_web/src/features/care/follow-up.tsx"
+      ]
+    },
+    {
+      "requirement": "F22",
+      "title": "Referrals, handoffs and transfers",
+      "status": "partial",
+      "implemented": "Explicit same-facility offer/accept handoff keeps sender responsible until atomic scope/open-task transfer. Requires completed documentation before scope removal; completed tasks do not retain access.",
+      "remaining": "External referral/transport/arrival protocols, cancellation/rejection/timeout, credential/location restriction matching and cross-origin receipt reconciliation.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/care.py",
+        "frontend/facilityos_web/src/features/care/handoff.tsx"
+      ]
+    },
+    {
+      "requirement": "F23",
+      "title": "Admission, bed management and discharge",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F24",
+      "title": "Emergency and acute care",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F25",
+      "title": "Positive identification and patient safety",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F26",
+      "title": "IPC and antimicrobial stewardship",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F27",
+      "title": "Deterioration and rapid response",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F28",
+      "title": "Transfusion",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F29",
+      "title": "Perioperative and anesthesia",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F30",
+      "title": "Maternal and newborn care",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F31",
+      "title": "Nutrition and allied health",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F32",
+      "title": "Immunization",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F33",
+      "title": "Medical devices",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F34",
+      "title": "Clinical consent and care preferences",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F35",
+      "title": "Record operations, coding and retention",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F36",
+      "title": "Public health and statutory reporting",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F37",
+      "title": "Clinical documents, forms and pathways",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F38",
+      "title": "Telemedicine",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F39",
+      "title": "Care billing, payments and claims",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F40",
+      "title": "MedAPP continuity bridge",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F41",
+      "title": "Clinical AI capabilities and workspaces",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F42",
+      "title": "AI grounding, safety and governance",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F43",
+      "title": "Interoperability and connected capability contracts",
+      "status": "partial",
+      "implemented": "Persisted minimal CloudEvent envelope, fixed event ID and restart-safe leased retries.",
+      "remaining": "Consumer inboxes, qualified FHIR/HL7/terminology/lab/pharmacy/partner adapters and real broker crash qualification.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/infrastructure/outbox.py",
+        "backend/services/facilityos_service/app/worker.py"
+      ]
+    },
+    {
+      "requirement": "F44",
+      "title": "Offline, downtime and recovery",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F45",
+      "title": "Operational quality and adoption",
+      "status": "not_started",
+      "implemented": "No FacilityOS implementation in this increment.",
+      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
+      "implementation_paths": []
+    },
+    {
+      "requirement": "F46",
+      "title": "Platform operations, deployment and evolution",
+      "status": "partial",
+      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring.",
+      "remaining": "Representative load/restore/security testing, tenant provisioning control plane, multi-region fencing/fairness, operational dashboards and deployment acceptance.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/main.py",
+        "infra/helm/medapp/values.yaml"
+      ]
+    }
+  ],
+  "verification": {
+    "backend_postgresql": {
+      "passed": 28,
+      "scope": "Synthetic functional, API, concurrency, separate shipped migrations, immutable evidence, tenant pools and layer boundaries"
+    },
+    "frontend": {
+      "passed": 19,
+      "scope": "Component/hook and mocked server session/MFA/data contracts"
+    },
+    "migration_tooling": {
+      "passed": 6
+    },
+    "production_build": "passed_without_private_demo_env",
+    "runtime_dependency_audit": "0 vulnerabilities",
+    "browser": "blocked_by_saved_origin_permission; pending",
+    "hosted_device_clinical_acceptance": "not_performed",
+    "gateway_regression": {
+      "passed": 76
+    },
+    "helm": {
+      "passed": 5,
+      "scope": "Real rendering: paused API/worker/web in dev/staging/prod, explicit control branch and read-only API-only key mount"
+    },
+    "backend_sqlite": {
+      "passed": 25,
+      "skipped": 3,
+      "scope": "PostgreSQL-only races and actual migrations skipped"
+    }
+  }
+}
