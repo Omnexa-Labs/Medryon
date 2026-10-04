@@ -36,6 +36,8 @@ class Principal:
     service: str | None = None
     session_id: str | None = None
     jti: str | None = None
+    # Populated only by the live delegated-care resolver, never from JWT claims.
+    care: Any | None = None
 
     @property
     def is_service(self) -> bool:
