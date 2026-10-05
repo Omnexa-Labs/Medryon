@@ -8,6 +8,7 @@ from shared.observability import configure_logging
 from app.config import Settings
 from app.infrastructure.outbox import publish_one
 from app.infrastructure.persistence.tenants import TenantPools
+from app.infrastructure.workforce_timers import expire_due_members
 
 
 async def run():
@@ -22,7 +23,17 @@ async def run():
         # Persisted event.id is retained across crashes/retries.
         await bus.publish(DomainEvent.model_validate(envelope))
 
-    try:
+    async def timers():
+        while True:
+            for authority in settings.tenant_databases:
+                try:
+                    async with pools.lease(authority) as sessions:
+                        await expire_due_members(sessions, authority)
+                except Exception:
+                    logging.getLogger(__name__).error("facilityos.workforce_timer_unavailable")
+            await asyncio.sleep(1)
+
+    async def events():
         while True:
             for authority in settings.tenant_databases:
                 try:
@@ -33,6 +44,12 @@ async def run():
                 except Exception:
                     logging.getLogger(__name__).error("facilityos.outbox_authority_unavailable")
             await asyncio.sleep(1)
+
+    try:
+        # Duty expiry must progress even when event delivery waits on a broker.
+        async with asyncio.TaskGroup() as group:
+            group.create_task(timers())
+            group.create_task(events())
     finally:
         await pools.close()
         await bus.close()

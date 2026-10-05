@@ -5,6 +5,10 @@ import type {
 } from "@medapp/portal-server/session-types";
 
 export interface Membership {
+  status?: string;
+  display_name?: string;
+  on_duty?: boolean;
+  credential_status?: string;
   id: string;
   role: string;
   service: string;

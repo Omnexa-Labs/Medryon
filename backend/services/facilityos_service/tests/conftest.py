@@ -15,6 +15,7 @@ from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
+from app.application.bootstrap import initial_configuration
 from app.composition import workspace
 from app.config import Settings
 from app.domain.policies import ROLE_ACTIONS, Actor
@@ -98,7 +99,23 @@ async def harness(tmp_path):
     async with sessions.begin() as session:
         session.add(Authority(id=authority, epoch=1, active=True))
         repo = SqlRepository(session)
-        for name in ["registrar", "nurse", "clinician", "cover", "administrator"]:
+        await initial_configuration(
+            repo,
+            facility,
+            display_name="Synthetic clinic",
+            organization_name="Training",
+            country="GH",
+            timezone="Africa/Accra",
+            registration_reference="SYNTHETIC",
+        )
+        for name in [
+            "registrar",
+            "nurse",
+            "clinician",
+            "cover",
+            "administrator",
+            "credential_reviewer",
+        ]:
             role = "clinician" if name == "cover" else name
             member = Membership(
                 facility_id=facility,

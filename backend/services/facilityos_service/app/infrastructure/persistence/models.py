@@ -16,11 +16,9 @@ from sqlalchemy import (
     UniqueConstraint,
     text,
 )
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column
 
-
-class Base(DeclarativeBase):
-    pass
+from .base import Base
 
 
 class Authority(Base):
@@ -45,7 +43,31 @@ class MembershipRow(Base):
     credential_version: Mapped[str | None] = mapped_column(Text, nullable=True)
     eligible_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     privileges: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    display_name: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="active")
+    invitation_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    invited_by: Mapped[str | None] = mapped_column(String(64))
+    accepted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    duty_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    credential_status: Mapped[str] = mapped_column(String(32), nullable=False, default="legacy")
+    credential_sequence: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    credential_actions: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    status_reason: Mapped[str] = mapped_column(Text, nullable=False, default="")
     __table_args__ = (
+        Index("ix_fos_membership_subject", "subject", "facility_id"),
+        Index("ix_fos_membership_facility", "facility_id", "id"),
+        Index(
+            "ix_fos_duty_expiry",
+            "duty_until",
+            "id",
+            postgresql_where=text("active AND on_duty AND duty_until IS NOT NULL"),
+        ),
+        Index(
+            "ix_fos_credential_expiry",
+            "eligible_until",
+            "id",
+            postgresql_where=text("active AND on_duty AND role IN ('clinician', 'nurse')"),
+        ),
         UniqueConstraint("id", "facility_id"),
         CheckConstraint("version > 0"),
         UniqueConstraint("facility_id", "subject", "role", "service"),
@@ -508,3 +530,8 @@ MODEL_TYPES = {
         HandoffRow,
     )
 }
+
+# Configuration/workforce adapters are isolated from the clinical table definitions.
+from .administration_models import ADMIN_MODELS  # noqa: E402
+
+MODEL_TYPES.update(ADMIN_MODELS)

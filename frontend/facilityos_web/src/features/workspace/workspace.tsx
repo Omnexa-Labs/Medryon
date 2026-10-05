@@ -2,6 +2,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { request } from "@/lib/api";
 import type {
+  AvailableService,
   Chart,
   Handoff,
   Identity,
@@ -16,6 +17,8 @@ import { PatientDetail } from "@/features/patients/patient-detail";
 import { Registration } from "@/features/patients/registration";
 import { TaskItem } from "@/features/care/follow-up";
 import { useOperation } from "./use-operation";
+import { CoverageList } from "@/features/administration/coverage";
+import type { Coverage } from "@/features/administration/types";
 import { loadWorkspace } from "./data";
 
 export function Workspace({
@@ -30,6 +33,11 @@ export function Workspace({
   demoActor: string;
 }) {
   const member = identity.context!.membership;
+  const [services, setServices] = useState<AvailableService[]>([]);
+  const [coverage, setCoverage] = useState<Page<Coverage>>({
+    items: [],
+    next_cursor: null,
+  });
   const [patients, setPatients] = useState<Patient[]>([]),
     [cursor, setCursor] = useState<string | null>(null),
     [selected, setSelected] = useState<string | null>(null),
@@ -47,9 +55,11 @@ export function Workspace({
   }>({ items: [], handoffs: [], next_cursor: null });
   const apply = useCallback(
     (data: Awaited<ReturnType<typeof loadWorkspace>>) => {
+      setCoverage(data.coverage);
       setPatients(data.page.items);
       setCursor(data.page.next_cursor);
       setRoster(data.staff.items);
+      setServices(data.staff.services ?? []);
       setWork(data.work);
       setVisits(data.visits.items);
       setChart(data.chart);
@@ -59,10 +69,12 @@ export function Workspace({
     [selected],
   );
   const clear = useCallback(() => {
+    setCoverage({ items: [], next_cursor: null });
     setPatients([]);
     setChart(null);
     setVisits([]);
     setRoster([]);
+    setServices([]);
     setWork({ items: [], handoffs: [], next_cursor: null });
   }, []);
   const load = useCallback(async () => {
@@ -110,6 +122,8 @@ export function Workspace({
               <option value="registrar">Registrar</option>
               <option value="nurse">Nurse</option>
               <option value="cover">Receiving clinician</option>
+              <option value="administrator">Administrator</option>
+              <option value="credential_reviewer">Credential reviewer</option>
             </select>
           ) : (
             <span>{member.role}</span>
@@ -183,6 +197,7 @@ export function Workspace({
                 visits={visits.filter((v) => v.patient_id === patient.id)}
                 chart={chart?.patient.id === patient.id ? chart : null}
                 roster={roster}
+                services={services}
                 member={member}
                 operations={operations}
               />
@@ -200,6 +215,36 @@ export function Workspace({
         ) : (
           <section className="detail work-view">
             <h1>My work</h1>
+            {member.privileges.includes("coverage.read") ? (
+              <>
+                <CoverageList
+                  items={coverage.items}
+                  canAccept={member.privileges.includes("coverage.accept")}
+                  operations={operations}
+                />
+                {coverage.next_cursor ? (
+                  <button
+                    className="secondary"
+                    disabled={busy}
+                    onClick={() =>
+                      request<Page<Coverage>>(
+                        `/api/facilityos/coverage?after=${coverage.next_cursor}`,
+                        identity.scope,
+                      )
+                        .then((page) =>
+                          setCoverage((current) => ({
+                            ...page,
+                            items: [...current.items, ...page.items],
+                          })),
+                        )
+                        .catch((e) => setError(e.message))
+                    }
+                  >
+                    Load more coverage
+                  </button>
+                ) : null}
+              </>
+            ) : null}
             {work.handoffs.map((h) => (
               <article key={h.id} className="task-item">
                 <h2>Offered responsibility</h2>

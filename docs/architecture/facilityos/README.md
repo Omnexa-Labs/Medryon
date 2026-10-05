@@ -11,7 +11,8 @@
 | [3. Decisions and tradeoffs](03_DECISIONS_AND_TRADEOFFS.md) | 30 selected architecture decisions with justification, alternatives, costs and reopening triggers |
 | [4. Contracts and state machines](04_CONTRACTS_AND_STATE_MACHINES.md) | Target DTO/route/receipt/event shapes, transition guards, signing and external supply/transfer protocols |
 | [5. Validation and migration](05_VALIDATION_AND_MIGRATION.md) | Failure walkthroughs, 30 acceptance gates, test evidence limits, data/capability cutover and HMS/PMS retirement |
-| [6. Implementation ledger](06_IMPLEMENTATION_STATUS.md) | New manual outpatient increment, complete requirement-family status and verification limits |
+| [6. Implementation ledger](06_IMPLEMENTATION_STATUS.md) | Outpatient and workforce increments, complete requirement-family status and verification limits |
+| [7. Workforce administration](07_WORKFORCE_ADMINISTRATION.md) | Implemented onboarding, eligibility review, privileges, duty, revocation and accepted service coverage |
 
 The reconciled document and [complete source traceability](SOURCE_TRACEABILITY.json) were committed as `3c8d0ad` **before** architecture work. All **372 numbered sections** of the three source documents map to requirements. [Architecture coverage](ARCHITECTURE_COVERAGE.json) links all 46 requirement families to design sections, decisions and validation gates. Neither matrix is an implementation completeness claim.
 

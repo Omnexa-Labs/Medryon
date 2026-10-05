@@ -1,5 +1,12 @@
 import { useState } from "react";
-import type { Chart, Patient, Visit, Workforce, Membership } from "@/lib/types";
+import type {
+  AvailableService,
+  Chart,
+  Patient,
+  Visit,
+  Workforce,
+  Membership,
+} from "@/lib/types";
 import type { OperationRunner } from "@/features/workspace/use-operation";
 import { VisitFlow } from "./visit-flow";
 import { Observations } from "@/features/clinical/observations";
@@ -12,6 +19,7 @@ export function PatientDetail({
   visits,
   chart,
   roster,
+  services,
   member,
   operations,
 }: {
@@ -19,6 +27,7 @@ export function PatientDetail({
   visits: Visit[];
   chart: Chart | null;
   roster: Workforce[];
+  services: AvailableService[];
   member: Membership;
   operations: OperationRunner;
 }) {
@@ -90,6 +99,7 @@ export function PatientDetail({
           patient={patient}
           visits={visits}
           roster={roster}
+          services={services}
           operations={operations}
         />
       ) : !chart ? (
@@ -166,7 +176,26 @@ export function PatientDetail({
                   </select>
                 </label>
               ) : null}
-              {clinician && encounter && tab !== "Follow-up" ? (
+              {chart.drafts
+                .filter(
+                  (d) =>
+                    d.visit_id === visit.id &&
+                    d.status === "retained_after_reassignment",
+                )
+                .map((d) => (
+                  <article className="signed-note" key={d.id}>
+                    <h3>Interrupted documentation · unsigned</h3>
+                    <p className="preserve">{d.content}</p>
+                    <small>
+                      Retained from the previous author. Create your own
+                      encounter and reviewed documentation.
+                    </small>
+                  </article>
+                ))}
+              {clinician &&
+              encounter &&
+              encounter.author_id === member.id &&
+              tab !== "Follow-up" ? (
                 <Documentation
                   key={encounter.id}
                   patient={patient}

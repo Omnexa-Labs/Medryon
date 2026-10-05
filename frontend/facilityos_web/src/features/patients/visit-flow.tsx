@@ -1,19 +1,22 @@
 import { useState } from "react";
-import type { Patient, Visit, Workforce } from "@/lib/types";
+import type { AvailableService, Patient, Visit, Workforce } from "@/lib/types";
 import type { OperationRunner } from "@/features/workspace/use-operation";
 export function VisitFlow({
   patient,
   visits,
   roster,
+  services,
   operations,
 }: {
   patient: Patient;
   visits: Visit[];
   roster: Workforce[];
+  services: AvailableService[];
   operations: OperationRunner;
 }) {
   const [reason, setReason] = useState(""),
-    [receiver, setReceiver] = useState("");
+    [receiver, setReceiver] = useState(""),
+    [service, setService] = useState("");
   const visit = [...visits].sort((a, b) =>
     b.registered_at.localeCompare(a.registered_at),
   )[0];
@@ -26,12 +29,29 @@ export function VisitFlow({
           e.preventDefault();
           const result = await operations.execute("visits", {
             patient_id: patient.id,
-            service: "outpatient",
+            service: service || services[0]?.code,
             reason,
           });
           if (result) setReason("");
         }}
       >
+        <label>
+          Service
+          <select
+            required
+            value={service || services[0]?.code || ""}
+            onChange={(e) => setService(e.target.value)}
+          >
+            {!services.length ? (
+              <option value="">No active service available</option>
+            ) : null}
+            {services.map((s) => (
+              <option key={s.code} value={s.code}>
+                {s.display_name}
+              </option>
+            ))}
+          </select>
+        </label>
         <label>
           Reason for visit
           <textarea
@@ -43,7 +63,7 @@ export function VisitFlow({
         </label>
         <button
           className="primary"
-          disabled={operations.busy || operations.uncertain}
+          disabled={operations.busy || operations.uncertain || !services.length}
         >
           Register new visit
         </button>
@@ -82,7 +102,8 @@ export function VisitFlow({
                     )
                     .map((r) => (
                       <option value={r.id} key={r.id}>
-                        Clinician {r.practitioner_id.slice(0, 8)}
+                        {r.display_name ||
+                          `Clinician ${r.practitioner_id.slice(0, 8)}`}
                       </option>
                     ))}
                 </select>

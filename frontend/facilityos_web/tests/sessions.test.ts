@@ -92,3 +92,47 @@ it("revoked session cannot be resurrected by a later selection", async () => {
     sessions.select(created.id, created.scope, grantId),
   ).rejects.toThrow("Sign in");
 });
+
+it("refreshes onboarding state and clears a revoked membership without exposing credentials", async () => {
+  let current = { ...membership, status: "invited" };
+  let active = true;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      async (_url: URL, init: RequestInit) =>
+        new Response(
+          JSON.stringify(
+            init.method === "POST"
+              ? {
+                  handle: "private-handle",
+                  expires_at: new Date(Date.now() + 600000).toISOString(),
+                  label: "Synthetic",
+                  membership: current,
+                }
+              : { items: active ? [{ id: grantId, label: "Synthetic" }] : [] },
+          ),
+        ),
+    ),
+  );
+  const sessions = new FacilitySessions(new MemoryCasStore<SessionRecord>());
+  const created = await sessions.begin(
+    {
+      access_token: "private-access",
+      refresh_token: "private-refresh",
+      expires_in: 3600,
+    },
+    true,
+  );
+  await sessions.select(created.id, created.scope, grantId);
+  expect((await sessions.identity(created.id)).context?.membership.status).toBe(
+    "invited",
+  );
+  current = { ...current, status: "active" };
+  expect((await sessions.identity(created.id)).context?.membership.status).toBe(
+    "active",
+  );
+  active = false;
+  const identity = await sessions.identity(created.id);
+  expect(identity.context).toBeNull();
+  expect(JSON.stringify(identity)).not.toContain("private-");
+});

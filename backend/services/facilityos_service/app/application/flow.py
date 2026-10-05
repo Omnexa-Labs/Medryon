@@ -6,6 +6,9 @@ from .commands import Commands, Context
 
 
 async def create_visit(c: Context) -> Visit:
+    from .administration import enabled_service
+
+    await enabled_service(c.uow.records, c.actor.facility_id, c.command.payload["service"])
     patient = await c.load("patient", c.command.payload["patient_id"])
     visit = Visit(facility_id=patient.facility_id, **c.command.payload)
     await c.uow.records.save(visit, new=True)
@@ -61,7 +64,8 @@ async def complete_visit(c: Context) -> Visit:
     require(visit.status == "active", "visit_not_active", 409)
     encounters = await c.uow.records.find("encounter", visit_id=visit.id)
     require(
-        bool(encounters) and all(e.status == "signed" for e in encounters),
+        any(e.status == "signed" for e in encounters)
+        and all(e.status in {"signed", "interrupted"} for e in encounters),
         "signed_documentation_required",
         409,
     )

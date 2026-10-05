@@ -41,15 +41,47 @@ ROLE_ACTIONS = {
         "handoff.offer",
         "handoff.accept",
         "visit.complete",
+        "coverage.read",
+        "coverage.accept",
     },
-    "administrator": {"workforce.read"},
+    "administrator": {
+        "workforce.read",
+        "facility.configure",
+        "unit.create",
+        "unit.update",
+        "service.create",
+        "service.update",
+        "member.invite",
+        "member.status",
+        "member.privileges",
+        "member.duty",
+    },
+    "credential_reviewer": {"workforce.read", "member.review"},
 }
 CLINICAL_ROLES = {"clinician", "nurse"}
 
 
 def authorize(member: Membership, actor: Actor, action: str, at: datetime) -> None:
+    if action in {"member.respond", "membership.read"}:
+        require(
+            member.subject == actor.subject and member.facility_id == actor.facility_id,
+            "resource_unavailable",
+            404,
+        )
+        require(
+            (
+                member.status == "invited"
+                and member.invitation_expires_at is not None
+                and member.invitation_expires_at > at
+            )
+            or member.active,
+            "membership_inactive",
+            403,
+        )
+        return
     require(
         member.active
+        and member.status == "active"
         and member.subject == actor.subject
         and member.facility_id == actor.facility_id,
         "membership_inactive",
@@ -69,7 +101,9 @@ def eligible(member: Membership, at: datetime) -> None:
 def is_eligible(member: Membership, at: datetime) -> bool:
     return bool(
         member.active
+        and member.status == "active"
         and member.on_duty
+        and (member.duty_until is None or member.duty_until > at)
         and bool(member.practitioner_id)
         and bool(member.credential_reference)
         and bool(member.credential_version)

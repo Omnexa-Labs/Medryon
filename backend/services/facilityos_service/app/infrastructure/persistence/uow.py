@@ -9,6 +9,7 @@ from app.domain.errors import require
 from app.domain.policies import Actor
 from app.domain.records import Record, identifier, now
 
+from .administration_models import FacilityRow
 from .models import Audit, Authority, Outbox, PatientRow, Receipt
 from .repository import SqlRepository
 
@@ -45,6 +46,14 @@ class SqlUnitOfWork:
             "authority_changed",
             409,
         )
+
+    async def lock_facility(self, facility_id: str, *, exclusive=False) -> None:
+        row = await self.session.scalar(
+            select(FacilityRow.id)
+            .where(FacilityRow.id == facility_id, FacilityRow.facility_id == facility_id)
+            .with_for_update(read=not exclusive)
+        )
+        require(row is not None, "facility_setup_required", 409)
 
     async def lock_patient(self, patient_id: str, facility_id: str) -> None:
         patient = (

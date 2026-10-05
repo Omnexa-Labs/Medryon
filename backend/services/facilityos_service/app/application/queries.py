@@ -13,6 +13,7 @@ class Queries:
 
     async def prepare(self, uow, actor: Actor, action: str):
         await uow.check_authority(actor)
+        await uow.lock_facility(actor.facility_id)
         await uow.records.lock_memberships([actor.membership_id])
         member = await uow.records.get("membership", actor.membership_id)
         authorize(member, actor, action, now())
@@ -22,15 +23,20 @@ class Queries:
     async def identity(self, actor: Actor) -> dict:
         async with self.uow_factory() as uow:
             await uow.check_authority(actor)
+            await uow.lock_facility(actor.facility_id)
             member = await uow.records.get("membership", actor.membership_id)
-            action = "workforce.read" if member.role == "administrator" else "visit.list"
-            authorize(member, actor, action, now())
+            authorize(member, actor, "membership.read", now())
             return {
                 "id": member.id,
                 "role": member.role,
                 "service": member.service,
                 "privileges": member.privileges,
                 "version": member.version,
+                "status": member.status,
+                "display_name": member.display_name,
+                "on_duty": member.on_duty
+                and (member.role not in {"clinician", "nurse"} or is_eligible(member, now())),
+                "credential_status": member.credential_status,
             }
 
     async def patients(self, actor: Actor, *, after: str | None, limit: int) -> dict:
@@ -119,18 +125,29 @@ class Queries:
             rows = await uow.records.find(
                 "membership", facility_id=member.facility_id, active=True, on_duty=True
             )
+            units = await uow.records.find("unit", facility_id=member.facility_id, active=True)
+            unit_ids = {u.id for u in units}
+            services = await uow.records.find(
+                "service", facility_id=member.facility_id, active=True
+            )
             return {
+                "services": [
+                    {"code": s.code, "display_name": s.display_name}
+                    for s in services
+                    if s.unit_id in unit_ids
+                ],
                 "items": [
                     {
                         "id": r.id,
                         "role": r.role,
                         "service": r.service,
                         "practitioner_id": r.practitioner_id,
+                        "display_name": r.display_name,
                         "privileges": r.privileges,
                     }
                     for r in rows
                     if r.role == "clinician" and is_eligible(r, now())
-                ]
+                ],
             }
 
     async def operation(self, actor: Actor, id: str) -> dict:

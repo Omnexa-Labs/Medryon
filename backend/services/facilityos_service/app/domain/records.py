@@ -35,6 +35,16 @@ class Membership(Record):
     credential_version: str | None = None
     eligible_until: datetime | None = None
     privileges: list[str] = field(default_factory=list)
+    display_name: str = ""
+    status: str = "active"
+    invitation_expires_at: datetime | None = None
+    invited_by: str | None = None
+    accepted_at: datetime | None = None
+    duty_until: datetime | None = None
+    credential_status: str = "legacy"
+    credential_sequence: int = 0
+    credential_actions: list[str] = field(default_factory=list)
+    status_reason: str = ""
 
 
 @dataclass(kw_only=True)

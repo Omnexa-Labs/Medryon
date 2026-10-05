@@ -30,7 +30,9 @@ async def current_workspace(
     services = request.app.state.services
     actor = await services.contexts.resolve(user, handle)
     async with services.tenants.lease(actor.authority_id) as sessions:
-        yield RequestWorkspace(actor, workspace(sessions, services.signer))
+        yield RequestWorkspace(
+            actor, workspace(sessions, services.signer, getattr(services, "eligibility", None))
+        )
 
 
 def revision(if_match: str | None) -> int:

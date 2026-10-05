@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     jwt_issuer: str = "medapp"
     max_tenant_pools: int = Field(16, ge=1, le=100)
     pool_idle_seconds: int = Field(300, ge=30)
+    eligibility_public_keys: dict[str, str] = Field(default_factory=dict)
+    eligibility_issuer: str = "medapp.provider-network"
+    eligibility_max_age_seconds: int = Field(86400, ge=60, le=86400)
     signing_private_key_file: str | None = None
     signing_key_id: str = ""
     signing_approval_reference: str = ""

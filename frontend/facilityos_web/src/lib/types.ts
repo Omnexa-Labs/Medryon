@@ -87,6 +87,10 @@ export interface Page<T> {
   next_cursor: string | null;
 }
 export interface Membership {
+  status?: string;
+  display_name?: string;
+  on_duty?: boolean;
+  credential_status?: string;
   id: string;
   role: string;
   service: string;
@@ -117,7 +121,12 @@ export interface Receipt<T> {
   authority: { id: string; epoch: number };
   delivery: { events: string; medapp: string };
 }
+export interface AvailableService {
+  code: string;
+  display_name: string;
+}
 export interface Workforce {
+  display_name?: string;
   id: string;
   role: string;
   service: string;

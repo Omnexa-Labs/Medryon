@@ -52,7 +52,8 @@ export function HandoffForm({
               )
               .map((r) => (
                 <option key={r.id} value={r.id}>
-                  Clinician {r.practitioner_id.slice(0, 8)}
+                  {r.display_name ||
+                    `Clinician ${r.practitioner_id.slice(0, 8)}`}
                 </option>
               ))}
           </select>

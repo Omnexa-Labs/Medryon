@@ -1,6 +1,7 @@
 import asyncio
 import json
 import os
+from dataclasses import asdict
 from pathlib import Path
 from uuid import uuid4
 
@@ -8,7 +9,7 @@ import pytest
 from app.composition import workspace
 from app.infrastructure.persistence.models import Audit, Authority, Receipt, SignedNoteRow
 from app.infrastructure.persistence.repository import SqlRepository
-from sqlalchemy import text, update
+from sqlalchemy import MetaData, Table, text, update
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -37,6 +38,9 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
             "FACILITYOS_TENANT_DATABASES": json.dumps({"synthetic-authority": urls[1]}),
         }
         root = Path(__file__).parents[1]
+        engines = [create_async_engine(u) for u in urls]
+        legacy_id = str(uuid4())
+        legacy_facility = str(uuid4())
         for selector, branch in [
             (["-x", "store=control"], "control"),
             (["-x", "store=tenant", "-x", "authority=synthetic-authority"], "tenant"),
@@ -47,7 +51,7 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
                 "alembic",
                 *selector,
                 "upgrade",
-                branch + "@head",
+                "fos_tenant_0001" if branch == "tenant" else branch + "@head",
                 cwd=root,
                 env=env,
                 stdout=asyncio.subprocess.PIPE,
@@ -55,7 +59,57 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
             )
             _stdout, stderr = await process.communicate()
             assert process.returncode == 0, stderr.decode()
-        engines = [create_async_engine(u) for u in urls]
+            if branch == "tenant":
+                # Exercise a populated v1 database, preserving the old membership.
+                async with engines[1].begin() as conn:
+                    table = await conn.run_sync(
+                        lambda sync: Table("fos_membership", MetaData(), autoload_with=sync)
+                    )
+                    values = {
+                        k: v for k, v in asdict(h.members["clinician"]).items() if k in table.c
+                    }
+                    values.update(id=legacy_id, facility_id=legacy_facility, active=False)
+                    await conn.execute(table.insert().values(**values))
+                process = await asyncio.create_subprocess_exec(
+                    os.sys.executable,
+                    "-m",
+                    "alembic",
+                    *selector,
+                    "upgrade",
+                    "tenant@head",
+                    cwd=root,
+                    env=env,
+                    stdout=asyncio.subprocess.PIPE,
+                    stderr=asyncio.subprocess.PIPE,
+                )
+                _, stderr = await process.communicate()
+                assert process.returncode == 0, stderr.decode()
+                async with engines[1].connect() as conn:
+                    assert (
+                        await conn.scalar(text("SELECT version_num FROM alembic_version"))
+                        == "fos_tenant_0002"
+                    )
+                    assert (
+                        await conn.scalar(
+                            text("SELECT status FROM fos_membership WHERE id=:id"),
+                            {"id": legacy_id},
+                        )
+                        == "suspended"
+                    )
+                    assert (
+                        await conn.scalar(
+                            text("SELECT display_name FROM fos_facility WHERE id=:id"),
+                            {"id": legacy_facility},
+                        )
+                        == "Imported facility"
+                    )
+                    assert (
+                        await conn.scalar(
+                            text("SELECT code FROM fos_service WHERE facility_id=:id"),
+                            {"id": legacy_facility},
+                        )
+                        == "outpatient"
+                    )
         async with engines[0].connect() as conn:
             assert await conn.scalar(text("SELECT to_regclass('fos_patient')")) is None
             assert (
@@ -66,8 +120,35 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
         async with sessions.begin() as session:
             session.add(Authority(id="synthetic-authority", epoch=1, active=True))
             repo = SqlRepository(session)
+            from app.application.bootstrap import initial_configuration
+
+            await initial_configuration(
+                repo,
+                h.members["clinician"].facility_id,
+                display_name="Synthetic",
+                organization_name="Training",
+                country="GH",
+                timezone="Africa/Accra",
+                registration_reference="SYNTHETIC",
+            )
             for member in h.members.values():
                 await repo.save(member, new=True)
+            from app.domain.administration import CredentialReview
+
+            await repo.save(
+                CredentialReview(
+                    facility_id=h.members["clinician"].facility_id,
+                    membership_id=h.members["clinician"].id,
+                    reviewer_id=h.members["credential_reviewer"].id,
+                    evidence_reference="synthetic",
+                    decision="rejected",
+                    reason="Synthetic evidence",
+                    assertion_hash="0" * 64,
+                    issuer="synthetic",
+                    sequence=1,
+                ),
+                new=True,
+            )
         # Reuse the actual manual journey against the migrated schema.
         original = h.workspace
         h.workspace = workspace(sessions, original.signing.signer)
@@ -78,7 +159,10 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
             signed = (await sign(h, await intent(h, draft)))["resource"]
         finally:
             h.workspace = original
+        from app.infrastructure.persistence.administration_models import CredentialReviewRow
+
         for model, values in [
+            (CredentialReviewRow, {"decision": "tamper"}),
             (SignedNoteRow, {"content": "tamper"}),
             (Audit, {"action": "tamper"}),
             (Receipt, {"key": "tamper"}),
@@ -93,6 +177,56 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
         with pytest.raises(DBAPIError, match="immutable facility clinical evidence"):
             async with sessions.begin() as session:
                 await session.execute(text("TRUNCATE fos_audit"))
+        bootstrap_facility, bootstrap_admin = str(uuid4()), str(uuid4())
+        for _ in range(2):
+            process = await asyncio.create_subprocess_exec(
+                os.sys.executable,
+                "-m",
+                "app.cli.bootstrap",
+                "--authority",
+                "synthetic-authority",
+                "--facility",
+                bootstrap_facility,
+                "--admin-subject",
+                bootstrap_admin,
+                "--admin-name",
+                "Synthetic admin",
+                "--name",
+                "Synthetic bootstrapped clinic",
+                "--organization",
+                "Synthetic organization",
+                "--country",
+                "GH",
+                "--timezone",
+                "Africa/Accra",
+                "--registration-reference",
+                "SYNTHETIC",
+                "--operator",
+                "synthetic-test-operator",
+                cwd=root,
+                env=env,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+            )
+            _, stderr = await process.communicate()
+            assert process.returncode == 0, stderr.decode()
+        async with engines[1].connect() as conn:
+            assert (
+                await conn.scalar(
+                    text("SELECT count(*) FROM fos_membership WHERE facility_id=:id"),
+                    {"id": bootstrap_facility},
+                )
+                == 1
+            )
+            assert (
+                await conn.scalar(
+                    text(
+                        "SELECT count(*) FROM fos_audit WHERE facility_id=:id AND action='facility.bootstrap'"
+                    ),
+                    {"id": bootstrap_facility},
+                )
+                == 1
+            )
         process = await asyncio.create_subprocess_exec(
             os.sys.executable,
             "-m",

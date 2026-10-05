@@ -22,7 +22,11 @@ async def require_resource_access(records, member, action, record, *, scope_requ
             visit = (
                 record if record.kind == "visit" else await records.get("visit", record.visit_id)
             )
-            require(visit.status in {"registered", "active"}, "resource_unavailable", 404)
+            require(
+                visit.status in {"registered", "active"} and visit.service == member.service,
+                "resource_unavailable",
+                404,
+            )
         else:
             owns = True
     if action == "task.complete":

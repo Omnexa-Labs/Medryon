@@ -1,9 +1,10 @@
 from dataclasses import asdict, fields
 from datetime import UTC, datetime
 
-from sqlalchemy import or_, select, update
+from sqlalchemy import and_, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.domain.administration import ADMIN_RECORDS
 from app.domain.errors import RuleViolation, require
 from app.domain.records import RECORD_TYPES, Record
 
@@ -11,7 +12,7 @@ from .models import MODEL_TYPES, MembershipRow, PatientRow, ScopeRow, TaskRow, V
 
 
 def domain(row) -> Record:
-    cls = RECORD_TYPES[row.__tablename__.removeprefix("fos_")]
+    cls = (RECORD_TYPES | ADMIN_RECORDS)[row.__tablename__.removeprefix("fos_")]
     values = {f.name: getattr(row, f.name) for f in fields(cls)}
     # SQLite test storage loses timezone metadata; the API always requires offsets.
     for name, value in values.items():
@@ -34,7 +35,9 @@ class SqlRepository:
         if member.role == "registrar":
             return VisitRow.facility_id == member.facility_id
         if member.role == "nurse":
-            return VisitRow.status.in_(["registered", "active"])
+            return and_(
+                VisitRow.status.in_(["registered", "active"]), VisitRow.service == member.service
+            )
         owned = select(ScopeRow.visit_id).where(
             ScopeRow.holder_id == member.id, ScopeRow.ended_at.is_(None)
         )
@@ -83,6 +86,17 @@ class SqlRepository:
             for r in await self.session.scalars(statement.order_by(TaskRow.id).limit(limit))
         ]
 
+    async def page(self, kind: str, *, after=None, limit=51, **filters):
+        model = MODEL_TYPES[kind]
+        statement = select(model)
+        for key, value in filters.items():
+            statement = statement.where(getattr(model, key) == value)
+        if after:
+            statement = statement.where(model.id > after)
+        return [
+            domain(r) for r in await self.session.scalars(statement.order_by(model.id).limit(limit))
+        ]
+
     async def get(self, kind: str, id: str) -> Record:
         model = MODEL_TYPES[kind]
         row = (
@@ -107,7 +121,7 @@ class SqlRepository:
         if new:
             self.session.add(model(**asdict(record)))
         else:
-            if record.kind in {"signed_note", "observation"}:
+            if record.kind in {"signed_note", "observation", "credential_review"}:
                 raise RuleViolation("immutable_clinical_record", 409)
             changed = await self.session.execute(
                 update(model)

@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { request } from "@/lib/api";
 import type { Identity } from "@/lib/types";
 import { Workspace } from "./workspace";
+import { Administration } from "@/features/administration/administration";
+import { MembershipOnboarding } from "@/features/administration/onboarding";
 
 export function FacilityApplication({
   demoAvailable,
@@ -99,7 +101,29 @@ export function FacilityApplication({
         <p>Loading workspace…</p>
       </main>
     );
-  if (identity?.context)
+  if (identity?.context) {
+    const member = identity.context.membership;
+    if (
+      member.status === "invited" ||
+      (["nurse", "clinician"].includes(member.role) && member.on_duty === false)
+    )
+      return (
+        <MembershipOnboarding
+          identity={identity}
+          onLogout={logout}
+          onRefresh={async () =>
+            setIdentity(await request<Identity>("/api/session", ""))
+          }
+        />
+      );
+    if (["administrator", "credential_reviewer"].includes(member.role))
+      return (
+        <Administration
+          identity={identity}
+          onLogout={logout}
+          onDemoChange={demoAvailable ? login : undefined}
+        />
+      );
     return (
       <Workspace
         key={identity.scope}
@@ -109,6 +133,7 @@ export function FacilityApplication({
         demoActor={actor}
       />
     );
+  }
   return (
     <main className="signin">
       <h1>MedAPP FacilityOS</h1>
@@ -116,6 +141,9 @@ export function FacilityApplication({
       {identity ? (
         <section>
           <h2>Choose workspace</h2>
+          {!identity.grants.length ? (
+            <p>No active invitations or memberships are available.</p>
+          ) : null}
           {identity.grants.map((g) => (
             <button
               className="primary full"
@@ -131,6 +159,9 @@ export function FacilityApplication({
               {g.label}
             </button>
           ))}
+          <button className="quiet" onClick={logout}>
+            Sign out
+          </button>
         </section>
       ) : (
         <form

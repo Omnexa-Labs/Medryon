@@ -1,8 +1,21 @@
-# FacilityOS implementation ledger — manual outpatient increment
+# FacilityOS implementation ledger — outpatient and workforce increments
 
-**2026-10-04 · Main repository checkout · `manual_outpatient_v0` · engineering milestone, not a clinical release.**
+**2026-10-05 · Main repository checkout · `workforce_administration_v1` · engineering milestone, not a clinical release.**
 
-The new [clinical core](../../../backend/services/facilityos_service/README.md) and [staff workspace](../../../frontend/facilityos_web/README.md) implement the first cohesive manual-care journey under the [reconciled specification](01_RECONCILED_SPECIFICATION.md). The original sources and frozen baseline remain unchanged. [Implementation coverage](IMPLEMENTATION_COVERAGE.json) tracks all 46 requirement families separately from [design coverage](ARCHITECTURE_COVERAGE.json).
+The new [clinical core](../../../backend/services/facilityos_service/README.md) and [staff workspace](../../../frontend/facilityos_web/README.md) implement the manual-care journey and local facility/workforce administration under the [reconciled specification](01_RECONCILED_SPECIFICATION.md). The original sources and frozen baseline remain unchanged. [Implementation coverage](IMPLEMENTATION_COVERAGE.json) tracks all 46 requirement families separately from [design coverage](ARCHITECTURE_COVERAGE.json).
+
+## Workforce administration milestone
+
+The [workforce implementation contract](07_WORKFORCE_ADMINISTRATION.md) and backend/frontend now support:
+
+- Operator bootstrap of a facility and initial administrator, followed by versioned facility details, units and services in the staff workspace.
+- Invitations bound to an existing account, role and service; authenticated acceptance, expiry and revocation. Control grants are rebuilt from tenant-owned memberships, so a failed projection does not lose the invitation.
+- Independent credential review against pinned-issuer Ed25519 evidence, with immutable normalized claims, key ID, assertion hash, reviewer, decision and private evidence reference. Local administrators cannot create eligibility or review their own subject.
+- Credential-capped local privileges, time-bounded duty, leave, suspension and final termination. Nonrestrictive evidence renewal preserves the current shift without extending it.
+- Immediate local authorization removal and durable service coverage; expiry sweeps run independently of broker delivery. Eligible successors explicitly accept open scope/tasks. Original unsigned notes remain marked interrupted; replacement documentation requires its own author/review/signature.
+- Separate administration and credential-review screens, fresh onboarding/session state, staff/coverage/review pagination, configured service selection and local staff display names.
+
+This qualifies local engineering workflows. Canonical Provider Network publication, actual issuer/account integrations, institutional policy/freshness approval and hosted/browser/clinical acceptance remain open. There is no outbound invitation email. Deep facility hierarchies, clinical routing/capacity, recurring duty and clinical escalation are later requirements.
 
 ## Executable journey
 
@@ -29,10 +42,10 @@ The service uses a separate control store and one clinical database per operator
 | Requirement | Status | Present behavior | Remaining functionality |
 | --- | --- | --- | --- |
 | F01 — Provider Network and participation | not_started | No FacilityOS implementation in this increment. | Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity. |
-| F02 — Verification, eligibility and agreements | partial | Live eligibility dates, credential reference/version and privileges reject expired/off-duty/suspended actors. | Credential evidence review, verifier decisions, facility agreements and restriction administration. |
-| F03 — Organization, bootstrap and readiness | partial | Explicit operator authority routing, isolated stores, migration-head readiness and bounded tenant pools. | Organization/location/service configuration, bulk onboarding and readiness simulations. |
-| F04 — Workforce identity and professional authority | partial | Subject-bound local memberships distinct from professional action privileges; server-only session and MFA reuse. | Canonical practitioner/credential workflow, invitations, leave/termination and cross-facility authority. |
-| F05 — Teams, duty and coverage | partial | Live on-duty eligibility and accepted same-facility successor. | Structural/operational/patient teams, schedules, service inboxes and escalation/absence coverage. |
+| F02 — Verification, eligibility and agreements | partial | Pinned-issuer signed eligibility verification, independent subject-separated credential review, immutable bounded claim/evidence snapshots, monotonic versions, expiry and local restriction enforcement. | Canonical Provider Network issuer/publication and live revocation integration, regional evidence upload/retrieval, facility agreements, and approved freshness/verification policies. |
+| F03 — Organization, bootstrap and readiness | partial | Operator bootstrap, versioned facility/organization details and physical units/services, service activation guards, isolated stores and explicit upgrade/readiness. | Deep organizational hierarchies, care-node capacity/hours/routing, bulk onboarding validation, readiness simulations and provisioning control plane. |
+| F04 — Workforce identity and professional authority | partial | Account-bound invitations and explicit acceptance/expiry, independent review, credential-capped privileges, leave/suspension/final termination, subject-level self-administration denial, fresh session membership state. | Canonical practitioner registry and cross-facility global authority, practitioner/profile matching, account lookup and invitation delivery integrations; hosted identity acceptance. |
+| F05 — Teams, duty and coverage | partial | Bounded duty assignments, immediate expiry checks, independent durable expiry sweeps, revocation-to-service-coverage cases and explicit successor acceptance with atomic work transfer. | Structural/operational/patient CareTeams, recurring/on-call scheduling, escalation policies and acceptance, richer service inbox workflows. |
 | F06 — Patient identity and controlled linking | partial | Local walk-in patient/MRN with identity certainty, independent of MedAPP login. | Reviewed linking/merging, identifier history, duplicate resolution and cross-origin identity. |
 | F07 — Authorization, privacy and disclosure | partial | JWT session-bound opaque context, current membership, list/direct/receipt scope guards, read/write audit, private BFF. | Break-glass approval, sensitive segmentation, approved disclosure policies, retention and full authorization matrix. |
 | F08 — Scheduling, availability and appointments | not_started | No FacilityOS implementation in this increment. | Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity. |
@@ -79,18 +92,18 @@ The service uses a separate control store and one clinical database per operator
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| New backend on PostgreSQL 16 | 28 passed | Synthetic walk-in/sign/follow-up/handoff, revoked scopes/receipts, changed signing review, signer-outage receipt recovery, unfinished-documentation/completed-task handoff guards, expiry during lock waits, real row-lock races, idempotency, API headers/inputs, independent shipped migrations, immutable evidence, stable outbox and tenant-pool limits |
-| New backend on SQLite | 25 passed, 3 skipped | Fast functional suite; PostgreSQL-only races/migrations skipped |
-| Frontend tests | 19 passed | Component review/edit behavior, exact unknown-outcome retries, committed reload failure, revoked-chart refresh, server credential privacy, stale tab isolation and MFA challenge/device/replay guards |
+| Backend on PostgreSQL 16 (2026-10-05) | 41 passed | Clinical journey plus invitation/credential/privilege/duty lifecycle, independent review and signed-evidence bounds, live suspension/assignment/signing races, coverage acceptance/interrupted documentation, expiry sweep, review pagination, populated v1-to-v2 upgrade, immutable evidence, bootstrap retry, outbox and tenant-pool limits |
+| Backend on SQLite (2026-10-05) | 37 passed, 4 skipped | Full functional suite; PostgreSQL-only races/migrations skipped. Final credential snapshot/decode cleanup additionally passed 12 administration tests, 1 PostgreSQL skip. |
+| Frontend tests (2026-10-05) | 27 passed | Clinical review/edit, exact command retries, invitation acceptance, staff self-administration UI, service selection, coverage acceptance, live membership refresh, BFF route restrictions and session/MFA privacy |
 | Frontend TypeScript/ESLint | Passed | New workspace |
 | Next.js production build | Passed | Without private demo environment; standalone output produced |
-| Runtime npm audit | 0 vulnerabilities | `npm audit --omit=dev` at verification time |
-| Gateway regression suite | 76 passed | Existing gateway behavior after adding the FacilityOS prefix |
-| Helm rendering tests | 5 passed | Default dev/staging/prod pause, explicit control branch and approved read-only API-only key mount |
-| Migration orchestration tests | 6 passed | Explicit FacilityOS control branch and existing orchestration behavior |
-| Service registry / Compose configuration | Passed | 23 backend services, unique ports; explicit FacilityOS profile |
+| Runtime npm audit (2026-10-04) | 0 vulnerabilities | Prior increment; dependency locks unchanged |
+| Gateway regression suite (2026-10-04) | 76 passed | Existing gateway behavior after adding the FacilityOS prefix |
+| Helm rendering tests (2026-10-04) | 5 passed | Default dev/staging/prod pause, explicit control branch and approved read-only API-only key mount |
+| Migration orchestration tests (2026-10-04) | 6 passed | Explicit FacilityOS control branch and existing orchestration behavior |
+| Service registry / Compose configuration (2026-10-04) | Passed | 23 backend services, unique ports; explicit FacilityOS profile |
 | Design verifier | Passed | Frozen design/source hashes, mappings and local links; not runtime acceptance |
-| Browser/visual journey | Pending | Saved user browser preference denied local origin twice, including after chat approval; see [visual ledger](design/README.md) |
+| Browser/visual journey | Pending | Saved origin permission has not been re-enabled; no rendered verification in this increment. Fresh six-role synthetic demo and API/web startup confirmed. See [visual ledger](design/README.md) |
 | Hosted identity/MFA/Redis, RabbitMQ failure/consumer journey, containers and live deployment | Pending | Mocked upstream/unit evidence does not qualify those systems |
 | Physical/device, load/restore and clinical/legal acceptance | Not performed | Separate named acceptance owners/environments required |
 
@@ -98,10 +111,12 @@ Next.js was pinned to 16.3.8 during implementation. The full development audit s
 
 ## Remaining prerequisites and next implementation order
 
-1. Finish the rest of the manual practitioner/outpatient profile: governed facility/workforce provisioning, names and credential evidence, full patient linking/duplicate controls, structured allergies/history/problems, operational queue/triage, durable timers/escalation and service inbox ownership. Complete representative chart/history/roster pagination; the current chart projection fetches its authorized visit history in one request.
+1. Finish the outpatient chart and front door: full patient linking/duplicate controls, structured allergies/history/problems and medication reconciliation, operational queue/approved triage, durable clinical escalation and richer service inboxes. Qualify canonical practitioner/issuer integration and expand configuration/workforce beyond the implemented local lifecycle. Complete representative chart/history/roster pagination; the current chart projection fetches its authorized visit history in one request.
 2. Qualify actual MedAPP platform sign-in/MFA and refresh against hosted identity plus production Redis; verify grants, expiry, revocation and session rotation with real upstream contracts. Bind approved institutional signing to the institution's documented intended use and key lifecycle. Engineering configuration is not clinical/legal approval.
 3. Implement order/result/prescription/pharmacy owners and closed-loop safety, then the explicit MedAPP consent/disclosure bridge, using the approved contracts. Preserve qualified PMS purchasing/stock/correction behaviors. Add genuine broker publication/inbox, crash/restart, restore and reconciliation experiments.
 4. Add governed AI only through the existing Agent Runtime/MIL interfaces after the deterministic workflows and feature approvals; implement enrolled offline authority/journals and advanced inpatient/specialty packs under their own gates.
 5. Exercise browser desktop/mobile workflows once the saved site permission is changed; complete hosted, device, clinical and migration acceptance before any cutover. HMS/PMS retirement remains per facility after parity and reconciled history/open work.
 
-Current command recovery is tab memory, not durable offline storage. Closing/reloading the tab can lose an unresolved request. Patient directory search filters loaded rows; visits/history, roster and offered-handoff volume have not been load-qualified. UI labels currently show practitioner references pending canonical workforce display names. These are explicit engineering limitations, not production acceptance results.
+Staff/coverage/review records use cursor pagination; configuration lists and tenant-map discovery still need representative-volume qualification. Existing memberships imported from v1 retain their original bounded eligibility as `legacy`, and require approved new evidence for subsequent clinical duty/privilege administration.
+
+Current command recovery is tab memory, not durable offline storage. Closing/reloading the tab can lose an unresolved request. Patient directory search filters loaded rows; visits/history, roster and offered-handoff volume have not been load-qualified. UI labels use locally administered staff display names; canonical practitioner profile integration remains pending. These are explicit engineering limitations, not production acceptance results.

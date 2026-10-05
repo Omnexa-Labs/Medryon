@@ -2,6 +2,9 @@
 const uuid = "[0-9a-fA-F-]{36}";
 const allowed: Record<string, RegExp[]> = {
   GET: [
+    /^administration\/(configuration|members)$/,
+    new RegExp(`^administration/members/${uuid}$`),
+    /^coverage$/,
     /^patients$/,
     new RegExp(`^patients/${uuid}/(chart|visits)$`),
     /^my-work$/,
@@ -9,6 +12,12 @@ const allowed: Record<string, RegExp[]> = {
     new RegExp(`^operations/${uuid}$`),
   ],
   POST: [
+    /^administration\/(units|services|members)$/,
+    new RegExp(
+      `^administration/members/${uuid}/(status|privileges|duty|reviews)$`,
+    ),
+    new RegExp(`^members/${uuid}/respond$`),
+    new RegExp(`^coverage/${uuid}/accept$`),
     /^patients$/,
     /^visits$/,
     new RegExp(
@@ -21,7 +30,10 @@ const allowed: Record<string, RegExp[]> = {
     new RegExp(`^responsibility-scopes/${uuid}/handoffs$`),
     new RegExp(`^handoffs/${uuid}/accept$`),
   ],
-  PATCH: [new RegExp(`^notes/${uuid}$`)],
+  PATCH: [
+    new RegExp(`^notes/${uuid}$`),
+    new RegExp(`^administration/(facilities|units|services)/${uuid}$`),
+  ],
 };
 export function permitted(path: string[], method: string): string | null {
   if (

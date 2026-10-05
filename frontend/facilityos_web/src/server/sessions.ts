@@ -120,6 +120,36 @@ export class FacilitySessions extends LockedSessionEngine<SessionRecord> {
         headers: { Authorization: `Bearer ${session.tokens.access_token}` },
       });
       if (!grants.ok) throw await responseError(grants);
+      const currentGrants = (await grants.json()).items as {
+        id: string;
+        label: string;
+      }[];
+      if (session.context) {
+        if (!currentGrants.some((g) => g.id === session.context!.grantId)) {
+          session = await this.save(id, owner, session, {
+            ...session,
+            context: null,
+            scope: this.newScope(),
+          });
+        } else {
+          const renewed = await core("/v1/facilityos/contexts", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${session.tokens.access_token}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ grant_id: session.context.grantId }),
+          });
+          if (!renewed.ok) throw await responseError(renewed);
+          session = await this.save(id, owner, session, {
+            ...session,
+            context: {
+              ...((await renewed.json()) as WorkspaceContext),
+              grantId: session.context.grantId,
+            },
+          });
+        }
+      }
       return {
         scope: session.scope,
         context: session.context
@@ -128,7 +158,7 @@ export class FacilitySessions extends LockedSessionEngine<SessionRecord> {
               membership: session.context.membership,
             }
           : null,
-        grants: (await grants.json()).items as { id: string; label: string }[],
+        grants: currentGrants,
         demo: session.demo,
       };
     });

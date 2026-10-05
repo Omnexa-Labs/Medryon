@@ -551,3 +551,48 @@ footer {
     padding: 15px 16px;
   }
 }
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem;
+}
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+.admin-card {
+  background: #fff;
+  border: 1px solid #dce5e8;
+  border-radius: 12px;
+  padding: 1.25rem;
+  min-width: 0;
+}
+.staff-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  text-align: left;
+  padding: 1rem;
+  border: 0;
+  border-bottom: 1px solid #e4ebee;
+  background: transparent;
+}
+.staff-row.selected {
+  background: #e8f4f3;
+}
+.admin-card textarea {
+  min-height: 5rem;
+}
+.admin-card article {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 780px) {
+  .admin-main {
+    padding: 1rem;
+  }
+}

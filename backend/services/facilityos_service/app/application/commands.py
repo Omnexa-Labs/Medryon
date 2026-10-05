@@ -104,6 +104,12 @@ class Commands:
         )
         async with self.uow_factory() as uow:
             await uow.check_authority(actor)
+            await uow.lock_facility(
+                actor.facility_id,
+                exclusive=command.action.startswith(
+                    ("facility.", "unit.", "service.", "member.", "coverage.accept")
+                ),
+            )
             # Deterministic lock ordering prevents crossed handoff/assignment deadlocks.
             member_ids = {actor.membership_id}
             if command.action in {"visit.assign", "handoff.offer"}:
@@ -117,7 +123,9 @@ class Commands:
             patient_id = command.payload.get("patient_id")
             if registration.target_kind:
                 target = await context.load(registration.target_kind, command.target_id)
-                patient_id = target.id if target.kind == "patient" else target.patient_id
+                patient_id = (
+                    target.id if target.kind == "patient" else getattr(target, "patient_id", None)
+                )
             if patient_id:
                 await uow.lock_patient(patient_id, actor.facility_id)
                 # Re-read after acquiring the serialization lock.

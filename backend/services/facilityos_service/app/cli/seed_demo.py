@@ -62,12 +62,31 @@ async def seed(args):
                     )
                 session.add(Authority(id=authority_id, epoch=1, active=True))
                 repository = SqlRepository(session)
-                for name in ("registrar", "nurse", "clinician", "cover"):
+                from app.application.bootstrap import initial_configuration
+
+                await initial_configuration(
+                    repository,
+                    facility_id,
+                    display_name="Demo Outpatient Clinic",
+                    organization_name="Synthetic demonstration",
+                    country="GH",
+                    timezone="Africa/Accra",
+                    registration_reference="SYNTHETIC",
+                )
+                for name in (
+                    "registrar",
+                    "nurse",
+                    "clinician",
+                    "cover",
+                    "administrator",
+                    "credential_reviewer",
+                ):
                     role = "clinician" if name == "cover" else name
                     member = Membership(
                         id=stable(name + "/membership"),
                         facility_id=facility_id,
                         subject=stable(name + "/account"),
+                        display_name="Demo " + name.replace("_", " "),
                         role=role,
                         service="outpatient",
                         practitioner_id=stable(name + "/practitioner"),

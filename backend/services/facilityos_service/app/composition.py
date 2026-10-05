@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from app.application import care, clinical, flow, registry
+from app.application import administration, care, clinical, flow, registry
 from app.application.commands import Commands
 from app.application.queries import Queries
 from app.application.signing import SigningWorkflow
@@ -10,6 +10,7 @@ from app.config import Settings
 from app.infrastructure.persistence.tenants import TenantPools
 from app.infrastructure.persistence.uow import SqlUnitOfWork
 from app.infrastructure.security.contexts import Contexts
+from app.infrastructure.security.eligibility import SignedEligibilityVerifier
 from app.infrastructure.security.signatures import InstitutionalSigner, UnavailableSigner
 
 
@@ -18,19 +19,26 @@ class Workspace:
     commands: Commands
     queries: Queries
     signing: SigningWorkflow
+    administration: administration.AdministrationQueries
 
 
-def workspace(sessions, signer) -> Workspace:
+def workspace(sessions, signer, eligibility=None) -> Workspace:
     def factory():
         return SqlUnitOfWork(sessions)
 
     commands = Commands(factory)
+    administration.install(commands, eligibility or SignedEligibilityVerifier())
     registry.install(commands)
     flow.install(commands)
     care.install(commands)
     clinical.install(commands, signer)
     queries = Queries(factory)
-    return Workspace(commands, queries, SigningWorkflow(commands, queries, signer))
+    return Workspace(
+        commands,
+        queries,
+        SigningWorkflow(commands, queries, signer),
+        administration.AdministrationQueries(factory),
+    )
 
 
 class Services:
@@ -38,9 +46,14 @@ class Services:
         self.settings = settings
         self.control_engine = create_async_engine(settings.database_url, pool_pre_ping=True)
         self.control_sessions = async_sessionmaker(self.control_engine, expire_on_commit=False)
-        self.contexts = Contexts(self.control_sessions)
         self.tenants = TenantPools(
             settings.tenant_databases, settings.max_tenant_pools, settings.pool_idle_seconds
+        )
+        self.contexts = Contexts(self.control_sessions, self.tenants, settings.tenant_databases)
+        self.eligibility = SignedEligibilityVerifier(
+            settings.eligibility_public_keys,
+            settings.eligibility_issuer,
+            settings.eligibility_max_age_seconds,
         )
         self.signer = (
             InstitutionalSigner(

@@ -1,7 +1,7 @@
 {
-  "version": "1.0",
-  "date": "2026-10-04",
-  "increment": "manual_outpatient_v0",
+  "version": "1.1",
+  "date": "2026-10-05",
+  "increment": "workforce_administration_v1",
   "baseline_specification_sha256": "c975a1fa2a0fb66f033d81374467c086080c1a826fc4b9d08624448d463cbd6c",
   "meaning": "Engineering implementation evidence. No requirement family, release profile or clinical acceptance gate is declared fully complete.",
   "requirements": [
@@ -17,42 +17,49 @@
       "requirement": "F02",
       "title": "Verification, eligibility and agreements",
       "status": "partial",
-      "implemented": "Live eligibility dates, credential reference/version and privileges reject expired/off-duty/suspended actors.",
-      "remaining": "Credential evidence review, verifier decisions, facility agreements and restriction administration.",
+      "implemented": "Pinned-issuer signed eligibility verification, independent subject-separated credential review, immutable bounded claim/evidence snapshots, monotonic versions, expiry and local restriction enforcement.",
+      "remaining": "Canonical Provider Network issuer/publication and live revocation integration, regional evidence upload/retrieval, facility agreements, and approved freshness/verification policies.",
       "implementation_paths": [
-        "backend/services/facilityos_service/app/domain/policies.py"
+        "backend/services/facilityos_service/app/infrastructure/security/eligibility.py",
+        "backend/services/facilityos_service/app/application/administration.py"
       ]
     },
     {
       "requirement": "F03",
       "title": "Organization, bootstrap and readiness",
       "status": "partial",
-      "implemented": "Explicit operator authority routing, isolated stores, migration-head readiness and bounded tenant pools.",
-      "remaining": "Organization/location/service configuration, bulk onboarding and readiness simulations.",
+      "implemented": "Operator bootstrap, versioned facility/organization details and physical units/services, service activation guards, isolated stores and explicit upgrade/readiness.",
+      "remaining": "Deep organizational hierarchies, care-node capacity/hours/routing, bulk onboarding validation, readiness simulations and provisioning control plane.",
       "implementation_paths": [
-        "backend/services/facilityos_service/app/config.py",
-        "backend/services/facilityos_service/app/infrastructure/persistence/tenants.py"
+        "backend/services/facilityos_service/app/cli/bootstrap.py",
+        "backend/services/facilityos_service/app/application/administration.py",
+        "frontend/facilityos_web/src/features/administration/configuration.tsx"
       ]
     },
     {
       "requirement": "F04",
       "title": "Workforce identity and professional authority",
       "status": "partial",
-      "implemented": "Subject-bound local memberships distinct from professional action privileges; server-only session and MFA reuse.",
-      "remaining": "Canonical practitioner/credential workflow, invitations, leave/termination and cross-facility authority.",
+      "implemented": "Account-bound invitations and explicit acceptance/expiry, independent review, credential-capped privileges, leave/suspension/final termination, subject-level self-administration denial, fresh session membership state.",
+      "remaining": "Canonical practitioner registry and cross-facility global authority, practitioner/profile matching, account lookup and invitation delivery integrations; hosted identity acceptance.",
       "implementation_paths": [
-        "backend/services/facilityos_service/app/domain/policies.py",
-        "frontend/facilityos_web/src/server/sign-in.ts"
+        "backend/services/facilityos_service/app/application/administration.py",
+        "backend/services/facilityos_service/app/infrastructure/security/contexts.py",
+        "frontend/facilityos_web/src/features/administration/workforce.tsx",
+        "frontend/facilityos_web/src/features/administration/onboarding.tsx"
       ]
     },
     {
       "requirement": "F05",
       "title": "Teams, duty and coverage",
       "status": "partial",
-      "implemented": "Live on-duty eligibility and accepted same-facility successor.",
-      "remaining": "Structural/operational/patient teams, schedules, service inboxes and escalation/absence coverage.",
+      "implemented": "Bounded duty assignments, immediate expiry checks, independent durable expiry sweeps, revocation-to-service-coverage cases and explicit successor acceptance with atomic work transfer.",
+      "remaining": "Structural/operational/patient CareTeams, recurring/on-call scheduling, escalation policies and acceptance, richer service inbox workflows.",
       "implementation_paths": [
-        "backend/services/facilityos_service/app/application/care.py"
+        "backend/services/facilityos_service/app/application/administration.py",
+        "backend/services/facilityos_service/app/application/duty_expiry.py",
+        "backend/services/facilityos_service/app/infrastructure/workforce_timers.py",
+        "frontend/facilityos_web/src/features/administration/coverage.tsx"
       ]
     },
     {
@@ -69,7 +76,7 @@
       "requirement": "F07",
       "title": "Authorization, privacy and disclosure",
       "status": "partial",
-      "implemented": "JWT session-bound opaque context, current membership, list/direct/receipt scope guards, read/write audit, private BFF.",
+      "implemented": "JWT session-bound opaque context, current membership, list/direct/receipt scope guards, read/write audit, private BFF. Shared/exclusive facility locking serializes local revocation with reads/writes; administration receives no chart access; clinical coverage reasons are minimized.",
       "remaining": "Break-glass approval, sensitive segmentation, approved disclosure policies, retention and full authorization matrix.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/access.py",
@@ -100,7 +107,7 @@
       "requirement": "F10",
       "title": "Intake, triage and clinical routing",
       "status": "partial",
-      "implemented": "Repeated manual observations with approved concept-unit pairs, fact times and linked corrections; nursing scope.",
+      "implemented": "Repeated manual observations with approved concept-unit pairs, fact times and linked corrections; nursing scope. Nursing observation access is constrained to the assigned service.",
       "remaining": "Approved triage scoring/routing, history/allergy intake, risk escalation and service-specific protocols.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/clinical.py",
@@ -410,7 +417,7 @@
       "requirement": "F46",
       "title": "Platform operations, deployment and evolution",
       "status": "partial",
-      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring.",
+      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring. Populated v1-to-v2 upgrade, imported-configuration preservation, idempotent operator bootstrap, indexed and broker-independent workforce expiry.",
       "remaining": "Representative load/restore/security testing, tenant provisioning control plane, multi-region fencing/fairness, operational dashboards and deployment acceptance.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/main.py",
@@ -420,31 +427,41 @@
   ],
   "verification": {
     "backend_postgresql": {
-      "passed": 28,
-      "scope": "Synthetic functional, API, concurrency, separate shipped migrations, immutable evidence, tenant pools and layer boundaries"
+      "passed": 41,
+      "date": "2026-10-05",
+      "scope": "Full suite: clinical journey, workforce lifecycle, signed eligibility, local revocation races, populated v1-to-v2 migration, immutable evidence, bootstrap retry, stable outbox and boundaries"
     },
     "frontend": {
-      "passed": 19,
-      "scope": "Component/hook and mocked server session/MFA/data contracts"
+      "passed": 27,
+      "date": "2026-10-05",
+      "scope": "Components, invitation and service-selection flows, clinical signing, command recovery, session/MFA privacy, live onboarding/revocation, BFF routes"
     },
     "migration_tooling": {
-      "passed": 6
+      "passed": 6,
+      "date": "2026-10-04",
+      "note": "Prior milestone evidence; related infrastructure unchanged in this increment."
     },
-    "production_build": "passed_without_private_demo_env",
-    "runtime_dependency_audit": "0 vulnerabilities",
-    "browser": "blocked_by_saved_origin_permission; pending",
+    "production_build": "passed_without_private_demo_env_2026_10_05",
+    "runtime_dependency_audit": "0 vulnerabilities at previous increment (2026-10-04); dependency locks unchanged",
+    "browser": "pending_saved_origin_permission_change; no rendered verification this increment",
     "hosted_device_clinical_acceptance": "not_performed",
     "gateway_regression": {
-      "passed": 76
+      "passed": 76,
+      "date": "2026-10-04",
+      "note": "Prior milestone evidence; related infrastructure unchanged in this increment."
     },
     "helm": {
       "passed": 5,
-      "scope": "Real rendering: paused API/worker/web in dev/staging/prod, explicit control branch and read-only API-only key mount"
+      "scope": "Real rendering: paused API/worker/web in dev/staging/prod, explicit control branch and read-only API-only key mount",
+      "date": "2026-10-04",
+      "note": "Prior milestone evidence; related infrastructure unchanged in this increment."
     },
     "backend_sqlite": {
-      "passed": 25,
-      "skipped": 3,
-      "scope": "PostgreSQL-only races and actual migrations skipped"
-    }
+      "passed": 37,
+      "skipped": 4,
+      "date": "2026-10-05",
+      "scope": "Full functional suite; PostgreSQL-only locks/migrations skipped. Final credential snapshot/decode cleanup additionally passed 12 administration tests with 1 PostgreSQL skip."
+    },
+    "synthetic_demo": "fresh isolated migrated tenant/control databases; six roles; API and web startup confirmed 2026-10-05"
   }
 }
