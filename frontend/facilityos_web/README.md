@@ -8,6 +8,7 @@ One staff shell for the [manual outpatient core](../../backend/services/facility
 - `src/server`: server-only session/context adapters, MFA attempts, origin/cookie controls and exact proxy allowlist. Reuses `packages/portal-server` CAS, owner-bound leases, rotating platform credentials and HTTP helpers.
 - `src/features/patients`: registry, patient selection and visit assignment.
 - `src/features/clinical`: observations, drafts, frozen review, signing and linked amendments.
+- `src/features/chart`: structured facts, correction forms/history, per-visit reconciliation and allergy summary.
 - `src/features/administration`: facility/unit/service setup, staff invitations, independent credential review, local privileges/duty/status, and coverage acceptance.
 - `src/features/care`: owned tasks and handoff offer/acceptance.
 - `src/features/workspace`: composition, scoped reads, sign-in and tab-memory command outcome tracking.
@@ -49,3 +50,8 @@ Unknown command outcomes retain the exact original request/key in tab memory and
 The administrator and credential reviewer have dedicated screens without patient chart access. Staff invitations use a platform account ID; they do not send email. Suspension/termination and duty removal preserve open work as a service coverage item. An eligible clinician accepts coverage from **My work**, sees retained unsigned documentation clearly marked, and creates their own encounter. The registrar chooses among active configured services. Staff display names are used in assignment choices; they remain locally administered names pending canonical practitioner integration.
 
 Production credential review needs the backend's pinned eligibility issuer configuration. The synthetic seed supplies six roles but does not create a real issuer or credential approval. Staff/coverage/review lists are paginated; config lists and clinical history still need representative-volume qualification. See the [workforce contract](../../docs/architecture/facilityos/07_WORKFORCE_ADMINISTRATION.md) for state transitions, concurrency and remaining acceptance work.
+
+
+The **Structured chart** patient section captures allergies, reported medication use, medical/surgical/family/social history, problems and encounter diagnoses. It separates unconfirmed reporting from clinical confirmation, keeps conflicting entries visible, and requires reasons for linked corrections. An allergy summary remains visible across patient tabs. Empty, unable-to-review and explicitly negative review states are distinct; stale review is displayed and an unfinished review resets when its fact hash changes. New diagnoses bind to the selected owned open encounter. Medication statements do not create prescriptions. The backend remains the authority for all privileges, care scope, correction and review checks.
+
+New write controls require the corresponding approved chart privileges, which the database upgrade does not automatically add. The history viewer paginates immutable fact revisions; prior section-review events remain retained server-side pending a dedicated historical review UI. Component tests qualify these interactions separately from the still-pending browser/clinical acceptance.

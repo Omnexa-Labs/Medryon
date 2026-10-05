@@ -68,7 +68,22 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
                     values = {
                         k: v for k, v in asdict(h.members["clinician"]).items() if k in table.c
                     }
-                    values.update(id=legacy_id, facility_id=legacy_facility, active=False)
+                    old_privileges = sorted(
+                        set(values["privileges"])
+                        - {
+                            "allergy.record",
+                            "medication.record",
+                            "history.record",
+                            "condition.record",
+                            "chart.review",
+                        }
+                    )
+                    values.update(
+                        id=legacy_id,
+                        facility_id=legacy_facility,
+                        active=False,
+                        privileges=old_privileges,
+                    )
                     await conn.execute(table.insert().values(**values))
                 process = await asyncio.create_subprocess_exec(
                     os.sys.executable,
@@ -76,7 +91,7 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
                     "alembic",
                     *selector,
                     "upgrade",
-                    "tenant@head",
+                    "fos_tenant_0002",
                     cwd=root,
                     env=env,
                     stdout=asyncio.subprocess.PIPE,
@@ -155,12 +170,61 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
         from test_clinical_journey import intent, journey, sign
 
         try:
-            _, _, _, _, draft = await journey(h)
+            patient, visit, _, _, draft = await journey(h)
             signed = (await sign(h, await intent(h, draft)))["resource"]
+            # Upgrade populated v2: old signed evidence and approved privileges survive.
+            before = {m.id: m.privileges for m in h.members.values()}
+            process = await asyncio.create_subprocess_exec(
+                os.sys.executable,
+                "-m",
+                "alembic",
+                "-x",
+                "store=tenant",
+                "-x",
+                "authority=synthetic-authority",
+                "upgrade",
+                "tenant@head",
+                cwd=root,
+                env=env,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+            )
+            _, stderr = await process.communicate()
+            assert process.returncode == 0, stderr.decode()
+            async with sessions() as session:
+                assert (
+                    await session.scalar(text("SELECT version_num FROM alembic_version"))
+                    == "fos_tenant_0003"
+                )
+                assert (await session.get(SignedNoteRow, signed["id"])).content == draft["content"]
+                from app.infrastructure.persistence.models import MembershipRow
+
+                assert (await session.get(MembershipRow, legacy_id)).privileges == old_privileges
+                for member_id, privileges in before.items():
+                    assert (await session.get(MembershipRow, member_id)).privileges == privileges
+            from test_structured_chart import record, review
+
+            for kind in ("allergy", "medication", "history", "condition"):
+                await record(h, visit, kind)
+            section = (await h.workspace.queries.chart(h.actors["clinician"], patient["id"]))[
+                "structured"
+            ]["allergy"]
+            await review(h, visit, "allergy", section["facts_hash"])
+
         finally:
             h.workspace = original
         from app.infrastructure.persistence.administration_models import CredentialReviewRow
+        from app.infrastructure.persistence.chart_models import CHART_MODELS
 
+        for model in CHART_MODELS.values():
+            for sql in [
+                f"UPDATE {model.__tablename__} SET source_detail='tamper'",
+                f"DELETE FROM {model.__tablename__}",
+                f"TRUNCATE {model.__tablename__}",
+            ]:
+                with pytest.raises(DBAPIError, match="immutable facility clinical evidence"):
+                    async with sessions.begin() as session:
+                        await session.execute(text(sql))
         for model, values in [
             (CredentialReviewRow, {"decision": "tamper"}),
             (SignedNoteRow, {"content": "tamper"}),

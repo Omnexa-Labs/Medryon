@@ -143,6 +143,8 @@ class Commands:
             # time after the serialization locks, before replay or mutation.
             context.at = now()
             authorize(member, actor, command.action, context.at)
+            if command.action == "chart.review":
+                authorize(member, actor, command.payload["section"] + ".record", context.at)
             # Permission and resource scope are rechecked before returning a receipt.
             receipt = await uow.receipt(actor, command.action, command.key)
             if receipt:

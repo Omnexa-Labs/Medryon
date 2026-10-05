@@ -164,6 +164,9 @@ class EncounterRow(Base):
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     __table_args__ = (
         UniqueConstraint("id", "facility_id"),
+        UniqueConstraint(
+            "id", "patient_id", "facility_id", name="uq_fos_encounter_patient_context"
+        ),
         CheckConstraint("version > 0"),
         ForeignKeyConstraint(
             ["patient_id", "facility_id"], ["fos_patient.id", "fos_patient.facility_id"]
@@ -535,3 +538,6 @@ MODEL_TYPES = {
 from .administration_models import ADMIN_MODELS  # noqa: E402
 
 MODEL_TYPES.update(ADMIN_MODELS)
+from .chart_models import CHART_MODELS  # noqa: E402
+
+MODEL_TYPES.update(CHART_MODELS)

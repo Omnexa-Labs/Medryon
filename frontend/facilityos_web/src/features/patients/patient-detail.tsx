@@ -13,6 +13,10 @@ import { Observations } from "@/features/clinical/observations";
 import { Documentation } from "@/features/clinical/documentation";
 import { FollowUp } from "@/features/care/follow-up";
 import { HandoffForm } from "@/features/care/handoff";
+import {
+  AllergySummary,
+  StructuredChart,
+} from "@/features/chart/structured-chart";
 
 export function PatientDetail({
   patient,
@@ -22,6 +26,7 @@ export function PatientDetail({
   services,
   member,
   operations,
+  sessionScope,
 }: {
   patient: Patient;
   visits: Visit[];
@@ -30,6 +35,7 @@ export function PatientDetail({
   services: AvailableService[];
   member: Membership;
   operations: OperationRunner;
+  sessionScope: string;
 }) {
   const [tab, setTab] = useState("Overview"),
     [visitId, setVisitId] = useState(""),
@@ -107,21 +113,25 @@ export function PatientDetail({
       ) : (
         <>
           <nav className="tabs" aria-label="Patient sections">
-            {["Overview", "Documentation", "Follow-up"].map((value) => (
-              <button
-                key={value}
-                className={tab === value ? "active" : ""}
-                onClick={() => setTab(value)}
-              >
-                {value}
-              </button>
-            ))}
+            {["Overview", "Structured chart", "Documentation", "Follow-up"].map(
+              (value) => (
+                <button
+                  key={value}
+                  className={tab === value ? "active" : ""}
+                  disabled={operations.busy || operations.uncertain}
+                  onClick={() => setTab(value)}
+                >
+                  {value}
+                </button>
+              ),
+            )}
           </nav>
           {sorted.length > 1 ? (
             <label className="visit-picker">
               Care visit
               <select
                 value={visit?.id || ""}
+                disabled={operations.busy || operations.uncertain}
                 onChange={(e) => {
                   setVisitId(e.target.value);
                   setEncounterId("");
@@ -138,6 +148,7 @@ export function PatientDetail({
           ) : null}
           {visit ? (
             <>
+              <AllergySummary data={chart.structured} visit={visit} />
               {tab === "Overview" ? (
                 <section className="current-visit">
                   <h2>Current visit</h2>
@@ -166,6 +177,7 @@ export function PatientDetail({
                   Encounter
                   <select
                     value={encounter?.id || ""}
+                    disabled={operations.busy || operations.uncertain}
                     onChange={(e) => setEncounterId(e.target.value)}
                   >
                     {encounters.map((e) => (
@@ -175,6 +187,17 @@ export function PatientDetail({
                     ))}
                   </select>
                 </label>
+              ) : null}
+              {tab === "Structured chart" ? (
+                <StructuredChart
+                  data={chart.structured}
+                  visit={visit}
+                  encounter={encounter}
+                  member={member}
+                  ownsVisit={!!scope}
+                  operations={operations}
+                  scope={sessionScope}
+                />
               ) : null}
               {chart.drafts
                 .filter(
@@ -195,7 +218,7 @@ export function PatientDetail({
               {clinician &&
               encounter &&
               encounter.author_id === member.id &&
-              tab !== "Follow-up" ? (
+              (tab === "Overview" || tab === "Documentation") ? (
                 <Documentation
                   key={encounter.id}
                   patient={patient}

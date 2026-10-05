@@ -1,18 +1,21 @@
 from dataclasses import asdict, fields
 from datetime import UTC, datetime
 
-from sqlalchemy import and_, or_, select, update
+from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 
 from app.domain.administration import ADMIN_RECORDS
+from app.domain.chart import CHART_RECORDS
 from app.domain.errors import RuleViolation, require
 from app.domain.records import RECORD_TYPES, Record
 
+from .chart_models import ChartReviewRow
 from .models import MODEL_TYPES, MembershipRow, PatientRow, ScopeRow, TaskRow, VisitRow
 
 
 def domain(row) -> Record:
-    cls = (RECORD_TYPES | ADMIN_RECORDS)[row.__tablename__.removeprefix("fos_")]
+    cls = (RECORD_TYPES | ADMIN_RECORDS | CHART_RECORDS)[row.__tablename__.removeprefix("fos_")]
     values = {f.name: getattr(row, f.name) for f in fields(cls)}
     # SQLite test storage loses timezone metadata; the API always requires offsets.
     for name, value in values.items():
@@ -121,7 +124,7 @@ class SqlRepository:
         if new:
             self.session.add(model(**asdict(record)))
         else:
-            if record.kind in {"signed_note", "observation", "credential_review"}:
+            if record.kind in {"signed_note", "observation", "credential_review", *CHART_RECORDS}:
                 raise RuleViolation("immutable_clinical_record", 409)
             changed = await self.session.execute(
                 update(model)
@@ -131,3 +134,54 @@ class SqlRepository:
             )
             require(changed.rowcount == 1, "version_conflict", 412)
         await self.session.flush()
+
+    async def fact_heads(self, kind, patient_id, facility_id, *, limit):
+        model = MODEL_TYPES[kind]
+        successor = aliased(model)
+        exists = select(successor.id).where(successor.amends_id == model.id).exists()
+        statement = (
+            select(model)
+            .where(model.patient_id == patient_id, model.facility_id == facility_id, ~exists)
+            .order_by(model.recorded_at, model.id)
+            .limit(limit)
+        )
+        return [domain(r) for r in await self.session.scalars(statement)]
+
+    async def fact_history(self, kind, root_id, patient_id, facility_id, *, after, limit):
+        model = MODEL_TYPES[kind]
+        statement = (
+            select(model)
+            .where(
+                model.root_id == root_id,
+                model.patient_id == patient_id,
+                model.facility_id == facility_id,
+                model.revision > after,
+            )
+            .order_by(model.revision)
+            .limit(limit)
+        )
+        return [domain(r) for r in await self.session.scalars(statement)]
+
+    async def chart_reviews(self, patient_id, facility_id, visit_ids):
+        model = ChartReviewRow
+        ranked = (
+            select(
+                model.id,
+                func.row_number()
+                .over(
+                    partition_by=(model.visit_id, model.section),
+                    order_by=(model.recorded_at.desc(), model.id.desc()),
+                )
+                .label("position"),
+            )
+            .where(
+                model.patient_id == patient_id,
+                model.facility_id == facility_id,
+                model.visit_id.in_(visit_ids),
+            )
+            .subquery()
+        )
+        statement = (
+            select(model).join(ranked, ranked.c.id == model.id).where(ranked.c.position == 1)
+        )
+        return [domain(r) for r in await self.session.scalars(statement)]

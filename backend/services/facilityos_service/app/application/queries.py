@@ -3,6 +3,7 @@ from app.domain.policies import Actor, authorize, is_eligible
 from app.domain.records import now
 
 from .access import require_resource_access
+from .chart import summary
 from .commands import public
 from .ports import UowFactory
 
@@ -63,6 +64,7 @@ class Queries:
                 actor, "chart.read", patient_id, patient.chart_revision, patient_id
             )
             result = {
+                "structured": await summary(uow.records, patient_id, actor.facility_id, visits),
                 "patient": public(patient),
                 "visits": [public(v) for v in visits],
                 "observations": [],
@@ -159,6 +161,8 @@ class Queries:
             authorize(member, actor, operation["action"], now())
             resource = operation["response"]["resource"]
             record = await uow.records.get(resource["type"], resource["id"])
+            if operation["action"] == "chart.review":
+                authorize(member, actor, record.section + ".record", now())
             await require_resource_access(uow.records, member, operation["action"], record)
             return operation["response"]
 

@@ -24,6 +24,10 @@ ROLE_ACTIONS = {
         "chart.read",
         "work.read",
         "task.complete",
+        "allergy.record",
+        "medication.record",
+        "history.record",
+        "chart.review",
     },
     "clinician": {
         "patient.list",
@@ -43,6 +47,11 @@ ROLE_ACTIONS = {
         "visit.complete",
         "coverage.read",
         "coverage.accept",
+        "allergy.record",
+        "medication.record",
+        "history.record",
+        "condition.record",
+        "chart.review",
     },
     "administrator": {
         "workforce.read",

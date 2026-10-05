@@ -186,6 +186,52 @@ async def seed(args):
             await command(
                 "registrar", "patient.register", {"mrn": "DEMO-0002", "display_name": "Kojo Demo"}
             )
+            # Deliberately fictitious reports demonstrate provenance, not clinical advice.
+            for kind, role, fields in (
+                (
+                    "allergy",
+                    "nurse",
+                    {
+                        "status": "active",
+                        "reaction": "Synthetic reported reaction",
+                        "severity": "unknown",
+                    },
+                ),
+                (
+                    "medication",
+                    "nurse",
+                    {
+                        "status": "unknown",
+                        "dose": "Unknown",
+                        "route": "Unknown",
+                        "frequency": "Unknown",
+                    },
+                ),
+                (
+                    "history",
+                    "nurse",
+                    {
+                        "status": "active",
+                        "category": "medical",
+                        "detail": "Synthetic history for training only",
+                    },
+                ),
+                ("condition", "clinician", {"status": "active", "classification": "problem"}),
+            ):
+                await command(
+                    role,
+                    kind + ".record",
+                    {
+                        "label": "Training " + kind,
+                        "certainty": "unconfirmed",
+                        "source": "patient",
+                        "source_detail": "Synthetic interview; not a real clinical record",
+                        "effective_at": now(),
+                        **fields,
+                    },
+                    visit["id"],
+                    2,
+                )
         path = Path(args.web_env).resolve()
         if path.exists():
             raise RuntimeError("Refusing to overwrite a web environment file")

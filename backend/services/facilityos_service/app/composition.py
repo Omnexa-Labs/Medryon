@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from app.application import administration, care, clinical, flow, registry
+from app.application import administration, care, chart, clinical, flow, registry
 from app.application.commands import Commands
 from app.application.queries import Queries
 from app.application.signing import SigningWorkflow
@@ -20,6 +20,7 @@ class Workspace:
     queries: Queries
     signing: SigningWorkflow
     administration: administration.AdministrationQueries
+    chart: chart.ChartQueries
 
 
 def workspace(sessions, signer, eligibility=None) -> Workspace:
@@ -32,12 +33,14 @@ def workspace(sessions, signer, eligibility=None) -> Workspace:
     flow.install(commands)
     care.install(commands)
     clinical.install(commands, signer)
+    chart.install(commands)
     queries = Queries(factory)
     return Workspace(
         commands,
         queries,
         SigningWorkflow(commands, queries, signer),
         administration.AdministrationQueries(factory),
+        chart.ChartQueries(queries),
     )
 
 

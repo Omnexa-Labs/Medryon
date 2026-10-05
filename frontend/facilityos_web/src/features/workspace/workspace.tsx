@@ -192,6 +192,7 @@ export function Workspace({
               />
             ) : patient ? (
               <PatientDetail
+                sessionScope={identity.scope}
                 key={patient.id}
                 patient={patient}
                 visits={visits.filter((v) => v.patient_id === patient.id)}

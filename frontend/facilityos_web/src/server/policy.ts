@@ -9,6 +9,9 @@ const allowed: Record<string, RegExp[]> = {
     new RegExp(`^patients/${uuid}/(chart|visits)$`),
     /^my-work$/,
     /^workforce$/,
+    new RegExp(
+      `^chart-facts/(allergy|medication|history|condition)/${uuid}/history$`,
+    ),
     new RegExp(`^operations/${uuid}$`),
   ],
   POST: [
@@ -21,7 +24,7 @@ const allowed: Record<string, RegExp[]> = {
     /^patients$/,
     /^visits$/,
     new RegExp(
-      `^visits/${uuid}/(assign|observations|encounters|tasks|complete)$`,
+      `^visits/${uuid}/(assign|observations|encounters|tasks|complete|allergies|medications|history|conditions|chart-reviews)$`,
     ),
     new RegExp(`^encounters/${uuid}/notes$`),
     new RegExp(`^notes/${uuid}/sign-intents$`),

@@ -104,6 +104,7 @@ export interface Identity {
   demo: boolean;
 }
 export interface Chart {
+  structured?: import("@/features/chart/types").StructuredChart;
   patient: Patient;
   visits: Visit[];
   scopes: Scope[];

@@ -8,6 +8,21 @@ export class RequestError extends Error {
   }
 }
 const messages: Record<string, string> = {
+  fact_already_superseded:
+    "This entry was already corrected. Reload and review its latest revision.",
+  chart_review_stale:
+    "The facts changed after you reviewed them. Reload the chart and review again.",
+  current_facts_require_resolution:
+    "Current entries remain. Resolve them before recording that no current items were reported.",
+  clinical_confirmation_required:
+    "This action requires a clinician. You can retain a separate unconfirmed report.",
+  explicit_empty_review_required:
+    "Choose no current items reported or unable to review for an empty list.",
+  open_encounter_required:
+    "A new diagnosis requires your open encounter in the selected visit.",
+  chart_section_capacity_exceeded:
+    "This chart section exceeds the supported size. Contact your facility administrator.",
+  future_effective_time: "The effective date and time cannot be in the future.",
   version_conflict:
     "This record changed. Reload and review before trying again.",
   sign_context_changed:

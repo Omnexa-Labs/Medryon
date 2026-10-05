@@ -47,3 +47,7 @@ No visual fidelity score or browser success is fabricated. On access restoration
 Facility setup, staff/reviewer administration, invitation acceptance and service coverage extend the existing shell, native forms and responsive grid. Staff roles and clinical charts use separate feature components; local staff names and active configured services replace clinical-reference-only choices. No new image concept was used for these functional additions.
 
 Frontend verification: 27 component/session/BFF tests, TypeScript, ESLint and production build passed. A fresh six-role synthetic demo starts at the existing local origin. Rendered layout, browser interaction, screenshots and physical-device acceptance remain pending the saved permission change. The new tests are not a claim of browser verification.
+
+## Structured chart increment (2026-10-05)
+
+An allergy summary, structured chart tab, attributed fact entries, explicit review forms, linked corrections and paginated history were added using the existing clinical workspace styles. Ten new JSDOM interaction tests passed. Browser rendering, keyboard walkthrough and responsive visual acceptance remain pending the saved local-origin permission change; no new application screenshots are claimed.

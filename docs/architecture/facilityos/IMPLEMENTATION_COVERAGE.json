@@ -1,7 +1,7 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "date": "2026-10-05",
-  "increment": "workforce_administration_v1",
+  "increment": "structured_outpatient_chart_v1",
   "baseline_specification_sha256": "c975a1fa2a0fb66f033d81374467c086080c1a826fc4b9d08624448d463cbd6c",
   "meaning": "Engineering implementation evidence. No requirement family, release profile or clinical acceptance gate is declared fully complete.",
   "requirements": [
@@ -76,7 +76,7 @@
       "requirement": "F07",
       "title": "Authorization, privacy and disclosure",
       "status": "partial",
-      "implemented": "JWT session-bound opaque context, current membership, list/direct/receipt scope guards, read/write audit, private BFF. Shared/exclusive facility locking serializes local revocation with reads/writes; administration receives no chart access; clinical coverage reasons are minimized.",
+      "implemented": "JWT session-bound opaque context, current membership, list/direct/receipt scope guards, read/write audit, private BFF. Shared/exclusive facility locking serializes local revocation with reads/writes; administration receives no chart access; clinical coverage reasons are minimized. Same-facility longitudinal structured facts require a current care relationship, without widening old-note access; chart review retries and receipts recheck section privileges.",
       "remaining": "Break-glass approval, sensitive segmentation, approved disclosure policies, retention and full authorization matrix.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/access.py",
@@ -107,11 +107,13 @@
       "requirement": "F10",
       "title": "Intake, triage and clinical routing",
       "status": "partial",
-      "implemented": "Repeated manual observations with approved concept-unit pairs, fact times and linked corrections; nursing scope. Nursing observation access is constrained to the assigned service.",
-      "remaining": "Approved triage scoring/routing, history/allergy intake, risk escalation and service-specific protocols.",
+      "implemented": "Repeated manual observations with approved concept-unit pairs, fact times and linked corrections; nursing scope. Nursing observation access is constrained to the assigned service. Nursing captures unconfirmed allergy, medication and history reports with source and explicit section review; clinical confirmations cannot be overwritten by nursing.",
+      "remaining": "Approved triage scoring/routing, complaint/duration and population-specific intake, risk escalation and service-specific protocols.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/clinical.py",
-        "frontend/facilityos_web/src/features/clinical/observations.tsx"
+        "frontend/facilityos_web/src/features/clinical/observations.tsx",
+        "backend/services/facilityos_service/app/application/chart.py",
+        "frontend/facilityos_web/src/features/chart/structured-chart.tsx"
       ]
     },
     {
@@ -129,18 +131,22 @@
       "requirement": "F12",
       "title": "Structured clinical chart",
       "status": "partial",
-      "implemented": "Explicit relational observations, encounters, drafts and signed documentation with composite patient-context references.",
-      "remaining": "Problems, diagnoses, allergies, medication reconciliation, complete longitudinal/history projection and terminology integration.",
+      "implemented": "Typed allergies, medication statements/reconciliation, medical/surgical/family/social history, problems and encounter diagnoses; certainty/status/source/author/time/code provenance; append-only correction chains and entered-in-error markers; exact per-visit section reviews and stale-state detection; longitudinal local summary with paginated fact history.",
+      "remaining": "Approved terminology and mappings, sensitive segmentation, comprehensive longitudinal timeline and large-chart/visit pagination, diagnostic/medication order links, broader structured examination and institutional clinical acceptance.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/domain/records.py",
-        "backend/services/facilityos_service/app/infrastructure/persistence/models.py"
+        "backend/services/facilityos_service/app/infrastructure/persistence/models.py",
+        "backend/services/facilityos_service/app/domain/chart.py",
+        "backend/services/facilityos_service/app/application/chart.py",
+        "backend/services/facilityos_service/app/infrastructure/persistence/chart_models.py",
+        "frontend/facilityos_web/src/features/chart/structured-chart.tsx"
       ]
     },
     {
       "requirement": "F13",
       "title": "Documentation, signature and amendment",
       "status": "partial",
-      "implemented": "Frozen exact-content review, challenge/hash, professional confirmation, authority/approval binding, immutable signed notes and linked amendments.",
+      "implemented": "Frozen exact-content review, challenge/hash, professional confirmation, authority/approval binding, immutable signed notes and linked amendments. Structured fact and review changes invalidate a frozen note review; corrections preserve original authorship and signed-note content.",
       "remaining": "Clinical/legal approval of signature scheme, key lifecycle, full document/version/template/retention governance and hosted signer qualification.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/clinical.py",
@@ -417,7 +423,7 @@
       "requirement": "F46",
       "title": "Platform operations, deployment and evolution",
       "status": "partial",
-      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring. Populated v1-to-v2 upgrade, imported-configuration preservation, idempotent operator bootstrap, indexed and broker-independent workforce expiry.",
+      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring. Populated v1-to-v2 upgrade, imported-configuration preservation, idempotent operator bootstrap, indexed and broker-independent workforce expiry. Additive v2-to-v3 upgrade preserves populated signed evidence and existing privileges; PostgreSQL freezes all five new evidence tables.",
       "remaining": "Representative load/restore/security testing, tenant provisioning control plane, multi-region fencing/fairness, operational dashboards and deployment acceptance.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/main.py",
@@ -427,14 +433,14 @@
   ],
   "verification": {
     "backend_postgresql": {
-      "passed": 41,
+      "passed": 54,
       "date": "2026-10-05",
-      "scope": "Full suite: clinical journey, workforce lifecycle, signed eligibility, local revocation races, populated v1-to-v2 migration, immutable evidence, bootstrap retry, stable outbox and boundaries"
+      "scope": "Full suite: clinical/workforce flows plus structured facts, exact review state, cross-visit authorization, concurrent correction races, and populated v1-v2-v3 migrations with SQL immutability checks"
     },
     "frontend": {
-      "passed": 27,
+      "passed": 37,
       "date": "2026-10-05",
-      "scope": "Components, invitation and service-selection flows, clinical signing, command recovery, session/MFA privacy, live onboarding/revocation, BFF routes"
+      "scope": "Prior clinical/workforce/session coverage plus ten structured-chart interaction, provenance, correction, review-staleness, privilege and route tests"
     },
     "migration_tooling": {
       "passed": 6,
@@ -457,11 +463,11 @@
       "note": "Prior milestone evidence; related infrastructure unchanged in this increment."
     },
     "backend_sqlite": {
-      "passed": 37,
-      "skipped": 4,
+      "passed": 49,
+      "skipped": 5,
       "date": "2026-10-05",
-      "scope": "Full functional suite; PostgreSQL-only locks/migrations skipped. Final credential snapshot/decode cleanup additionally passed 12 administration tests with 1 PostgreSQL skip."
+      "scope": "Full functional suite; PostgreSQL-only row-lock races and shipped migrations skipped."
     },
-    "synthetic_demo": "fresh isolated migrated tenant/control databases; six roles; API and web startup confirmed 2026-10-05"
+    "synthetic_demo": "Fresh isolated control/tenant databases migrated to current heads and seeded with six roles and four synthetic chart sections; previous demo databases/private env preserved. API/web startup confirmed; no browser verification."
   }
 }

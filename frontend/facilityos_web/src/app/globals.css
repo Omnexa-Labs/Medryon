@@ -596,3 +596,106 @@ footer {
     padding: 1rem;
   }
 }
+
+.allergy-summary {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e6c58c;
+  border-left: 4px solid #ac7625;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #3d3425;
+}
+.allergy-summary p,
+.allergy-summary ul {
+  margin: 0.5rem 0;
+}
+.chart-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.chart-facts {
+  display: grid;
+  gap: 1rem;
+}
+.chart-fact,
+.chart-form,
+.chart-review {
+  padding: 1.1rem;
+  border: 1px solid #dbe4e8;
+  border-radius: 10px;
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+.chart-fact h3,
+.chart-form h3,
+.chart-review h3 {
+  margin-top: 0;
+}
+.chart-fact small,
+.chart-review small {
+  display: block;
+  color: #536470;
+}
+.chart-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  border: 0;
+  margin: 1rem 0;
+  min-width: 0;
+}
+.chart-fields label,
+.chart-form > label,
+.chart-coding label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.chart-fields input,
+.chart-fields select,
+.chart-fields textarea,
+.chart-form > label select,
+.chart-form > label textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.chart-coding,
+.chart-fields > button {
+  grid-column: 1 / -1;
+}
+.chart-coding summary {
+  cursor: pointer;
+}
+.chart-coding label {
+  margin-top: 0.75rem;
+}
+.chart-error-entry {
+  background: #f5f6f7;
+  border-style: dashed;
+}
+.chart-warning {
+  color: #845a17;
+  font-weight: 600;
+}
+.chart-history {
+  margin-top: 1rem;
+  border-top: 1px solid #dbe4e8;
+}
+.chart-history article {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #dbe4e8;
+}
+@media (max-width: 700px) {
+  .chart-fields {
+    grid-template-columns: 1fr;
+  }
+  .chart-section-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}

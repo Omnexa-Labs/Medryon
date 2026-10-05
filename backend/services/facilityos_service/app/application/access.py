@@ -17,7 +17,14 @@ SCOPE_ACTIONS = {
 async def require_resource_access(records, member, action, record, *, scope_required=False):
     require(record.facility_id == member.facility_id, "resource_unavailable", 404)
     owns = scope_required or action in SCOPE_ACTIONS
-    if action == "observation.record":
+    if action in {
+        "observation.record",
+        "allergy.record",
+        "medication.record",
+        "history.record",
+        "condition.record",
+        "chart.review",
+    }:
         if member.role == "nurse":
             visit = (
                 record if record.kind == "visit" else await records.get("visit", record.visit_id)
