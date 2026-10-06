@@ -44,9 +44,21 @@ async def unit_update(c):
     return unit
 
 
+async def require_lead(c, code):
+    """A service lead is a clinician of that same service."""
+    if lead_id := c.command.payload.get("escalation_lead_id"):
+        lead = await c.load("membership", lead_id)
+        require(
+            lead.active and lead.role == "clinician" and lead.service == code,
+            "escalation_lead_ineligible",
+            422,
+        )
+
+
 async def service_create(c):
     unit = await c.load("unit", c.command.payload["unit_id"])
     require(unit.active, "unit_inactive", 409)
+    await require_lead(c, c.command.payload["code"])
     service = Service(facility_id=c.actor.facility_id, **c.command.payload)
     await c.uow.records.save(service, new=True)
     return service
@@ -54,6 +66,7 @@ async def service_create(c):
 
 async def service_update(c):
     service = await c.load("service", c.command.target_id)
+    await require_lead(c, service.code)
     unit = await c.load("unit", c.command.payload["unit_id"])
     require(unit.active or not c.command.payload["active"], "unit_inactive", 409)
     if not c.command.payload["active"]:
@@ -143,7 +156,10 @@ async def retain_coverage(c, member, reason):
         membership_id=member.id,
         status="awaiting_acceptance",
     )
-    if not pending and (scopes or any(t.status != "completed" for t in tasks)):
+    from .orders import open_work
+
+    orders, reviews = await open_work(c.uow.records, member.facility_id, member.id)
+    if not pending and (scopes or orders or reviews or any(t.status != "completed" for t in tasks)):
         await c.uow.records.save(
             CoverageCase(
                 facility_id=member.facility_id,
@@ -357,6 +373,12 @@ async def accept_coverage(c):
     for task in tasks:
         task.owner_id = c.member.id
         await c.change(task)
+    from .orders import open_work, transfer_work
+
+    orders, reviews = await open_work(c.uow.records, case.facility_id, case.membership_id)
+    for patient_id in sorted({r.patient_id for r in (*orders, *reviews)}):
+        await c.uow.lock_patient(patient_id, case.facility_id)
+    await transfer_work(c, case.membership_id, c.member.id)
     case.status, case.accepted_by, case.accepted_at = "accepted", c.member.id, c.at
     await c.change(case)
     return case

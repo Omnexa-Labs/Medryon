@@ -55,6 +55,10 @@ class Patient(Record):
     date_of_birth: str | None = None
     identity_certainty: str = "patient_reported"
     chart_revision: int = 1
+    sex: str = "unknown"
+    name_key: str = ""
+    record_status: str = "active"
+    duplicate_of: str | None = None
 
 
 @dataclass(kw_only=True)
@@ -66,6 +70,11 @@ class Visit(Record):
     status: str = "registered"
     registered_at: datetime = field(default_factory=now)
     disposition: str | None = None
+    arrival_mode: str = "walk_in"
+    acuity: str | None = None
+    queue_priority: int = 2
+    triaged_at: datetime | None = None
+    capacity_override: str = ""
 
 
 @dataclass(kw_only=True)

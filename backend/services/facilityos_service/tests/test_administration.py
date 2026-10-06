@@ -495,7 +495,7 @@ async def test_administration_http_contract_and_service_scoped_nursing(harness):
     )
     assert response.status_code == 404
     roster = await h.client.get(ROOT + "/workforce", headers=h.headers["registrar"])
-    assert {s["code"] for s in roster.json()["services"]} == {"outpatient", "other"}
+    assert {s["code"] for s in roster.json()["services"]} == {"outpatient", "other", "laboratory"}
 
 
 async def test_revocation_serializes_with_pending_assignment(harness, postgres_only):

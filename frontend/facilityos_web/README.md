@@ -6,11 +6,15 @@ One staff shell for the [manual outpatient core](../../backend/services/facility
 
 - `src/app`: Next.js entry points and narrow BFF route handlers.
 - `src/server`: server-only session/context adapters, MFA attempts, origin/cookie controls and exact proxy allowlist. Reuses `packages/portal-server` CAS, owner-bound leases, rotating platform credentials and HTTP helpers.
-- `src/features/patients`: registry, patient selection and visit assignment.
+- `src/features/patients`: registry, duplicate preview at registration, server search, patient selection and visit assignment.
+- `src/features/frontdoor`: service queue and routing, manual triage, identifiers, identity reviews and the MedAPP account link.
+- `src/features/scheduling`: clinic sessions and patient appointments.
+- `src/features/orders`, `src/features/laboratory`: orders, specimens, results and review; the laboratory worklist workspace.
+- `src/features/notifications`: the member's own notices.
 - `src/features/clinical`: observations, drafts, frozen review, signing and linked amendments.
 - `src/features/chart`: structured facts, correction forms/history, per-visit reconciliation and allergy summary.
 - `src/features/administration`: facility/unit/service setup, staff invitations, independent credential review, local privileges/duty/status, and coverage acceptance.
-- `src/features/care`: owned tasks and handoff offer/acceptance.
+- `src/features/care`: owned tasks, handoff offer/acceptance and the service inbox of overdue work.
 - `src/features/workspace`: composition, scoped reads, sign-in and tab-memory command outcome tracking.
 - `src/lib`: transport errors and typed application DTOs; no clinical business authority.
 
@@ -55,3 +59,22 @@ Production credential review needs the backend's pinned eligibility issuer confi
 The **Structured chart** patient section captures allergies, reported medication use, medical/surgical/family/social history, problems and encounter diagnoses. It separates unconfirmed reporting from clinical confirmation, keeps conflicting entries visible, and requires reasons for linked corrections. An allergy summary remains visible across patient tabs. Empty, unable-to-review and explicitly negative review states are distinct; stale review is displayed and an unfinished review resets when its fact hash changes. New diagnoses bind to the selected owned open encounter. Medication statements do not create prescriptions. The backend remains the authority for all privileges, care scope, correction and review checks.
 
 New write controls require the corresponding approved chart privileges, which the database upgrade does not automatically add. The history viewer paginates immutable fact revisions; prior section-review events remain retained server-side pending a dedicated historical review UI. Component tests qualify these interactions separately from the still-pending browser/clinical acceptance.
+
+
+The **Queue** view lists waiting visits for the member's service (all services for registration) in the server's priority and arrival order, split into awaiting triage and triaged. Nursing and clinicians with the approved privileges triage from the queue or the patient overview; an eligible clinician takes responsibility for a waiting patient; registration or nursing records that a patient left or was cancelled. Registration compares a new record with existing ones first, shows similar records with reasons, and needs a stated reason to create a separate record. It never creates a record when the comparison fails. Registration staff manage identifiers and decide possible duplicates in the patient's identity panel. A chart whose patient has a possible or confirmed duplicate shows that facts on the other record are not merged.
+
+Directory search is sent to the server in a request body and returns only the member's existing scope. Queue, triage and claim controls require the corresponding approved privileges, which the database upgrade does not add. See the [front-door contract](../../docs/architecture/facilityos/09_FRONT_DOOR_IDENTITY_AND_TRIAGE.md) for the comparison rules, queue ordering and their limits. These screens have component tests and a development BFF run; browser and clinical acceptance remain pending.
+
+
+**My work** shows a service inbox of overdue work for the member's service: patients waiting past the limit configured for the service, and required follow-ups past their due time. Its navigation entry carries the overdue count. A member records one acknowledgement with a note; this does not take the work or open the chart. An overdue follow-up names its owner but not the patient or the task. Administrators see counts per service under **Coverage** and set waiting limits per service under **Facility setup**; no limit is preset. The inbox is read when the workspace loads or reloads and does not refresh by itself.
+
+The chart loads one visit at a time. Choosing another visit in the visit picker reloads it from the server, and earlier visits and further clinicians are loaded on request. If the chosen visit has left the member's care scope, the workspace falls back to the patient's current authorized visit. See the [escalation and paging contract](../../docs/architecture/facilityos/10_ESCALATION_AND_HISTORY_PAGING.md).
+
+
+Registration has an **Appointments** view of clinic sessions with places left, and books, moves, cancels and checks in appointments from the patient's record; check-in puts the patient in the queue. The identity panel creates a MedAPP link code, shown once, and ends a link. Queue items can be sent to another service. A record confirmed as the same person shows the other record's structured facts, each marked with its record.
+
+The **Orders and results** patient tab lets the responsible clinician order a laboratory test, lets a nurse or clinician record a specimen after typing the patient's name and MRN as confirmed, and shows verified results with the laboratory's own assessment of each value. The owner acknowledges a result and closes it with the action taken or the reason none was needed; results awaiting review also appear under **My work**. A laboratory member gets a separate workspace with only the worklist: receive by accession number, enter values, verify, or reject a specimen. There is no screen to amend a reported result.
+
+A **Notices** control in every shell polls the member's unread notices each minute. Notices contain no patient detail, and marking one read acknowledges nothing. The service inbox shows escalations raised to a service lead and unanswered results without their values; an eligible clinician can take over an escalated result review. Administrators set service capacity, the service lead and escalation times under **Facility setup**.
+
+New controls need the corresponding approved privileges, which no database upgrade adds. The account-holder link routes are not exposed by this workspace. See contracts 11 to 14 in the [design folder](../../docs/architecture/facilityos/README.md).

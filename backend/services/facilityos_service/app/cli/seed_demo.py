@@ -73,6 +73,18 @@ async def seed(args):
                     timezone="Africa/Accra",
                     registration_reference="SYNTHETIC",
                 )
+                from app.domain.administration import Service
+
+                unit = (await repository.find("unit", facility_id=facility_id))[0]
+                await repository.save(
+                    Service(
+                        facility_id=facility_id,
+                        code="laboratory",
+                        display_name="Laboratory",
+                        unit_id=unit.id,
+                    ),
+                    new=True,
+                )
                 for name in (
                     "registrar",
                     "nurse",
@@ -80,6 +92,7 @@ async def seed(args):
                     "cover",
                     "administrator",
                     "credential_reviewer",
+                    "lab_technician",
                 ):
                     role = "clinician" if name == "cover" else name
                     member = Membership(
@@ -88,7 +101,7 @@ async def seed(args):
                         subject=stable(name + "/account"),
                         display_name="Demo " + name.replace("_", " "),
                         role=role,
-                        service="outpatient",
+                        service="laboratory" if role == "lab_technician" else "outpatient",
                         practitioner_id=stable(name + "/practitioner"),
                         credential_reference="SYNTHETIC-NOT-A-LICENSE",
                         credential_version="demo-v1",
@@ -134,7 +147,14 @@ async def seed(args):
                         actors[role],
                         Command(
                             action,
-                            "seed-" + action + "-" + (target or (payload or {}).get("mrn", "")),
+                            "seed-"
+                            + action
+                            + "-"
+                            + (
+                                target
+                                or (payload or {}).get("mrn")
+                                or (payload or {}).get("patient_id", "")
+                            ),
                             payload or {},
                             target,
                             version,
@@ -142,8 +162,17 @@ async def seed(args):
                     )
                 )["resource"]
 
+            phone = [{"system": "phone", "value": "0200000001"}]
             patient = await command(
-                "registrar", "patient.register", {"mrn": "DEMO-0001", "display_name": "Ama Demo"}
+                "registrar",
+                "patient.register",
+                {
+                    "mrn": "DEMO-0001",
+                    "display_name": "Ama Demo",
+                    "date_of_birth": "1990-01-01",
+                    "sex": "female",
+                    "identifiers": phone,
+                },
             )
             visit = await command(
                 "registrar",
@@ -183,8 +212,47 @@ async def seed(args):
                         2,
                     ),
                 )
+            # Waiting arrivals for the queue: one untriaged, one already assessed.
+            triage = {
+                "chief_complaint": "Synthetic complaint for training only",
+                "duration": "Unknown",
+                "consciousness": "alert",
+                "acuity_reason": "",
+                "pain_score": None,
+                "red_flags": "",
+                "population_note": "",
+            }
+            for mrn, name, acuity in (
+                ("DEMO-0002", "Kojo Demo", None),
+                ("DEMO-0003", "Esi Demo", "very_urgent"),
+            ):
+                waiting = await command(
+                    "registrar", "patient.register", {"mrn": mrn, "display_name": name}
+                )
+                arrival = await command(
+                    "registrar",
+                    "visit.create",
+                    {
+                        "patient_id": waiting["id"],
+                        "service": "outpatient",
+                        "reason": "Synthetic training arrival.",
+                    },
+                )
+                if acuity:
+                    await command(
+                        "nurse", "triage.record", {**triage, "acuity": acuity}, arrival["id"], 1
+                    )
+            # A similar registration stays flagged until registration staff decide it.
             await command(
-                "registrar", "patient.register", {"mrn": "DEMO-0002", "display_name": "Kojo Demo"}
+                "registrar",
+                "patient.register",
+                {
+                    "mrn": "DEMO-0004",
+                    "display_name": "Demo Ama",
+                    "identifiers": phone,
+                    "acknowledged_candidates": [patient["id"]],
+                    "duplicate_review_reason": "Synthetic possible duplicate for training",
+                },
             )
             # Deliberately fictitious reports demonstrate provenance, not clinical advice.
             for kind, role, fields in (
@@ -232,6 +300,70 @@ async def seed(args):
                     visit["id"],
                     2,
                 )
+            # An overdue synthetic follow-up appears in the service inbox without the worker.
+            await command(
+                "clinician",
+                "task.create",
+                {
+                    "title": "Synthetic overdue follow-up for training",
+                    "due_at": now() - timedelta(minutes=5),
+                    "required": True,
+                },
+                visit["id"],
+                2,
+            )
+            # One laboratory order awaiting its specimen, for the nurse and the laboratory.
+            await command(
+                "clinician",
+                "order.create",
+                {
+                    "category": "laboratory",
+                    "test_name": "Synthetic training test",
+                    "priority": "routine",
+                    "clinical_note": "Synthetic; not a clinical request",
+                    "specimen_type": "Synthetic specimen",
+                    "performing_service": "laboratory",
+                    "encounter_id": None,
+                    "code_system": None,
+                    "code": None,
+                    "code_version": None,
+                },
+                visit["id"],
+                2,
+            )
+            await command("nurse", "triage.record", {**triage, "acuity": "routine"}, visit["id"], 2)
+            clinic = (
+                await app.commands.execute(
+                    actors["registrar"],
+                    Command(
+                        "session.create",
+                        "seed-session",
+                        {
+                            "service": "outpatient",
+                            "starts_at": now() + timedelta(hours=1),
+                            "ends_at": now() + timedelta(hours=5),
+                            "capacity": 4,
+                            "clinician_id": None,
+                            "note": "Synthetic training clinic",
+                        },
+                    ),
+                )
+            )["resource"]
+            await app.commands.execute(
+                actors["registrar"],
+                Command(
+                    "appointment.book",
+                    "seed-appointment",
+                    {
+                        "patient_id": patient["id"],
+                        "session_id": clinic["id"],
+                        "reason": "Synthetic training appointment",
+                    },
+                ),
+            )
+            from app.infrastructure.escalation_timers import escalate_overdue
+
+            await escalate_overdue(sessions, authority_id)
         path = Path(args.web_env).resolve()
         if path.exists():
             raise RuntimeError("Refusing to overwrite a web environment file")

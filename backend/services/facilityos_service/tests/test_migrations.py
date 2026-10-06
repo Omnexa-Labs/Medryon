@@ -131,21 +131,71 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
                 await conn.scalar(text("SELECT version_num FROM alembic_version"))
                 == "fos_control_0001"
             )
+        tenant = ["-x", "store=tenant", "-x", "authority=synthetic-authority"]
+
+        async def upgrade(target):
+            process = await asyncio.create_subprocess_exec(
+                os.sys.executable,
+                "-m",
+                "alembic",
+                *tenant,
+                "upgrade",
+                target,
+                cwd=root,
+                env=env,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+            )
+            _, stderr = await process.communicate()
+            assert process.returncode == 0, stderr.decode()
+
+        await upgrade("fos_tenant_0003")
+
+        async def insert(conn, record):
+            # Rows are written with the columns of the schema under test, not current models.
+            table = await conn.run_sync(
+                lambda sync: Table("fos_" + record.kind, MetaData(), autoload_with=sync)
+            )
+            for later in ("name_key", "queue_priority", "waiting_limits", "queue_capacity"):
+                assert later not in table.c
+            await conn.execute(
+                table.insert().values(**{k: v for k, v in asdict(record).items() if k in table.c})
+            )
+
+        from app.domain.administration import Facility, Service, Unit
+
+        facility_id = h.members["clinician"].facility_id
+        unit = Unit(facility_id=facility_id, code="general", display_name="General unit")
+        async with engines[1].begin() as conn:
+            for record in (
+                Facility(
+                    id=facility_id,
+                    facility_id=facility_id,
+                    display_name="Synthetic",
+                    organization_name="Training",
+                    country="GH",
+                    timezone="Africa/Accra",
+                    registration_reference="SYNTHETIC",
+                ),
+                unit,
+                Service(
+                    facility_id=facility_id,
+                    code="outpatient",
+                    display_name="Outpatient",
+                    unit_id=unit.id,
+                ),
+                Service(
+                    facility_id=facility_id,
+                    code="laboratory",
+                    display_name="Laboratory",
+                    unit_id=unit.id,
+                ),
+            ):
+                await insert(conn, record)
         sessions = async_sessionmaker(engines[1], expire_on_commit=False)
         async with sessions.begin() as session:
             session.add(Authority(id="synthetic-authority", epoch=1, active=True))
             repo = SqlRepository(session)
-            from app.application.bootstrap import initial_configuration
-
-            await initial_configuration(
-                repo,
-                h.members["clinician"].facility_id,
-                display_name="Synthetic",
-                organization_name="Training",
-                country="GH",
-                timezone="Africa/Accra",
-                registration_reference="SYNTHETIC",
-            )
             for member in h.members.values():
                 await repo.save(member, new=True)
             from app.domain.administration import CredentialReview
@@ -164,67 +214,209 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
                 ),
                 new=True,
             )
+        # Populate v3 with the columns that existed then; current code needs the new head.
+        from app.domain.records import (
+            Draft,
+            Encounter,
+            Patient,
+            Scope,
+            SignedNote,
+            SignIntent,
+            Visit,
+        )
+        from app.domain.records import now as current_time
+
+        facility, author = h.members["clinician"].facility_id, h.members["clinician"].id
+        old_patient = Patient(facility_id=facility, mrn="LEGACY-1", display_name="Mensah-Osei, Áma")
+        context = dict(facility_id=facility, patient_id=old_patient.id)
+        old_visit = Visit(**context, service="outpatient", reason="Legacy", status="active")
+        context["visit_id"] = old_visit.id
+        old_scope = Scope(**context, service="outpatient", holder_id=author)
+        old_encounter = Encounter(
+            **context, scope_id=old_scope.id, author_id=author, status="signed"
+        )
+        old_draft = Draft(
+            **context,
+            encounter_id=old_encounter.id,
+            author_id=author,
+            content="Legacy signed documentation",
+            status="signed",
+        )
+        signing = dict(
+            signing_key_id="legacy-key",
+            signing_scheme="legacy_attestation",
+            signing_approval_reference="LEGACY",
+        )
+        old_intent = SignIntent(
+            **context,
+            **signing,
+            draft_id=old_draft.id,
+            author_id=author,
+            challenge=str(uuid4()),
+            payload_hash="1" * 64,
+            draft_version=1,
+            chart_revision=1,
+            scope_id=old_scope.id,
+            scope_version=1,
+            membership_version=1,
+            expires_at=current_time(),
+            status="consumed",
+        )
+        old_note = SignedNote(
+            **context,
+            **signing,
+            encounter_id=old_encounter.id,
+            draft_id=old_draft.id,
+            intent_id=old_intent.id,
+            author_id=author,
+            content=old_draft.content,
+            payload_hash=old_intent.payload_hash,
+            signature="legacy",
+        )
+        async with engines[1].begin() as conn:
+            for record in (
+                old_patient,
+                old_visit,
+                old_scope,
+                old_encounter,
+                old_draft,
+                old_intent,
+                old_note,
+            ):
+                await insert(conn, record)
+        before = {m.id: m.privileges for m in h.members.values()}
+        await upgrade("tenant@head")
+        async with sessions() as session:
+            assert (
+                await session.scalar(text("SELECT version_num FROM alembic_version"))
+                == "fos_tenant_0009"
+            )
+            # The upgrade configures no waiting limit and raises nothing by itself.
+            assert await session.scalar(text("SELECT count(*) FROM fos_escalation")) == 0
+            assert (
+                await session.scalar(
+                    text("SELECT count(*) FROM fos_service WHERE waiting_limits::text != '{}'")
+                )
+                == 0
+            )
+            # Signed evidence, approved privileges and existing registrations survive.
+            assert (await session.get(SignedNoteRow, old_note.id)).content == old_draft.content
+            from app.infrastructure.persistence.models import MembershipRow, PatientRow, VisitRow
+
+            assert (await session.get(MembershipRow, legacy_id)).privileges == old_privileges
+            for member_id, privileges in before.items():
+                assert (await session.get(MembershipRow, member_id)).privileges == privileges
+            migrated = await session.get(PatientRow, old_patient.id)
+            assert (migrated.name_key, migrated.record_status, migrated.sex) == (
+                "ama mensah osei",
+                "active",
+                "unknown",
+            )
+            visit_row = await session.get(VisitRow, old_visit.id)
+            assert (visit_row.arrival_mode, visit_row.acuity, visit_row.queue_priority) == (
+                "walk_in",
+                None,
+                2,
+            )
         # Reuse the actual manual journey against the migrated schema.
         original = h.workspace
         h.workspace = workspace(sessions, original.signing.signer)
         from test_clinical_journey import intent, journey, sign
 
         try:
-            patient, visit, _, _, draft = await journey(h)
-            signed = (await sign(h, await intent(h, draft)))["resource"]
-            # Upgrade populated v2: old signed evidence and approved privileges survive.
-            before = {m.id: m.privileges for m in h.members.values()}
-            process = await asyncio.create_subprocess_exec(
-                os.sys.executable,
-                "-m",
-                "alembic",
-                "-x",
-                "store=tenant",
-                "-x",
-                "authority=synthetic-authority",
-                "upgrade",
-                "tenant@head",
-                cwd=root,
-                env=env,
-                stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE,
+            # The migrated patient is found as a possible duplicate of a new registration.
+            found = await h.workspace.frontdoor.matches(
+                h.actors["registrar"], {"display_name": "Ama Mensah Osei"}
             )
-            _, stderr = await process.communicate()
-            assert process.returncode == 0, stderr.decode()
-            async with sessions() as session:
-                assert (
-                    await session.scalar(text("SELECT version_num FROM alembic_version"))
-                    == "fos_tenant_0003"
-                )
-                assert (await session.get(SignedNoteRow, signed["id"])).content == draft["content"]
-                from app.infrastructure.persistence.models import MembershipRow
+            assert [m["patient"]["id"] for m in found["items"]] == [old_patient.id]
+            patient, visit, _, _, draft = await journey(h)
+            from test_front_door import triage
 
-                assert (await session.get(MembershipRow, legacy_id)).privileges == old_privileges
-                for member_id, privileges in before.items():
-                    assert (await session.get(MembershipRow, member_id)).privileges == privileges
-            from test_structured_chart import record, review
+            await triage(h, visit, version=2)
+            visit["version"] = 3
+            signed = (await sign(h, await intent(h, draft)))["resource"]
+            from test_structured_chart import payload
 
             for kind in ("allergy", "medication", "history", "condition"):
-                await record(h, visit, kind)
+                await h.command(
+                    "clinician", kind + ".record", payload(kind), visit["id"], visit["version"]
+                )
             section = (await h.workspace.queries.chart(h.actors["clinician"], patient["id"]))[
                 "structured"
             ]["allergy"]
-            await review(h, visit, "allergy", section["facts_hash"])
+            await h.command(
+                "clinician",
+                "chart.review",
+                dict(
+                    section="allergy",
+                    facts_hash=section["facts_hash"],
+                    decision="reviewed",
+                    source="patient",
+                    source_detail="Reviewed with patient",
+                ),
+                visit["id"],
+                visit["version"],
+            )
 
+            # Timers and the service inbox work on the migrated schema.
+            from datetime import timedelta
+
+            from app.infrastructure.escalation_timers import escalate_overdue
+
+            await h.command(
+                "clinician",
+                "task.create",
+                {"title": "Overdue", "due_at": current_time() - timedelta(minutes=1)},
+                visit["id"],
+                visit["version"],
+            )
+            assert await escalate_overdue(sessions, "synthetic-authority") == 1
+            inbox = await h.workspace.escalation.inbox(h.actors["cover"], after=None, limit=5)
+            assert inbox["items"][0]["subject_kind"] == "task_overdue"
+            # Appointments, account links, notifications and the laboratory loop on the
+            # migrated schema.
+            from test_orders_laboratory import verified
+            from test_scheduling import book, session
+
+            clinic = await session(h)
+            assert (await book(h, patient, clinic))["status"] == "booked"
+            current = (await h.workspace.queries.chart(h.actors["clinician"], patient["id"]))[
+                "patient"
+            ]
+            link = await h.command(
+                "registrar", "link.request", target=patient["id"], version=current["version"]
+            )
+            assert len(link["link_code"]) == 10
+            _order, lab_result = await verified(h, visit, "critical", visit["version"])
+            assert lab_result["critical"] is True
+            notices = await h.workspace.notifications.mine(
+                h.actors["cover"], unread=True, after=None, limit=10
+            )
+            assert "critical_result" in [n["category"] for n in notices["items"]]
         finally:
             h.workspace = original
         from app.infrastructure.persistence.administration_models import CredentialReviewRow
         from app.infrastructure.persistence.chart_models import CHART_MODELS
+        from app.infrastructure.persistence.frontdoor_models import TriageRow
 
-        for model in CHART_MODELS.values():
+        for model in (*CHART_MODELS.values(), TriageRow):
             for sql in [
-                f"UPDATE {model.__tablename__} SET source_detail='tamper'",
+                f"UPDATE {model.__tablename__} SET performer_name='tamper'",
                 f"DELETE FROM {model.__tablename__}",
                 f"TRUNCATE {model.__tablename__}",
             ]:
                 with pytest.raises(DBAPIError, match="immutable facility clinical evidence"):
                     async with sessions.begin() as session:
                         await session.execute(text(sql))
+        for sql in [
+            "DELETE FROM fos_lab_result",
+            "UPDATE fos_lab_result SET comment='tamper'",
+            "TRUNCATE fos_lab_result CASCADE",
+            "TRUNCATE fos_visit_route",
+        ]:
+            with pytest.raises(DBAPIError, match="immutable facility clinical evidence"):
+                async with sessions.begin() as session:
+                    await session.execute(text(sql))
         for model, values in [
             (CredentialReviewRow, {"decision": "tamper"}),
             (SignedNoteRow, {"content": "tamper"}),

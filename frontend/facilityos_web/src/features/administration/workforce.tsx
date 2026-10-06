@@ -86,7 +86,9 @@ export function StaffDetail({
   const self = member.subject === config.viewer.subject,
     admin = config.viewer.role === "administrator";
   const disabled = operations.busy || operations.uncertain || self;
-  const clinical = ["nurse", "clinician"].includes(member.role);
+  const clinical = ["nurse", "clinician", "lab_technician"].includes(
+    member.role,
+  );
   const transitions: Record<string, string[]> = {
     invited: ["terminated"],
     active: ["leave", "suspended", "terminated"],

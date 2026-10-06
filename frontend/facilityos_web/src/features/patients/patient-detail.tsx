@@ -13,6 +13,10 @@ import { Observations } from "@/features/clinical/observations";
 import { Documentation } from "@/features/clinical/documentation";
 import { FollowUp } from "@/features/care/follow-up";
 import { HandoffForm } from "@/features/care/handoff";
+import { IdentityPanel } from "@/features/frontdoor/identity-panel";
+import { TriageSummary } from "@/features/frontdoor/triage";
+import { OrdersPanel } from "@/features/orders/orders-panel";
+import { PatientAppointments } from "@/features/scheduling/patient-appointments";
 import {
   AllergySummary,
   StructuredChart,
@@ -27,6 +31,9 @@ export function PatientDetail({
   member,
   operations,
   sessionScope,
+  onVisit,
+  onMoreVisits,
+  onMoreRoster,
 }: {
   patient: Patient;
   visits: Visit[];
@@ -36,15 +43,18 @@ export function PatientDetail({
   member: Membership;
   operations: OperationRunner;
   sessionScope: string;
+  onVisit?: (id: string) => void;
+  onMoreVisits?: () => void;
+  onMoreRoster?: () => void;
 }) {
   const [tab, setTab] = useState("Overview"),
-    [visitId, setVisitId] = useState(""),
     [encounterId, setEncounterId] = useState(""),
     [disposition, setDisposition] = useState("");
   const sorted = [...visits].sort((a, b) =>
     b.registered_at.localeCompare(a.registered_at),
   );
-  const visit = sorted.find((v) => v.id === visitId) || sorted[0];
+  // The chart carries one visit's records; choosing another visit reloads it.
+  const visit = sorted.find((v) => v.id === chart?.visit_id) || sorted[0];
   const encounters =
     chart?.encounters
       .filter((e) => e.visit_id === visit?.id)
@@ -101,30 +111,47 @@ export function PatientDetail({
         ) : null}
       </header>
       {registrar ? (
-        <VisitFlow
-          patient={patient}
-          visits={visits}
-          roster={roster}
-          services={services}
-          operations={operations}
-        />
+        <>
+          <VisitFlow
+            patient={patient}
+            visits={visits}
+            roster={roster}
+            onMoreRoster={onMoreRoster}
+            services={services}
+            operations={operations}
+          />
+          <PatientAppointments
+            patient={patient}
+            scope={sessionScope}
+            operations={operations}
+          />
+          <IdentityPanel
+            patient={patient}
+            scope={sessionScope}
+            operations={operations}
+          />
+        </>
       ) : !chart ? (
         <p className="empty">Loading authorized chart…</p>
       ) : (
         <>
           <nav className="tabs" aria-label="Patient sections">
-            {["Overview", "Structured chart", "Documentation", "Follow-up"].map(
-              (value) => (
-                <button
-                  key={value}
-                  className={tab === value ? "active" : ""}
-                  disabled={operations.busy || operations.uncertain}
-                  onClick={() => setTab(value)}
-                >
-                  {value}
-                </button>
-              ),
-            )}
+            {[
+              "Overview",
+              "Structured chart",
+              "Orders and results",
+              "Documentation",
+              "Follow-up",
+            ].map((value) => (
+              <button
+                key={value}
+                className={tab === value ? "active" : ""}
+                disabled={operations.busy || operations.uncertain}
+                onClick={() => setTab(value)}
+              >
+                {value}
+              </button>
+            ))}
           </nav>
           {sorted.length > 1 ? (
             <label className="visit-picker">
@@ -133,7 +160,7 @@ export function PatientDetail({
                 value={visit?.id || ""}
                 disabled={operations.busy || operations.uncertain}
                 onChange={(e) => {
-                  setVisitId(e.target.value);
+                  onVisit?.(e.target.value);
                   setEncounterId("");
                 }}
               >
@@ -145,6 +172,26 @@ export function PatientDetail({
                 ))}
               </select>
             </label>
+          ) : null}
+          {onMoreVisits ? (
+            <button
+              className="quiet"
+              disabled={operations.busy || operations.uncertain}
+              onClick={onMoreVisits}
+            >
+              Load earlier visits
+            </button>
+          ) : null}
+          {chart.identity?.related_records.length ? (
+            <p className="allergy-summary" role="status">
+              {chart.identity.related_records
+                .map((r) =>
+                  r.status === "duplicate"
+                    ? `Record ${r.mrn} is confirmed as the same person: its structured facts are shown here, marked with that record.`
+                    : `Record ${r.mrn} may be the same person (under review): facts recorded there, including allergies, do not appear here.`,
+                )
+                .join(" ")}
+            </p>
           ) : null}
           {visit ? (
             <>
@@ -163,7 +210,17 @@ export function PatientDetail({
                     <dd>{visit.status.replaceAll("_", " ")}</dd>
                     <dt>Assigned clinician</dt>
                     <dd>{scope ? "Clinician" : "Care team"}</dd>
+                    <dt>Arrival</dt>
+                    <dd>
+                      {(visit.arrival_mode || "walk_in").replaceAll("_", " ")}
+                    </dd>
                   </dl>
+                  <TriageSummary
+                    triage={chart.triage || []}
+                    visit={visit}
+                    canRecord={member.privileges.includes("triage.record")}
+                    operations={operations}
+                  />
                   <Observations
                     observations={chart.observations}
                     visit={visit}
@@ -187,6 +244,17 @@ export function PatientDetail({
                     ))}
                   </select>
                 </label>
+              ) : null}
+              {tab === "Orders and results" ? (
+                <OrdersPanel
+                  chart={chart}
+                  visit={visit}
+                  patient={patient}
+                  member={member}
+                  ownsVisit={!!scope}
+                  services={services}
+                  operations={operations}
+                />
               ) : null}
               {tab === "Structured chart" ? (
                 <StructuredChart
@@ -241,6 +309,7 @@ export function PatientDetail({
                     <HandoffForm
                       scope={scope}
                       roster={roster}
+                      onMoreRoster={onMoreRoster}
                       operations={operations}
                     />
                   ) : null}

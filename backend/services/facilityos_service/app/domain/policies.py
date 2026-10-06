@@ -16,8 +16,49 @@ class Actor:
 
 
 ROLE_ACTIONS = {
-    "registrar": {"patient.register", "patient.list", "visit.create", "visit.assign", "visit.list"},
+    "registrar": {
+        "patient.register",
+        "patient.list",
+        "visit.create",
+        "visit.assign",
+        "visit.list",
+        "patient.match",
+        "patient.identify",
+        "identifier.retire",
+        "identity.read",
+        "identity.resolve",
+        "link.request",
+        "link.end",
+        "session.read",
+        "session.create",
+        "session.update",
+        "appointment.read",
+        "appointment.book",
+        "appointment.cancel",
+        "appointment.no_show",
+        "appointment.reschedule",
+        "appointment.checkin",
+        "visit.route",
+        "queue.read",
+        "visit.close",
+    },
+    "lab_technician": {
+        "lab.read",
+        "specimen.collect",
+        "specimen.receive",
+        "specimen.reject",
+        "result.record",
+        "result.update",
+        "result.verify",
+    },
     "nurse": {
+        "specimen.collect",
+        "visit.route",
+        "inbox.read",
+        "escalation.acknowledge",
+        "triage.record",
+        "queue.read",
+        "visit.close",
         "patient.list",
         "visit.list",
         "observation.record",
@@ -30,6 +71,17 @@ ROLE_ACTIONS = {
         "chart.review",
     },
     "clinician": {
+        "order.create",
+        "order.cancel",
+        "specimen.collect",
+        "result.acknowledge",
+        "result.resolve",
+        "result.take",
+        "inbox.read",
+        "escalation.acknowledge",
+        "triage.record",
+        "queue.read",
+        "visit.claim",
         "patient.list",
         "visit.list",
         "chart.read",
@@ -54,6 +106,9 @@ ROLE_ACTIONS = {
         "chart.review",
     },
     "administrator": {
+        "session.read",
+        "session.create",
+        "session.update",
         "workforce.read",
         "facility.configure",
         "unit.create",
@@ -67,7 +122,9 @@ ROLE_ACTIONS = {
     },
     "credential_reviewer": {"workforce.read", "member.review"},
 }
-CLINICAL_ROLES = {"clinician", "nurse"}
+CLINICAL_ROLES = {"clinician", "nurse", "lab_technician"}
+# A member's own notices: pointers without patient content, readable off duty.
+OWN_NOTICE_ACTIONS = {"notification.list", "notification.read"}
 
 
 def authorize(member: Membership, actor: Actor, action: str, at: datetime) -> None:
@@ -97,6 +154,8 @@ def authorize(member: Membership, actor: Actor, action: str, at: datetime) -> No
         403,
     )
     require(actor.purpose == "direct_care", "purpose_disallowed", 403)
+    if action in OWN_NOTICE_ACTIONS:
+        return
     require(action in ROLE_ACTIONS.get(member.role, set()), "action_disallowed", 403)
     if member.role in CLINICAL_ROLES:
         eligible(member, at)

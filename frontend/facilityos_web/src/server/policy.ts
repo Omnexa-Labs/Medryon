@@ -2,11 +2,16 @@
 const uuid = "[0-9a-fA-F-]{36}";
 const allowed: Record<string, RegExp[]> = {
   GET: [
-    /^administration\/(configuration|members)$/,
+    /^administration\/(configuration|members|escalations)$/,
+    /^service-inbox$/,
+    /^(sessions|notifications|result-reviews)$/,
+    /^laboratory\/worklist$/,
+    new RegExp(`^sessions/${uuid}/appointments$`),
     new RegExp(`^administration/members/${uuid}$`),
     /^coverage$/,
     /^patients$/,
-    new RegExp(`^patients/${uuid}/(chart|visits)$`),
+    new RegExp(`^patients/${uuid}/(chart|visits|identity|appointments)$`),
+    /^queue$/,
     /^my-work$/,
     /^workforce$/,
     new RegExp(
@@ -21,10 +26,23 @@ const allowed: Record<string, RegExp[]> = {
     ),
     new RegExp(`^members/${uuid}/respond$`),
     new RegExp(`^coverage/${uuid}/accept$`),
+    new RegExp(`^escalations/${uuid}/acknowledge$`),
     /^patients$/,
+    /^patients\/(search|matches)$/,
+    new RegExp(`^patients/${uuid}/(identifiers|medapp-link)$`),
+    new RegExp(`^patient-links/${uuid}/end$`),
+    /^(sessions|appointments)$/,
+    new RegExp(`^appointments/${uuid}/(cancel|no-show|reschedule|check-in)$`),
+    new RegExp(`^notifications/${uuid}/read$`),
+    new RegExp(`^orders/${uuid}/(cancel|specimens|reports)$`),
+    new RegExp(`^specimens/${uuid}/(receive|reject)$`),
+    new RegExp(`^laboratory/reports/${uuid}/verify$`),
+    new RegExp(`^result-reviews/${uuid}/(acknowledge|resolve|take)$`),
+    new RegExp(`^patient-identifiers/${uuid}/retire$`),
+    new RegExp(`^identity-reviews/${uuid}/resolve$`),
     /^visits$/,
     new RegExp(
-      `^visits/${uuid}/(assign|observations|encounters|tasks|complete|allergies|medications|history|conditions|chart-reviews)$`,
+      `^visits/${uuid}/(assign|observations|encounters|tasks|complete|allergies|medications|history|conditions|chart-reviews|triage|claim|close|route|orders)$`,
     ),
     new RegExp(`^encounters/${uuid}/notes$`),
     new RegExp(`^notes/${uuid}/sign-intents$`),
@@ -35,6 +53,8 @@ const allowed: Record<string, RegExp[]> = {
   ],
   PATCH: [
     new RegExp(`^notes/${uuid}$`),
+    new RegExp(`^sessions/${uuid}$`),
+    new RegExp(`^laboratory/reports/${uuid}$`),
     new RegExp(`^administration/(facilities|units|services)/${uuid}$`),
   ],
 };

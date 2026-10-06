@@ -31,6 +31,16 @@ class Service(Record):
     display_name: str
     unit_id: str
     active: bool = True
+    # Minutes a waiting visit may wait per class; empty means no approved limit.
+    waiting_limits: dict = field(default_factory=dict)
+    # Most waiting visits, and most active visits per clinician; None means no limit set.
+    queue_capacity: int | None = None
+    clinician_capacity: int | None = None
+    # Who an unacknowledged escalation is raised to, and after how many minutes.
+    escalation_lead_id: str | None = None
+    escalation_after_minutes: int | None = None
+    # Minutes a non-critical result may wait for its owner's acknowledgement.
+    result_limit_minutes: int | None = None
 
 
 @dataclass(kw_only=True)

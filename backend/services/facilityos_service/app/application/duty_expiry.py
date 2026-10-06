@@ -1,5 +1,6 @@
 """Timer transition for expired local duty/eligibility; no remote transport required."""
 
+from app.domain.policies import CLINICAL_ROLES
 from app.domain.records import now
 
 from .administration import retain_coverage
@@ -14,7 +15,7 @@ async def expire_member(factory, actor):
         member = await uow.records.get("membership", actor.membership_id)
         at = now()
         due = (member.duty_until is not None and member.duty_until <= at) or (
-            member.role in {"clinician", "nurse"}
+            member.role in CLINICAL_ROLES
             and member.eligible_until is not None
             and member.eligible_until <= at
         )

@@ -27,6 +27,8 @@ Current = Annotated[RequestWorkspace, Depends(current_workspace)]
 Key = Annotated[str, Header(alias="Idempotency-Key")]
 Match = Annotated[str | None, Header(alias="If-Match")]
 Limit = Annotated[int, Query(ge=1, le=100)]
+# Opaque position returned as next_cursor by an ordered list.
+Cursor = Annotated[str | None, Query(max_length=128)]
 
 
 @router.get("/contexts")
@@ -73,20 +75,27 @@ async def register_patient(body: PatientInput, current: Current, key: Key):
 
 
 @router.get("/patients/{id}/chart")
-async def chart(id: UUID, current: Current):
-    return await current.workspace.queries.chart(current.actor, str(id))
-
-
-@router.get("/patients/{id}/visits")
-async def patient_visits(id: UUID, current: Current, after: UUID | None = None, limit: Limit = 30):
-    return await current.workspace.queries.visits(
-        current.actor, str(id), after=str(after) if after else None, limit=limit
+async def chart(id: UUID, current: Current, visit: UUID | None = None):
+    return await current.workspace.queries.chart(
+        current.actor, str(id), str(visit) if visit else None
     )
 
 
+@router.get("/patients/{id}/visits")
+async def patient_visits(id: UUID, current: Current, after: Cursor = None, limit: Limit = 30):
+    return await current.workspace.queries.visits(current.actor, str(id), after=after, limit=limit)
+
+
 @router.get("/workforce")
-async def workforce(current: Current):
-    return await current.workspace.queries.roster(current.actor)
+async def workforce(
+    current: Current,
+    service: Annotated[str | None, Query(min_length=1, max_length=64)] = None,
+    after: UUID | None = None,
+    limit: Limit = 100,
+):
+    return await current.workspace.queries.roster(
+        current.actor, service=service, after=str(after) if after else None, limit=limit
+    )
 
 
 @router.post("/visits", status_code=201)

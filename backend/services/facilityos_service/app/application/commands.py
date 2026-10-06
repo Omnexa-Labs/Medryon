@@ -10,6 +10,7 @@ from app.domain.policies import Actor, authorize
 from app.domain.records import Membership, Record, now
 
 from .access import require_resource_access
+from .person import person_ids
 from .ports import UnitOfWork, UowFactory
 
 
@@ -40,6 +41,10 @@ class Context:
     member: Membership
     command: Command
     at: datetime
+    # Records of the same person as the command's patient, all locked.
+    person: list[str] = field(default_factory=list)
+    # Returned once with the receipt and never stored, such as a one-time code.
+    once: dict = field(default_factory=dict)
 
     async def load(self, kind: str, id: str, *, match: bool = False) -> Record:
         record = await self.uow.records.get(kind, id)
@@ -61,9 +66,11 @@ class Context:
         await self.uow.records.save(record)
 
     async def touch_chart(self, patient_id: str) -> None:
-        patient = await self.load("patient", patient_id)
-        patient.chart_revision += 1
-        await self.change(patient)
+        # A merged view changes for every record of the person, so each frozen review is stale.
+        for id in self.person if patient_id in self.person else [patient_id]:
+            patient = await self.load("patient", id)
+            patient.chart_revision += 1
+            await self.change(patient)
 
 
 Handler = Callable[[Context], Awaitable[Record]]
@@ -127,7 +134,14 @@ class Commands:
                     target.id if target.kind == "patient" else getattr(target, "patient_id", None)
                 )
             if patient_id:
-                await uow.lock_patient(patient_id, actor.facility_id)
+                # Merged records share one chart view; an identity decision spans two groups.
+                pair = {patient_id, getattr(target, "candidate_id", patient_id)}
+                context.person = await person_ids(uow.records, pair)
+                for id in context.person:
+                    await uow.lock_patient(id, actor.facility_id)
+                require(
+                    await person_ids(uow.records, pair) == context.person, "identity_changed", 409
+                )
                 # Re-read after acquiring the serialization lock.
                 if target:
                     target = await context.load(registration.target_kind, command.target_id)
@@ -157,6 +171,7 @@ class Commands:
             if receipt_only:
                 return None
             record = await registration.handler(context)
-            return await uow.commit_effect(
+            response = await uow.commit_effect(
                 actor, command.action, command.key, payload_hash, record, context.at
             )
+            return {**response, **context.once}

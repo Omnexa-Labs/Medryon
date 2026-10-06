@@ -40,7 +40,7 @@ uv run alembic -x store=control upgrade control@head
 uv run alembic -x store=tenant -x authority=clinic-example upgrade tenant@head
 ```
 
-The generic `upgrade head` is invalid because the stores have independent branches. The shared deployment migration script handles only the control branch. Select each clinical authority explicitly when upgrading its database. The initial schema snapshots are frozen beside the revisions, rather than importing mutable application metadata. Signed notes, observations, structured facts and section reviews, credential review evidence, audit entries and receipts reject SQL update/delete/truncate; amendments append linked records. Automatic destructive downgrades are forbidden. Back up and reconcile clinical evidence for a rollback.
+The generic `upgrade head` is invalid because the stores have independent branches. The shared deployment migration script handles only the control branch. Select each clinical authority explicitly when upgrading its database. The initial schema snapshots are frozen beside the revisions, rather than importing mutable application metadata. Signed notes, observations, triage, structured facts and section reviews, credential review evidence, audit entries and receipts reject SQL update/delete/truncate; amendments append linked records. Automatic destructive downgrades are forbidden. Back up and reconcile clinical evidence for a rollback.
 
 Run locally:
 
@@ -73,7 +73,7 @@ uv run python -m app.cli.seed_demo \
   --web-env ../../../frontend/facilityos_web/.env.local
 ```
 
-The CLI refuses production, other database names, an existing authority/key/environment file, and token output to stdout. It creates six synthetic roles (including administrator and credential reviewer) and two training patients. Ama Demo has assigned care and four clearly synthetic structured chart reports; unassigned Kojo Demo is visible to registration and excluded from the clinician panel. Tokens expire after two hours; membership eligibility expires after eight. Configure the API signing settings printed by the CLI with the generated key; the synthetic approval reference is rejected in production. Use fresh isolated databases to reseed instead of deleting clinical evidence. Run the [web workspace](../../../frontend/facilityos_web/README.md) at port 3005. Production build/deployment must exclude the demo environment and key.
+The CLI refuses production, other database names, an existing authority/key/environment file, and token output to stdout. It creates seven synthetic roles (including administrator, credential reviewer and laboratory) and four training patients. Ama Demo has assigned care, triage and four clearly synthetic structured chart reports. Ama Demo also has one overdue synthetic follow-up in the service inbox. Kojo Demo waits untriaged and Esi Demo waits triaged in the outpatient queue; both stay outside the clinician panel until assigned or claimed. Demo Ama is a similar registration with an open identity review against Ama Demo. Tokens expire after two hours; membership eligibility expires after eight. Configure the API signing settings printed by the CLI with the generated key; the synthetic approval reference is rejected in production. Use fresh isolated databases to reseed instead of deleting clinical evidence. Run the [web workspace](../../../frontend/facilityos_web/README.md) at port 3005. Production build/deployment must exclude the demo environment and key.
 
 ## Verification
 
@@ -118,3 +118,46 @@ Tenant head `fos_tenant_0003` adds separate typed allergy, medication statement,
 Facts preserve manual source, certainty, status, author, times, and optional unvalidated code/system/version. Corrections identify the current `amends_id` plus a reason; competing successors fail. Diagnoses need an owned open encounter on first creation; later linked corrections keep the original encounter association and require a current writable visit. Negative section review is rejected while an applicable current fact remains. Review hashes bind immutable head IDs; later changes make review stale. Every fact/review increments the chart revision, invalidating frozen note signing contexts.
 
 A current local care relationship permits the same-facility structured summary, including earlier visits' facts, without disclosing their narrative notes. Nursing captures unconfirmed reports and cannot supersede clinical confirmation. Facts never constitute a prescription/order, clinical recommendation, verified terminology mapping or implicit MedAPP disclosure. Summary heads are bounded at 500 per section with explicit failure on overflow; fact correction history is paginated. Historical section-review UI and larger chart/history qualification remain pending.
+
+## Front door, patient identity and triage
+
+Tenant head `fos_tenant_0004` adds patient sex/record status and comparison key, visit arrival mode and queue priority, and the identifier, identity-review and triage tables. Follow the [front-door contract](../../../docs/architecture/facilityos/09_FRONT_DOOR_IDENTITY_AND_TRIAGE.md) before real use: its matching rules, triage categories and queue ordering are engineering defaults that need institutional approval. Existing patients are backfilled so they appear in search and as match candidates. The migration grants **no new privileges**; approve `triage.record`, `queue.read`, `visit.claim` and `visit.close` for clinical staff through the workforce workflow and issuer ceilings.
+
+`app/api/frontdoor_routes.py` is the route inventory:
+
+- `POST /patients/matches` previews similar records with reasons. `POST /patients` then requires every candidate in `acknowledged_candidates` plus `duplicate_review_reason`, otherwise it returns 409 `possible_duplicate_review_required`. Each acknowledged pair stays open as an identity review.
+- `GET /patients/{id}/identity`, `POST /patients/{id}/identifiers`, `POST /patient-identifiers/{id}/retire` and `POST /identity-reviews/{id}/resolve` are for registration staff. A `duplicate` decision names the continuing record and stops new visits on the other. Charts are not merged. `open` reopens a decided pair.
+- `POST /patients/search` takes `{query, after, limit}` in the body and uses the caller's directory visibility.
+- `GET /queue?service=&after=&limit=` returns waiting visits by priority, then arrival. `after` is the opaque `next_cursor`, not a UUID. Clinical members always get their own service; registration does not receive the triage assessment.
+- `POST /visits/{id}/triage` appends a manual assessment; reassessment needs `acuity_reason`. `POST /visits/{id}/claim` gives an eligible clinician of the service responsibility. `POST /visits/{id}/close` records `left_unseen` or `cancelled` for a waiting visit.
+
+`POST /visits` accepts `arrival_mode` and returns 409 `waiting_visit_exists` for a second waiting visit in the same service. No score, routing suggestion, appointment, merge or MedAPP link is implemented. Two registrations of one person committed at the same instant can both pass the comparison.
+
+## Escalation, service inbox and history paging
+
+Tenant head `fos_tenant_0005` adds the escalation table, per-service `waiting_limits` and two indexes. Follow the [escalation and paging contract](../../../docs/architecture/facilityos/10_ESCALATION_AND_HISTORY_PAGING.md). The migration configures **no waiting limit and grants no privilege**: an administrator enters the institution-approved minutes per waiting class on each service, and clinical staff need `inbox.read` and `escalation.acknowledge` approved through the workforce workflow.
+
+The worker (`python -m app.worker`) raises escalations for waiting visits past their configured limit and for required tasks past their due time. It does so independently of RabbitMQ delivery. **Nothing escalates while the worker is stopped**, and a stopped worker is not detected. Each subject escalates once; assigning, claiming or closing the visit, or completing the task, resolves it in the same transaction.
+
+`app/api/escalation_routes.py` adds `GET /service-inbox?after=&limit=`, `POST /escalations/{id}/acknowledge` with `{note}`, and `GET /administration/escalations` (counts only). `PATCH /administration/services/{id}` now requires `waiting_limits`, for example `{"untriaged": 30, "urgent": 60}`; send `{}` for none. Acknowledgement records who has seen an item. It does not transfer the work or grant chart access.
+
+Three existing reads changed shape:
+
+- `GET /patients/{id}/chart?visit=<id>` returns one visit's records, `visit_id`, the 20 most recent authorized visits and `visits_next_cursor`. Without `visit` it selects the most recent authorized visit.
+- `GET /patients/{id}/visits` is newest first; `after` is the opaque `next_cursor`.
+- `GET /workforce?service=&after=&limit=` pages on-duty eligible clinicians (limit 1–100) and returns `next_cursor`.
+
+Escalation has a single level and sends no notification. Records inside one visit are not paged.
+
+## Identity merge, appointments, notifications and laboratory
+
+Tenant head is `fos_tenant_0009`. Migrations `0006` to `0009` add account links, clinic sessions and appointments, notifications and second-level escalation, and orders with laboratory results. They set no capacity, lead or time limit and grant **no privilege**. Read the four contracts before use: [identity merge and account link](../../../docs/architecture/facilityos/11_IDENTITY_MERGE_AND_ACCOUNT_LINK.md), [appointments, capacity and routing](../../../docs/architecture/facilityos/12_APPOINTMENTS_CAPACITY_AND_ROUTING.md), [escalation levels and notifications](../../../docs/architecture/facilityos/13_ESCALATION_LEVELS_AND_NOTIFICATIONS.md) and [orders and laboratory results](../../../docs/architecture/facilityos/14_ORDERS_AND_LABORATORY_RESULTS.md).
+
+- **Merge:** a `duplicate` identity decision now merges the structured chart view of both records without moving evidence; `open` splits it. Existing duplicate decisions become merged views on deployment. Chart items carry `origin_mrn` when they come from the other record.
+- **Account link:** `POST /patients/{id}/medapp-link` returns `link_code` once, outside the stored receipt. The account holder calls `POST /me/links/confirm`, `GET /me/links` and `POST /me/links/{id}/revoke` with their platform token and no facility context. These three routes are patient-facing; no client for them exists yet.
+- **Scheduling:** `app/api/scheduling_routes.py` is the route inventory for sessions, appointments, check-in and `POST /visits/{id}/route`. Capacity is a ledger on the session row.
+- **Notifications:** `GET /notifications` and `POST /notifications/{id}/read` need only an active membership. Notices are in-app only; no push, SMS or email is sent.
+- **Orders and laboratory:** `app/api/order_routes.py` is the route inventory. The new role `lab_technician` is a clinical role and needs reviewed credentials, privileges and duty. Verification creates the result, its owned review and any critical escalation in one transaction. No reference range or critical threshold is computed; the laboratory professional marks each value.
+- **Service update** (`PATCH /administration/services/{id}`) now requires `waiting_limits`, `queue_capacity`, `clinician_capacity`, `escalation_lead_id`, `escalation_after_minutes` and `result_limit_minutes`, each as a value or null, so no setting is cleared by omission.
+
+The worker also raises unacknowledged escalations and unanswered non-critical results. The synthetic seed now creates seven roles including the laboratory, a laboratory service, one clinic session with an appointment and one order awaiting its specimen.

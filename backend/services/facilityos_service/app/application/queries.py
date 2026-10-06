@@ -1,11 +1,44 @@
+from datetime import datetime
+
 from app.domain.errors import require
-from app.domain.policies import Actor, authorize, is_eligible
+from app.domain.policies import CLINICAL_ROLES, Actor, authorize, is_eligible
 from app.domain.records import now
 
 from .access import require_resource_access
 from .chart import summary
 from .commands import public
 from .ports import UowFactory
+
+
+async def identity_notice(records, patient) -> dict:
+    """Name related records by MRN: merged ones share this view, open ones do not yet."""
+    reviews = await records.identity_reviews(patient.id, patient.facility_id)
+    related = []
+    for review in reviews:
+        if review.status == "distinct":
+            continue
+        other = await records.get(
+            "patient", review.candidate_id if review.patient_id == patient.id else review.patient_id
+        )
+        related.append({"status": review.status, "mrn": other.mrn})
+    return {"record_status": patient.record_status, "related_records": related}
+
+
+VISIT_PAGE = 20
+
+
+def visit_cursor(visit) -> str:
+    return f"{visit.registered_at.isoformat()}~{visit.id}"
+
+
+def visit_position(value: str | None):
+    if not value:
+        return None
+    moment, _, id = value.partition("~")
+    try:
+        return datetime.fromisoformat(moment), id
+    except ValueError:
+        require(False, "invalid_cursor", 422)
 
 
 class Queries:
@@ -36,7 +69,7 @@ class Queries:
                 "status": member.status,
                 "display_name": member.display_name,
                 "on_duty": member.on_duty
-                and (member.role not in {"clinician", "nurse"} or is_eligible(member, now())),
+                and (member.role not in CLINICAL_ROLES or is_eligible(member, now())),
                 "credential_status": member.credential_status,
             }
 
@@ -50,7 +83,8 @@ class Queries:
                 "freshness": {"authority": actor.authority_id, "read_at": now().isoformat()},
             }
 
-    async def chart(self, actor: Actor, patient_id: str) -> dict:
+    async def chart(self, actor: Actor, patient_id: str, visit_id: str | None = None) -> dict:
+        """One visit's records plus the longitudinal summary; older visits are paged."""
         async with self.uow_factory() as uow:
             member = await self.prepare(uow, actor, "chart.read")
             patient = await uow.records.get("patient", patient_id)
@@ -58,8 +92,19 @@ class Queries:
             await uow.lock_patient(patient_id, actor.facility_id)
             authorize(member, actor, "chart.read", now())
             patient = await uow.records.get("patient", patient_id)
-            visits = await uow.records.accessible_visits(member, patient_id)
+            visits = await uow.records.recent_visits(
+                member, patient_id, after=None, limit=VISIT_PAGE + 1
+            )
             require(bool(visits), "resource_unavailable", 404)
+            more, visits = len(visits) > VISIT_PAGE, visits[:VISIT_PAGE]
+            selected = visits[0]
+            if visit_id:
+                # An older visit beyond the first page is selectable while it stays authorized.
+                found = await uow.records.accessible_visits(member, patient_id, visit_id=visit_id)
+                require(bool(found), "resource_unavailable", 404)
+                selected = found[0]
+                if all(v.id != selected.id for v in visits):
+                    visits.append(selected)
             audit_id = await uow.audit_read(
                 actor, "chart.read", patient_id, patient.chart_revision, patient_id
             )
@@ -67,6 +112,15 @@ class Queries:
                 "structured": await summary(uow.records, patient_id, actor.facility_id, visits),
                 "patient": public(patient),
                 "visits": [public(v) for v in visits],
+                "visits_next_cursor": visit_cursor(visits[VISIT_PAGE - 1]) if more else None,
+                "visit_id": selected.id,
+                "identity": await identity_notice(uow.records, patient),
+                "triage": [],
+                "routes": [],
+                "orders": [],
+                "specimens": [],
+                "results": [],
+                "result_reviews": [],
                 "observations": [],
                 "encounters": [],
                 "drafts": [],
@@ -80,8 +134,14 @@ class Queries:
                     "read_at": now().isoformat(),
                 },
             }
-            for visit in visits:
+            for visit in (selected,):
                 for kind, key in (
+                    ("triage", "triage"),
+                    ("visit_route", "routes"),
+                    ("order", "orders"),
+                    ("specimen", "specimens"),
+                    ("lab_result", "results"),
+                    ("result_review", "result_reviews"),
                     ("observation", "observations"),
                     ("scope", "scopes"),
                     ("task", "tasks"),
@@ -89,23 +149,32 @@ class Queries:
                     ("draft", "drafts"),
                     ("signed_note", "signed_notes"),
                 ):
-                    if member.role == "nurse" and kind not in {"observation", "scope"}:
+                    if member.role == "nurse" and kind not in {
+                        "observation",
+                        "scope",
+                        "triage",
+                        "visit_route",
+                        "order",
+                        "specimen",
+                        "lab_result",
+                    }:
                         continue
                     rows = await uow.records.find(
                         kind, visit_id=visit.id, facility_id=actor.facility_id
                     )
                     result[key].extend(public(r) for r in rows)
+            result["triage"].sort(key=lambda t: (t["visit_id"], t["revision"]))
             return result
 
     async def visits(self, actor: Actor, patient_id: str, *, after: str | None, limit: int) -> dict:
         async with self.uow_factory() as uow:
             member = await self.prepare(uow, actor, "visit.list")
-            rows = await uow.records.accessible_visits(
-                member, patient_id, after=after, limit=limit + 1
+            rows = await uow.records.recent_visits(
+                member, patient_id, after=visit_position(after), limit=limit + 1
             )
             return {
                 "items": [public(v) for v in rows[:limit]],
-                "next_cursor": rows[limit - 1].id if len(rows) > limit else None,
+                "next_cursor": visit_cursor(rows[limit - 1]) if len(rows) > limit else None,
             }
 
     async def work(self, actor: Actor, *, after: str | None, limit: int) -> dict:
@@ -121,11 +190,11 @@ class Queries:
                 "next_cursor": rows[limit - 1].id if len(rows) > limit else None,
             }
 
-    async def roster(self, actor: Actor) -> dict:
+    async def roster(self, actor: Actor, *, service=None, after=None, limit=100) -> dict:
         async with self.uow_factory() as uow:
             member = await self.prepare(uow, actor, "visit.list")
-            rows = await uow.records.find(
-                "membership", facility_id=member.facility_id, active=True, on_duty=True
+            rows = await uow.records.roster_page(
+                member.facility_id, service=service, after=after, limit=limit + 1
             )
             units = await uow.records.find("unit", facility_id=member.facility_id, active=True)
             unit_ids = {u.id for u in units}
@@ -147,9 +216,11 @@ class Queries:
                         "display_name": r.display_name,
                         "privileges": r.privileges,
                     }
-                    for r in rows
-                    if r.role == "clinician" and is_eligible(r, now())
+                    for r in rows[:limit]
+                    if is_eligible(r, now())
                 ],
+                # Follows scanned rows, so a page may be short after eligibility filtering.
+                "next_cursor": rows[limit - 1].id if len(rows) > limit else None,
             }
 
     async def operation(self, actor: Actor, id: str) -> dict:

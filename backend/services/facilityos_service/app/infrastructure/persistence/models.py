@@ -84,11 +84,25 @@ class PatientRow(Base):
     date_of_birth: Mapped[str | None] = mapped_column(Text, nullable=True)
     identity_certainty: Mapped[str] = mapped_column(Text, nullable=False)
     chart_revision: Mapped[int] = mapped_column(Integer, nullable=False)
+    sex: Mapped[str] = mapped_column(String(16), nullable=False, default="unknown")
+    name_key: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    record_status: Mapped[str] = mapped_column(String(16), nullable=False, default="active")
+    duplicate_of: Mapped[str | None] = mapped_column(String(64), nullable=True)
     __table_args__ = (
         UniqueConstraint("id", "facility_id"),
         CheckConstraint("version > 0"),
         UniqueConstraint("facility_id", "mrn"),
         Index("ix_fos_patient_list", "facility_id", "id"),
+        Index("ix_fos_patient_name_key", "facility_id", "name_key"),
+        ForeignKeyConstraint(
+            ["duplicate_of", "facility_id"],
+            ["fos_patient.id", "fos_patient.facility_id"],
+            name="fk_fos_patient_duplicate_of",
+        ),
+        CheckConstraint(
+            "(record_status = 'active' AND duplicate_of IS NULL) OR (record_status = 'duplicate' AND duplicate_of IS NOT NULL AND duplicate_of != id)",
+            name="ck_fos_patient_record_status",
+        ),
     )
 
 
@@ -103,6 +117,11 @@ class VisitRow(Base):
     status: Mapped[str] = mapped_column(Text, nullable=False)
     registered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     disposition: Mapped[str | None] = mapped_column(Text, nullable=True)
+    arrival_mode: Mapped[str] = mapped_column(String(16), nullable=False, default="walk_in")
+    acuity: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    queue_priority: Mapped[int] = mapped_column(Integer, nullable=False, default=2)
+    triaged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    capacity_override: Mapped[str] = mapped_column(Text, nullable=False, default="")
     __table_args__ = (
         UniqueConstraint("id", "facility_id"),
         CheckConstraint("version > 0"),
@@ -111,6 +130,15 @@ class VisitRow(Base):
         ),
         Index("ix_fos_visit_patient", "facility_id", "patient_id", "id"),
         UniqueConstraint("id", "patient_id", "facility_id"),
+        Index("ix_fos_visit_recent", "facility_id", "patient_id", "registered_at", "id"),
+        Index(
+            "ix_fos_visit_queue",
+            "facility_id",
+            "status",
+            "queue_priority",
+            "registered_at",
+            "id",
+        ),
     )
 
 
@@ -424,6 +452,12 @@ class TaskRow(Base):
         ForeignKeyConstraint(
             ["owner_id", "facility_id"], ["fos_membership.id", "fos_membership.facility_id"]
         ),
+        Index(
+            "ix_fos_task_due",
+            "due_at",
+            "id",
+            postgresql_where=text("status != 'completed' AND required"),
+        ),
     )
 
 
@@ -541,3 +575,18 @@ MODEL_TYPES.update(ADMIN_MODELS)
 from .chart_models import CHART_MODELS  # noqa: E402
 
 MODEL_TYPES.update(CHART_MODELS)
+from .frontdoor_models import FRONT_DOOR_MODELS  # noqa: E402
+
+MODEL_TYPES.update(FRONT_DOOR_MODELS)
+from .escalation_models import EscalationRow  # noqa: E402
+
+MODEL_TYPES["escalation"] = EscalationRow
+from .escalation_models import NotificationRow  # noqa: E402
+
+MODEL_TYPES["notification"] = NotificationRow
+from .scheduling_models import SCHEDULING_MODELS  # noqa: E402
+
+MODEL_TYPES.update(SCHEDULING_MODELS)
+from .order_models import ORDER_MODELS  # noqa: E402
+
+MODEL_TYPES.update(ORDER_MODELS)

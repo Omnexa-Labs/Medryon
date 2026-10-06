@@ -6,6 +6,12 @@ import { type ChartFact, type Section, readable } from "./types";
 export function FactEvidence({ fact }: { fact: ChartFact }) {
   return (
     <>
+      {fact.origin_mrn ? (
+        <p className="chart-warning">
+          Recorded on record {fact.origin_mrn} of the same person. Correct it
+          from a visit on that record.
+        </p>
+      ) : null}
       <p>
         {readable(fact.status)} · {readable(fact.certainty)}
         {fact.classification ? ` · ${readable(fact.classification)}` : ""}

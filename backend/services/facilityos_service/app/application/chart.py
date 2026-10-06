@@ -6,12 +6,18 @@ from app.domain.policies import authorize
 from app.domain.records import identifier, now
 
 from .commands import Context, digest, public
+from .person import person_ids
 
 
-async def heads(records, kind, patient_id, facility_id):
-    rows = await records.fact_heads(kind, patient_id, facility_id, limit=MAX_SECTION_HEADS + 1)
-    require(len(rows) <= MAX_SECTION_HEADS, "chart_section_capacity_exceeded", 409)
-    return rows
+async def heads(records, kind, patient_ids, facility_id):
+    """Current facts of every record of the person; each stays attributed to its own record."""
+    rows = []
+    for patient_id in patient_ids:
+        rows += await records.fact_heads(
+            kind, patient_id, facility_id, limit=MAX_SECTION_HEADS + 1 - len(rows)
+        )
+        require(len(rows) <= MAX_SECTION_HEADS, "chart_section_capacity_exceeded", 409)
+    return sorted(rows, key=lambda r: (r.recorded_at, r.id))
 
 
 def snapshot(rows):
@@ -19,9 +25,11 @@ def snapshot(rows):
 
 
 async def require_care(records, member, patient_id):
-    visits = await records.accessible_visits(member, patient_id)
-    require(bool(visits), "resource_unavailable", 404)
-    return visits
+    # A current care relationship with any record of the same person.
+    for id in await person_ids(records, [patient_id]):
+        if await records.accessible_visits(member, id, limit=1):
+            return
+    require(False, "resource_unavailable", 404)
 
 
 def install(commands):
@@ -88,7 +96,7 @@ def install(commands):
                         require(
                             value == getattr(previous, name), "error_marker_content_changed", 422
                         )
-            existing = await heads(c.uow.records, kind, visit.patient_id, visit.facility_id)
+            existing = await heads(c.uow.records, kind, c.person, visit.facility_id)
             require(
                 p.get("amends_id") or len(existing) < MAX_SECTION_HEADS,
                 "chart_section_capacity_exceeded",
@@ -124,7 +132,7 @@ def install(commands):
         authorize(c.member, c.actor, p["section"] + ".record", c.at)
         if c.member.role == "nurse":
             require(p["source"] != "clinician", "clinical_confirmation_required", 403)
-        rows = await heads(c.uow.records, p["section"], visit.patient_id, visit.facility_id)
+        rows = await heads(c.uow.records, p["section"], c.person, visit.facility_id)
         require(snapshot(rows) == p["facts_hash"], "chart_review_stale", 409)
         if p["decision"] == "none_reported":
             require(
@@ -153,11 +161,14 @@ def install(commands):
 async def summary(records, patient_id, facility_id, visits):
     result = {}
     reviews = await records.chart_reviews(patient_id, facility_id, [v.id for v in visits])
+    person = await person_ids(records, [patient_id])
+    # A fact recorded on a merged record names that record, so its origin stays visible.
+    origin = {id: (await records.get("patient", id)).mrn for id in person if id != patient_id}
     for kind in FACT_TYPES:
-        rows = await heads(records, kind, patient_id, facility_id)
+        rows = await heads(records, kind, person, facility_id)
         facts_hash = snapshot(rows)
         result[kind] = {
-            "items": [public(r) for r in rows],
+            "items": [{**public(r), "origin_mrn": origin.get(r.patient_id)} for r in rows],
             "facts_hash": facts_hash,
             "reviews": [
                 {**public(r), "stale": r.facts_hash != facts_hash}

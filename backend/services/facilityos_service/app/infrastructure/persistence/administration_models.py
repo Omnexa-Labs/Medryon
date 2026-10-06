@@ -51,6 +51,12 @@ class ServiceRow(RecordColumns, Base):
     display_name: Mapped[str] = mapped_column(Text)
     unit_id: Mapped[str] = mapped_column(String(64))
     active: Mapped[bool] = mapped_column(Boolean)
+    waiting_limits: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    queue_capacity: Mapped[int | None] = mapped_column(Integer)
+    clinician_capacity: Mapped[int | None] = mapped_column(Integer)
+    escalation_lead_id: Mapped[str | None] = mapped_column(String(64))
+    escalation_after_minutes: Mapped[int | None] = mapped_column(Integer)
+    result_limit_minutes: Mapped[int | None] = mapped_column(Integer)
     __table_args__ = (
         UniqueConstraint("facility_id", "code"),
         ForeignKeyConstraint(["unit_id", "facility_id"], ["fos_unit.id", "fos_unit.facility_id"]),

@@ -1,20 +1,21 @@
 """Append-only structured facts with relational provenance, separate from workflow tables."""
 
 from datetime import datetime
+
 from sqlalchemy import (
     JSON,
     CheckConstraint,
+    Column,
     DateTime,
     ForeignKeyConstraint,
     Index,
     Integer,
     String,
+    Table,
     Text,
     UniqueConstraint,
 )
-from sqlalchemy.orm import Mapped, mapped_column, declared_attr
-from sqlalchemy import Column, Table
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase, Mapped, declared_attr, mapped_column
 
 
 class Base(DeclarativeBase):
@@ -92,30 +93,28 @@ class FactColumns(ChartColumns):
                 ),
             )
         return (
-            cls.context_constraints()
-            + (
-                Index("ix_" + name + "_heads", "facility_id", "patient_id", "id"),
-                UniqueConstraint("amends_id"),
-                UniqueConstraint("root_id", "revision"),
-                ForeignKeyConstraint(
-                    ["amends_id", "patient_id", "facility_id"],
-                    [name + ".id", name + ".patient_id", name + ".facility_id"],
-                ),
-                ForeignKeyConstraint(
-                    ["root_id", "patient_id", "facility_id"],
-                    [name + ".id", name + ".patient_id", name + ".facility_id"],
-                ),
-                CheckConstraint(
-                    "(revision = 1 AND root_id = id AND amends_id IS NULL AND correction_reason = '') OR (revision > 1 AND amends_id IS NOT NULL AND length(correction_reason) > 0)"
-                ),
-                CheckConstraint("certainty IN ('unconfirmed', 'confirmed', 'refuted')"),
-                CheckConstraint("status != 'entered_in_error' OR amends_id IS NOT NULL"),
-                CheckConstraint(
-                    "(code_system IS NULL AND code IS NULL AND code_version IS NULL) OR (code_system IS NOT NULL AND code IS NOT NULL AND code_version IS NOT NULL)"
-                ),
-                CheckConstraint(cls.status_check),
-            )
-            + extra
+            *cls.context_constraints(),
+            Index("ix_" + name + "_heads", "facility_id", "patient_id", "id"),
+            UniqueConstraint("amends_id"),
+            UniqueConstraint("root_id", "revision"),
+            ForeignKeyConstraint(
+                ["amends_id", "patient_id", "facility_id"],
+                [name + ".id", name + ".patient_id", name + ".facility_id"],
+            ),
+            ForeignKeyConstraint(
+                ["root_id", "patient_id", "facility_id"],
+                [name + ".id", name + ".patient_id", name + ".facility_id"],
+            ),
+            CheckConstraint(
+                "(revision = 1 AND root_id = id AND amends_id IS NULL AND correction_reason = '') OR (revision > 1 AND amends_id IS NOT NULL AND length(correction_reason) > 0)"
+            ),
+            CheckConstraint("certainty IN ('unconfirmed', 'confirmed', 'refuted')"),
+            CheckConstraint("status != 'entered_in_error' OR amends_id IS NOT NULL"),
+            CheckConstraint(
+                "(code_system IS NULL AND code IS NULL AND code_version IS NULL) OR (code_system IS NOT NULL AND code IS NOT NULL AND code_version IS NOT NULL)"
+            ),
+            CheckConstraint(cls.status_check),
+            *extra,
         )
 
 

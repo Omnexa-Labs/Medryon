@@ -108,6 +108,15 @@ async def harness(tmp_path):
             timezone="Africa/Accra",
             registration_reference="SYNTHETIC",
         )
+        from app.domain.administration import Service
+
+        unit = (await repo.find("unit", facility_id=facility))[0]
+        await repo.save(
+            Service(
+                facility_id=facility, code="laboratory", display_name="Laboratory", unit_id=unit.id
+            ),
+            new=True,
+        )
         for name in [
             "registrar",
             "nurse",
@@ -115,13 +124,14 @@ async def harness(tmp_path):
             "cover",
             "administrator",
             "credential_reviewer",
+            "lab_technician",
         ]:
             role = "clinician" if name == "cover" else name
             member = Membership(
                 facility_id=facility,
                 subject=identifier(),
                 role=role,
-                service="outpatient",
+                service="laboratory" if role == "lab_technician" else "outpatient",
                 practitioner_id=identifier(),
                 credential_reference="synthetic-credential-not-for-care",
                 credential_version="synthetic-v1",
@@ -149,6 +159,7 @@ async def harness(tmp_path):
         control_sessions=sessions,
         contexts=Contexts(sessions),
         tenants=TestPools(sessions),
+        authorities=[authority],
         signer=signer,
     )
     app = create_app(Settings(jwt_secret=SECRET), services)

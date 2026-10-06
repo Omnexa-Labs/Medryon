@@ -1,22 +1,27 @@
 import { useState } from "react";
 import type { AvailableService, Patient, Visit, Workforce } from "@/lib/types";
 import type { OperationRunner } from "@/features/workspace/use-operation";
+import { arrivals } from "@/features/frontdoor/types";
 export function VisitFlow({
   patient,
   visits,
   roster,
   services,
   operations,
+  onMoreRoster,
 }: {
   patient: Patient;
   visits: Visit[];
   roster: Workforce[];
   services: AvailableService[];
   operations: OperationRunner;
+  onMoreRoster?: () => void;
 }) {
   const [reason, setReason] = useState(""),
     [receiver, setReceiver] = useState(""),
-    [service, setService] = useState("");
+    [service, setService] = useState(""),
+    [arrival, setArrival] = useState("walk_in"),
+    [override, setOverride] = useState("");
   const visit = [...visits].sort((a, b) =>
     b.registered_at.localeCompare(a.registered_at),
   )[0];
@@ -31,8 +36,13 @@ export function VisitFlow({
             patient_id: patient.id,
             service: service || services[0]?.code,
             reason,
+            arrival_mode: arrival,
+            ...(override.trim() ? { capacity_override: override } : {}),
           });
-          if (result) setReason("");
+          if (result) {
+            setReason("");
+            setOverride("");
+          }
         }}
       >
         <label>
@@ -53,6 +63,16 @@ export function VisitFlow({
           </select>
         </label>
         <label>
+          Arrival
+          <select value={arrival} onChange={(e) => setArrival(e.target.value)}>
+            {Object.entries(arrivals).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
           Reason for visit
           <textarea
             required
@@ -61,18 +81,41 @@ export function VisitFlow({
             onChange={(e) => setReason(e.target.value)}
           />
         </label>
+        <label>
+          Reason to add to a full queue, only if the service is full
+          <input
+            maxLength={2000}
+            value={override}
+            onChange={(e) => setOverride(e.target.value)}
+          />
+        </label>
         <button
           className="primary"
-          disabled={operations.busy || operations.uncertain || !services.length}
+          disabled={
+            operations.busy ||
+            operations.uncertain ||
+            !services.length ||
+            patient.record_status === "duplicate"
+          }
         >
           Register new visit
         </button>
+        {patient.record_status === "duplicate" ? (
+          <p className="chart-warning">
+            This record is marked as a duplicate. Register the visit on the
+            continuing record.
+          </p>
+        ) : null}
       </form>
       {visit ? (
         <section className="section-rule">
           <h2>Current visit</h2>
           <p>{visit.reason}</p>
-          <p>Visit status: {visit.status}</p>
+          <p>
+            Visit status: {visit.status.replaceAll("_", " ")} ·{" "}
+            {arrivals[visit.arrival_mode || "walk_in"]}
+            {visit.status === "registered" ? " · waiting in the queue" : ""}
+          </p>
           {visit.status === "registered" ? (
             <form
               className="form-column"
@@ -108,6 +151,16 @@ export function VisitFlow({
                     ))}
                 </select>
               </label>
+              {onMoreRoster ? (
+                <button
+                  type="button"
+                  className="quiet"
+                  disabled={operations.busy || operations.uncertain}
+                  onClick={onMoreRoster}
+                >
+                  Load more clinicians
+                </button>
+              ) : null}
               <button
                 className="primary"
                 disabled={operations.busy || operations.uncertain}

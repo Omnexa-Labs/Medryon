@@ -31,7 +31,14 @@ async function proxy(
       body = await boundedBody(request, 65536);
     }
     const query = new URLSearchParams();
-    for (const name of ["after", "limit"]) {
+    for (const name of [
+      "after",
+      "limit",
+      "service",
+      "visit",
+      "unread",
+      "starting",
+    ]) {
       const value = request.nextUrl.searchParams.get(name);
       if (value !== null) query.set(name, value);
     }

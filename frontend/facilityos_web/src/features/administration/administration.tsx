@@ -7,7 +7,14 @@ import { loadAdministration } from "./data";
 import { ConfigurationForms } from "./configuration";
 import { InviteForm, StaffDetail } from "./workforce";
 import { CoverageList } from "./coverage";
-import type { Configuration, Coverage, Review, Staff } from "./types";
+import { NotificationBell } from "@/features/notifications/notification-bell";
+import type {
+  Configuration,
+  Coverage,
+  EscalationSummary,
+  Review,
+  Staff,
+} from "./types";
 export function Administration({
   identity,
   onLogout,
@@ -31,6 +38,7 @@ export function Administration({
       reviews: Review[];
       reviews_next_cursor?: string | null;
     } | null>(null),
+    [escalations, setEscalations] = useState<EscalationSummary[]>([]),
     [selected, setSelected] = useState<string | null>(null),
     [tab, setTab] = useState("Staff"),
     [error, setError] = useState("");
@@ -40,6 +48,7 @@ export function Administration({
       setMembers(data.staff);
       setCoverage(data.cases);
       setDetail(data.member);
+      setEscalations(data.escalations.items);
       setError("");
     },
     [],
@@ -49,6 +58,7 @@ export function Administration({
     setMembers({ items: [], next_cursor: null });
     setCoverage({ items: [], next_cursor: null });
     setDetail(null);
+    setEscalations([]);
   }, []);
   const load = useCallback(async () => {
     try {
@@ -95,6 +105,7 @@ export function Administration({
               <option value="clinician">Clinician</option>
             </select>
           ) : null}
+          <NotificationBell scope={identity.scope} />
           <button className="quiet" disabled={busy} onClick={onLogout}>
             Sign out
           </button>
@@ -119,9 +130,52 @@ export function Administration({
           <h1>{admin ? "Facility administration" : "Credential review"}</h1>
           {config ? (
             tab === "Facility setup" ? (
-              <ConfigurationForms data={config} operations={operations} />
+              <ConfigurationForms
+                data={config}
+                operations={operations}
+                staff={members.items}
+              />
             ) : tab === "Coverage" ? (
               <>
+                <section className="section-rule">
+                  <h2>Overdue work raised to services</h2>
+                  <p>
+                    Counts only. Staff of each service see and acknowledge the
+                    items in their service inbox.
+                  </p>
+                  {escalations.length ? (
+                    <div className="table-scroll">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Service</th>
+                            <th>Open</th>
+                            <th>Not yet acknowledged</th>
+                            <th>Raised further</th>
+                            <th>Raised with no lead available</th>
+                            <th>Longest overdue since</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {escalations.map((e) => (
+                            <tr key={e.service}>
+                              <td>{e.service}</td>
+                              <td>{e.open}</td>
+                              <td>{e.unacknowledged}</td>
+                              <td>{e.raised ?? 0}</td>
+                              <td>{e.unrouted ?? 0}</td>
+                              <td>
+                                {new Date(e.oldest_due_at).toLocaleString()}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <p>No open escalations.</p>
+                  )}
+                </section>
                 <CoverageList
                   items={coverage.items}
                   canAccept={false}

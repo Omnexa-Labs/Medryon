@@ -11,9 +11,15 @@
 | [3. Decisions and tradeoffs](03_DECISIONS_AND_TRADEOFFS.md) | 30 selected architecture decisions with justification, alternatives, costs and reopening triggers |
 | [4. Contracts and state machines](04_CONTRACTS_AND_STATE_MACHINES.md) | Target DTO/route/receipt/event shapes, transition guards, signing and external supply/transfer protocols |
 | [5. Validation and migration](05_VALIDATION_AND_MIGRATION.md) | Failure walkthroughs, 30 acceptance gates, test evidence limits, data/capability cutover and HMS/PMS retirement |
-| [6. Implementation ledger](06_IMPLEMENTATION_STATUS.md) | Outpatient, workforce and structured-chart increments, complete requirement-family status and verification limits |
+| [6. Implementation ledger](06_IMPLEMENTATION_STATUS.md) | All implementation increments from the outpatient core to orders and laboratory, complete requirement-family status and verification limits |
 | [7. Workforce administration](07_WORKFORCE_ADMINISTRATION.md) | Implemented onboarding, eligibility review, privileges, duty, revocation and accepted service coverage |
 | [8. Structured outpatient chart](08_STRUCTURED_OUTPATIENT_CHART.md) | Typed chart facts, correction evidence, exact reconciliation reviews and longitudinal access boundaries |
+| [9. Front door, identity and triage](09_FRONT_DOOR_IDENTITY_AND_TRIAGE.md) | Duplicate candidates and identity reviews, identifiers, arrival queue, claim and manual triage evidence |
+| [10. Escalation and history paging](10_ESCALATION_AND_HISTORY_PAGING.md) | Durable escalation of overdue waiting and follow-up work, service inbox, and paged chart, visit and roster reads |
+| [11. Identity merge and account link](11_IDENTITY_MERGE_AND_ACCOUNT_LINK.md) | Merged and split chart views without moving evidence; holder-confirmed MedAPP account link |
+| [12. Appointments, capacity and routing](12_APPOINTMENTS_CAPACITY_AND_ROUTING.md) | Clinic sessions, appointments and check-in, service and clinician capacity, routing between services |
+| [13. Escalation levels and notifications](13_ESCALATION_LEVELS_AND_NOTIFICATIONS.md) | Raising unacknowledged escalations to a service lead; in-app notices without patient content |
+| [14. Orders and laboratory results](14_ORDERS_AND_LABORATORY_RESULTS.md) | Laboratory orders, specimens, verified immutable results and owned result review with critical escalation |
 
 The reconciled document and [complete source traceability](SOURCE_TRACEABILITY.json) were committed as `3c8d0ad` **before** architecture work. All **372 numbered sections** of the three source documents map to requirements. [Architecture coverage](ARCHITECTURE_COVERAGE.json) links all 46 requirement families to design sections, decisions and validation gates. Neither matrix is an implementation completeness claim.
 

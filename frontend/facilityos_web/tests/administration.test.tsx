@@ -226,6 +226,7 @@ it("registers a visit in the configured selected service", () => {
     patient_id: id,
     service: "review",
     reason: "Review",
+    arrival_mode: "walk_in",
   });
 });
 it("limits the BFF to declared administration routes", () => {

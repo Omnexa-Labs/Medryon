@@ -15,7 +15,12 @@ from sqlalchemy.exc import IntegrityError
 
 from app.api.administration_routes import router as administration_router
 from app.api.chart_routes import router as chart_router
+from app.api.escalation_routes import router as escalation_router
+from app.api.frontdoor_routes import router as frontdoor_router
+from app.api.link_routes import router as link_router
+from app.api.order_routes import router as order_router
 from app.api.routes import router
+from app.api.scheduling_routes import router as scheduling_router
 from app.composition import Services
 from app.config import Settings
 from app.domain.errors import RuleViolation
@@ -46,6 +51,11 @@ def create_app(settings: Settings | None = None, services=None) -> FastAPI:
     app.include_router(router)
     app.include_router(administration_router)
     app.include_router(chart_router)
+    app.include_router(frontdoor_router)
+    app.include_router(escalation_router)
+    app.include_router(link_router)
+    app.include_router(scheduling_router)
+    app.include_router(order_router)
     add_request_id_middleware(app)
     add_metrics(app, settings.service_name)
     instrument_app(app, service_name=settings.service_name, otlp_endpoint=settings.otlp_endpoint)
@@ -81,7 +91,7 @@ def create_app(settings: Settings | None = None, services=None) -> FastAPI:
         for authority_id in settings.tenant_databases:
             async with services.tenants.lease(authority_id) as sessions, sessions() as session:
                 version = await session.scalar(text("SELECT version_num FROM alembic_version"))
-                if version != "fos_tenant_0003":
+                if version != "fos_tenant_0009":
                     return False
         return True
 

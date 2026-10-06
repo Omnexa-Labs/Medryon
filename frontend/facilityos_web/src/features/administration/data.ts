@@ -1,12 +1,18 @@
 import { request } from "@/lib/api";
 import type { Page } from "@/lib/types";
-import type { Configuration, Coverage, Review, Staff } from "./types";
+import type {
+  Configuration,
+  Coverage,
+  EscalationSummary,
+  Review,
+  Staff,
+} from "./types";
 export async function loadAdministration(
   scope: string,
   selected: string | null,
   signal?: AbortSignal,
 ) {
-  const [configuration, staff, cases, member] = await Promise.all([
+  const [configuration, staff, cases, member, escalations] = await Promise.all([
     request<Configuration>(
       "/api/facilityos/administration/configuration",
       scope,
@@ -25,6 +31,11 @@ export async function loadAdministration(
           signal,
         })
       : Promise.resolve(null),
+    request<{ items: EscalationSummary[] }>(
+      "/api/facilityos/administration/escalations",
+      scope,
+      { signal },
+    ),
   ]);
-  return { configuration, staff, cases, member };
+  return { configuration, staff, cases, member, escalations };
 }

@@ -10,6 +10,9 @@ export function PatientList({
   more,
   onMore,
   busy,
+  results,
+  onFind,
+  onClear,
 }: {
   patients: Patient[];
   selected: string | null;
@@ -21,23 +24,48 @@ export function PatientList({
   more: boolean;
   onMore: () => void;
   busy: boolean;
+  results: boolean;
+  onFind: () => void;
+  onClear: () => void;
 }) {
-  const filtered = patients.filter((p) =>
-    `${p.display_name} ${p.mrn}`.toLowerCase().includes(search.toLowerCase()),
-  );
   return (
     <section className="patient-list" aria-label="Patient queue">
       <div className="queue-heading">
         <h2>{canRegister ? "Patients" : "My patients"}</h2>
-        <p>{canRegister ? "Facility registry" : "Assigned care"}</p>
-        <label className="search">
-          <span className="sr-only">Search loaded patients</span>
-          <input
-            placeholder="Search name or MRN"
-            value={search}
-            onChange={(e) => onSearch(e.target.value)}
-          />
-        </label>
+        <p>
+          {results
+            ? `Search results${canRegister ? "" : " in your care scope"}`
+            : canRegister
+              ? "Facility registry"
+              : "Assigned care"}
+        </p>
+        <form
+          className="search"
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (search.trim().length >= 2) onFind();
+          }}
+        >
+          <label>
+            <span className="sr-only">Search name, MRN or phone</span>
+            <input
+              placeholder="Search name, MRN or phone"
+              value={search}
+              minLength={2}
+              maxLength={160}
+              onChange={(e) => onSearch(e.target.value)}
+            />
+          </label>
+          <button className="secondary" disabled={busy}>
+            Search
+          </button>
+          {results ? (
+            <button type="button" className="quiet" onClick={onClear}>
+              Clear
+            </button>
+          ) : null}
+        </form>
         {canRegister ? (
           <button className="primary full" onClick={onRegister}>
             Register patient
@@ -45,7 +73,7 @@ export function PatientList({
         ) : null}
       </div>
       <div className="queue-rows">
-        {filtered.map((p) => (
+        {patients.map((p) => (
           <button
             key={p.id}
             className={`patient-row ${p.id === selected ? "selected" : ""}`}
@@ -53,11 +81,16 @@ export function PatientList({
             aria-pressed={p.id === selected}
           >
             <strong>{p.display_name}</strong>
-            <span>{p.mrn}</span>
+            <span>
+              {p.mrn}
+              {p.record_status === "duplicate" ? " · duplicate record" : ""}
+            </span>
           </button>
         ))}
-        {!filtered.length ? (
-          <p className="empty">No patients in this view.</p>
+        {!patients.length ? (
+          <p className="empty">
+            {results ? "No matching patients." : "No patients in this view."}
+          </p>
         ) : null}
       </div>
       {more ? (

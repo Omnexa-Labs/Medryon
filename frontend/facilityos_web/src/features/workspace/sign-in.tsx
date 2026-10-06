@@ -4,6 +4,7 @@ import { request } from "@/lib/api";
 import type { Identity } from "@/lib/types";
 import { Workspace } from "./workspace";
 import { Administration } from "@/features/administration/administration";
+import { LabWorkspace } from "@/features/laboratory/lab-workspace";
 import { MembershipOnboarding } from "@/features/administration/onboarding";
 
 export function FacilityApplication({
@@ -105,7 +106,8 @@ export function FacilityApplication({
     const member = identity.context.membership;
     if (
       member.status === "invited" ||
-      (["nurse", "clinician"].includes(member.role) && member.on_duty === false)
+      (["nurse", "clinician", "lab_technician"].includes(member.role) &&
+        member.on_duty === false)
     )
       return (
         <MembershipOnboarding
@@ -119,6 +121,15 @@ export function FacilityApplication({
     if (["administrator", "credential_reviewer"].includes(member.role))
       return (
         <Administration
+          identity={identity}
+          onLogout={logout}
+          onDemoChange={demoAvailable ? login : undefined}
+        />
+      );
+    if (member.role === "lab_technician")
+      return (
+        <LabWorkspace
+          key={identity.scope}
           identity={identity}
           onLogout={logout}
           onDemoChange={demoAvailable ? login : undefined}

@@ -3,6 +3,7 @@ from app.domain.policies import eligible
 from app.domain.records import Handoff, Task
 
 from .commands import Commands, Context
+from .escalation import settle
 
 
 async def create_task(c: Context) -> Task:
@@ -29,6 +30,7 @@ async def complete_task(c: Context) -> Task:
     task.completion_evidence = c.command.payload["evidence"]
     task.completed_at = c.at
     await c.change(task)
+    await settle(c, "task_overdue", task.id, "task_completed")
     return task
 
 
@@ -89,6 +91,9 @@ async def accept_handoff(c: Context) -> Handoff:
         if task.status != "completed":
             task.owner_id = c.member.id
             await c.change(task)
+    from .orders import transfer_work
+
+    await transfer_work(c, handoff.sender_id, c.member.id, scope.visit_id)
     handoff.status = "accepted"
     handoff.accepted_at = c.at
     await c.change(handoff)

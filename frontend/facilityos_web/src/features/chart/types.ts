@@ -16,6 +16,8 @@ export interface ChartFact extends RecordRef {
   performer_id: string;
   performer_role: string;
   performer_name: string;
+  /** Set when the fact was recorded on another record of the same person. */
+  origin_mrn?: string | null;
   amends_id: string | null;
   correction_reason: string;
   code_system: string | null;

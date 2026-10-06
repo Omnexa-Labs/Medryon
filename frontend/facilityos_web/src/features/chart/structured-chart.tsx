@@ -156,6 +156,7 @@ function FactSection({
             <FactEvidence fact={fact} />
             <div className="inline-form">
               {canWrite &&
+              !fact.origin_mrn &&
               (member.role !== "nurse" ||
                 (fact.performer_role === "nurse" &&
                   fact.certainty === "unconfirmed")) ? (

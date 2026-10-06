@@ -47,6 +47,10 @@ class SqlUnitOfWork:
             409,
         )
 
+    async def authority_epoch(self, authority_id: str) -> int | None:
+        authority = await self.session.get(Authority, authority_id)
+        return authority.epoch if authority and authority.active else None
+
     async def lock_facility(self, facility_id: str, *, exclusive=False) -> None:
         row = await self.session.scalar(
             select(FacilityRow.id)
@@ -54,6 +58,13 @@ class SqlUnitOfWork:
             .with_for_update(read=not exclusive)
         )
         require(row is not None, "facility_setup_required", 409)
+
+    async def lock_row(self, kind: str, id: str) -> None:
+        from .models import MODEL_TYPES
+
+        model = MODEL_TYPES[kind]
+        row = await self.session.scalar(select(model.id).where(model.id == id).with_for_update())
+        require(row is not None, "resource_unavailable", 404)
 
     async def lock_patient(self, patient_id: str, facility_id: str) -> None:
         patient = (

@@ -5,10 +5,12 @@ export function HandoffForm({
   scope,
   roster,
   operations,
+  onMoreRoster,
 }: {
   scope: Scope;
   roster: Workforce[];
   operations: OperationRunner;
+  onMoreRoster?: () => void;
 }) {
   const [receiver, setReceiver] = useState(""),
     [summary, setSummary] = useState("");
@@ -58,6 +60,16 @@ export function HandoffForm({
               ))}
           </select>
         </label>
+        {onMoreRoster ? (
+          <button
+            type="button"
+            className="quiet"
+            disabled={operations.busy || operations.uncertain}
+            onClick={onMoreRoster}
+          >
+            Load more clinicians
+          </button>
+        ) : null}
         <label>
           Handoff summary
           <textarea

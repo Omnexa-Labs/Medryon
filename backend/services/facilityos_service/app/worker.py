@@ -6,6 +6,7 @@ from shared.events.schema import DomainEvent
 from shared.observability import configure_logging
 
 from app.config import Settings
+from app.infrastructure.escalation_timers import escalate_overdue, raise_unacknowledged
 from app.infrastructure.outbox import publish_one
 from app.infrastructure.persistence.tenants import TenantPools
 from app.infrastructure.workforce_timers import expire_due_members
@@ -31,6 +32,12 @@ async def run():
                         await expire_due_members(sessions, authority)
                 except Exception:
                     logging.getLogger(__name__).error("facilityos.workforce_timer_unavailable")
+                try:
+                    async with pools.lease(authority) as sessions:
+                        await escalate_overdue(sessions, authority)
+                        await raise_unacknowledged(sessions, authority)
+                except Exception:
+                    logging.getLogger(__name__).error("facilityos.escalation_timer_unavailable")
             await asyncio.sleep(1)
 
     async def events():
@@ -46,7 +53,7 @@ async def run():
             await asyncio.sleep(1)
 
     try:
-        # Duty expiry must progress even when event delivery waits on a broker.
+        # Duty expiry and escalation must progress even when event delivery waits on a broker.
         async with asyncio.TaskGroup() as group:
             group.create_task(timers())
             group.create_task(events())

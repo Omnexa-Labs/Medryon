@@ -51,3 +51,15 @@ Frontend verification: 27 component/session/BFF tests, TypeScript, ESLint and pr
 ## Structured chart increment (2026-10-05)
 
 An allergy summary, structured chart tab, attributed fact entries, explicit review forms, linked corrections and paginated history were added using the existing clinical workspace styles. Ten new JSDOM interaction tests passed. Browser rendering, keyboard walkthrough and responsive visual acceptance remain pending the saved local-origin permission change; no new application screenshots are claimed.
+
+## Front door increment (2026-10-05)
+
+A Queue view, duplicate preview during registration, an identity panel for registration staff, triage entry in the queue and patient overview, and server-side directory search were added with the existing workspace styles. Triage categories use a labelled chip with a coloured edge and always show their text, so colour is never the only signal. Twelve new JSDOM tests passed, and the routes were exercised through the development BFF. No browser was used: rendered layout, keyboard walkthrough and responsive acceptance of these screens remain pending, and no application screenshots are claimed.
+
+## Escalation increment (2026-10-05)
+
+A service inbox in **My work** with an overdue count on its navigation entry, an escalation count table in administration, waiting-limit fields on each service, a visit picker that reloads the chart, and "load earlier visits" and "load more clinicians" controls were added with the existing styles. Seven new JSDOM tests passed and the routes were exercised through the development BFF. No browser was used; rendered and responsive acceptance of these screens remain pending.
+
+## Identity, scheduling, notification and laboratory increments (2026-10-06)
+
+Added with the existing styles: an Appointments view and patient appointment panel for registration, an account-link section in the identity panel, a "send to another service" form in the queue, capacity and escalation settings per service, a Notices control in every shell, an "Orders and results" patient tab with specimen identity confirmation and result review, results awaiting review under **My work**, and a separate laboratory workspace showing only its worklist. A critical value is marked in text as well as by emphasis. Eleven new JSDOM tests passed and the routes were exercised through the development BFF for three roles. No browser was used; rendered, keyboard and responsive acceptance of all these screens remain pending.

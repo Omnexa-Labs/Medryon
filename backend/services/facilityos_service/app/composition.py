@@ -2,7 +2,21 @@ from dataclasses import dataclass
 
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from app.application import administration, care, chart, clinical, flow, registry
+from app.application import (
+    administration,
+    care,
+    chart,
+    clinical,
+    escalation,
+    flow,
+    frontdoor,
+    laboratory,
+    links,
+    notifications,
+    orders,
+    registry,
+    scheduling,
+)
 from app.application.commands import Commands
 from app.application.queries import Queries
 from app.application.signing import SigningWorkflow
@@ -21,6 +35,13 @@ class Workspace:
     signing: SigningWorkflow
     administration: administration.AdministrationQueries
     chart: chart.ChartQueries
+    frontdoor: frontdoor.FrontDoorQueries
+    escalation: escalation.EscalationQueries
+    links: links.PatientLinks
+    scheduling: scheduling.SchedulingQueries
+    notifications: notifications.NotificationQueries
+    orders: orders.OrderQueries
+    laboratory: laboratory.LaboratoryQueries
 
 
 def workspace(sessions, signer, eligibility=None) -> Workspace:
@@ -34,6 +55,13 @@ def workspace(sessions, signer, eligibility=None) -> Workspace:
     care.install(commands)
     clinical.install(commands, signer)
     chart.install(commands)
+    frontdoor.install(commands)
+    escalation.install(commands)
+    links.install(commands)
+    scheduling.install(commands)
+    notifications.install(commands)
+    orders.install(commands)
+    laboratory.install(commands)
     queries = Queries(factory)
     return Workspace(
         commands,
@@ -41,6 +69,13 @@ def workspace(sessions, signer, eligibility=None) -> Workspace:
         SigningWorkflow(commands, queries, signer),
         administration.AdministrationQueries(factory),
         chart.ChartQueries(queries),
+        frontdoor.FrontDoorQueries(queries),
+        escalation.EscalationQueries(queries),
+        links.PatientLinks(factory),
+        scheduling.SchedulingQueries(queries),
+        notifications.NotificationQueries(queries),
+        orders.OrderQueries(queries),
+        laboratory.LaboratoryQueries(queries),
     )
 
 
@@ -52,6 +87,7 @@ class Services:
         self.tenants = TenantPools(
             settings.tenant_databases, settings.max_tenant_pools, settings.pool_idle_seconds
         )
+        self.authorities = list(settings.tenant_databases)
         self.contexts = Contexts(self.control_sessions, self.tenants, settings.tenant_databases)
         self.eligibility = SignedEligibilityVerifier(
             settings.eligibility_public_keys,

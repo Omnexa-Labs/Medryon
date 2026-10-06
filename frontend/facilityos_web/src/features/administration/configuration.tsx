@@ -1,12 +1,29 @@
 import type { OperationRunner } from "@/features/workspace/use-operation";
-import type { Configuration } from "./types";
+import type { Configuration, Staff } from "./types";
 const value = (data: FormData, key: string) => String(data.get(key) ?? "");
+const waitingClasses = [
+  ["emergency", "Emergency"],
+  ["very_urgent", "Very urgent"],
+  ["urgent", "Urgent"],
+  ["routine", "Routine"],
+  ["untriaged", "Not yet triaged"],
+];
+const whole = (data: FormData, key: string) =>
+  data.get(key) ? Number(data.get(key)) : null;
+const limits = (data: FormData) =>
+  Object.fromEntries(
+    waitingClasses
+      .map(([name]) => [name, Number(data.get(`limit_${name}`))])
+      .filter(([, minutes]) => minutes),
+  );
 export function ConfigurationForms({
   data,
   operations,
+  staff = [],
 }: {
   data: Configuration;
   operations: OperationRunner;
+  staff?: Staff[];
 }) {
   const busy = operations.busy || operations.uncertain;
   const facility = data.facility;
@@ -157,6 +174,15 @@ export function ConfigurationForms({
                   display_name: value(form, "display_name"),
                   unit_id: value(form, "unit_id"),
                   active: form.has("active"),
+                  waiting_limits: limits(form),
+                  queue_capacity: whole(form, "queue_capacity"),
+                  clinician_capacity: whole(form, "clinician_capacity"),
+                  escalation_lead_id: value(form, "escalation_lead_id") || null,
+                  escalation_after_minutes: whole(
+                    form,
+                    "escalation_after_minutes",
+                  ),
+                  result_limit_minutes: whole(form, "result_limit_minutes"),
                 },
                 service.version,
                 "PATCH",
@@ -190,6 +216,90 @@ export function ConfigurationForms({
               />
               Active service
             </label>
+            <fieldset className="chart-fields">
+              <legend>
+                Approved waiting limit in minutes before escalation. Leave empty
+                for none.
+              </legend>
+              {waitingClasses.map(([name, label]) => (
+                <label key={name}>
+                  {label}
+                  <input
+                    name={`limit_${name}`}
+                    type="number"
+                    min={1}
+                    max={1440}
+                    step={1}
+                    defaultValue={service.waiting_limits?.[name] ?? ""}
+                  />
+                </label>
+              ))}
+            </fieldset>
+            <fieldset className="chart-fields">
+              <legend>
+                Capacity and escalation. Leave a field empty for no limit or no
+                escalation.
+              </legend>
+              <label>
+                Most patients waiting
+                <input
+                  name="queue_capacity"
+                  type="number"
+                  min={1}
+                  defaultValue={service.queue_capacity ?? ""}
+                />
+              </label>
+              <label>
+                Most active visits per clinician
+                <input
+                  name="clinician_capacity"
+                  type="number"
+                  min={1}
+                  defaultValue={service.clinician_capacity ?? ""}
+                />
+              </label>
+              <label>
+                Service lead for unacknowledged escalations
+                <select
+                  name="escalation_lead_id"
+                  defaultValue={service.escalation_lead_id ?? ""}
+                >
+                  <option value="">No service lead</option>
+                  {staff
+                    .filter(
+                      (m) =>
+                        m.role === "clinician" &&
+                        m.service === service.code &&
+                        m.active,
+                    )
+                    .map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.display_name || m.subject}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <label>
+                Minutes before an unacknowledged escalation is raised
+                <input
+                  name="escalation_after_minutes"
+                  type="number"
+                  min={1}
+                  max={1440}
+                  defaultValue={service.escalation_after_minutes ?? ""}
+                />
+              </label>
+              <label>
+                Minutes a non-critical result may wait for acknowledgement
+                <input
+                  name="result_limit_minutes"
+                  type="number"
+                  min={1}
+                  max={1440}
+                  defaultValue={service.result_limit_minutes ?? ""}
+                />
+              </label>
+            </fieldset>
             <button className="secondary" disabled={busy}>
               Update service
             </button>
@@ -200,11 +310,14 @@ export function ConfigurationForms({
           onSubmit={async (e) => {
             e.preventDefault();
             const form = e.currentTarget;
+            const data = new FormData(form);
             if (
-              await operations.execute(
-                "administration/services",
-                Object.fromEntries(new FormData(form)),
-              )
+              await operations.execute("administration/services", {
+                code: value(data, "code"),
+                display_name: value(data, "display_name"),
+                unit_id: value(data, "unit_id"),
+                waiting_limits: limits(data),
+              })
             )
               form.reset();
           }}

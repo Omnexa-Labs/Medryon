@@ -8,7 +8,9 @@ from .schemas import Identifier, Input, ShortText
 
 Code = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_-]{0,63}$")]
 Reason = Annotated[str, Field(min_length=3, max_length=1000)]
-Role = Literal["administrator", "credential_reviewer", "registrar", "nurse", "clinician"]
+Role = Literal[
+    "administrator", "credential_reviewer", "registrar", "nurse", "clinician", "lab_technician"
+]
 
 
 class FacilityInput(Input):
@@ -38,12 +40,36 @@ class UnitUpdate(Input):
     active: bool
 
 
+# Institution-approved minutes before a waiting visit is escalated; absent means none.
+WaitingLimits = dict[
+    Literal["emergency", "very_urgent", "urgent", "routine", "untriaged"],
+    Annotated[int, Field(ge=1, le=1440)],
+]
+
+
+Capacity = Annotated[int, Field(ge=1, le=10000)] | None
+Minutes = Annotated[int, Field(ge=1, le=1440)]
+
+
 class ServiceInput(UnitInput):
     unit_id: Identifier
+    waiting_limits: WaitingLimits = Field(default_factory=dict)
+    queue_capacity: Capacity = None
+    clinician_capacity: Capacity = None
+    escalation_lead_id: Identifier | None = None
+    escalation_after_minutes: Minutes | None = None
+    result_limit_minutes: Minutes | None = None
 
 
 class ServiceUpdate(UnitUpdate):
     unit_id: Identifier
+    # Required, so an update can never clear approved limits by omission.
+    waiting_limits: WaitingLimits
+    queue_capacity: Capacity
+    clinician_capacity: Capacity
+    escalation_lead_id: Identifier | None
+    escalation_after_minutes: Minutes | None
+    result_limit_minutes: Minutes | None
 
 
 class InviteInput(Input):

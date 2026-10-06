@@ -8,6 +8,78 @@ export class RequestError extends Error {
   }
 }
 const messages: Record<string, string> = {
+  identity_changed:
+    "This patient's identity records changed. Reload and try again.",
+  identity_group_too_large:
+    "Too many records are merged for this person. Ask registration to review them.",
+  patient_link_exists: "This record already has a link or a pending link code.",
+  patient_link_ended: "This link has already ended.",
+  session_full: "This clinic session is full. Choose another session.",
+  session_unavailable: "This clinic session is closed or has ended.",
+  session_has_appointments:
+    "Booked patients remain. Cancel or move them before closing the session.",
+  session_capacity_below_booked:
+    "More patients are already booked than this capacity.",
+  session_not_started: "This session has not started yet.",
+  appointment_exists:
+    "This patient already has an appointment in that session.",
+  appointment_not_booked: "This appointment is no longer open.",
+  service_queue_full:
+    "This service's queue is full. State a reason to add the patient anyway.",
+  clinician_at_capacity:
+    "This clinician already holds the most active visits the service allows.",
+  escalation_lead_ineligible:
+    "The service lead must be an active clinician of this service.",
+  order_not_awaiting_specimen: "This order is not awaiting a specimen.",
+  order_not_cancellable:
+    "The laboratory already has the specimen. Ask the laboratory to stop the test.",
+  order_not_in_laboratory:
+    "The laboratory has not received a specimen for this order.",
+  patient_identity_mismatch:
+    "The name or MRN you entered is not this order's patient. Do not collect; check the patient.",
+  specimen_identity_mismatch:
+    "The accession number does not match this specimen. Check the label.",
+  specimen_not_collected: "This specimen was already received or rejected.",
+  specimen_not_rejectable: "This specimen can no longer be rejected.",
+  specimen_has_report: "Values were already entered for this specimen.",
+  specimen_not_received: "Receive the specimen before entering values.",
+  report_already_verified:
+    "This report was already verified. Reload the worklist.",
+  amendment_reason_required: "State why the reported result is being amended.",
+  result_review_not_open:
+    "This result review was already answered or replaced.",
+  result_review_not_escalated:
+    "This result belongs to its owner. It can be taken over only once it is escalated.",
+  escalation_resolved:
+    "This escalation is already resolved. Reload the service inbox.",
+  escalation_already_acknowledged:
+    "A colleague already acknowledged this escalation. Reload the service inbox.",
+  invalid_cursor: "This list changed. Reload it and continue.",
+  possible_duplicate_review_required:
+    "Possible existing records were found. Review them before creating a new record.",
+  duplicate_review_reason_required:
+    "State why a new record is needed although similar records exist.",
+  duplicate_candidates_exceed_review:
+    "Too many similar records exist to review here. Add a date of birth or an identifier.",
+  patient_record_duplicate:
+    "This record is marked as a duplicate. Use the surviving record, or reopen the identity review.",
+  waiting_visit_exists:
+    "This patient is already waiting for this service. Use the existing arrival.",
+  visit_already_assigned:
+    "A clinician has already accepted this visit. Reload the queue.",
+  receiver_ineligible:
+    "This clinician cannot accept responsibility for the visit's service right now.",
+  retriage_reason_required:
+    "State why the triage category is being reassessed.",
+  identifier_already_recorded:
+    "This identifier is already recorded for the patient.",
+  identifier_already_retired: "This identifier was already retired.",
+  identity_review_transition_invalid:
+    "This identity review changed. Reload it; reopen a decided review before deciding again.",
+  visit_closed: "This visit is no longer open.",
+  service_unavailable: "This service is not currently available.",
+  privilege_disallowed:
+    "Your approved privileges do not include this action. Ask your facility administrator.",
   fact_already_superseded:
     "This entry was already corrected. Reload and review its latest revision.",
   chart_review_stale:
@@ -93,4 +165,21 @@ export async function request<T>(
     );
   }
   return value as T;
+}
+/** A read whose criteria contain patient details: sent in the body, never the URL. */
+export function query<T>(
+  path: string,
+  scope: string,
+  body: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
+  return request<T>(`/api/facilityos/${path}`, scope, {
+    method: "POST",
+    signal,
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": crypto.randomUUID(),
+    },
+    body: JSON.stringify(body),
+  });
 }

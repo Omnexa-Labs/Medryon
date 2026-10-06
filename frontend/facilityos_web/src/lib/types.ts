@@ -10,6 +10,9 @@ export interface Patient extends RecordRef {
   identity_certainty: string;
   date_of_birth: string | null;
   chart_revision: number;
+  sex?: string;
+  record_status?: string;
+  duplicate_of?: string | null;
 }
 export interface Visit extends RecordRef {
   patient_id: string;
@@ -18,6 +21,9 @@ export interface Visit extends RecordRef {
   status: string;
   registered_at: string;
   disposition: string | null;
+  arrival_mode?: string;
+  acuity?: string | null;
+  triaged_at?: string | null;
 }
 export interface Scope extends RecordRef {
   patient_id: string;
@@ -105,6 +111,14 @@ export interface Identity {
 }
 export interface Chart {
   structured?: import("@/features/chart/types").StructuredChart;
+  visit_id?: string;
+  visits_next_cursor?: string | null;
+  identity?: import("@/features/frontdoor/types").IdentityNotice;
+  triage?: import("@/features/frontdoor/types").Triage[];
+  orders?: Order[];
+  specimens?: Specimen[];
+  results?: LabResult[];
+  result_reviews?: ResultReview[];
   patient: Patient;
   visits: Visit[];
   scopes: Scope[];
@@ -133,4 +147,127 @@ export interface Workforce {
   service: string;
   practitioner_id: string;
   privileges: string[];
+}
+export interface Escalation extends RecordRef {
+  service: string;
+  subject_kind: "visit_waiting" | "task_overdue" | "result_unacknowledged";
+  subject_id: string;
+  due_at: string;
+  limit_minutes: number | null;
+  opened_at: string;
+  status: string;
+  acknowledged_at: string | null;
+  acknowledged_by_name: string | null;
+  acknowledgement_note: string;
+  patient: { id: string; mrn: string; display_name?: string };
+  visit: {
+    id: string;
+    acuity: string | null;
+    arrival_mode: string;
+    registered_at: string;
+  } | null;
+  task: {
+    id: string;
+    due_at: string;
+    owner_name: string;
+    mine: boolean;
+  } | null;
+  level?: number;
+  escalated_to_name?: string | null;
+  review?: {
+    id: string;
+    version: number;
+    critical: boolean;
+    owner_name: string;
+    mine: boolean;
+  } | null;
+}
+export interface ClinicSession extends RecordRef {
+  service: string;
+  starts_at: string;
+  ends_at: string;
+  capacity: number;
+  booked: number;
+  remaining?: number;
+  status: string;
+  note: string;
+}
+export interface Appointment extends RecordRef {
+  patient_id: string;
+  session_id: string;
+  service: string;
+  reason: string;
+  status: string;
+  visit_id: string | null;
+  ended_reason: string;
+  patient: import("@/features/frontdoor/types").PatientSummary;
+  session: ClinicSession;
+}
+export interface Notice extends RecordRef {
+  category: string;
+  service: string;
+  reference_kind: string;
+  created_at: string;
+  read_at: string | null;
+}
+export interface Order extends RecordRef {
+  patient_id: string;
+  visit_id: string;
+  test_name: string;
+  priority: string;
+  clinical_note: string;
+  specimen_type: string;
+  performing_service: string;
+  owner_id: string;
+  status: string;
+  requested_at: string;
+  ended_reason: string;
+}
+export interface Specimen extends RecordRef {
+  order_id: string;
+  specimen_type: string;
+  accession: string;
+  collected_at: string;
+  status: string;
+  rejected_reason: string;
+}
+export interface ResultValue {
+  analyte: string;
+  value: string;
+  unit: string;
+  reference_range: string;
+  flag: string;
+}
+export interface LabReport extends RecordRef {
+  order_id: string;
+  values: ResultValue[];
+  comment: string;
+  status: string;
+}
+export interface LabResult extends RecordRef {
+  order_id: string;
+  revision: number;
+  status: string;
+  values: ResultValue[];
+  comment: string;
+  critical: boolean;
+  verifier_name: string;
+  self_verified: boolean;
+  amendment_reason: string;
+  verified_at: string;
+}
+export interface ResultReview extends RecordRef {
+  patient_id: string;
+  visit_id: string;
+  order_id: string;
+  result_id: string;
+  result_revision: number;
+  critical: boolean;
+  owner_id: string;
+  status: string;
+  created_at: string;
+  outcome: string;
+  resolution: string;
+  test_name?: string;
+  patient?: import("@/features/frontdoor/types").PatientSummary;
 }

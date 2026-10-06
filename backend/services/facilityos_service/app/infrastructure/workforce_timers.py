@@ -3,7 +3,7 @@
 from sqlalchemy import and_, or_, select
 
 from app.application.duty_expiry import expire_member
-from app.domain.policies import Actor
+from app.domain.policies import CLINICAL_ROLES, Actor
 from app.domain.records import now
 
 from .persistence.models import Authority, MembershipRow
@@ -26,7 +26,7 @@ async def expire_due_members(sessions, authority_id):
                     or_(
                         MembershipRow.duty_until <= at,
                         and_(
-                            MembershipRow.role.in_(["clinician", "nurse"]),
+                            MembershipRow.role.in_(sorted(CLINICAL_ROLES)),
                             MembershipRow.eligible_until <= at,
                         ),
                     ),

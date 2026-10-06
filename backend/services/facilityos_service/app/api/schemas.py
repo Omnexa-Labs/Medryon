@@ -12,26 +12,49 @@ class Input(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
-class PatientInput(Input):
-    mrn: Annotated[str, Field(min_length=1, max_length=64)]
-    display_name: ShortText
+class BirthDate(Input):
     date_of_birth: str | None = None
-    identity_certainty: Literal["patient_reported", "document_verified", "unknown"] = (
-        "patient_reported"
-    )
 
     @field_validator("date_of_birth")
     @classmethod
     def valid_birth_date(cls, value):
-        if value is not None and date.fromisoformat(value) > date.today():
+        if value is None:
+            return value
+        born = date.fromisoformat(value)
+        if born > date.today():
             raise ValueError("date_of_birth must not be in the future")
-        return value
+        # One stored form, so equal dates always compare equal during matching.
+        return born.isoformat()
+
+
+class IdentifierInput(Input):
+    system: Literal["national_id", "health_insurance", "external_mrn", "phone"]
+    value: Annotated[str, Field(min_length=1, max_length=64)]
+
+
+Identifiers = Annotated[list[IdentifierInput], Field(max_length=8)]
+
+
+class PatientInput(BirthDate):
+    mrn: Annotated[str, Field(min_length=1, max_length=64)]
+    display_name: ShortText
+    identity_certainty: Literal["patient_reported", "document_verified", "unknown"] = (
+        "patient_reported"
+    )
+    sex: Literal["female", "male", "other", "unknown"] = "unknown"
+    identifiers: Identifiers = []
+    # Every candidate returned by the match preview must be named here to proceed.
+    acknowledged_candidates: Annotated[list[Identifier], Field(max_length=20)] = []
+    duplicate_review_reason: Annotated[str, Field(max_length=2000)] = ""
 
 
 class VisitInput(Input):
     patient_id: Identifier
     service: ShortText
     reason: Annotated[str, Field(min_length=1, max_length=2000)]
+    arrival_mode: Literal["walk_in", "scheduled", "referral", "emergency"] = "walk_in"
+    # Stated by registration to place a routine arrival in a service that is full.
+    capacity_override: Annotated[str, Field(max_length=2000)] = ""
 
 
 class ReceiverInput(Input):

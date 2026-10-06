@@ -13,6 +13,20 @@ export interface Unit extends RecordRef {
 }
 export interface Service extends Unit {
   unit_id: string;
+  waiting_limits?: Record<string, number>;
+  queue_capacity?: number | null;
+  clinician_capacity?: number | null;
+  escalation_lead_id?: string | null;
+  escalation_after_minutes?: number | null;
+  result_limit_minutes?: number | null;
+}
+export interface EscalationSummary {
+  service: string;
+  open: number;
+  unacknowledged: number;
+  oldest_due_at: string;
+  raised?: number;
+  unrouted?: number;
 }
 export interface Staff extends RecordRef {
   subject: string;

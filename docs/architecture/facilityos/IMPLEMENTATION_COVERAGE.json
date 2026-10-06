@@ -1,7 +1,7 @@
 {
-  "version": "1.2",
-  "date": "2026-10-05",
-  "increment": "structured_outpatient_chart_v1",
+  "version": "1.5",
+  "date": "2026-10-06",
+  "increment": "orders_laboratory_v1",
   "baseline_specification_sha256": "c975a1fa2a0fb66f033d81374467c086080c1a826fc4b9d08624448d463cbd6c",
   "meaning": "Engineering implementation evidence. No requirement family, release profile or clinical acceptance gate is declared fully complete.",
   "requirements": [
@@ -28,19 +28,20 @@
       "requirement": "F03",
       "title": "Organization, bootstrap and readiness",
       "status": "partial",
-      "implemented": "Operator bootstrap, versioned facility/organization details and physical units/services, service activation guards, isolated stores and explicit upgrade/readiness.",
+      "implemented": "Operator bootstrap, versioned facility/organization details and physical units/services, service activation guards, isolated stores and explicit upgrade/readiness. Per-service waiting limits by waiting class as versioned administrator configuration; none configured by default. Per-service queue and per-clinician capacity, service lead, second-level escalation time and result waiting time as versioned configuration; none set by default. Clinic sessions with protected capacity.",
       "remaining": "Deep organizational hierarchies, care-node capacity/hours/routing, bulk onboarding validation, readiness simulations and provisioning control plane.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/cli/bootstrap.py",
         "backend/services/facilityos_service/app/application/administration.py",
-        "frontend/facilityos_web/src/features/administration/configuration.tsx"
+        "frontend/facilityos_web/src/features/administration/configuration.tsx",
+        "backend/services/facilityos_service/app/application/scheduling.py"
       ]
     },
     {
       "requirement": "F04",
       "title": "Workforce identity and professional authority",
       "status": "partial",
-      "implemented": "Account-bound invitations and explicit acceptance/expiry, independent review, credential-capped privileges, leave/suspension/final termination, subject-level self-administration denial, fresh session membership state.",
+      "implemented": "Account-bound invitations and explicit acceptance/expiry, independent review, credential-capped privileges, leave/suspension/final termination, subject-level self-administration denial, fresh session membership state. A laboratory technician role under the same credential, privilege and duty rules as other clinical roles.",
       "remaining": "Canonical practitioner registry and cross-facility global authority, practitioner/profile matching, account lookup and invitation delivery integrations; hosted identity acceptance.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/administration.py",
@@ -53,74 +54,97 @@
       "requirement": "F05",
       "title": "Teams, duty and coverage",
       "status": "partial",
-      "implemented": "Bounded duty assignments, immediate expiry checks, independent durable expiry sweeps, revocation-to-service-coverage cases and explicit successor acceptance with atomic work transfer.",
-      "remaining": "Structural/operational/patient CareTeams, recurring/on-call scheduling, escalation policies and acceptance, richer service inbox workflows.",
+      "implemented": "Bounded duty assignments, immediate expiry checks, independent durable expiry sweeps, revocation-to-service-coverage cases and explicit successor acceptance with atomic work transfer. Durable escalation of overdue waiting visits and required tasks to a service inbox with single recorded acknowledgement and administration counts. Second-level raising of unacknowledged escalations to a configured service lead, or to administration when none is available; in-app notices to on-duty service staff, owners and leads.",
+      "remaining": "Structural/operational/patient CareTeams, recurring/on-call scheduling, more than two escalation levels, outbound notification delivery and fallback contact procedure, worker liveness detection.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/administration.py",
         "backend/services/facilityos_service/app/application/duty_expiry.py",
         "backend/services/facilityos_service/app/infrastructure/workforce_timers.py",
-        "frontend/facilityos_web/src/features/administration/coverage.tsx"
+        "frontend/facilityos_web/src/features/administration/coverage.tsx",
+        "backend/services/facilityos_service/app/application/escalation.py",
+        "frontend/facilityos_web/src/features/care/service-inbox.tsx",
+        "backend/services/facilityos_service/app/application/notifications.py",
+        "frontend/facilityos_web/src/features/notifications/notification-bell.tsx"
       ]
     },
     {
       "requirement": "F06",
       "title": "Patient identity and controlled linking",
       "status": "partial",
-      "implemented": "Local walk-in patient/MRN with identity certainty, independent of MedAPP login.",
-      "remaining": "Reviewed linking/merging, identifier history, duplicate resolution and cross-origin identity.",
+      "implemented": "Local walk-in patient/MRN with identity certainty and sex, independent of MedAPP login. Identifier records (phone, national ID, insurance, external record number) with retained retirement history. Server-side match candidates with reasons before registration; acknowledged registration keeps each pair as an open identity review; decided/reopened duplicate reviews with appended history; a confirmed duplicate record receives no new visits and both charts carry an unmerged-record notice. Scoped server-side directory search. A same-person decision merges the structured chart view of the records without moving evidence, labels each fact with its record, and is split by reopening. Holder-confirmed MedAPP account link by one-time code with staff end and holder revoke; the link imports and discloses nothing.",
+      "remaining": "Demographic correction history, combined visit timeline, dependants under delegated authority, a patient-facing client for link codes, verification against the MedAPP patient profile, validated matching rules, independent second-person review, concurrent-registration sweep and cross-origin identity.",
       "implementation_paths": [
-        "backend/services/facilityos_service/app/application/registry.py"
+        "backend/services/facilityos_service/app/application/registry.py",
+        "backend/services/facilityos_service/app/domain/frontdoor.py",
+        "backend/services/facilityos_service/app/application/frontdoor.py",
+        "frontend/facilityos_web/src/features/patients/registration.tsx",
+        "frontend/facilityos_web/src/features/frontdoor/identity-panel.tsx",
+        "backend/services/facilityos_service/app/application/person.py",
+        "backend/services/facilityos_service/app/application/links.py",
+        "frontend/facilityos_web/src/features/frontdoor/medapp-link.tsx"
       ]
     },
     {
       "requirement": "F07",
       "title": "Authorization, privacy and disclosure",
       "status": "partial",
-      "implemented": "JWT session-bound opaque context, current membership, list/direct/receipt scope guards, read/write audit, private BFF. Shared/exclusive facility locking serializes local revocation with reads/writes; administration receives no chart access; clinical coverage reasons are minimized. Same-facility longitudinal structured facts require a current care relationship, without widening old-note access; chart review retries and receipts recheck section privileges.",
+      "implemented": "JWT session-bound opaque context, current membership, list/direct/receipt scope guards, read/write audit, private BFF. Shared/exclusive facility locking serializes local revocation with reads/writes; administration receives no chart access; clinical coverage reasons are minimized. Same-facility longitudinal structured facts require a current care relationship, without widening old-note access; chart review retries and receipts recheck section privileges. Directory search reuses directory visibility; match preview, identifiers and identity reviews are registration-only; the service queue discloses a minimal waiting projection without chart access and withholds the triage assessment from registration; patient criteria travel in request bodies. The service inbox discloses the queue projection for waiting visits and only MRN, due time and owner for overdue tasks; it grants no chart or task access. A selected chart visit must be inside the reader's current scope. A merged view shares structured facts only, never visits or notes. Appointments grant no access. Notices carry no patient content and are readable only by their recipient. The laboratory sees its worklist with patient identity and no chart; a result escalation shows no values; an escalated review can be taken over by an eligible clinician of the service, which grants chart access only while that review is open.",
       "remaining": "Break-glass approval, sensitive segmentation, approved disclosure policies, retention and full authorization matrix.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/access.py",
         "backend/services/facilityos_service/app/application/queries.py",
-        "frontend/facilityos_web/src/server/sessions.ts"
+        "frontend/facilityos_web/src/server/sessions.ts",
+        "backend/services/facilityos_service/app/application/frontdoor.py"
       ]
     },
     {
       "requirement": "F08",
       "title": "Scheduling, availability and appointments",
-      "status": "not_started",
-      "implemented": "No FacilityOS implementation in this increment.",
-      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
-      "implementation_paths": []
+      "status": "partial",
+      "implemented": "Native clinic sessions per service with protected capacity under a row lock; idempotent booking, cancellation, atomic rescheduling, no-show and check-in; availability with read time and native source; an appointment grants no chart or list access.",
+      "remaining": "Recurring schedules, resources, locations, closures and leave; practitioner-role binding beyond a named clinician; external schedule owners and freshness; patient self-booking and the MedAPP booking link; reminders, waiting list and overbooking rules.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/scheduling.py",
+        "backend/services/facilityos_service/app/domain/scheduling.py",
+        "frontend/facilityos_web/src/features/scheduling/session-board.tsx",
+        "frontend/facilityos_web/src/features/scheduling/patient-appointments.tsx"
+      ]
     },
     {
       "requirement": "F09",
       "title": "Front door, arrival and visit",
       "status": "partial",
-      "implemented": "Register local patient, create outpatient visit, assign eligible responsibility and persist receipt/event.",
-      "remaining": "Appointments/check-in/priority queue, locations, routing/escalation and broader arrival channels.",
+      "implemented": "Register local patient, create outpatient visit with arrival mode, one waiting visit per patient and service, assign eligible responsibility or eligible same-service clinician claim with one concurrent winner, durable priority/arrival-ordered queue with cursor pagination, and left-unseen/cancelled outcomes with reasons. Receipt/event per effect. Scheduled arrival by appointment check-in creates the visit once. A waiting visit can be routed to another service with its triage, arrival time and open escalation, as append-only route history.",
+      "remaining": "Referral owners, locations, called/paused states and broader arrival channels.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/flow.py",
-        "frontend/facilityos_web/src/features/patients/visit-flow.tsx"
+        "frontend/facilityos_web/src/features/patients/visit-flow.tsx",
+        "backend/services/facilityos_service/app/application/frontdoor.py",
+        "frontend/facilityos_web/src/features/frontdoor/queue.tsx",
+        "backend/services/facilityos_service/app/application/scheduling.py"
       ]
     },
     {
       "requirement": "F10",
       "title": "Intake, triage and clinical routing",
       "status": "partial",
-      "implemented": "Repeated manual observations with approved concept-unit pairs, fact times and linked corrections; nursing scope. Nursing observation access is constrained to the assigned service. Nursing captures unconfirmed allergy, medication and history reports with source and explicit section review; clinical confirmations cannot be overwritten by nursing.",
-      "remaining": "Approved triage scoring/routing, complaint/duration and population-specific intake, risk escalation and service-specific protocols.",
+      "implemented": "Repeated manual observations with approved concept-unit pairs, fact times and linked corrections; nursing scope. Nursing observation access is constrained to the assigned service. Nursing captures unconfirmed allergy, medication and history reports with source and explicit section review; clinical confirmations cannot be overwritten by nursing. Manual triage with complaint, duration, professional-chosen category, consciousness, pain, warning signs and population context as append-only revisions; reassessment requires a reason; latest category orders the queue; no score or suggestion is computed. Waiting-time escalation against institution-configured limits per waiting class. Configured service queue capacity and per-clinician active-visit capacity with emergency exemption and a recorded registration override; manual routing between services.",
+      "remaining": "Institution-approved triage categories/ordering, scoring rules, waiting limits and capacities, population-specific intake, clinical-risk escalation, CareNode hours and algorithmic routing suggestions with override.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/clinical.py",
         "frontend/facilityos_web/src/features/clinical/observations.tsx",
         "backend/services/facilityos_service/app/application/chart.py",
-        "frontend/facilityos_web/src/features/chart/structured-chart.tsx"
+        "frontend/facilityos_web/src/features/chart/structured-chart.tsx",
+        "backend/services/facilityos_service/app/application/frontdoor.py",
+        "frontend/facilityos_web/src/features/frontdoor/triage.tsx",
+        "backend/services/facilityos_service/app/application/escalation.py"
       ]
     },
     {
       "requirement": "F11",
       "title": "Responsibility and practitioner panels",
       "status": "partial",
-      "implemented": "Distinct visit/encounter and active service responsibility, assigned panel, exact scope revocation and accepted transfer.",
+      "implemented": "Distinct visit/encounter and active service responsibility, assigned panel, exact scope revocation and accepted transfer. A waiting visit can be claimed by an eligible clinician of its service under the same checks as assignment; a replayed claim requires the live scope. Orders and result reviews have a named owner that moves only with accepted handoff or coverage; an owner keeps visit access while an order or review is open.",
       "remaining": "Parallel service panels, delegated CareTeams, consult participation and location/interval policies.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/flow.py",
@@ -131,15 +155,16 @@
       "requirement": "F12",
       "title": "Structured clinical chart",
       "status": "partial",
-      "implemented": "Typed allergies, medication statements/reconciliation, medical/surgical/family/social history, problems and encounter diagnoses; certainty/status/source/author/time/code provenance; append-only correction chains and entered-in-error markers; exact per-visit section reviews and stale-state detection; longitudinal local summary with paginated fact history.",
-      "remaining": "Approved terminology and mappings, sensitive segmentation, comprehensive longitudinal timeline and large-chart/visit pagination, diagnostic/medication order links, broader structured examination and institutional clinical acceptance.",
+      "implemented": "Typed allergies, medication statements/reconciliation, medical/surgical/family/social history, problems and encounter diagnoses; certainty/status/source/author/time/code provenance; append-only correction chains and entered-in-error markers; exact per-visit section reviews and stale-state detection; longitudinal local summary with paginated fact history. The chart projection loads one selected visit's records with a bounded, cursor-paged list of authorized visits. Verified laboratory results appear in the chart with values, laboratory assessment, verifier and version; a merged person's structured facts are combined with origin labels.",
+      "remaining": "Approved terminology and mappings, sensitive segmentation, comprehensive longitudinal timeline, paging inside a single long visit and of section summaries/review timelines, diagnostic/medication order links, broader structured examination and institutional clinical acceptance.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/domain/records.py",
         "backend/services/facilityos_service/app/infrastructure/persistence/models.py",
         "backend/services/facilityos_service/app/domain/chart.py",
         "backend/services/facilityos_service/app/application/chart.py",
         "backend/services/facilityos_service/app/infrastructure/persistence/chart_models.py",
-        "frontend/facilityos_web/src/features/chart/structured-chart.tsx"
+        "frontend/facilityos_web/src/features/chart/structured-chart.tsx",
+        "backend/services/facilityos_service/app/application/queries.py"
       ]
     },
     {
@@ -157,10 +182,14 @@
     {
       "requirement": "F14",
       "title": "Orders and fulfillment",
-      "status": "not_started",
-      "implemented": "No FacilityOS implementation in this increment.",
-      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
-      "implementation_paths": []
+      "status": "partial",
+      "implemented": "Laboratory orders by the responsible clinician identifying patient, visit, optional encounter, requester, priority, performing service and status; owner-only cancellation before laboratory receipt; fulfilment, cancellation and result/action closure are distinct records and states.",
+      "remaining": "Medication, imaging, procedure, consult, referral, diet and nursing orders; one composer across them; order sets and pathways; test catalogue and terminology; signed orders and withdrawal after receipt.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/orders.py",
+        "backend/services/facilityos_service/app/domain/orders.py",
+        "frontend/facilityos_web/src/features/orders/orders-panel.tsx"
+      ]
     },
     {
       "requirement": "F15",
@@ -189,10 +218,14 @@
     {
       "requirement": "F18",
       "title": "Laboratory and closed-loop results",
-      "status": "not_started",
-      "implemented": "No FacilityOS implementation in this increment.",
-      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
-      "implementation_paths": []
+      "status": "partial",
+      "implemented": "Local patients and a facility laboratory role complete order, identity-confirmed collection, accession, receipt or rejection, value entry, verification and amended versions as immutable results. Each verified version atomically creates an owned review with acknowledgement and resolution by action or explicit no-action reason; critical results are raised to the service at once, non-critical ones after a configured time; amendments reopen review; ownership follows accepted coverage.",
+      "remaining": "Reviewed units, reference ranges and critical thresholds (criticality is a laboratory professional's manual mark), enforced independent verification, panels and aliquots, instruments and external laboratory/LIS adapters, specimen transport and loss, an amendment screen, patient disclosure and outage acceptance.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/laboratory.py",
+        "backend/services/facilityos_service/app/application/orders.py",
+        "frontend/facilityos_web/src/features/laboratory/lab-workspace.tsx"
+      ]
     },
     {
       "requirement": "F19",
@@ -214,11 +247,13 @@
       "requirement": "F21",
       "title": "Tasks, care plans and continuing work",
       "status": "partial",
-      "implemented": "Named continuing-care tasks, due date, completion evidence and visit completion requiring signed encounters and retained owners.",
-      "remaining": "Durable timers/escalations, service inboxes, care-plan activities, dependency closure and broad reassignment/recall.",
+      "implemented": "Named continuing-care tasks, due date, completion evidence and visit completion requiring signed encounters and retained owners. Overdue required tasks escalate durably to the owner's service, independent of broker delivery, and resolve in the completing transaction. Unreviewed results are owned continuing work with durable escalation; raising beyond the service inbox and in-app notices exist for all escalations.",
+      "remaining": "Care-plan activities, dependency closure, broad reassignment/recall and outbound notification delivery.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/care.py",
-        "frontend/facilityos_web/src/features/care/follow-up.tsx"
+        "frontend/facilityos_web/src/features/care/follow-up.tsx",
+        "backend/services/facilityos_service/app/application/escalation.py",
+        "backend/services/facilityos_service/app/infrastructure/escalation_timers.py"
       ]
     },
     {
@@ -251,10 +286,12 @@
     {
       "requirement": "F25",
       "title": "Positive identification and patient safety",
-      "status": "not_started",
-      "implemented": "No FacilityOS implementation in this increment.",
-      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
-      "implementation_paths": []
+      "status": "partial",
+      "implemented": "Specimen collection requires the collector to type the patient's name and MRN as confirmed; a mismatch blocks the specimen. Laboratory receipt requires the accession from the label.",
+      "remaining": "Wristband/barcode/QR matching, bedside medication and procedure identification, reviewed emergency handling, incident and near-miss reporting, investigation and trend analysis.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/laboratory.py"
+      ]
     },
     {
       "requirement": "F26",
@@ -423,7 +460,7 @@
       "requirement": "F46",
       "title": "Platform operations, deployment and evolution",
       "status": "partial",
-      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring. Populated v1-to-v2 upgrade, imported-configuration preservation, idempotent operator bootstrap, indexed and broker-independent workforce expiry. Additive v2-to-v3 upgrade preserves populated signed evidence and existing privileges; PostgreSQL freezes all five new evidence tables.",
+      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring. Populated v1-to-v2 upgrade, imported-configuration preservation, idempotent operator bootstrap, indexed and broker-independent workforce expiry. Additive v2-to-v3 upgrade preserves populated signed evidence and existing privileges; PostgreSQL freezes all five new evidence tables. Additive v3-to-v4 upgrade backfills comparison keys and queue defaults on populated patients/visits, preserves signed evidence and privileges, and freezes triage evidence in PostgreSQL. Additive v4-to-v5 upgrade adds escalation storage, waiting-limit configuration and history indexes without rewriting records; roster, visit history and service inbox are cursor-paged. Additive v5-to-v9 upgrades add account links, scheduling, notifications and orders without rewriting records; route history and laboratory results are frozen in PostgreSQL.",
       "remaining": "Representative load/restore/security testing, tenant provisioning control plane, multi-region fencing/fairness, operational dashboards and deployment acceptance.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/main.py",
@@ -433,14 +470,14 @@
   ],
   "verification": {
     "backend_postgresql": {
-      "passed": 54,
-      "date": "2026-10-05",
-      "scope": "Full suite: clinical/workforce flows plus structured facts, exact review state, cross-visit authorization, concurrent correction races, and populated v1-v2-v3 migrations with SQL immutability checks"
+      "passed": 102,
+      "date": "2026-10-06",
+      "scope": "Full suite: prior flows plus merged views and account links, sessions/appointments with a concurrent booking race, capacity and routing, second-level escalation and notifications, the order-to-result loop with critical take-over, amendment, handoff and coverage ownership, and populated v1-to-v9 migrations"
     },
     "frontend": {
-      "passed": 37,
-      "date": "2026-10-05",
-      "scope": "Prior clinical/workforce/session coverage plus ten structured-chart interaction, provenance, correction, review-staleness, privilege and route tests"
+      "passed": 67,
+      "date": "2026-10-06",
+      "scope": "Prior coverage plus eleven tests: account link code, notices, appointments and sessions, orders, specimen identity confirmation, result review, laboratory worklist actions, raised and result escalations, routing, merged-fact labels and exact BFF routes"
     },
     "migration_tooling": {
       "passed": 6,
@@ -449,7 +486,7 @@
     },
     "production_build": "passed_without_private_demo_env_2026_10_05",
     "runtime_dependency_audit": "0 vulnerabilities at previous increment (2026-10-04); dependency locks unchanged",
-    "browser": "pending_saved_origin_permission_change; no rendered verification this increment",
+    "browser": "not_performed; no rendered verification this increment",
     "hosted_device_clinical_acceptance": "not_performed",
     "gateway_regression": {
       "passed": 76,
@@ -463,11 +500,12 @@
       "note": "Prior milestone evidence; related infrastructure unchanged in this increment."
     },
     "backend_sqlite": {
-      "passed": 49,
-      "skipped": 5,
-      "date": "2026-10-05",
+      "passed": 95,
+      "skipped": 7,
+      "date": "2026-10-06",
       "scope": "Full functional suite; PostgreSQL-only row-lock races and shipped migrations skipped."
     },
-    "synthetic_demo": "Fresh isolated control/tenant databases migrated to current heads and seeded with six roles and four synthetic chart sections; previous demo databases/private env preserved. API/web startup confirmed; no browser verification."
+    "synthetic_demo": "Fresh isolated databases migrated with the shipped Alembic branches to fos_control_0001/fos_tenant_0009 and seeded with seven roles. API, worker and development BFF run locally with synthetic sessions: appointment listing, holder-confirmed account link, wrong-patient specimen block, the laboratory loop to a critical verified result, service-inbox escalation without values, notices, owner acknowledgement and resolution, and a second-level raise by the worker with its broker unreachable. No browser rendering.",
+    "upgrade_evidence_note": "Signed-evidence preservation is asserted from v3 to the current head with rows inserted at v3; later features are exercised by application workflows on the migrated schema."
   }
 }
