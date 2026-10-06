@@ -11,6 +11,11 @@ LAB_ACTIONS = {
     "result.verify",
 }
 SCOPE_ACTIONS = {
+    "prescription.draft",
+    "prescription.update",
+    "prescription.freeze",
+    "prescription.issue",
+    "prescription.cancel",
     "order.create",
     "encounter.start",
     "note.edit",

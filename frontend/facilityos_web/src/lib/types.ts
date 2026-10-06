@@ -119,6 +119,8 @@ export interface Chart {
   specimens?: Specimen[];
   results?: LabResult[];
   result_reviews?: ResultReview[];
+  prescriptions?: import("@/features/prescribing/types").Prescription[];
+  issued_prescriptions?: import("@/features/prescribing/types").IssuedPrescription[];
   patient: Patient;
   visits: Visit[];
   scopes: Scope[];

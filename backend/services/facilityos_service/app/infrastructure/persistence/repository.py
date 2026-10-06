@@ -11,6 +11,7 @@ from app.domain.errors import RuleViolation, require
 from app.domain.escalation import ESCALATION_RECORDS
 from app.domain.frontdoor import FRONT_DOOR_RECORDS
 from app.domain.orders import OPEN_ORDER, OPEN_REVIEW, ORDER_RECORDS
+from app.domain.prescribing import PRESCRIBING_RECORDS
 from app.domain.records import RECORD_TYPES, Record
 from app.domain.scheduling import SCHEDULING_RECORDS
 
@@ -28,6 +29,7 @@ DOMAIN_TYPES = (
     | ESCALATION_RECORDS
     | SCHEDULING_RECORDS
     | ORDER_RECORDS
+    | PRESCRIBING_RECORDS
 )
 # Evidence that is only ever appended.
 IMMUTABLE = {
@@ -38,6 +40,7 @@ IMMUTABLE = {
     "visit_route",
     "lab_result",
     "demographic_change",
+    "issued_prescription",
 } | set(CHART_RECORDS)
 
 

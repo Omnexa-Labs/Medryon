@@ -22,6 +22,7 @@
 | [14. Orders and laboratory results](14_ORDERS_AND_LABORATORY_RESULTS.md) | Laboratory orders, specimens, verified immutable results and owned result review with critical escalation |
 | [15. Completion plan](15_COMPLETION_PLAN.md) | The implementer's ordered plan to an engineering candidate for the outpatient clinic profile, with open owner decisions |
 | [16. Test-environment hardening](16_TEST_ENVIRONMENT_HARDENING.md) | Stage A: worker heartbeat, link-code attempt limit, result amendment screen, demographic correction |
+| [17. Prescribing](17_PRESCRIBING.md) | Stage B: structured prescriptions, frozen safety review, institutional issue, withdraw and replace |
 
 The reconciled document and [complete source traceability](SOURCE_TRACEABILITY.json) were committed as `3c8d0ad` **before** architecture work. All **372 numbered sections** of the three source documents map to requirements. [Architecture coverage](ARCHITECTURE_COVERAGE.json) links all 46 requirement families to design sections, decisions and validation gates. Neither matrix is an implementation completeness claim.
 

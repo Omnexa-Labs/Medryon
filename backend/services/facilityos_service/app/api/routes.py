@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Header, Query, Request
 from shared.auth import Principal
 
 from app.application.commands import Command
+from app.application.signing import SIGNED
 
 from .dependencies import RequestWorkspace, current_workspace, idempotency, principal, revision
 from .schemas import (
@@ -58,7 +59,7 @@ async def run(current, action, key, body=None, id=None, match=None):
         str(id) if id else None,
         revision(match) if id else None,
     )
-    runner = current.workspace.signing if action == "note.sign" else current.workspace.commands
+    runner = current.workspace.signing if action in SIGNED else current.workspace.commands
     return await runner.execute(current.actor, command)
 
 

@@ -72,6 +72,11 @@ ROLE_ACTIONS = {
         "chart.review",
     },
     "clinician": {
+        "prescription.draft",
+        "prescription.update",
+        "prescription.freeze",
+        "prescription.issue",
+        "prescription.cancel",
         "order.create",
         "order.cancel",
         "specimen.collect",

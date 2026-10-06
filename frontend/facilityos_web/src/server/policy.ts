@@ -35,6 +35,8 @@ const allowed: Record<string, RegExp[]> = {
     new RegExp(`^appointments/${uuid}/(cancel|no-show|reschedule|check-in)$`),
     new RegExp(`^notifications/${uuid}/read$`),
     new RegExp(`^orders/${uuid}/(cancel|specimens|reports)$`),
+    new RegExp(`^prescriptions/${uuid}/(issue-intents|cancel)$`),
+    new RegExp(`^prescription-intents/${uuid}/issue$`),
     new RegExp(`^specimens/${uuid}/(receive|reject)$`),
     new RegExp(`^laboratory/reports/${uuid}/verify$`),
     new RegExp(`^result-reviews/${uuid}/(acknowledge|resolve|take)$`),
@@ -42,7 +44,7 @@ const allowed: Record<string, RegExp[]> = {
     new RegExp(`^identity-reviews/${uuid}/resolve$`),
     /^visits$/,
     new RegExp(
-      `^visits/${uuid}/(assign|observations|encounters|tasks|complete|allergies|medications|history|conditions|chart-reviews|triage|claim|close|route|orders)$`,
+      `^visits/${uuid}/(assign|observations|encounters|tasks|complete|allergies|medications|history|conditions|chart-reviews|triage|claim|close|route|orders|prescriptions)$`,
     ),
     new RegExp(`^encounters/${uuid}/notes$`),
     new RegExp(`^notes/${uuid}/sign-intents$`),
@@ -54,6 +56,7 @@ const allowed: Record<string, RegExp[]> = {
   PATCH: [
     new RegExp(`^notes/${uuid}$`),
     new RegExp(`^sessions/${uuid}$`),
+    new RegExp(`^prescriptions/${uuid}$`),
     new RegExp(`^laboratory/reports/${uuid}$`),
     new RegExp(`^administration/(facilities|units|services)/${uuid}$`),
   ],

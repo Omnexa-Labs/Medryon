@@ -1,7 +1,7 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "date": "2026-10-06",
-  "increment": "stage_a_test_environment_hardening",
+  "increment": "stage_b_prescribing",
   "baseline_specification_sha256": "c975a1fa2a0fb66f033d81374467c086080c1a826fc4b9d08624448d463cbd6c",
   "meaning": "Engineering implementation evidence. No requirement family, release profile or clinical acceptance gate is declared fully complete.",
   "requirements": [
@@ -155,7 +155,7 @@
       "requirement": "F12",
       "title": "Structured clinical chart",
       "status": "partial",
-      "implemented": "Typed allergies, medication statements/reconciliation, medical/surgical/family/social history, problems and encounter diagnoses; certainty/status/source/author/time/code provenance; append-only correction chains and entered-in-error markers; exact per-visit section reviews and stale-state detection; longitudinal local summary with paginated fact history. The chart projection loads one selected visit's records with a bounded, cursor-paged list of authorized visits. Verified laboratory results appear in the chart with values, laboratory assessment, verifier and version; a merged person's structured facts are combined with origin labels.",
+      "implemented": "Typed allergies, medication statements/reconciliation, medical/surgical/family/social history, problems and encounter diagnoses; certainty/status/source/author/time/code provenance; append-only correction chains and entered-in-error markers; exact per-visit section reviews and stale-state detection; longitudinal local summary with paginated fact history. The chart projection loads one selected visit's records with a bounded, cursor-paged list of authorized visits. Verified laboratory results appear in the chart with values, laboratory assessment, verifier and version; a merged person's structured facts are combined with origin labels. Issued and withdrawn prescriptions appear in the chart.",
       "remaining": "Approved terminology and mappings, sensitive segmentation, comprehensive longitudinal timeline, paging inside a single long visit and of section summaries/review timelines, diagnostic/medication order links, broader structured examination and institutional clinical acceptance.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/domain/records.py",
@@ -171,7 +171,7 @@
       "requirement": "F13",
       "title": "Documentation, signature and amendment",
       "status": "partial",
-      "implemented": "Frozen exact-content review, challenge/hash, professional confirmation, authority/approval binding, immutable signed notes and linked amendments. Structured fact and review changes invalidate a frozen note review; corrections preserve original authorship and signed-note content.",
+      "implemented": "Frozen exact-content review, challenge/hash, professional confirmation, authority/approval binding, immutable signed notes and linked amendments. Structured fact and review changes invalidate a frozen note review; corrections preserve original authorship and signed-note content. The same frozen-review and attestation mechanism issues prescriptions.",
       "remaining": "Clinical/legal approval of signature scheme, key lifecycle, full document/version/template/retention governance and hosted signer qualification.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/clinical.py",
@@ -194,10 +194,14 @@
     {
       "requirement": "F15",
       "title": "Prescribing and medication safety",
-      "status": "not_started",
-      "implemented": "No FacilityOS implementation in this increment.",
-      "remaining": "Implement and qualify the reconciled requirement; existing legacy behavior is not FacilityOS parity.",
-      "implementation_paths": []
+      "status": "partial",
+      "implemented": "Structured prescriptions by the responsible clinician with dose, route, frequency, duration, quantity, indication, validity and repeats; frozen review and institutional attestation; immutable issued content; withdraw and replace as new states. The review binds the recorded allergies, current medication statements and allergy-review state the prescriber saw, flags a literal name match with a recorded allergy and requires a stated reason, and reports interaction, duplicate-therapy and dose checks as unavailable.",
+      "remaining": "Canonical medication/ingredient/form/strength, structured dose and units, approved interaction/allergy-class/duplicate/dose data with reviewed stop and override rules, repeat and refill ledger, future-effective requests, controlled-medicine rules, and delivery of issue, withdrawal and replacement to pharmacy and patient.",
+      "implementation_paths": [
+        "backend/services/facilityos_service/app/application/prescribing.py",
+        "backend/services/facilityos_service/app/domain/prescribing.py",
+        "frontend/facilityos_web/src/features/prescribing/prescriptions-panel.tsx"
+      ]
     },
     {
       "requirement": "F16",
@@ -460,7 +464,7 @@
       "requirement": "F46",
       "title": "Platform operations, deployment and evolution",
       "status": "partial",
-      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring. Populated v1-to-v2 upgrade, imported-configuration preservation, idempotent operator bootstrap, indexed and broker-independent workforce expiry. Additive v2-to-v3 upgrade preserves populated signed evidence and existing privileges; PostgreSQL freezes all five new evidence tables. Additive v3-to-v4 upgrade backfills comparison keys and queue defaults on populated patients/visits, preserves signed evidence and privileges, and freezes triage evidence in PostgreSQL. Additive v4-to-v5 upgrade adds escalation storage, waiting-limit configuration and history indexes without rewriting records; roster, visit history and service inbox are cursor-paged. Additive v5-to-v9 upgrades add account links, scheduling, notifications and orders without rewriting records; route history and laboratory results are frozen in PostgreSQL. Worker heartbeat with an unauthenticated /workerz monitoring endpoint; control migration for link-attempt counting.",
+      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring. Populated v1-to-v2 upgrade, imported-configuration preservation, idempotent operator bootstrap, indexed and broker-independent workforce expiry. Additive v2-to-v3 upgrade preserves populated signed evidence and existing privileges; PostgreSQL freezes all five new evidence tables. Additive v3-to-v4 upgrade backfills comparison keys and queue defaults on populated patients/visits, preserves signed evidence and privileges, and freezes triage evidence in PostgreSQL. Additive v4-to-v5 upgrade adds escalation storage, waiting-limit configuration and history indexes without rewriting records; roster, visit history and service inbox are cursor-paged. Additive v5-to-v9 upgrades add account links, scheduling, notifications and orders without rewriting records; route history and laboratory results are frozen in PostgreSQL. Worker heartbeat with an unauthenticated /workerz monitoring endpoint; control migration for link-attempt counting. Additive upgrades to fos_tenant_0012 add demographic history and prescribing with issued prescriptions frozen in PostgreSQL.",
       "remaining": "Representative load/restore/security testing, tenant provisioning control plane, multi-region fencing/fairness, operational dashboards and deployment acceptance.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/main.py",
@@ -470,14 +474,14 @@
   ],
   "verification": {
     "backend_postgresql": {
-      "passed": 106,
+      "passed": 111,
       "date": "2026-10-06",
-      "scope": "Full suite including stage A: heartbeat visibility, link-attempt limit, reported-result lookup and amendment, demographic correction, and populated migrations to fos_tenant_0011 and fos_control_0002"
+      "scope": "Full suite including prescribing and populated migrations to fos_tenant_0012 and fos_control_0002"
     },
     "frontend": {
-      "passed": 70,
+      "passed": 74,
       "date": "2026-10-06",
-      "scope": "Prior coverage plus stopped-timer warning, result amendment and demographic correction"
+      "scope": "Prior coverage plus the prescribing editor, frozen safety review, issue, withdraw and exact BFF routes"
     },
     "migration_tooling": {
       "passed": 6,
@@ -500,7 +504,7 @@
       "note": "Prior milestone evidence; related infrastructure unchanged in this increment."
     },
     "backend_sqlite": {
-      "passed": 99,
+      "passed": 104,
       "skipped": 7,
       "date": "2026-10-06",
       "scope": "Full functional suite; PostgreSQL-only row-lock races and shipped migrations skipped."

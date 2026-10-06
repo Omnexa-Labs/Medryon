@@ -78,3 +78,6 @@ The **Orders and results** patient tab lets the responsible clinician order a la
 A **Notices** control in every shell polls the member's unread notices each minute. Notices contain no patient detail, and marking one read acknowledges nothing. The service inbox shows escalations raised to a service lead and unanswered results without their values; an eligible clinician can take over an escalated result review. Administrators set service capacity, the service lead and escalation times under **Facility setup**.
 
 New controls need the corresponding approved privileges, which no database upgrade adds. The account-holder link routes are not exposed by this workspace. See contracts 11 to 14 in the [design folder](../../docs/architecture/facilityos/README.md).
+
+
+The **Prescriptions** patient tab lets the responsible clinician write a prescription, review a frozen copy beside the patient's recorded allergies and current medicines, and issue it after confirming both the prescription and that interactions and doses were not checked by the system. A medicine named like a recorded allergy needs a stated reason. An issued prescription can be printed, withdrawn with a reason or replaced. See the [prescribing contract](../../docs/architecture/facilityos/17_PRESCRIBING.md).

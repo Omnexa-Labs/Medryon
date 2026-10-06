@@ -8,6 +8,15 @@ export class RequestError extends Error {
   }
 }
 const messages: Record<string, string> = {
+  prescription_not_editable:
+    "This prescription can no longer be edited. Reload the chart.",
+  prescription_not_cancellable:
+    "This prescription was already withdrawn or replaced.",
+  prescription_not_replaceable:
+    "Only a prescription that is still issued can be replaced.",
+  prescription_validity_past: "The valid-until date must be in the future.",
+  allergy_match_override_required:
+    "State your reason for prescribing a medicine named like a recorded allergy.",
   no_change: "Nothing was changed.",
   identity_changed:
     "This patient's identity records changed. Reload and try again.",

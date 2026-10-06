@@ -65,7 +65,9 @@ class Harness:
         from app.application.commands import Command
 
         cmd = Command(action, key or identifier(), payload or {}, target, version)
-        runner = self.workspace.signing if action == "note.sign" else self.workspace.commands
+        from app.application.signing import SIGNED
+
+        runner = self.workspace.signing if action in SIGNED else self.workspace.commands
         return await runner.execute(self.actors[role], cmd)
 
 

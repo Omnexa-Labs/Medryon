@@ -14,6 +14,7 @@ from app.application import (
     links,
     notifications,
     orders,
+    prescribing,
     registry,
     scheduling,
 )
@@ -63,6 +64,7 @@ def workspace(sessions, signer, eligibility=None) -> Workspace:
     notifications.install(commands)
     orders.install(commands)
     laboratory.install(commands)
+    prescribing.install(commands, signer)
     queries = Queries(factory)
     return Workspace(
         commands,

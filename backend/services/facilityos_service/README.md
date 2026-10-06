@@ -161,3 +161,7 @@ Tenant head is `fos_tenant_0009`. Migrations `0006` to `0009` add account links,
 - **Service update** (`PATCH /administration/services/{id}`) now requires `waiting_limits`, `queue_capacity`, `clinician_capacity`, `escalation_lead_id`, `escalation_after_minutes` and `result_limit_minutes`, each as a value or null, so no setting is cleared by omission.
 
 The worker also raises unacknowledged escalations and unanswered non-critical results, and records a heartbeat; point monitoring at `GET /workerz`, which returns 503 when any authority's timers have stopped. Heads are now `fos_tenant_0011` and `fos_control_0002` (see the [hardening contract](../../../docs/architecture/facilityos/16_TEST_ENVIRONMENT_HARDENING.md)). The synthetic seed now creates seven roles including the laboratory, a laboratory service, one clinic session with an appointment and one order awaiting its specimen.
+
+## Prescribing
+
+Tenant head `fos_tenant_0012` adds prescriptions; see the [prescribing contract](../../../docs/architecture/facilityos/17_PRESCRIBING.md). `app/api/prescribing_routes.py` is the route inventory: draft, edit, freeze (`issue-intents`), issue and cancel. Issuing uses the same institutional signer as notes and fails closed without one. The frozen review carries the recorded allergies and current medicines and reports interaction, duplicate-therapy and dose checks as `unavailable`; the only automated check is a literal name comparison with recorded allergies. Medicines are free text. Five new clinician privileges (`prescription.*`) are granted by no migration.

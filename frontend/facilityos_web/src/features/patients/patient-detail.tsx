@@ -16,6 +16,7 @@ import { HandoffForm } from "@/features/care/handoff";
 import { IdentityPanel } from "@/features/frontdoor/identity-panel";
 import { TriageSummary } from "@/features/frontdoor/triage";
 import { OrdersPanel } from "@/features/orders/orders-panel";
+import { PrescriptionsPanel } from "@/features/prescribing/prescriptions-panel";
 import { PatientAppointments } from "@/features/scheduling/patient-appointments";
 import {
   AllergySummary,
@@ -143,6 +144,7 @@ export function PatientDetail({
               "Overview",
               "Structured chart",
               "Orders and results",
+              "Prescriptions",
               "Documentation",
               "Follow-up",
             ].map((value) => (
@@ -247,6 +249,17 @@ export function PatientDetail({
                     ))}
                   </select>
                 </label>
+              ) : null}
+              {tab === "Prescriptions" ? (
+                <PrescriptionsPanel
+                  key={`${visit.id}:${chart.freshness.chart_revision}`}
+                  chart={chart}
+                  visit={visit}
+                  patient={patient}
+                  member={member}
+                  ownsVisit={!!scope}
+                  operations={operations}
+                />
               ) : null}
               {tab === "Orders and results" ? (
                 <OrdersPanel

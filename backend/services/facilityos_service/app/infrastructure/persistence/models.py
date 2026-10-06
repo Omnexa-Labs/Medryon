@@ -591,3 +591,6 @@ from . import operations_models  # noqa: E402, F401
 from .order_models import ORDER_MODELS  # noqa: E402
 
 MODEL_TYPES.update(ORDER_MODELS)
+from .prescribing_models import PRESCRIBING_MODELS  # noqa: E402
+
+MODEL_TYPES.update(PRESCRIBING_MODELS)

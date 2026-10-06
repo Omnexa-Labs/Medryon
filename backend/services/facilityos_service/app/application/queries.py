@@ -121,6 +121,8 @@ class Queries:
                 "specimens": [],
                 "results": [],
                 "result_reviews": [],
+                "prescriptions": [],
+                "issued_prescriptions": [],
                 "observations": [],
                 "encounters": [],
                 "drafts": [],
@@ -142,6 +144,8 @@ class Queries:
                     ("specimen", "specimens"),
                     ("lab_result", "results"),
                     ("result_review", "result_reviews"),
+                    ("prescription", "prescriptions"),
+                    ("issued_prescription", "issued_prescriptions"),
                     ("observation", "observations"),
                     ("scope", "scopes"),
                     ("task", "tasks"),
@@ -157,11 +161,16 @@ class Queries:
                         "order",
                         "specimen",
                         "lab_result",
+                        "prescription",
+                        "issued_prescription",
                     }:
                         continue
                     rows = await uow.records.find(
                         kind, visit_id=visit.id, facility_id=actor.facility_id
                     )
+                    # Nursing sees what was issued or withdrawn, never an unissued draft.
+                    if member.role == "nurse" and kind == "prescription":
+                        rows = [r for r in rows if r.status != "draft"]
                     result[key].extend(public(r) for r in rows)
             result["triage"].sort(key=lambda t: (t["visit_id"], t["revision"]))
             return result
@@ -237,10 +246,10 @@ class Queries:
             await require_resource_access(uow.records, member, operation["action"], record)
             return operation["response"]
 
-    async def signing_material(self, actor: Actor, id: str) -> str:
+    async def signing_material(self, actor: Actor, action: str, kind: str, id: str) -> str:
         async with self.uow_factory() as uow:
-            member = await self.prepare(uow, actor, "note.sign")
-            intent = await uow.records.get("sign_intent", id)
+            member = await self.prepare(uow, actor, action)
+            intent = await uow.records.get(kind, id)
             require(
                 intent.facility_id == actor.facility_id and intent.author_id == member.id,
                 "resource_unavailable",
