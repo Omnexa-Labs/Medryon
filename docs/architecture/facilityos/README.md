@@ -20,6 +20,7 @@
 | [12. Appointments, capacity and routing](12_APPOINTMENTS_CAPACITY_AND_ROUTING.md) | Clinic sessions, appointments and check-in, service and clinician capacity, routing between services |
 | [13. Escalation levels and notifications](13_ESCALATION_LEVELS_AND_NOTIFICATIONS.md) | Raising unacknowledged escalations to a service lead; in-app notices without patient content |
 | [14. Orders and laboratory results](14_ORDERS_AND_LABORATORY_RESULTS.md) | Laboratory orders, specimens, verified immutable results and owned result review with critical escalation |
+| [15. Completion plan](15_COMPLETION_PLAN.md) | The implementer's ordered plan to an engineering candidate for the outpatient clinic profile, with open owner decisions |
 
 The reconciled document and [complete source traceability](SOURCE_TRACEABILITY.json) were committed as `3c8d0ad` **before** architecture work. All **372 numbered sections** of the three source documents map to requirements. [Architecture coverage](ARCHITECTURE_COVERAGE.json) links all 46 requirement families to design sections, decisions and validation gates. Neither matrix is an implementation completeness claim.
 
