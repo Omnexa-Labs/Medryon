@@ -129,7 +129,7 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
             assert await conn.scalar(text("SELECT to_regclass('fos_patient')")) is None
             assert (
                 await conn.scalar(text("SELECT version_num FROM alembic_version"))
-                == "fos_control_0001"
+                == "fos_control_0002"
             )
         tenant = ["-x", "store=tenant", "-x", "authority=synthetic-authority"]
 

@@ -29,3 +29,12 @@ class FacilityContext(ControlBase):
     session_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     revoked: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class LinkAttempt(ControlBase):
+    """Attempts by one account to confirm a link code, counted before the code is looked up."""
+
+    __tablename__ = "fos_link_attempt"
+    subject: Mapped[str] = mapped_column(String(64), primary_key=True)
+    attempts: Mapped[int] = mapped_column(Integer)
+    window_started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

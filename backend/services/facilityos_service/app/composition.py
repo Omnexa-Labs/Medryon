@@ -25,6 +25,7 @@ from app.infrastructure.persistence.tenants import TenantPools
 from app.infrastructure.persistence.uow import SqlUnitOfWork
 from app.infrastructure.security.contexts import Contexts
 from app.infrastructure.security.eligibility import SignedEligibilityVerifier
+from app.infrastructure.security.link_attempts import LinkAttempts
 from app.infrastructure.security.signatures import InstitutionalSigner, UnavailableSigner
 
 
@@ -88,6 +89,7 @@ class Services:
             settings.tenant_databases, settings.max_tenant_pools, settings.pool_idle_seconds
         )
         self.authorities = list(settings.tenant_databases)
+        self.link_attempts = LinkAttempts(self.control_sessions)
         self.contexts = Contexts(self.control_sessions, self.tenants, settings.tenant_databases)
         self.eligibility = SignedEligibilityVerifier(
             settings.eligibility_public_keys,

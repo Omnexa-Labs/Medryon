@@ -24,6 +24,7 @@ from app.infrastructure.persistence.control import ContextGrant, ControlBase
 from app.infrastructure.persistence.models import Authority, Base
 from app.infrastructure.persistence.repository import SqlRepository
 from app.infrastructure.security.contexts import Contexts
+from app.infrastructure.security.link_attempts import LinkAttempts
 from app.main import create_app
 
 SECRET = "facilityos_test_only_32_byte_secret_for_auth"
@@ -160,6 +161,7 @@ async def harness(tmp_path):
         contexts=Contexts(sessions),
         tenants=TestPools(sessions),
         authorities=[authority],
+        link_attempts=LinkAttempts(sessions),
         signer=signer,
     )
     app = create_app(Settings(jwt_secret=SECRET), services)

@@ -23,3 +23,11 @@ The service inbox no longer says "Nothing is overdue" while timers are stopped.
 Tenant migration `fos_tenant_0010` adds the heartbeat table. It holds operational state only.
 
 **Limits:** the heartbeat shows the timer loop ran, not that event publication works; outbox lag is not reported yet. Nothing restarts the worker. Staff see the warning when the workspace loads or reloads.
+
+## A2 — Link-code attempt limit
+
+The account-holder route that confirms a MedAPP link code accepted unlimited guesses from any signed-in account. One account may now make **five confirmation attempts in fifteen minutes**. Each attempt is counted before any code is looked up, so parallel guesses all count. Further attempts return 429 `link_attempts_exceeded`, including an attempt with the correct code. A successful confirmation clears that account's count. The numbers are engineering values.
+
+The count is kept per account in the control store, not in any clinical database. Control migration `fos_control_0002` adds its table, and readiness requires that head.
+
+**Limits:** the limit is per account, not per network address or per code; many accounts can still each try five times against a 10-character code that lives 15 minutes. There is no limit at the gateway. A patient who mistypes five times waits out the window; staff cannot reset it.

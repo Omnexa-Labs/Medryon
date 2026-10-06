@@ -86,7 +86,7 @@ def create_app(settings: Settings | None = None, services=None) -> FastAPI:
     async def database_ready():
         async with services.control_sessions() as session:
             version = await session.scalar(text("SELECT version_num FROM alembic_version"))
-            if version != "fos_control_0001":
+            if version != "fos_control_0002":
                 return False
         for authority_id in settings.tenant_databases:
             async with services.tenants.lease(authority_id) as sessions, sessions() as session:

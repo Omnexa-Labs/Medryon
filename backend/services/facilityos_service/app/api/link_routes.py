@@ -47,8 +47,11 @@ async def tenants(request: Request):
 
 @router.post("/me/links/confirm")
 async def confirm(body: ConfirmInput, request: Request, holder: Holder):
+    attempts = request.app.state.services.link_attempts
+    await attempts.begin(holder.subject)
     async for authority_id, links in tenants(request):
         if link := await links.confirm(authority_id, holder.subject, body.code):
+            await attempts.succeeded(holder.subject)
             return link
     require(False, "link_code_unavailable", 409)
 

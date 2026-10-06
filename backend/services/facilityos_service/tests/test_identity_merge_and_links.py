@@ -246,3 +246,40 @@ async def test_staff_end_expiry_and_api_contract(harness):
         json={"code": renewed["link_code"]},
     )
     assert late.status_code == 409
+
+
+async def test_link_code_guessing_is_limited_per_account(harness):
+    from app.infrastructure.persistence.control import LinkAttempt
+
+    h = harness
+    patient = await register(h, "L-9", "Guessed Person")
+    link = await h.command("registrar", "link.request", target=patient["id"], version=1)
+
+    def holder(subject):
+        token = issue_access_token(subject=subject, role="patient", secret=SECRET)
+        return {"Authorization": "Bearer " + token}
+
+    guesser, owner = identifier(), identifier()
+    confirm = ROOT + "/me/links/confirm"
+
+    async def guess(subject, code="AAAAAAAAAA"):
+        return (
+            await h.client.post(confirm, headers=holder(subject), json={"code": code})
+        ).status_code
+
+    assert [await guess(guesser) for _ in range(5)] == [409] * 5
+    # Further attempts are refused before any code is looked up, even the right one.
+    assert await guess(guesser, link["link_code"]) == 429
+    refused = await h.client.post(confirm, headers=holder(guesser), json={"code": "AAAAAAAAAA"})
+    assert refused.json()["error"]["code"] == "link_attempts_exceeded"
+    # Another account is unaffected, and a success clears its own count.
+    assert await guess(owner) == 409
+    assert await guess(owner, link["link_code"]) == 200
+    async with h.sessions() as session:
+        assert await session.get(LinkAttempt, owner) is None
+    # The window ends after fifteen minutes.
+    async with h.sessions.begin() as session:
+        await session.execute(
+            update(LinkAttempt).values(window_started_at=now() - timedelta(minutes=16))
+        )
+    assert await guess(guesser) == 409
