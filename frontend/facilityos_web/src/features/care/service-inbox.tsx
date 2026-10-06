@@ -19,12 +19,14 @@ export function ServiceInbox({
   readAt,
   canAcknowledge,
   canTake = false,
+  timersRunning = true,
   operations,
 }: {
   items: Escalation[];
   readAt: number;
   canAcknowledge: boolean;
   canTake?: boolean;
+  timersRunning?: boolean;
   operations: OperationRunner;
 }) {
   const [open, setOpen] = useState(""),
@@ -37,7 +39,18 @@ export function ServiceInbox({
         Overdue work in your service. Acknowledging records that you have seen
         it; responsibility stays with the owner until the work is done.
       </p>
-      {!items.length ? <p className="empty">Nothing is overdue.</p> : null}
+      {!timersRunning ? (
+        <p className="chart-warning" role="alert">
+          The escalation timers are not running, so newly overdue work is not
+          being added here. Check the queue and your open work directly, and
+          tell your administrator.
+        </p>
+      ) : null}
+      {!items.length ? (
+        <p className="empty">
+          {timersRunning ? "Nothing is overdue." : "Nothing is listed."}
+        </p>
+      ) : null}
       {items.map((item) => (
         <article className="task-item" key={item.id}>
           <h3>

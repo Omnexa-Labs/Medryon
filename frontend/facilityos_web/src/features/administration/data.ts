@@ -31,7 +31,7 @@ export async function loadAdministration(
           signal,
         })
       : Promise.resolve(null),
-    request<{ items: EscalationSummary[] }>(
+    request<{ items: EscalationSummary[]; timers?: { running: boolean } }>(
       "/api/facilityos/administration/escalations",
       scope,
       { signal },

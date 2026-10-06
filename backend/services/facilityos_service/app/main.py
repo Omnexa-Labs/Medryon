@@ -91,11 +91,26 @@ def create_app(settings: Settings | None = None, services=None) -> FastAPI:
         for authority_id in settings.tenant_databases:
             async with services.tenants.lease(authority_id) as sessions, sessions() as session:
                 version = await session.scalar(text("SELECT version_num FROM alembic_version"))
-                if version != "fos_tenant_0009":
+                if version != "fos_tenant_0010":
                     return False
         return True
 
     add_readiness_route(app, checks={"database": database_ready})
+
+    @app.get("/workerz")
+    async def workerz():
+        """For monitoring: 503 when any clinical authority's timers have stopped."""
+        from app.application.escalation import timers
+        from app.infrastructure.persistence.uow import SqlUnitOfWork
+
+        for authority_id in services.authorities:
+            async with (
+                services.tenants.lease(authority_id) as sessions,
+                SqlUnitOfWork(sessions) as uow,
+            ):
+                if not (await timers(uow))["running"]:
+                    return JSONResponse(status_code=503, content={"status": "stale"})
+        return {"status": "ok"}
 
     @app.get("/healthz")
     async def healthz():

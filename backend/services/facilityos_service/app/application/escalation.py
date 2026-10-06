@@ -11,6 +11,17 @@ from .notifications import notify
 from .queries import Queries
 
 MAX_RECIPIENTS = 50
+# The worker beats about once a second; this long without one means timers are not running.
+TIMER_STALE_SECONDS = 120
+
+
+async def timers(uow) -> dict:
+    """Whether escalation timers are running. Without them nothing new is raised."""
+    last = await uow.heartbeat("timers")
+    running = last is not None and (now() - last).total_seconds() < TIMER_STALE_SECONDS
+    return {"running": running, "last_beat_at": last}
+
+
 SUBJECTS = {
     "visit_waiting": "visit",
     "task_overdue": "task",
@@ -236,6 +247,7 @@ class EscalationQueries:
             return {
                 "items": items,
                 "next_cursor": f"{last.due_at.isoformat()}~{last.id}" if last else None,
+                "timers": await timers(uow),
             }
 
     async def summary(self, actor) -> dict:
@@ -243,6 +255,7 @@ class EscalationQueries:
         async with self.queries.uow_factory() as uow:
             await self.queries.prepare(uow, actor, "workforce.read")
             return {
+                "timers": await timers(uow),
                 "items": [
                     {
                         "service": service,
@@ -256,5 +269,5 @@ class EscalationQueries:
                     for service, total, acknowledged, oldest, raised, unrouted in (
                         await uow.records.escalation_counts(actor.facility_id)
                     )
-                ]
+                ],
             }

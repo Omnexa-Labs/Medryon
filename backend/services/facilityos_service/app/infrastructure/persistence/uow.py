@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 from fastapi.encoders import jsonable_encoder
 from sqlalchemy import select
@@ -50,6 +50,14 @@ class SqlUnitOfWork:
     async def authority_epoch(self, authority_id: str) -> int | None:
         authority = await self.session.get(Authority, authority_id)
         return authority.epoch if authority and authority.active else None
+
+    async def heartbeat(self, component: str):
+        from .operations_models import HeartbeatRow
+
+        row = await self.session.get(HeartbeatRow, component)
+        if row is None:
+            return None
+        return row.beat_at if row.beat_at.tzinfo else row.beat_at.replace(tzinfo=UTC)
 
     async def lock_facility(self, facility_id: str, *, exclusive=False) -> None:
         row = await self.session.scalar(

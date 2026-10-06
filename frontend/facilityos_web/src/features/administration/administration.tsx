@@ -39,6 +39,7 @@ export function Administration({
       reviews_next_cursor?: string | null;
     } | null>(null),
     [escalations, setEscalations] = useState<EscalationSummary[]>([]),
+    [timersRunning, setTimersRunning] = useState(true),
     [selected, setSelected] = useState<string | null>(null),
     [tab, setTab] = useState("Staff"),
     [error, setError] = useState("");
@@ -49,6 +50,7 @@ export function Administration({
       setCoverage(data.cases);
       setDetail(data.member);
       setEscalations(data.escalations.items);
+      setTimersRunning(data.escalations.timers?.running ?? true);
       setError("");
     },
     [],
@@ -139,6 +141,13 @@ export function Administration({
               <>
                 <section className="section-rule">
                   <h2>Overdue work raised to services</h2>
+                  {!timersRunning ? (
+                    <p className="chart-warning" role="alert">
+                      The FacilityOS worker is not running. Duty expiry and
+                      escalation of overdue work have stopped. Ask the operator
+                      to restart it.
+                    </p>
+                  ) : null}
                   <p>
                     Counts only. Staff of each service see and acknowledge the
                     items in their service inbox.

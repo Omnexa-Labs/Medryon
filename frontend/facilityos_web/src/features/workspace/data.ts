@@ -76,12 +76,14 @@ export async function loadWorkspace(
           })
         : Promise.resolve(none<Coverage>()),
       member.privileges.includes("inbox.read")
-        ? request<Page<Escalation>>(
+        ? request<Page<Escalation> & { timers?: { running: boolean } }>(
             "/api/facilityos/service-inbox",
             identity.scope,
             { signal },
           )
-        : Promise.resolve(none<Escalation>()),
+        : Promise.resolve<Page<Escalation> & { timers?: { running: boolean } }>(
+            none<Escalation>(),
+          ),
       member.privileges.includes("result.acknowledge")
         ? request<Page<ResultReview>>(
             "/api/facilityos/result-reviews",

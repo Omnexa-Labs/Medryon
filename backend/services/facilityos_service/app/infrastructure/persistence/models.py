@@ -587,6 +587,7 @@ MODEL_TYPES["notification"] = NotificationRow
 from .scheduling_models import SCHEDULING_MODELS  # noqa: E402
 
 MODEL_TYPES.update(SCHEDULING_MODELS)
+from . import operations_models  # noqa: E402, F401
 from .order_models import ORDER_MODELS  # noqa: E402
 
 MODEL_TYPES.update(ORDER_MODELS)

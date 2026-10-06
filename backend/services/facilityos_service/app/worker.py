@@ -7,6 +7,7 @@ from shared.observability import configure_logging
 
 from app.config import Settings
 from app.infrastructure.escalation_timers import escalate_overdue, raise_unacknowledged
+from app.infrastructure.heartbeat import beat
 from app.infrastructure.outbox import publish_one
 from app.infrastructure.persistence.tenants import TenantPools
 from app.infrastructure.workforce_timers import expire_due_members
@@ -27,15 +28,20 @@ async def run():
     async def timers():
         while True:
             for authority in settings.tenant_databases:
+                healthy = True
                 try:
                     async with pools.lease(authority) as sessions:
                         await expire_due_members(sessions, authority)
                 except Exception:
+                    healthy = False
                     logging.getLogger(__name__).error("facilityos.workforce_timer_unavailable")
                 try:
                     async with pools.lease(authority) as sessions:
                         await escalate_overdue(sessions, authority)
                         await raise_unacknowledged(sessions, authority)
+                        # Recorded only after every timer ran for this authority.
+                        if healthy:
+                            await beat(sessions)
                 except Exception:
                     logging.getLogger(__name__).error("facilityos.escalation_timer_unavailable")
             await asyncio.sleep(1)

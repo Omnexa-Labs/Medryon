@@ -107,6 +107,22 @@ it("shows overdue work with its owner and records one acknowledgement", async ()
   );
 });
 
+it("warns when the escalation timers have stopped instead of saying nothing is overdue", () => {
+  render(
+    <ServiceInbox
+      items={[]}
+      readAt={now}
+      canAcknowledge
+      timersRunning={false}
+      operations={ops()}
+    />,
+  );
+  expect(screen.getByRole("alert")).toHaveTextContent(
+    /escalation timers are not running/,
+  );
+  expect(screen.queryByText("Nothing is overdue.")).not.toBeInTheDocument();
+});
+
 it("offers no acknowledgement without the privilege and states an empty inbox", () => {
   const { rerender } = render(
     <ServiceInbox

@@ -289,7 +289,7 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
         async with sessions() as session:
             assert (
                 await session.scalar(text("SELECT version_num FROM alembic_version"))
-                == "fos_tenant_0009"
+                == "fos_tenant_0010"
             )
             # The upgrade configures no waiting limit and raises nothing by itself.
             assert await session.scalar(text("SELECT count(*) FROM fos_escalation")) == 0

@@ -430,3 +430,26 @@ async def test_notification_api_contract(harness):
     assert (await h.client.post(path, headers={**nurse, "If-Match": "1"})).status_code == 200
     other = {**h.headers["clinician"], "Idempotency-Key": "read2", "If-Match": "2"}
     assert (await h.client.post(path, headers=other)).status_code == 404
+
+
+async def test_stopped_timers_are_visible_to_staff_administration_and_monitoring(harness):
+    from app.infrastructure.heartbeat import beat
+    from app.infrastructure.persistence.operations_models import HeartbeatRow
+
+    h = harness
+
+    async def running():
+        staff = (await inbox(h))["timers"]["running"]
+        admin = (await h.workspace.escalation.summary(h.actors["administrator"]))["timers"]
+        assert staff == admin["running"]
+        return staff, (await h.client.get("/workerz")).status_code
+
+    # A worker that never ran is reported as not running, not as healthy.
+    assert await running() == (False, 503)
+    await beat(h.sessions)
+    await beat(h.sessions)
+    assert await running() == (True, 200)
+    async with h.sessions.begin() as session:
+        await session.execute(update(HeartbeatRow).values(beat_at=now() - timedelta(seconds=121)))
+    assert await running() == (False, 503)
+    assert (await h.client.get("/workerz")).json() == {"status": "stale"}

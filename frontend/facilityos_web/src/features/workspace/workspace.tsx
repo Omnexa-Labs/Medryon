@@ -55,7 +55,9 @@ export function Workspace({
     [visits, setVisits] = useState<Visit[]>([]),
     [visitsCursor, setVisitsCursor] = useState<string | null>(null),
     [visitId, setVisitId] = useState<string | null>(null),
-    [inbox, setInbox] = useState<Page<Escalation> & { readAt: number }>({
+    [inbox, setInbox] = useState<
+      Page<Escalation> & { readAt: number; timers?: { running: boolean } }
+    >({
       items: [],
       next_cursor: null,
       readAt: 0,
@@ -367,6 +369,7 @@ export function Workspace({
                     "escalation.acknowledge",
                   )}
                   canTake={member.privileges.includes("result.take")}
+                  timersRunning={inbox.timers?.running ?? true}
                   operations={operations}
                 />
                 {inbox.next_cursor ? (
