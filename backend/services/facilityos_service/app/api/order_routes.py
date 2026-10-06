@@ -104,6 +104,13 @@ async def worklist(current: Current, after: Cursor = None, limit: Limit = 30):
     return await current.workspace.laboratory.worklist(current.actor, after=after, limit=limit)
 
 
+@router.get("/laboratory/reported")
+async def reported(current: Current, after: Cursor = None, limit: Limit = 30):
+    return await current.workspace.laboratory.worklist(
+        current.actor, after=after, limit=limit, reported=True
+    )
+
+
 @router.post("/orders/{id}/reports", status_code=201)
 async def report(id: UUID, body: ReportInput, current: Current, key: Key, match: Match = None):
     return await run(current, "result.record", key, body, id, match)

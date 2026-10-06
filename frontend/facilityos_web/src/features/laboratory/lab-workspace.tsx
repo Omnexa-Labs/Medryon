@@ -4,6 +4,7 @@ import { request } from "@/lib/api";
 import type {
   Identity,
   LabReport,
+  LabResult,
   Order,
   Page,
   ResultValue,
@@ -14,13 +15,14 @@ import { useOperation } from "@/features/workspace/use-operation";
 import type { OperationRunner } from "@/features/workspace/use-operation";
 import { NotificationBell } from "@/features/notifications/notification-bell";
 import { CollectForm } from "@/features/orders/collect-form";
-import { ValuesTable } from "@/features/orders/result-view";
+import { ResultView, ValuesTable } from "@/features/orders/result-view";
 
 export interface LabItem {
   order: Order;
   patient: PatientSummary;
   specimens: Specimen[];
   reports: LabReport[];
+  result?: LabResult | null;
 }
 const blank: ResultValue = {
   analyte: "",
@@ -33,15 +35,21 @@ const blank: ResultValue = {
 function ValuesForm({
   item,
   operations,
+  amend,
+  onDone,
 }: {
   item: LabItem;
   operations: OperationRunner;
+  /** The verified result being amended; its values are the starting point. */
+  amend?: LabResult;
+  onDone?: () => void;
 }) {
   const report = item.reports[0];
   const [rows, setRows] = useState<ResultValue[]>(
-      report ? report.values : [blank],
+      report ? report.values : amend ? amend.values : [blank],
     ),
-    [comment, setComment] = useState(report?.comment || "");
+    [comment, setComment] = useState(report?.comment || amend?.comment || ""),
+    [reason, setReason] = useState("");
   const set = (index: number, field: keyof ResultValue, value: string) =>
     setRows((current) =>
       current.map((row, i) => (i === index ? { ...row, [field]: value } : row)),
@@ -49,9 +57,9 @@ function ValuesForm({
   return (
     <form
       className="chart-form"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        void (report
+        const result = await (report
           ? operations.execute(
               `laboratory/reports/${report.id}`,
               { values: rows, comment },
@@ -60,12 +68,30 @@ function ValuesForm({
             )
           : operations.execute(
               `orders/${item.order.id}/reports`,
-              { values: rows, comment, amendment_reason: "" },
+              { values: rows, comment, amendment_reason: amend ? reason : "" },
               item.order.version,
             ));
+        if (result) onDone?.();
       }}
     >
-      <h3>{report ? "Edit entered values" : "Enter values"}</h3>
+      <h3>
+        {report
+          ? "Edit entered values"
+          : amend
+            ? "Amend reported result"
+            : "Enter values"}
+      </h3>
+      {amend && !report ? (
+        <label>
+          Reason for amendment
+          <input
+            required
+            maxLength={2000}
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+          />
+        </label>
+      ) : null}
       {rows.map((row, index) => (
         <fieldset className="chart-fields" key={index}>
           <legend>Value {index + 1}</legend>
@@ -295,6 +321,72 @@ export function LabOrder({
   );
 }
 
+/** A reported order: its latest result, and the amendment the laboratory is preparing. */
+export function ReportedOrder({
+  item,
+  can,
+  operations,
+}: {
+  item: LabItem;
+  can: (privilege: string) => boolean;
+  operations: OperationRunner;
+}) {
+  const [amending, setAmending] = useState(false);
+  const busy = operations.busy || operations.uncertain;
+  const { order, patient, result } = item;
+  const report = item.reports[0];
+  return (
+    <article className="task-item">
+      <h3>{order.test_name}</h3>
+      <p>
+        {patient.display_name} · {patient.mrn}
+        {patient.date_of_birth ? ` · born ${patient.date_of_birth}` : ""}
+      </p>
+      {result ? <ResultView result={result} latest /> : null}
+      {report ? (
+        <div className="chart-review">
+          <h3>Amendment awaiting verification</h3>
+          <ValuesTable values={report.values} />
+          <p>
+            Verifying releases the amended report. The clinician must review it
+            again, and the earlier version stays on record.
+          </p>
+          {can("result.verify") ? (
+            <button
+              className="primary"
+              disabled={busy}
+              onClick={() =>
+                operations.execute(
+                  `laboratory/reports/${report.id}/verify`,
+                  {},
+                  report.version,
+                )
+              }
+            >
+              Verify and release amendment
+            </button>
+          ) : null}
+        </div>
+      ) : amending && result ? (
+        <ValuesForm
+          item={item}
+          amend={result}
+          operations={operations}
+          onDone={() => setAmending(false)}
+        />
+      ) : can("result.record") && result ? (
+        <button
+          className="secondary"
+          disabled={busy}
+          onClick={() => setAmending(true)}
+        >
+          Amend this result
+        </button>
+      ) : null}
+    </article>
+  );
+}
+
 /** The laboratory's own workspace: its worklist only, with no patient chart. */
 export function LabWorkspace({
   identity,
@@ -310,7 +402,8 @@ export function LabWorkspace({
       items: [],
       next_cursor: null,
     }),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [view, setView] = useState("Worklist");
   const show = useCallback((value: Page<LabItem>) => {
     setPage(value);
     setError("");
@@ -322,7 +415,7 @@ export function LabWorkspace({
       failure instanceof Error ? failure.message : "Worklist unavailable.",
     );
   }, []);
-  const path = "/api/facilityos/laboratory/worklist";
+  const path = `/api/facilityos/laboratory/${view === "Reported" ? "reported" : "worklist"}`;
   const load = useCallback(async () => {
     try {
       show(await request<Page<LabItem>>(path, identity.scope));
@@ -330,7 +423,7 @@ export function LabWorkspace({
       fail(failure);
       throw failure;
     }
-  }, [identity.scope, show, fail]);
+  }, [identity.scope, path, show, fail]);
   useEffect(() => {
     const controller = new AbortController();
     request<Page<LabItem>>(path, identity.scope, {
@@ -339,7 +432,7 @@ export function LabWorkspace({
       if (!controller.signal.aborted) fail(failure);
     });
     return () => controller.abort();
-  }, [identity.scope, show, fail]);
+  }, [identity.scope, path, show, fail]);
   const operations = useOperation(identity.scope, load);
   const busy = operations.busy || operations.uncertain;
   const can = (privilege: string) => member.privileges.includes(privilege);
@@ -371,8 +464,25 @@ export function LabWorkspace({
         </div>
       </header>
       <main className="admin-main">
+        <nav className="tabs" aria-label="Laboratory views">
+          {["Worklist", "Reported"].map((value) => (
+            <button
+              key={value}
+              className={view === value ? "active" : ""}
+              disabled={busy}
+              onClick={() => {
+                setPage({ items: [], next_cursor: null });
+                setView(value);
+              }}
+            >
+              {value}
+            </button>
+          ))}
+        </nav>
         <div className="chart-section-heading">
-          <h1>Laboratory worklist</h1>
+          <h1>
+            {view === "Reported" ? "Reported results" : "Laboratory worklist"}
+          </h1>
           <button
             className="secondary"
             disabled={busy}
@@ -382,20 +492,32 @@ export function LabWorkspace({
           </button>
         </div>
         <p>
-          Open orders for {member.service}, oldest request first. Reported
-          orders leave this list.
+          {view === "Reported"
+            ? `Results ${member.service} has released, newest first. A change to a released result is an amendment with a reason.`
+            : `Open orders for ${member.service}, oldest request first. Reported orders move to Reported.`}
         </p>
         {!page.items.length && !error ? (
-          <p className="empty">No open orders.</p>
+          <p className="empty">
+            {view === "Reported" ? "No reported results." : "No open orders."}
+          </p>
         ) : null}
-        {page.items.map((item) => (
-          <LabOrder
-            key={`${item.order.id}:${item.order.version}`}
-            item={item}
-            can={can}
-            operations={operations}
-          />
-        ))}
+        {page.items.map((item) =>
+          view === "Reported" ? (
+            <ReportedOrder
+              key={`${item.order.id}:${item.result?.id}:${item.reports[0]?.version}`}
+              item={item}
+              can={can}
+              operations={operations}
+            />
+          ) : (
+            <LabOrder
+              key={`${item.order.id}:${item.order.version}`}
+              item={item}
+              can={can}
+              operations={operations}
+            />
+          ),
+        )}
         {page.next_cursor ? (
           <button
             className="secondary"

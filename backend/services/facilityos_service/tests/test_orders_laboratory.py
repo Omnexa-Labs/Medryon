@@ -101,7 +101,7 @@ async def test_order_to_verified_result_and_closed_review(harness):
     item = worklist["items"][0]
     # The laboratory identifies the patient and the request; it has no chart.
     assert item["patient"]["mrn"] == "TEST-1" and item["order"]["clinical_note"] == "Pallor"
-    assert set(item) == {"order", "patient", "specimens", "reports"}
+    assert set(item) == {"order", "patient", "specimens", "reports", "result"}
     for role in ("nurse", "registrar", "clinician"):
         with pytest.raises(RuleViolation, match="action_disallowed"):
             await h.workspace.laboratory.worklist(h.actors[role], after=None, limit=10)
@@ -478,3 +478,35 @@ async def test_accepted_coverage_carries_orders_and_unreviewed_results(harness):
     review = await review_of(h, result)
     assert review["owner"] == h.members["cover"].id
     await h.command("cover", "result.acknowledge", target=review["id"], version=review["version"])
+
+
+async def test_laboratory_finds_reported_orders_to_amend(harness):
+    h = harness
+    _patient, visit, *_ = await journey(h)
+    first, first_result = await verified(h, visit)
+    second, _ = await verified(h, visit)
+
+    async def reported(role=LAB, **options):
+        options = {"after": None, "limit": 10} | options
+        return await h.workspace.laboratory.worklist(h.actors[role], reported=True, **options)
+
+    page = await reported(limit=1)
+    # Newest first, each with the laboratory's own latest result and no chart content.
+    assert page["items"][0]["order"]["id"] == second["id"]
+    rest = await reported(limit=1, after=page["next_cursor"])
+    assert rest["items"][0]["order"]["id"] == first["id"] and rest["next_cursor"] is None
+    assert rest["items"][0]["result"]["id"] == first_result["id"]
+    entry = await report(h, first, version=4, reason="Transcription error")
+    item = next(i for i in (await reported())["items"] if i["order"]["id"] == first["id"])
+    assert [r["id"] for r in item["reports"]] == [entry["id"]]
+    await h.command(LAB, "result.verify", target=entry["id"], version=1)
+    item = next(i for i in (await reported())["items"] if i["order"]["id"] == first["id"])
+    assert item["result"]["revision"] == 2 and item["reports"] == []
+    for role in ("clinician", "nurse", "registrar"):
+        with pytest.raises(RuleViolation, match="action_disallowed"):
+            await reported(role)
+    listed = await h.client.get(ROOT + "/laboratory/reported?limit=1", headers=h.headers[LAB])
+    assert listed.status_code == 200 and len(listed.json()["items"]) == 1
+    assert (
+        await h.client.get(ROOT + "/laboratory/reported", headers=h.headers["clinician"])
+    ).status_code == 403

@@ -31,3 +31,13 @@ The account-holder route that confirms a MedAPP link code accepted unlimited gue
 The count is kept per account in the control store, not in any clinical database. Control migration `fos_control_0002` adds its table, and readiness requires that head.
 
 **Limits:** the limit is per account, not per network address or per code; many accounts can still each try five times against a 10-character code that lives 15 minutes. There is no limit at the gateway. A patient who mistypes five times waits out the window; staff cannot reset it.
+
+## A3 — Result amendment screen
+
+Amending a released laboratory result was possible only through the API. The laboratory workspace now has a **Reported** view next to the worklist.
+
+`GET /laboratory/reported` lists the orders the member's laboratory service has reported, newest first with cursor paging, each with the laboratory's own latest result and any amendment in preparation. It needs `lab.read` and, like the worklist, shows the patient's identity and no chart content.
+
+From a reported order the laboratory starts an amendment from the released values, must give a reason, and saves it for verification. Verifying releases the amended version. The rules are unchanged from the [laboratory contract](14_ORDERS_AND_LABORATORY_RESULTS.md): the earlier version stays on record, the clinician's review reopens, and an earlier acknowledgement does not cover the amendment.
+
+**Limits:** the Reported view has no search by patient or date; the laboratory pages back to an older result. An amendment in preparation is edited only through the API once saved.

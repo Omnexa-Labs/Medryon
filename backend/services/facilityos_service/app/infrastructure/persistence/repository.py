@@ -272,17 +272,23 @@ class SqlRepository:
             domain(r) for r in await self.session.scalars(statement.order_by(*order).limit(limit))
         ]
 
-    async def lab_page(self, facility_id, *, service, after, limit):
+    async def lab_page(self, facility_id, *, service, after, limit, reported=False):
+        """Open orders oldest first, or reported orders newest first."""
         order = (OrderRow.requested_at, OrderRow.id)
         statement = select(OrderRow).where(
             OrderRow.facility_id == facility_id,
             OrderRow.performing_service == service,
-            OrderRow.status.in_(sorted(OPEN_ORDER)),
+            OrderRow.status.in_(["reported"] if reported else sorted(OPEN_ORDER)),
         )
         if after:
-            statement = statement.where(tuple_(*order) > tuple_(*after))
+            position = tuple_(*order)
+            statement = statement.where(
+                position < tuple_(*after) if reported else position > tuple_(*after)
+            )
+        ordering = [c.desc() for c in order] if reported else order
         return [
-            domain(r) for r in await self.session.scalars(statement.order_by(*order).limit(limit))
+            domain(r)
+            for r in await self.session.scalars(statement.order_by(*ordering).limit(limit))
         ]
 
     async def review_page(self, owner_id, *, after, limit):

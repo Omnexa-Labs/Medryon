@@ -5,7 +5,7 @@ const allowed: Record<string, RegExp[]> = {
     /^administration\/(configuration|members|escalations)$/,
     /^service-inbox$/,
     /^(sessions|notifications|result-reviews)$/,
-    /^laboratory\/worklist$/,
+    /^laboratory\/(worklist|reported)$/,
     new RegExp(`^sessions/${uuid}/appointments$`),
     new RegExp(`^administration/members/${uuid}$`),
     /^coverage$/,

@@ -89,7 +89,7 @@ Tenant head `fos_tenant_0009` adds the order, specimen, report, result and revie
 
 ## Known limits
 
-- The staff workspace has no screen to amend a reported result; the route exists and is tested.
+- Amendment is done from the laboratory's Reported view, added by [stage A3](16_TEST_ENVIRONMENT_HARDENING.md). It has no search.
 - One usable specimen and one result series per order. No panels with separately reported components, no aliquots.
 - No test catalogue, units validation, reference ranges by age or sex, or delta checks.
 - No instrument, external laboratory or LIS connection, and no document attachments.

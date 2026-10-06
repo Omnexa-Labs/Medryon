@@ -6,7 +6,11 @@ import { NotificationBell } from "@/features/notifications/notification-bell";
 import { PatientAppointments } from "@/features/scheduling/patient-appointments";
 import { SessionBoard } from "@/features/scheduling/session-board";
 import { OrdersPanel } from "@/features/orders/orders-panel";
-import { LabOrder, type LabItem } from "@/features/laboratory/lab-workspace";
+import {
+  LabOrder,
+  ReportedOrder,
+  type LabItem,
+} from "@/features/laboratory/lab-workspace";
 import { ServiceInbox } from "@/features/care/service-inbox";
 import { QueueBoard } from "@/features/frontdoor/queue";
 import { FactEvidence } from "@/features/chart/fact-history";
@@ -529,6 +533,71 @@ it("receives a specimen by its label, enters values and verifies in the laborato
   ).not.toBeInTheDocument();
 });
 
+it("amends a released result only with a reason and releases it by verification", async () => {
+  const operations = ops(),
+    user = userEvent.setup();
+  const item = {
+    order: { ...order, status: "reported", version: 4 },
+    patient,
+    specimens: [],
+    reports: [],
+    result,
+  } as unknown as LabItem;
+  const { rerender } = render(
+    <ReportedOrder item={item} can={() => true} operations={operations} />,
+  );
+  await user.click(screen.getByRole("button", { name: "Amend this result" }));
+  // The released values are the starting point; the reason is mandatory.
+  expect(screen.getByLabelText("Value")).toHaveValue("6.1");
+  await user.clear(screen.getByLabelText("Value"));
+  await user.type(screen.getByLabelText("Value"), "9.1");
+  await user.click(
+    screen.getByRole("button", { name: "Save values for verification" }),
+  );
+  expect(operations.execute).not.toHaveBeenCalled();
+  await user.type(
+    screen.getByLabelText("Reason for amendment"),
+    "Transcription error",
+  );
+  await user.click(
+    screen.getByRole("button", { name: "Save values for verification" }),
+  );
+  expect(operations.execute).toHaveBeenLastCalledWith(
+    "orders/order/reports",
+    {
+      values: [{ ...value, value: "9.1" }],
+      comment: "",
+      amendment_reason: "Transcription error",
+    },
+    4,
+  );
+  rerender(
+    <ReportedOrder
+      item={
+        {
+          ...item,
+          reports: [
+            { id: "amendment", version: 1, values: [value], comment: "" },
+          ],
+        } as unknown as LabItem
+      }
+      can={() => true}
+      operations={operations}
+    />,
+  );
+  expect(
+    screen.queryByRole("button", { name: "Amend this result" }),
+  ).not.toBeInTheDocument();
+  await user.click(
+    screen.getByRole("button", { name: "Verify and release amendment" }),
+  );
+  expect(operations.execute).toHaveBeenLastCalledWith(
+    "laboratory/reports/amendment/verify",
+    {},
+    1,
+  );
+});
+
 it("shows a raised result escalation without values and lets a clinician take it over", async () => {
   const operations = ops(),
     user = userEvent.setup();
@@ -674,6 +743,7 @@ it("exposes exactly the new staff routes and none of the account holder's", () =
     [["notifications"], "GET"],
     [["notifications", id, "read"], "POST"],
     [["laboratory", "worklist"], "GET"],
+    [["laboratory", "reported"], "GET"],
     [["orders", id, "specimens"], "POST"],
     [["orders", id, "reports"], "POST"],
     [["specimens", id, "receive"], "POST"],

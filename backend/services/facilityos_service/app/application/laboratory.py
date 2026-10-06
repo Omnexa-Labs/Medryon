@@ -171,19 +171,27 @@ class LaboratoryQueries:
     def __init__(self, queries: Queries):
         self.queries = queries
 
-    async def worklist(self, actor, *, after, limit) -> dict:
-        """Open orders for the member's laboratory service, oldest request first."""
+    async def worklist(self, actor, *, after, limit, reported=False) -> dict:
+        """The member's laboratory service: open orders oldest first, or reported newest first.
+
+        Reported orders carry the laboratory's own latest result so it can be amended.
+        """
         from .escalation import position
 
         async with self.queries.uow_factory() as uow:
             member = await self.queries.prepare(uow, actor, "lab.read")
             rows = await uow.records.lab_page(
-                actor.facility_id, service=member.service, after=position(after), limit=limit + 1
+                actor.facility_id,
+                service=member.service,
+                after=position(after),
+                limit=limit + 1,
+                reported=reported,
             )
             items = []
             for order in rows[:limit]:
                 patient = await uow.records.get("patient", order.patient_id)
                 filters = {"order_id": order.id, "facility_id": actor.facility_id}
+                results = await uow.records.find("lab_result", **filters)
                 items.append(
                     {
                         # The laboratory identifies the patient; it reads no chart.
@@ -198,6 +206,9 @@ class LaboratoryQueries:
                                 "lab_report", status="preliminary", **filters
                             )
                         ],
+                        "result": public(max(results, key=lambda r: r.revision))
+                        if results
+                        else None,
                     }
                 )
             last = rows[limit - 1] if len(rows) > limit else None
