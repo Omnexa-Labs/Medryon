@@ -37,6 +37,7 @@ IMMUTABLE = {
     "triage",
     "visit_route",
     "lab_result",
+    "demographic_change",
 } | set(CHART_RECORDS)
 
 

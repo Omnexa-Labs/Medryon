@@ -27,6 +27,7 @@ ROLE_ACTIONS = {
         "identifier.retire",
         "identity.read",
         "identity.resolve",
+        "patient.correct",
         "link.request",
         "link.end",
         "session.read",

@@ -308,6 +308,12 @@ export function Workspace({
                     : undefined
                 }
                 onVisit={setVisitId}
+                onPatient={(next) => {
+                  setPicked(next);
+                  setPatients((current) =>
+                    current.map((p) => (p.id === next.id ? next : p)),
+                  );
+                }}
                 onMoreVisits={
                   visitsCursor
                     ? () =>

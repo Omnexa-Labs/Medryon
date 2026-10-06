@@ -4,8 +4,10 @@ from datetime import datetime
 
 from app.domain.errors import require
 from app.domain.frontdoor import (
+    DEMOGRAPHICS,
     OPEN_VISIT,
     STRONG_SYSTEMS,
+    DemographicChange,
     IdentityReview,
     PatientIdentifier,
     Triage,
@@ -134,6 +136,34 @@ async def register_identity(
         await open_review(c, patient, row, reasons, duplicate_review_reason)
 
 
+async def correct_demographics(c: Context) -> DemographicChange:
+    """Correct registered details. The earlier values and the reason are kept."""
+    patient = await c.load("patient", c.command.target_id)
+    p = c.command.payload
+    before = {name: getattr(patient, name) for name in DEMOGRAPHICS}
+    after = {name: p[name] for name in DEMOGRAPHICS}
+    require(before != after, "no_change", 422)
+    for name, value in after.items():
+        setattr(patient, name, value)
+    patient.name_key = name_key(patient.display_name)
+    await c.change(patient)
+    change = DemographicChange(
+        facility_id=patient.facility_id,
+        patient_id=patient.id,
+        before=before,
+        after=after,
+        reason=p["reason"],
+        changed_by=c.member.id,
+        changed_at=c.at,
+    )
+    await c.uow.records.save(change, new=True)
+    # Corrected details can match a record the original ones did not.
+    found = await candidates(c.uow.records, patient, await active_keys(c.uow.records, patient))
+    for row, reasons in found[:MAX_CANDIDATES]:
+        await open_review(c, patient, row, reasons, "Details corrected: " + p["reason"])
+    return change
+
+
 async def identify(c: Context) -> PatientIdentifier:
     patient = await c.load("patient", c.command.target_id)
     p = c.command.payload
@@ -233,6 +263,7 @@ async def record_triage(c: Context) -> Triage:
 
 def install(commands: Commands) -> None:
     commands.register("patient.identify", identify, "patient")
+    commands.register("patient.correct", correct_demographics, "patient")
     commands.register("identifier.retire", retire_identifier, "patient_identifier")
     commands.register("identity.resolve", resolve_review, "identity_review")
     commands.register("triage.record", record_triage, "visit")
@@ -331,6 +362,17 @@ class FrontDoorQueries:
                     for link in sorted(links, key=lambda x: x.requested_at)
                 ],
                 "reviews": reviews,
+                "changes": [
+                    public(change)
+                    for change in sorted(
+                        await uow.records.find(
+                            "demographic_change",
+                            patient_id=patient_id,
+                            facility_id=actor.facility_id,
+                        ),
+                        key=lambda change: change.changed_at,
+                    )
+                ],
             }
 
     async def queue(self, actor, *, service, after, limit) -> dict:

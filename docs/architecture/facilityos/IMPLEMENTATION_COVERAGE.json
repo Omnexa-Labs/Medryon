@@ -1,7 +1,7 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "date": "2026-10-06",
-  "increment": "orders_laboratory_v1",
+  "increment": "stage_a_test_environment_hardening",
   "baseline_specification_sha256": "c975a1fa2a0fb66f033d81374467c086080c1a826fc4b9d08624448d463cbd6c",
   "meaning": "Engineering implementation evidence. No requirement family, release profile or clinical acceptance gate is declared fully complete.",
   "requirements": [
@@ -54,8 +54,8 @@
       "requirement": "F05",
       "title": "Teams, duty and coverage",
       "status": "partial",
-      "implemented": "Bounded duty assignments, immediate expiry checks, independent durable expiry sweeps, revocation-to-service-coverage cases and explicit successor acceptance with atomic work transfer. Durable escalation of overdue waiting visits and required tasks to a service inbox with single recorded acknowledgement and administration counts. Second-level raising of unacknowledged escalations to a configured service lead, or to administration when none is available; in-app notices to on-duty service staff, owners and leads.",
-      "remaining": "Structural/operational/patient CareTeams, recurring/on-call scheduling, more than two escalation levels, outbound notification delivery and fallback contact procedure, worker liveness detection.",
+      "implemented": "Bounded duty assignments, immediate expiry checks, independent durable expiry sweeps, revocation-to-service-coverage cases and explicit successor acceptance with atomic work transfer. Durable escalation of overdue waiting visits and required tasks to a service inbox with single recorded acknowledgement and administration counts. Second-level raising of unacknowledged escalations to a configured service lead, or to administration when none is available; in-app notices to on-duty service staff, owners and leads. A worker heartbeat makes stopped escalation and duty timers visible to service staff, administration and monitoring.",
+      "remaining": "Structural/operational/patient CareTeams, recurring/on-call scheduling, more than two escalation levels, outbound notification delivery and fallback contact procedure.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/administration.py",
         "backend/services/facilityos_service/app/application/duty_expiry.py",
@@ -71,8 +71,8 @@
       "requirement": "F06",
       "title": "Patient identity and controlled linking",
       "status": "partial",
-      "implemented": "Local walk-in patient/MRN with identity certainty and sex, independent of MedAPP login. Identifier records (phone, national ID, insurance, external record number) with retained retirement history. Server-side match candidates with reasons before registration; acknowledged registration keeps each pair as an open identity review; decided/reopened duplicate reviews with appended history; a confirmed duplicate record receives no new visits and both charts carry an unmerged-record notice. Scoped server-side directory search. A same-person decision merges the structured chart view of the records without moving evidence, labels each fact with its record, and is split by reopening. Holder-confirmed MedAPP account link by one-time code with staff end and holder revoke; the link imports and discloses nothing.",
-      "remaining": "Demographic correction history, combined visit timeline, dependants under delegated authority, a patient-facing client for link codes, verification against the MedAPP patient profile, validated matching rules, independent second-person review, concurrent-registration sweep and cross-origin identity.",
+      "implemented": "Local walk-in patient/MRN with identity certainty and sex, independent of MedAPP login. Identifier records (phone, national ID, insurance, external record number) with retained retirement history. Server-side match candidates with reasons before registration; acknowledged registration keeps each pair as an open identity review; decided/reopened duplicate reviews with appended history; a confirmed duplicate record receives no new visits and both charts carry an unmerged-record notice. Scoped server-side directory search. A same-person decision merges the structured chart view of the records without moving evidence, labels each fact with its record, and is split by reopening. Holder-confirmed MedAPP account link by one-time code with staff end and holder revoke; the link imports and discloses nothing. Registered name, birth date, sex and identity certainty are corrected with a reason and immutable before/after history, and re-compared for duplicates. Link-code confirmation is limited to five attempts per account in fifteen minutes.",
+      "remaining": "Combined visit timeline, dependants under delegated authority, a patient-facing client for link codes, verification against the MedAPP patient profile, validated matching rules, independent second-person review, concurrent-registration sweep and cross-origin identity.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/registry.py",
         "backend/services/facilityos_service/app/domain/frontdoor.py",
@@ -219,8 +219,8 @@
       "requirement": "F18",
       "title": "Laboratory and closed-loop results",
       "status": "partial",
-      "implemented": "Local patients and a facility laboratory role complete order, identity-confirmed collection, accession, receipt or rejection, value entry, verification and amended versions as immutable results. Each verified version atomically creates an owned review with acknowledgement and resolution by action or explicit no-action reason; critical results are raised to the service at once, non-critical ones after a configured time; amendments reopen review; ownership follows accepted coverage.",
-      "remaining": "Reviewed units, reference ranges and critical thresholds (criticality is a laboratory professional's manual mark), enforced independent verification, panels and aliquots, instruments and external laboratory/LIS adapters, specimen transport and loss, an amendment screen, patient disclosure and outage acceptance.",
+      "implemented": "Local patients and a facility laboratory role complete order, identity-confirmed collection, accession, receipt or rejection, value entry, verification and amended versions as immutable results. Each verified version atomically creates an owned review with acknowledgement and resolution by action or explicit no-action reason; critical results are raised to the service at once, non-critical ones after a configured time; amendments reopen review; ownership follows accepted coverage. The laboratory lists its reported results and amends one from a dedicated view.",
+      "remaining": "Reviewed units, reference ranges and critical thresholds (criticality is a laboratory professional's manual mark), enforced independent verification, panels and aliquots, instruments and external laboratory/LIS adapters, specimen transport and loss, patient disclosure and outage acceptance.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/application/laboratory.py",
         "backend/services/facilityos_service/app/application/orders.py",
@@ -460,7 +460,7 @@
       "requirement": "F46",
       "title": "Platform operations, deployment and evolution",
       "status": "partial",
-      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring. Populated v1-to-v2 upgrade, imported-configuration preservation, idempotent operator bootstrap, indexed and broker-independent workforce expiry. Additive v2-to-v3 upgrade preserves populated signed evidence and existing privileges; PostgreSQL freezes all five new evidence tables. Additive v3-to-v4 upgrade backfills comparison keys and queue defaults on populated patients/visits, preserves signed evidence and privileges, and freezes triage evidence in PostgreSQL. Additive v4-to-v5 upgrade adds escalation storage, waiting-limit configuration and history indexes without rewriting records; roster, visit history and service inbox are cursor-paged. Additive v5-to-v9 upgrades add account links, scheduling, notifications and orders without rewriting records; route history and laboratory results are frozen in PostgreSQL.",
+      "implemented": "Readiness, metrics/request IDs, bounded leased tenant pools, private responses, separate migrations, CI/registry/container/chart wiring. Populated v1-to-v2 upgrade, imported-configuration preservation, idempotent operator bootstrap, indexed and broker-independent workforce expiry. Additive v2-to-v3 upgrade preserves populated signed evidence and existing privileges; PostgreSQL freezes all five new evidence tables. Additive v3-to-v4 upgrade backfills comparison keys and queue defaults on populated patients/visits, preserves signed evidence and privileges, and freezes triage evidence in PostgreSQL. Additive v4-to-v5 upgrade adds escalation storage, waiting-limit configuration and history indexes without rewriting records; roster, visit history and service inbox are cursor-paged. Additive v5-to-v9 upgrades add account links, scheduling, notifications and orders without rewriting records; route history and laboratory results are frozen in PostgreSQL. Worker heartbeat with an unauthenticated /workerz monitoring endpoint; control migration for link-attempt counting.",
       "remaining": "Representative load/restore/security testing, tenant provisioning control plane, multi-region fencing/fairness, operational dashboards and deployment acceptance.",
       "implementation_paths": [
         "backend/services/facilityos_service/app/main.py",
@@ -470,14 +470,14 @@
   ],
   "verification": {
     "backend_postgresql": {
-      "passed": 102,
+      "passed": 106,
       "date": "2026-10-06",
-      "scope": "Full suite: prior flows plus merged views and account links, sessions/appointments with a concurrent booking race, capacity and routing, second-level escalation and notifications, the order-to-result loop with critical take-over, amendment, handoff and coverage ownership, and populated v1-to-v9 migrations"
+      "scope": "Full suite including stage A: heartbeat visibility, link-attempt limit, reported-result lookup and amendment, demographic correction, and populated migrations to fos_tenant_0011 and fos_control_0002"
     },
     "frontend": {
-      "passed": 67,
+      "passed": 70,
       "date": "2026-10-06",
-      "scope": "Prior coverage plus eleven tests: account link code, notices, appointments and sessions, orders, specimen identity confirmation, result review, laboratory worklist actions, raised and result escalations, routing, merged-fact labels and exact BFF routes"
+      "scope": "Prior coverage plus stopped-timer warning, result amendment and demographic correction"
     },
     "migration_tooling": {
       "passed": 6,
@@ -500,7 +500,7 @@
       "note": "Prior milestone evidence; related infrastructure unchanged in this increment."
     },
     "backend_sqlite": {
-      "passed": 95,
+      "passed": 99,
       "skipped": 7,
       "date": "2026-10-06",
       "scope": "Full functional suite; PostgreSQL-only row-lock races and shipped migrations skipped."

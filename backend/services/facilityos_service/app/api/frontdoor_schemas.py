@@ -19,6 +19,13 @@ class MatchInput(BirthDate):
     identifiers: Identifiers = Field(default_factory=list)
 
 
+class CorrectInput(BirthDate):
+    display_name: ShortText
+    sex: Literal["female", "male", "other", "unknown"]
+    identity_certainty: Literal["patient_reported", "document_verified", "unknown"]
+    reason: Reason
+
+
 class RetireInput(Input):
     reason: Reason
 

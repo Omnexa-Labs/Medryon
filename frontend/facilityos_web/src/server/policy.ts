@@ -29,7 +29,7 @@ const allowed: Record<string, RegExp[]> = {
     new RegExp(`^escalations/${uuid}/acknowledge$`),
     /^patients$/,
     /^patients\/(search|matches)$/,
-    new RegExp(`^patients/${uuid}/(identifiers|medapp-link)$`),
+    new RegExp(`^patients/${uuid}/(identifiers|medapp-link|demographics)$`),
     new RegExp(`^patient-links/${uuid}/end$`),
     /^(sessions|appointments)$/,
     new RegExp(`^appointments/${uuid}/(cancel|no-show|reschedule|check-in)$`),

@@ -54,7 +54,7 @@ Tenant head `fos_tenant_0008` adds the notification table, the escalation level 
 - No outbound delivery and no fallback contact procedure.
 - A lead on leave is skipped only if their membership is inactive; an off-duty lead still receives the notice.
 - Notices are not removed when the underlying work is resolved; they are marked read by the member.
-- A stopped worker raises nothing and is not detected.
+- A stopped worker raises nothing. Since [stage A1](16_TEST_ENVIRONMENT_HARDENING.md) it is shown to staff, administration and monitoring.
 
 ## Acceptance scope
 

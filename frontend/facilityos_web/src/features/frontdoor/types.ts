@@ -64,6 +64,13 @@ export interface IdentityDetail {
   patient: Patient;
   identifiers: IdentifierRecord[];
   links?: PatientLink[];
+  changes?: {
+    id: string;
+    before: Record<string, string | null>;
+    after: Record<string, string | null>;
+    reason: string;
+    changed_at: string;
+  }[];
   reviews: IdentityReview[];
 }
 export interface MatchCandidate {

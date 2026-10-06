@@ -84,8 +84,23 @@ class PatientLink(Record):
     ended_reason: str = ""
 
 
+@dataclass(kw_only=True)
+class DemographicChange(Record):
+    """What a registered detail was before and after a correction, and why."""
+
+    kind: ClassVar[str] = "demographic_change"
+    patient_id: str
+    before: dict
+    after: dict
+    reason: str
+    changed_by: str
+    changed_at: datetime = field(default_factory=now)
+
+
+DEMOGRAPHICS = ("display_name", "date_of_birth", "sex", "identity_certainty")
 FRONT_DOOR_RECORDS = {
-    cls.kind: cls for cls in (PatientIdentifier, IdentityReview, Triage, PatientLink)
+    cls.kind: cls
+    for cls in (PatientIdentifier, IdentityReview, Triage, PatientLink, DemographicChange)
 }
 
 

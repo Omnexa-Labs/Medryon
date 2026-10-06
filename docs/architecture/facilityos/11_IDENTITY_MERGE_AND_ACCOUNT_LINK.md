@@ -60,7 +60,7 @@ Tenant head `fos_tenant_0006` adds the link table. Merge and split need no schem
 
 ## Known limits
 
-- No demographic correction history; a registered name or birth date is not editable.
+- Demographic correction with history was added by [stage A4](16_TEST_ENVIRONMENT_HARDENING.md), and a per-account limit on code attempts by stage A2.
 - Visits and narrative notes of a merged record stay separate. There is no combined visit timeline.
 - A fact on a merged record cannot be superseded from the other record.
 - The account link is not verified against a MedAPP patient profile beyond the holder's authenticated session.

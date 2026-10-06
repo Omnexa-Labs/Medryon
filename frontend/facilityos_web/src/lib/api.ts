@@ -8,6 +8,7 @@ export class RequestError extends Error {
   }
 }
 const messages: Record<string, string> = {
+  no_change: "Nothing was changed.",
   identity_changed:
     "This patient's identity records changed. Reload and try again.",
   identity_group_too_large:

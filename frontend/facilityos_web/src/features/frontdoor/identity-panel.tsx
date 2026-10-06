@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { request } from "@/lib/api";
 import type { Patient } from "@/lib/types";
 import type { OperationRunner } from "@/features/workspace/use-operation";
+import { DemographicsForm } from "./demographics-form";
 import { MedappLink } from "./medapp-link";
 import {
   identifierSystems,
@@ -120,11 +121,15 @@ export function IdentityPanel({
   patient,
   scope,
   operations,
+  onPatient,
 }: {
   patient: Patient;
   scope: string;
   operations: OperationRunner;
+  /** Told the corrected record, so a header shown elsewhere does not keep the old name. */
+  onPatient?: (patient: Patient) => void;
 }) {
+  const [correcting, setCorrecting] = useState(false);
   const [detail, setDetail] = useState<IdentityDetail | null>(null),
     [error, setError] = useState(""),
     [system, setSystem] = useState("phone"),
@@ -277,6 +282,45 @@ export function IdentityPanel({
           Add identifier
         </button>
       </form>
+      {correcting ? (
+        <DemographicsForm
+          key={detail.patient.version}
+          patient={detail.patient}
+          operations={operations}
+          onCancel={() => setCorrecting(false)}
+          onDone={async () => {
+            setCorrecting(false);
+            const next = await request<IdentityDetail>(path, scope).catch(
+              () => null,
+            );
+            if (next) {
+              show(next);
+              onPatient?.(next.patient);
+            } else await load();
+          }}
+        />
+      ) : (
+        <button
+          className="quiet"
+          disabled={busy}
+          onClick={() => setCorrecting(true)}
+        >
+          Correct name, date of birth or sex
+        </button>
+      )}
+      {(detail.changes || []).map((change) => (
+        <small key={change.id}>
+          Corrected {new Date(change.changed_at).toLocaleString()}:{" "}
+          {Object.keys(change.after)
+            .filter((field) => change.before[field] !== change.after[field])
+            .map(
+              (field) =>
+                `${field.replaceAll("_", " ")} was “${change.before[field] ?? "not recorded"}”`,
+            )
+            .join("; ")}
+          . Reason: {change.reason}
+        </small>
+      ))}
       <MedappLink
         patient={detail.patient}
         links={detail.links || []}

@@ -41,3 +41,17 @@ Amending a released laboratory result was possible only through the API. The lab
 From a reported order the laboratory starts an amendment from the released values, must give a reason, and saves it for verification. Verifying releases the amended version. The rules are unchanged from the [laboratory contract](14_ORDERS_AND_LABORATORY_RESULTS.md): the earlier version stays on record, the clinician's review reopens, and an earlier acknowledgement does not cover the amendment.
 
 **Limits:** the Reported view has no search by patient or date; the laboratory pages back to an older result. An amendment in preparation is edited only through the API once saved.
+
+## A4 — Demographic correction
+
+A registered name, date of birth, sex or identity certainty could not be corrected. Registration staff can now correct them on a patient's record with a mandatory reason.
+
+- Each correction appends an immutable change record holding the values before and after, the reason, who made it and when. PostgreSQL rejects update, delete and truncate on it. The identity panel lists the history.
+- The MRN is an identifier and is not editable here; identifiers have their own retire-and-add history.
+- A correction that changes nothing is refused.
+- Corrected details are compared with other records again. A record that now matches opens an identity review with the correction's reason; nothing is merged automatically.
+- Search uses the corrected name at once. Signed notes are not changed: they refer to the patient record, not to a copy of the name.
+
+`POST /patients/{id}/demographics` with the patient's `If-Match`; `patient.correct` is a registrar action. `GET /patients/{id}/identity` adds `changes`. Tenant migration `fos_tenant_0011` adds the history table.
+
+**Limits:** the same person who registered a record can correct it; no second check is enforced. A corrected name is not pushed to a linked MedAPP account, and a printed or exported document made earlier keeps the old name. There is no correction of a visit's reason or arrival mode.

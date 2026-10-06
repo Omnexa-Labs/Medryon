@@ -766,3 +766,73 @@ it("exposes exactly the new staff routes and none of the account holder's", () =
   ] as [string[], string][])
     expect(permitted(path, method)).toBeNull();
 });
+
+it("corrects registered details with a reason against the version read", async () => {
+  const { IdentityPanel } = await import("@/features/frontdoor/identity-panel");
+  const detail = {
+    patient: {
+      ...patient,
+      version: 9,
+      date_of_birth: "1990-01-01",
+      sex: "female",
+    },
+    identifiers: [],
+    links: [],
+    reviews: [],
+    changes: [
+      {
+        id: "c1",
+        before: { display_name: "Sinthetic Patient", sex: "female" },
+        after: { display_name: "Synthetic Patient", sex: "female" },
+        reason: "Spelling on the ID card",
+        changed_at: "2026-01-01T10:00:00Z",
+      },
+    ],
+  };
+  const corrected = {
+    ...detail,
+    patient: { ...detail.patient, version: 10, sex: "male" },
+  };
+  respond(detail, corrected);
+  const operations = ops(),
+    told = vi.fn(),
+    user = userEvent.setup();
+  render(
+    <IdentityPanel
+      patient={patient}
+      scope="tab"
+      operations={operations}
+      onPatient={told}
+    />,
+  );
+  // Earlier values stay visible with the reason they were changed.
+  expect(
+    await screen.findByText(
+      /display name was “Sinthetic Patient”.*Spelling on the ID card/,
+    ),
+  ).toBeInTheDocument();
+  await user.click(
+    screen.getByRole("button", { name: "Correct name, date of birth or sex" }),
+  );
+  expect(screen.queryByLabelText(/MRN/)).not.toBeInTheDocument();
+  await user.selectOptions(screen.getByLabelText("Sex"), "male");
+  await user.click(screen.getByRole("button", { name: "Save correction" }));
+  expect(operations.execute).not.toHaveBeenCalled();
+  await user.type(
+    screen.getByLabelText("Reason for the correction"),
+    "Entered wrongly",
+  );
+  await user.click(screen.getByRole("button", { name: "Save correction" }));
+  expect(operations.execute).toHaveBeenCalledWith(
+    `patients/${id}/demographics`,
+    {
+      display_name: "Synthetic Patient",
+      date_of_birth: "1990-01-01",
+      sex: "male",
+      identity_certainty: "patient_reported",
+      reason: "Entered wrongly",
+    },
+    9,
+  );
+  await waitFor(() => expect(told).toHaveBeenCalledWith(corrected.patient));
+});

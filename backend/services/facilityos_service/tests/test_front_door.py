@@ -608,3 +608,80 @@ async def test_common_names_neither_hide_a_candidate_nor_skip_review(harness):
             duplicate_review_reason="Unknown birth date",
         )
     await register(h, "COMMON-X", "Kwame Mensah", date_of_birth="1991-06-06")
+
+
+async def test_demographic_correction_keeps_history_and_rechecks_duplicates(harness):
+    from app.api.frontdoor_schemas import CorrectInput
+
+    h = harness
+    earlier = await register(h, "DC-1", "Abena Owusu", date_of_birth="1988-03-04")
+    patient = await register(h, "DC-2", "Abina Owusu", date_of_birth="1988-03-04", sex="female")
+
+    def body(**changes):
+        return CorrectInput(
+            **(
+                dict(
+                    display_name="Abina Owusu",
+                    date_of_birth="1988-03-04",
+                    sex="female",
+                    identity_certainty="patient_reported",
+                    reason="Checked against the national ID card",
+                )
+                | changes
+            )
+        ).model_dump()
+
+    for role in ("nurse", "clinician", "administrator"):
+        with pytest.raises(RuleViolation, match="action_disallowed"):
+            await h.command(role, "patient.correct", body(), patient["id"], 1)
+    with pytest.raises(RuleViolation, match="no_change"):
+        await h.command("registrar", "patient.correct", body(), patient["id"], 1)
+    with pytest.raises(ValueError):
+        body(reason="")
+    with pytest.raises(ValueError):
+        body(date_of_birth="2999-01-01")
+    corrected = body(display_name="Abena Owusu", identity_certainty="document_verified")
+    change = await h.command("registrar", "patient.correct", corrected, patient["id"], 1, "c")
+    assert change == await h.command(
+        "registrar", "patient.correct", corrected, patient["id"], 1, "c"
+    )
+    change = change["resource"]
+    assert change["before"]["display_name"] == "Abina Owusu"
+    assert change["after"]["display_name"] == "Abena Owusu"
+    assert change["changed_by"] == h.members["registrar"].id
+    with pytest.raises(RuleViolation, match="version_conflict"):
+        await h.command("registrar", "patient.correct", body(sex="male"), patient["id"], 1)
+    detail = await h.workspace.frontdoor.identity(h.actors["registrar"], patient["id"])
+    assert detail["patient"]["display_name"] == "Abena Owusu"
+    assert detail["patient"]["identity_certainty"] == "document_verified"
+    assert [c["reason"] for c in detail["changes"]] == ["Checked against the national ID card"]
+    # The corrected name now matches an earlier record, which opens a review instead of hiding it.
+    assert [(r["other"]["id"], r["status"]) for r in detail["reviews"]] == [(earlier["id"], "open")]
+    assert detail["reviews"][0]["opened_reason"].startswith("Details corrected")
+    # Search finds the record under its corrected name only.
+    found = await h.workspace.frontdoor.search(h.actors["registrar"], "abena", after=None, limit=10)
+    assert {p["id"] for p in found["items"]} == {earlier["id"], patient["id"]}
+    gone = await h.workspace.frontdoor.search(h.actors["registrar"], "abina", after=None, limit=10)
+    assert gone["items"] == []
+    again = await h.command(
+        "registrar",
+        "patient.correct",
+        body(display_name="Abena Owusu", sex="other"),
+        patient["id"],
+        2,
+    )
+    assert again["resource"]["before"]["sex"] == "female"
+    detail = await h.workspace.frontdoor.identity(h.actors["registrar"], patient["id"])
+    assert len(detail["changes"]) == 2 and len(detail["reviews"]) == 1
+    from app.infrastructure.persistence.repository import SqlRepository
+
+    async with h.sessions.begin() as session:
+        repository = SqlRepository(session)
+        with pytest.raises(RuleViolation, match="immutable_clinical_record"):
+            await repository.save(await repository.get("demographic_change", change["id"]))
+    response = await h.client.post(
+        ROOT + f"/patients/{patient['id']}/demographics",
+        headers={**h.headers["registrar"], "Idempotency-Key": "api", "If-Match": "3"},
+        json={**body(display_name="Abena Owusu", sex="female"), "mrn": "CHANGED"},
+    )
+    assert response.status_code == 422

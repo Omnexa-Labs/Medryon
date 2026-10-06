@@ -175,7 +175,33 @@ class PatientLinkRow(Base):
     )
 
 
+class DemographicChangeRow(Base):
+    __tablename__ = "fos_demographic_change"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    facility_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    patient_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    before: Mapped[dict] = mapped_column(JSON, nullable=False)
+    after: Mapped[dict] = mapped_column(JSON, nullable=False)
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
+    changed_by: Mapped[str] = mapped_column(String(64), nullable=False)
+    changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    __table_args__ = (
+        CheckConstraint("version = 1"),
+        ForeignKeyConstraint(["patient_id", "facility_id"], PATIENT),
+        ForeignKeyConstraint(["changed_by", "facility_id"], MEMBER),
+        CheckConstraint("length(reason) > 0"),
+        Index("ix_fos_demographic_change_patient", "facility_id", "patient_id", "changed_at"),
+    )
+
+
 FRONT_DOOR_MODELS = {
     cls.__tablename__.removeprefix("fos_"): cls
-    for cls in (PatientIdentifierRow, IdentityReviewRow, TriageRow, PatientLinkRow)
+    for cls in (
+        PatientIdentifierRow,
+        IdentityReviewRow,
+        TriageRow,
+        PatientLinkRow,
+        DemographicChangeRow,
+    )
 }

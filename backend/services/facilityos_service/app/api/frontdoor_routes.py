@@ -5,6 +5,7 @@ from fastapi import APIRouter, Query
 
 from .frontdoor_schemas import (
     CloseInput,
+    CorrectInput,
     MatchInput,
     ResolveInput,
     RetireInput,
@@ -40,6 +41,11 @@ async def identify(
     id: UUID, body: IdentifierInput, current: Current, key: Key, match: Match = None
 ):
     return await run(current, "patient.identify", key, body, id, match)
+
+
+@router.post("/patients/{id}/demographics", status_code=201)
+async def correct(id: UUID, body: CorrectInput, current: Current, key: Key, match: Match = None):
+    return await run(current, "patient.correct", key, body, id, match)
 
 
 @router.post("/patient-identifiers/{id}/retire")

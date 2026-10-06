@@ -34,6 +34,7 @@ export function PatientDetail({
   onVisit,
   onMoreVisits,
   onMoreRoster,
+  onPatient,
 }: {
   patient: Patient;
   visits: Visit[];
@@ -46,6 +47,7 @@ export function PatientDetail({
   onVisit?: (id: string) => void;
   onMoreVisits?: () => void;
   onMoreRoster?: () => void;
+  onPatient?: (patient: Patient) => void;
 }) {
   const [tab, setTab] = useState("Overview"),
     [encounterId, setEncounterId] = useState(""),
@@ -129,6 +131,7 @@ export function PatientDetail({
             patient={patient}
             scope={sessionScope}
             operations={operations}
+            onPatient={onPatient}
           />
         </>
       ) : !chart ? (
