@@ -45,18 +45,22 @@ class EventBus:
         exchange_name: str = "medapp.events",
         dlx_name: str = DEFAULT_DLX,
         max_retries: int = DEFAULT_MAX_RETRIES,
+        reliable_publish: bool = False,
     ) -> None:
         self._amqp_url = amqp_url
         self._exchange_name = exchange_name
         self._dlx_name = dlx_name
         self._max_retries = max_retries
+        self._reliable_publish = reliable_publish
         self._connection: aio_pika.RobustConnection | None = None
         self._exchange: aio_pika.abc.AbstractExchange | None = None
         self._dlx: aio_pika.abc.AbstractExchange | None = None
 
     async def connect(self) -> None:
         self._connection = await aio_pika.connect_robust(self._amqp_url)
-        channel = await self._connection.channel()
+        channel = await self._connection.channel(
+            publisher_confirms=True, on_return_raises=self._reliable_publish
+        )
         self._exchange = await channel.declare_exchange(
             self._exchange_name, aio_pika.ExchangeType.TOPIC, durable=True
         )
@@ -95,8 +99,17 @@ class EventBus:
         assert self._exchange is not None, "EventBus not connected"
         body = event.model_dump_json().encode()
         await self._exchange.publish(
-            aio_pika.Message(body=body, content_type="application/json"),
+            aio_pika.Message(
+                body=body,
+                content_type="application/json",
+                delivery_mode=(
+                    aio_pika.DeliveryMode.PERSISTENT
+                    if self._reliable_publish
+                    else aio_pika.DeliveryMode.NOT_PERSISTENT
+                ),
+            ),
             routing_key=routing_key or event.type,
+            mandatory=True,
         )
 
     async def subscribe(

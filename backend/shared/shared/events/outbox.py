@@ -30,11 +30,11 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
-from sqlalchemy import JSON, DateTime, Index, Integer, String, Text, select
+from sqlalchemy import JSON, DateTime, Index, Integer, String, Text, and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -131,6 +131,7 @@ async def drain_outbox(
     batch_size: int = 100,
     max_attempts: int = 10,
     commit: bool = True,
+    retry_attention: bool = False,
 ) -> int:
     """Publish unpublished rows from the outbox. Returns count published.
 
@@ -156,10 +157,21 @@ async def drain_outbox(
     the plain select is used — SQLite has no row locks and the session's
     write lock serialises drains anyway.
     """
+    retryable = OutboxEvent.attempts < max_attempts
+    if retry_attention:
+        # Trusted opaque care intents remain recoverable after a long broker
+        # outage. Keep the existing poison-event cap for every other event.
+        retryable = or_(
+            retryable,
+            and_(
+                OutboxEvent.event_type == "care.attention.required",
+                OutboxEvent.last_attempt_at <= datetime.now(UTC) - timedelta(minutes=15),
+            ),
+        )
     stmt = (
         select(OutboxEvent)
         .where(OutboxEvent.published_at.is_(None))
-        .where(OutboxEvent.attempts < max_attempts)
+        .where(retryable)
         .order_by(OutboxEvent.created_at.asc())
         .limit(batch_size)
     )
@@ -210,6 +222,7 @@ async def run_outbox_drain_loop(
     *,
     batch_size: int = 100,
     max_attempts: int = 10,
+    retry_attention: bool = False,
 ) -> None:
     """Drain the outbox every `interval_seconds` until cancelled.
 
@@ -241,7 +254,11 @@ async def run_outbox_drain_loop(
             async with session_factory() as session:
                 try:
                     await drain_outbox(
-                        session, bus, batch_size=batch_size, max_attempts=max_attempts
+                        session,
+                        bus,
+                        batch_size=batch_size,
+                        max_attempts=max_attempts,
+                        retry_attention=retry_attention,
                     )
                 except Exception:
                     await session.rollback()

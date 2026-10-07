@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi import Depends, FastAPI, HTTPException
@@ -188,3 +189,27 @@ async def test_run_outbox_drain_loop_publishes_and_cancels():
         with pytest.raises(asyncio.CancelledError):
             await task
         assert bus.published == [("loop.event", "loop.event")]
+
+
+async def test_attention_catches_up_after_long_broker_outage_without_uncapping_other_events():
+    async with temporary_database(Base.metadata) as factory:
+        async with factory() as db:
+            care = await write_outbox_event(
+                db,
+                event_type="care.attention.required",
+                source="lab_service",
+                data={"intent_id": "synthetic"},
+            )
+            other = await write_outbox_event(
+                db, event_type="other.event", source="lab_service", data={}
+            )
+            for row in (care, other):
+                row.attempts = 10
+                row.last_attempt_at = datetime.now(UTC) - timedelta(minutes=16)
+            await db.commit()
+        bus = _FakeBus()
+        async with factory() as db:
+            assert await drain_outbox(db, bus) == 0
+            assert await drain_outbox(db, bus, retry_attention=True) == 1
+            assert bus.published == [("care.attention.required", "care.attention.required")]
+            assert (await db.get(OutboxEvent, other.id)).published_at is None
