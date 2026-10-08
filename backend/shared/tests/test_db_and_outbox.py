@@ -84,12 +84,12 @@ async def test_make_get_db_commits_on_success_and_rolls_back_on_error():
         app = FastAPI()
 
         @app.post("/ok")
-        async def ok(db: AsyncSession = Depends(get_db)):
+        async def ok(db: AsyncSession = Depends(get_db, scope="function")):
             db.add(Widget(name="kept"))
             return {"ok": True}
 
         @app.post("/boom")
-        async def boom(db: AsyncSession = Depends(get_db)):
+        async def boom(db: AsyncSession = Depends(get_db, scope="function")):
             db.add(Widget(name="lost"))
             await db.flush()
             raise HTTPException(409, "nope")
@@ -101,6 +101,64 @@ async def test_make_get_db_commits_on_success_and_rolls_back_on_error():
         async with factory() as session:
             names = (await session.scalars(select(Widget.name))).all()
         assert names == ["kept"]
+
+
+@pytest.mark.parametrize("fail_commit", [False, True])
+async def test_transaction_finishes_before_success_is_sent(fail_commit):
+    """Inspect response.start: ASGITransport hides commit-after-response races."""
+    events = []
+
+    class Session:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def commit(self):
+            await asyncio.sleep(0.01)
+            events.append("commit")
+            if fail_commit:
+                raise RuntimeError("synthetic commit failure")
+
+        async def rollback(self):
+            events.append("rollback")
+
+    app = FastAPI()
+    get_db = make_get_db(Session)
+
+    @app.post("/write")
+    async def write(db=Depends(get_db, scope="function")):
+        return {"saved": True}
+
+    async def receive():
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    async def send(message):
+        if message["type"] == "http.response.start":
+            events.append(message["status"])
+
+    scope = {
+        "type": "http",
+        "asgi": {"version": "3.0"},
+        "http_version": "1.1",
+        "method": "POST",
+        "scheme": "http",
+        "path": "/write",
+        "raw_path": b"/write",
+        "query_string": b"",
+        "headers": [],
+        "client": ("127.0.0.1", 1234),
+        "server": ("127.0.0.1", 8000),
+        "root_path": "",
+    }
+    if fail_commit:
+        with pytest.raises(RuntimeError):
+            await app(scope, receive, send)
+        assert events == ["commit", "rollback", 500]
+    else:
+        await app(scope, receive, send)
+        assert events == ["commit", 200]
 
 
 # ── outbox ────────────────────────────────────────────────────────────────────
@@ -161,8 +219,9 @@ async def test_drain_outbox_skips_rows_past_max_attempts_and_respects_batch():
             assert await drain_outbox(session, bus) == 1
 
 
-async def test_drain_outbox_on_sqlite_does_not_use_for_update():
+async def test_drain_outbox_on_sqlite_does_not_use_for_update(monkeypatch):
     """The SKIP LOCKED branch is Postgres-only; SQLite must not crash."""
+    monkeypatch.delenv("MEDAPP_TEST_DATABASE_URL", raising=False)
     async with temporary_database(Base.metadata) as factory, factory() as session:
         assert session.bind.dialect.name == "sqlite"
         assert await drain_outbox(session, _FakeBus()) == 0

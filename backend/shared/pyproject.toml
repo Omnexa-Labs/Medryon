@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Shared libraries used by all MedApp backend services"
 requires-python = ">=3.12"
 dependencies = [
-  "fastapi>=0.115",
+  "fastapi>=0.121",
   "pydantic>=2.7",
   "pydantic-settings>=2.3",
   "sqlalchemy[asyncio]>=2.0",

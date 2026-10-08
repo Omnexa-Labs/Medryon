@@ -33,11 +33,14 @@ def make_get_db(
         from .db import SessionLocal
 
         get_db = make_get_db(SessionLocal)
-        DbSession = Depends(get_db)
+        DbSession = Depends(get_db, scope="function")
 
     Tests override `get_db` exactly as before — the returned function is a
     distinct object per call, so `app.dependency_overrides[get_db]` works.
-    Note the commit happens after the response body has been produced; any
+    Function scope is required: commit after producing the response body but
+    before sending success to the client. Request scope commits after sending
+    the response, so an immediate read can miss the acknowledged write and a
+    failed commit can occur after success has already been reported. Any
     event that must only be visible post-commit belongs in the outbox
     (`shared.events.write_outbox_event`), not in the route.
     """
