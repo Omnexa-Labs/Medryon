@@ -181,11 +181,16 @@ async def drain_outbox(
 
     published = 0
     for row in rows:
+        # The outbox row's id is the event's id: a retried publish and a
+        # redelivered message carry the same id, so a consumer can tell a
+        # duplicate from a new event.
         event = DomainEvent(
+            id=row.id,
             type=row.event_type,
             source=row.source,
             subject=row.subject,
             data=row.payload or {},
+            time=row.created_at,
         )
         try:
             await bus.publish(event, routing_key=row.routing_key)
