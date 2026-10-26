@@ -18,6 +18,9 @@ class Role(StrEnum):
     DOCTOR = "doctor"
     NURSE = "nurse"
     PHARMACIST = "pharmacist"
+    # Verified allied professional (pharmacist, dietitian, midwife,
+    # physiotherapist, mental health); the profession lives in allied_service.
+    ALLIED = "allied"
     HOSPITAL_ADMIN = "hospital_admin"
     PHARMACY_ADMIN = "pharmacy_admin"
     LAB_PARTNER = "lab_partner"

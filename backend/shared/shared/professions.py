@@ -24,6 +24,7 @@ Rules:
   patient grants each purpose separately, to a named professional, for a duration.
 """
 
+import re
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -295,6 +296,50 @@ def holds(capabilities: list[str] | tuple[str, ...], capability: str) -> bool:
     ``specialist_consultation`` is never granted (a specialty is always named).
     """
     return capability in set(capabilities)
+
+
+# A reviewer names the specialty of a specialist grant; it is a code, never free text.
+SPECIALTY_CODE = re.compile(r"^[a-z][a-z_]{1,39}$")
+SPECIALIST_CONSULTATION = "specialist_consultation"
+MAX_GRANTED_SERVICES = 20
+
+
+def capability_grantable(profession: str | None, capability: str) -> bool:
+    """Whether a reviewer may grant ``capability`` to ``profession``.
+
+    ``specialist_consultation`` is grantable only as
+    ``specialist_consultation:<specialty_code>``; every other service is
+    granted bare. An unknown profession or service is never grantable.
+    """
+    entry = PROFESSIONS.get(profession or "")
+    if entry is None or not isinstance(capability, str):
+        return False
+    base, separator, specialty = capability.partition(":")
+    if base not in entry.grantable_services:
+        return False
+    if base == SPECIALIST_CONSULTATION:
+        return bool(separator) and SPECIALTY_CODE.fullmatch(specialty) is not None
+    return not separator
+
+
+def granted_capabilities(profession: str | None, capabilities) -> list[str]:
+    """The stored grants that are still valid for ``profession``, sorted and unique.
+
+    Directories report only these; anything else stored (an old label such as
+    ``nutrition_practitioner`` or a grant for another profession) confers nothing.
+    """
+    return sorted(
+        {
+            c
+            for c in capabilities or ()
+            if isinstance(c, str) and capability_grantable(profession, c)
+        }
+    )
+
+
+def base_role_of(profession: str | None) -> str | None:
+    entry = PROFESSIONS.get(profession or "")
+    return entry.base_role if entry else None
 
 
 def permits(profession: str | None, action: str) -> bool:
