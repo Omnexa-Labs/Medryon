@@ -346,3 +346,35 @@ def permits(profession: str | None, action: str) -> bool:
     """Profession-level permission; an unknown profession has none."""
     entry = PROFESSIONS.get(profession or "")
     return bool(entry and getattr(entry, action, False))
+
+
+# ── Purpose-limited sharing: who may ask for a purpose (doc 18) ─────────────────
+
+# Purposes held as EHR purpose grants. `nutrition` is nutrition_service's own care
+# grant (the person shares from the nutrition care screen), never an EHR grant.
+EHR_PURPOSES: tuple[str, ...] = ("medication_use", "lifestyle", "wellbeing")
+# A verified doctor may ask for these without a further service capability.
+DOCTOR_REQUESTABLE_PURPOSES: tuple[str, ...] = ("medication_use", "lifestyle")
+
+
+def requestable_purposes(role: str | None, profession: str | None, capabilities) -> frozenset[str]:
+    """Purposes a verified professional may ASK a patient for.
+
+    A doctor may ask for ``DOCTOR_REQUESTABLE_PURPOSES``. Anyone (doctor, nurse or
+    allied) may also ask for the purposes of a service whose capability a reviewer
+    granted them (``ServiceDefinition.purposes``): a dietitian holding
+    ``nutrition_consultation`` may ask for nutrition and lifestyle, a mental-health
+    professional holding ``mental_health_session`` for wellbeing. An unknown
+    profession, a profession that contradicts the role, or a capability the
+    profession cannot hold gives nothing. Asking grants nothing: only the patient
+    shares, and they may refuse.
+    """
+    code = profession or role
+    if code not in PROFESSIONS or base_role_of(code) != role:
+        return frozenset()
+    held = {c.partition(":")[0] for c in granted_capabilities(code, capabilities)}
+    purposes: set[str] = set(DOCTOR_REQUESTABLE_PURPOSES) if code == "doctor" else set()
+    for service in SERVICE_SEEDS.values():
+        if code in service.professions and service.capability in held:
+            purposes.update(service.purposes)
+    return frozenset(purposes & set(PURPOSES))
