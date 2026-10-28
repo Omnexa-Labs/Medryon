@@ -181,6 +181,21 @@ def decode_token(
         issuer=issuer,
         options=options,
     )
+    # Hosted evaluation is restricted to the operator's invited roster. This
+    # does not trust a token-supplied test flag, change its role, or admit a
+    # service/refresh token as a human. Ordinary deployments are unchanged.
+    from shared.deployment_profile import hosted_test_profile
+
+    profile = hosted_test_profile()
+    if (
+        profile.enabled
+        and claims.get("typ") == TYP_ACCESS
+        and (
+            not isinstance(claims.get("role"), str)
+            or profile.participant(claims.get("sub"), claims.get("role")) is None
+        )
+    ):
+        raise jwt.InvalidTokenError("account is not in the hosted test cohort")
     if require_typ is not None:
         allowed = frozenset(require_typ)
         typ = claims.get("typ")
