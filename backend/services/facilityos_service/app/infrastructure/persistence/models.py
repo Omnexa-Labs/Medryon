@@ -594,3 +594,8 @@ MODEL_TYPES.update(ORDER_MODELS)
 from .prescribing_models import PRESCRIBING_MODELS  # noqa: E402
 
 MODEL_TYPES.update(PRESCRIBING_MODELS)
+
+# Durable erasure fence of each clinical store (shared.erasure; fos_tenant_0013).
+from shared.erasure import install_erasure_fence  # noqa: E402
+
+erasure_fences = install_erasure_fence(Base.metadata)

@@ -1,5 +1,7 @@
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
 
+from shared.erasure import enable_erasure_guard
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.application import (
@@ -19,6 +21,7 @@ from app.application import (
     scheduling,
 )
 from app.application.commands import Commands
+from app.application.erasure import AccountErasure
 from app.application.queries import Queries
 from app.application.signing import SigningWorkflow
 from app.config import Settings
@@ -26,6 +29,7 @@ from app.infrastructure.persistence.tenants import TenantPools
 from app.infrastructure.persistence.uow import SqlUnitOfWork
 from app.infrastructure.security.contexts import Contexts
 from app.infrastructure.security.eligibility import SignedEligibilityVerifier
+from app.infrastructure.security.erasure import SqlControlErasure
 from app.infrastructure.security.link_attempts import LinkAttempts
 from app.infrastructure.security.signatures import InstitutionalSigner, UnavailableSigner
 
@@ -82,10 +86,26 @@ def workspace(sessions, signer, eligibility=None) -> Workspace:
     )
 
 
+def account_erasure(services) -> AccountErasure:
+    """Account erasure over the control store and every configured clinical store."""
+
+    @asynccontextmanager
+    async def store(authority_id):
+        async with services.tenants.lease(authority_id) as sessions, SqlUnitOfWork(sessions) as uow:
+            yield uow
+
+    return AccountErasure(
+        SqlControlErasure(services.control_sessions), store, list(services.authorities)
+    )
+
+
 class Services:
     def __init__(self, settings: Settings):
         self.settings = settings
         self.control_engine = create_async_engine(settings.database_url, pool_pre_ping=True)
+        # Erased accounts stay erased: an old token gets no facility context again
+        # (shared.erasure). Clinical stores are guarded where their pools are made.
+        enable_erasure_guard(self.control_engine)
         self.control_sessions = async_sessionmaker(self.control_engine, expire_on_commit=False)
         self.tenants = TenantPools(
             settings.tenant_databases, settings.max_tenant_pools, settings.pool_idle_seconds

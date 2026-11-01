@@ -10,11 +10,13 @@ from uuid import uuid4
 import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
-from shared.auth import issue_access_token
 from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
+# Resolve `shared` from this checkout (like the other services' conftests), not a
+# possibly stale installed copy: the suite must test the shared code it ships with.
+sys.path.insert(0, str(Path(__file__).parents[3] / "shared"))
 from app.application.bootstrap import initial_configuration
 from app.composition import workspace
 from app.config import Settings
@@ -26,6 +28,8 @@ from app.infrastructure.persistence.repository import SqlRepository
 from app.infrastructure.security.contexts import Contexts
 from app.infrastructure.security.link_attempts import LinkAttempts
 from app.main import create_app
+from shared.auth import issue_access_token
+from shared.erasure import enable_erasure_guard
 
 SECRET = "facilityos_test_only_32_byte_secret_for_auth"
 
@@ -86,6 +90,8 @@ async def harness(tmp_path):
     else:
         url = f"sqlite+aiosqlite:///{tmp_path}/tenant.db"
     engine = create_async_engine(url, **options)
+    # FacilityOS fences erased accounts (shared.erasure): test it the way it runs.
+    enable_erasure_guard(engine)
     if url.startswith("sqlite"):
 
         @event.listens_for(engine.sync_engine, "connect")

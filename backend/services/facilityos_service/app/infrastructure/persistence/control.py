@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from shared.erasure import install_erasure_fence
 from sqlalchemy import Boolean, DateTime, Integer, String, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -38,3 +39,8 @@ class LinkAttempt(ControlBase):
     subject: Mapped[str] = mapped_column(String(64), primary_key=True)
     attempts: Mapped[int] = mapped_column(Integer)
     window_started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+# Durable erasure fence of the control store (shared.erasure; fos_control_0003): an
+# erased account gets no context grant or facility context here again.
+erasure_fences = install_erasure_fence(ControlBase.metadata)

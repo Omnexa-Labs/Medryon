@@ -27,6 +27,8 @@ import structlog
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from shared.erasure.fence import reset_request_subject
+
 REQUEST_ID_HEADER = "X-Request-Id"
 MAX_REQUEST_ID_LENGTH = 128
 _REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,128}$")
@@ -71,10 +73,14 @@ class RequestIdMiddleware:
             await send(message)
 
         structlog.contextvars.bind_contextvars(request_id=request_id)
+        # Request-scoped context: the erasure subject the principal dependency
+        # binds (shared.erasure) must never outlive or leak between requests.
+        reset_request_subject()
         try:
             await self.app(scope, receive, send_with_request_id)
         finally:
             structlog.contextvars.unbind_contextvars("request_id")
+            reset_request_subject()
 
 
 def add_request_id_middleware(app, *, header_name: str = REQUEST_ID_HEADER) -> None:

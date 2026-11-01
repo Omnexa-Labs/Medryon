@@ -1,7 +1,7 @@
 from dataclasses import asdict, fields
 from datetime import UTC, datetime
 
-from sqlalchemy import and_, func, or_, select, tuple_, update
+from sqlalchemy import and_, delete, func, or_, select, tuple_, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
@@ -392,6 +392,17 @@ class SqlRepository:
         return [
             domain(row) for row in (await self.session.scalars(statement.order_by(model.id))).all()
         ]
+
+    async def delete(self, kind: str, **filters) -> int:
+        """Delete mutable rows (never clinical evidence: immutable kinds refuse)."""
+        if kind in IMMUTABLE:
+            raise RuleViolation("immutable_clinical_record", 409)
+        model = MODEL_TYPES[kind]
+        statement = delete(model)
+        for key, value in filters.items():
+            statement = statement.where(getattr(model, key) == value)
+        result = await self.session.execute(statement.execution_options(synchronize_session=False))
+        return int(result.rowcount or 0)
 
     async def save(self, record: Record, *, new: bool = False) -> None:
         model = MODEL_TYPES[record.kind]

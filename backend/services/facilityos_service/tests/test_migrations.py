@@ -129,8 +129,10 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
             assert await conn.scalar(text("SELECT to_regclass('fos_patient')")) is None
             assert (
                 await conn.scalar(text("SELECT version_num FROM alembic_version"))
-                == "fos_control_0002"
+                == "fos_control_0003"
             )
+            # fos_control_0003: the control store's erasure fences.
+            assert await conn.scalar(text("SELECT to_regclass('erasure_fences')")) is not None
         tenant = ["-x", "store=tenant", "-x", "authority=synthetic-authority"]
 
         async def upgrade(target):
@@ -289,8 +291,10 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
         async with sessions() as session:
             assert (
                 await session.scalar(text("SELECT version_num FROM alembic_version"))
-                == "fos_tenant_0012"
+                == "fos_tenant_0013"
             )
+            # fos_tenant_0013: each clinical store's erasure fences.
+            assert await session.scalar(text("SELECT to_regclass('erasure_fences')")) is not None
             # The upgrade configures no waiting limit and raises nothing by itself.
             assert await session.scalar(text("SELECT count(*) FROM fos_escalation")) == 0
             assert (

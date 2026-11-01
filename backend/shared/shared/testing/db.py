@@ -44,6 +44,8 @@ from sqlalchemy.ext.asyncio import (
 from sqlalchemy.ext.compiler import compiles
 from sqlalchemy.pool import NullPool
 
+from shared.erasure.fence import ERASURE_FENCE_TABLE, enable_erasure_guard
+
 TEST_DATABASE_URL_ENV = "MEDAPP_TEST_DATABASE_URL"
 SQLITE_MEMORY_URL = "sqlite+aiosqlite:///:memory:"
 
@@ -128,6 +130,9 @@ async def temporary_database(
 ) -> AsyncIterator[async_sessionmaker[AsyncSession]]:
     """`make_test_engine` + `fresh_schema` + `dispose`, as one context manager."""
     engine = make_test_engine(url)
+    if ERASURE_FENCE_TABLE in metadata.tables:
+        # The service fences erased accounts: test it the way it runs.
+        enable_erasure_guard(engine)
     try:
         async with fresh_schema(engine, metadata) as factory:
             yield factory

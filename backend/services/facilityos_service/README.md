@@ -55,6 +55,20 @@ Same-facility handoff requires current encounter documentation to be signed firs
 
 Signing fails closed without a configured institution key, key ID and approval reference. The scheme is **institutional attestation**, not a claim that a clinician has supplied a legally qualified personal signature. Frozen review binds content, challenge, author, authority epoch, patient/chart revision, scope, membership revision, key, scheme and approval reference. External key I/O occurs outside database transactions; finalization checks the live context again. A changed approval/key requires a fresh review. Clinical/legal acceptance of this scheme is external and remains pending. In Helm, an approved `services.facilityos_service.signingKeySecret` (`name`, optional `key`) mounts the institution key read-only at `/run/facilityos-signing/attestation.pem` in the API only. Configure the key ID and approval reference in the service Secret; the publisher worker and web workspace do not receive the private-key volume.
 
+## Account deletion
+
+`POST /internal/accounts/{user_id}/purge` is user_service's deletion fan-out target (platform
+service token with `svc=user_service` only; deletion request id in `X-MedApp-Deletion-Request`).
+It fences the account in the control store and in every configured clinical store
+(`erasure_fences`, migrations `fos_control_0003` / `fos_tenant_0013`), deletes its context
+grants, facility contexts, link attempts and inbox, de-identifies its memberships (neutral
+`erased:<membership id>` subject, "Deleted user"; open work gets a coverage case) and ends its
+patient links, then answers the signed `shared.erasure` receipt (participant
+`facilityos_service`). Immutable clinical evidence (audit entries, operation receipts, credential
+reviews) keeps the acting account id as recorded; the receipt lists it under `retained`. A
+clinical store that cannot be reached is 503 `PURGE_INCOMPLETE` without a receipt. Decision
+table: `app/application/erasure.py`.
+
 ## API contract
 
 The manual routes are under `/v1/facilityos`; `app/api/routes.py` is the executable route inventory. Select a permitted grant through `/contexts` to obtain a short-lived opaque handle. Every clinical request uses a verified access JWT and `X-Facility-Context`; the handle is bound to subject, JWT session and expiry. Database routing comes from the operator map.

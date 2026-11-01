@@ -41,6 +41,7 @@ from opentelemetry import trace
 from opentelemetry.trace import Span, SpanKind, Status, StatusCode
 from opentelemetry.trace.propagation.tracecontext import TraceContextTextMapPropagator
 
+from ..erasure.fence import ErasureFenced, subject_context
 from .schema import DomainEvent
 
 logger = logging.getLogger(__name__)
@@ -231,8 +232,19 @@ class EventBus:
             payload = json.loads(message.body)
             event = DomainEvent.model_validate(payload)
             span.set_attribute("messaging.message.id", str(event.id))
-            await handler(event)
+            # A queued event about an account erased here must not recreate
+            # its data: the handler's DB work runs fenced (shared.erasure).
+            with subject_context(event.subject):
+                await handler(event)
             # Success — ack so the message is removed from the queue.
+            await message.ack()
+        except ErasureFenced:
+            # Not a failure and never retried: the account no longer exists here.
+            logger.info(
+                "event_dropped_erased_account queue=%s event_id=%s",
+                queue_name,
+                _maybe_event_id(message),
+            )
             await message.ack()
         except Exception as exc:
             _mark_failed(span, exc)

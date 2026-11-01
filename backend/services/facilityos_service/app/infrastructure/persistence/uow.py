@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 
 from fastapi.encoders import jsonable_encoder
+from shared.erasure import fence_subject, is_fenced
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
@@ -73,6 +74,16 @@ class SqlUnitOfWork:
         model = MODEL_TYPES[kind]
         row = await self.session.scalar(select(model.id).where(model.id == id).with_for_update())
         require(row is not None, "resource_unavailable", 404)
+
+    async def fence_subject(self, subject: str, request_id: str | None) -> None:
+        """Fence an erased account in this clinical store, first in the purge's
+        transaction (shared.erasure: waits for transactions touching it on PostgreSQL)."""
+        await fence_subject(self.session, subject, request_id)
+
+    async def is_erased(self, subject: str) -> bool:
+        """`fos_membership.subject` is not a column the shared write check knows, so
+        workflows that attach a membership to an account ask explicitly."""
+        return await is_fenced(self.session, subject)
 
     async def lock_patient(self, patient_id: str, facility_id: str) -> None:
         patient = (

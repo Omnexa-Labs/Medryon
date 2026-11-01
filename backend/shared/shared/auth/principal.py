@@ -7,6 +7,7 @@ from typing import Any
 
 from fastapi import Header, HTTPException, status
 
+from ..erasure.fence import set_request_subject
 from .jwt import TYP_ACCESS, TYP_SERVICE, decode_token
 
 logger = logging.getLogger(__name__)
@@ -144,9 +145,15 @@ def make_principal_dependency(
                 issuer=issuer,
                 require_typ=typs,
             )
-            return principal_from_claims(claims)
+            principal = principal_from_claims(claims)
         except Exception as exc:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid token") from exc
+        if not principal.is_service:
+            # Erasure fences (shared.erasure): this request's DB work is done on
+            # behalf of this account, so an erased account's token stops working
+            # at the first statement in every service that purged it.
+            set_request_subject(principal.subject)
+        return principal
 
     return get_current_principal
 

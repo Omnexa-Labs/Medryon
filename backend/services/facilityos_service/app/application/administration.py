@@ -96,6 +96,9 @@ async def service_update(c):
 async def invite(c):
     p = c.command.payload
     require(p["subject"] != c.member.subject, "self_administration_disallowed", 403)
+    # `fos_membership.subject` is invisible to the shared erasure write check: an
+    # account this authority was purged of cannot be invited back by its old id.
+    require(not await c.uow.is_erased(p["subject"]), "invitee_unavailable", 409)
     require(
         c.at < p["expires_at"] and (p["expires_at"] - c.at).days < 15,
         "invalid_invitation_expiry",

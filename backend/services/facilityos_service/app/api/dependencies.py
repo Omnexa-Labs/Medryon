@@ -16,6 +16,14 @@ async def principal(
     return await request.app.state.principal_dependency(authorization)
 
 
+async def service_principal(
+    request: Request, authorization: Annotated[str | None, Header()] = None
+) -> Principal:
+    """A platform token that may also be a `typ=service` token (internal routes only;
+    wrap in `shared.auth.require_service`)."""
+    return await request.app.state.service_principal_dependency(authorization)
+
+
 @dataclass
 class RequestWorkspace:
     actor: Actor

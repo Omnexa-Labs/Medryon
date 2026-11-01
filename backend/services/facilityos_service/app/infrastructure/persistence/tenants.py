@@ -3,6 +3,7 @@ import time
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 
+from shared.erasure import enable_erasure_guard
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.domain.errors import RuleViolation, require
@@ -50,6 +51,8 @@ class TenantPools:
                     else {"pool_size": 3, "max_overflow": 2, "pool_timeout": 10}
                 )
                 engine = create_async_engine(url, pool_pre_ping=True, **options)
+                # Each clinical store refuses erased accounts on its own (shared.erasure).
+                enable_erasure_guard(engine)
                 self.pools[authority_id] = Pool(
                     engine, async_sessionmaker(engine, expire_on_commit=False), at
                 )
