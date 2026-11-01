@@ -2654,6 +2654,80 @@
         "summary": "Healthz"
       }
     },
+    "/internal/accounts/{user_id}/purge": {
+      "post": {
+        "description": "Fence the account in the control store and every clinical store, delete its\nown rows and de-identify its memberships, and answer a signed receipt for this\ndeletion request. A clinical store that cannot be erased is a 503\n`PURGE_INCOMPLETE` without a receipt (user_service retries; the purge is\nidempotent).",
+        "operationId": "purge_internal_accounts__user_id__purge_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-MedApp-Deletion-Request",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Medapp-Deletion-Request"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Purge",
+        "tags": [
+          "internal"
+        ]
+      }
+    },
     "/v1/facilityos/administration/configuration": {
       "get": {
         "operationId": "configuration_v1_facilityos_administration_configuration_get",

@@ -21,6 +21,30 @@ export type paths = {
         patch?: never;
         trace?: never;
     };
+    "/internal/accounts/{user_id}/purge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Purge
+         * @description Fence the account in the control store and every clinical store, delete its
+         *     own rows and de-identify its memberships, and answer a signed receipt for this
+         *     deletion request. A clinical store that cannot be erased is a 503
+         *     `PURGE_INCOMPLETE` without a receipt (user_service retries; the purge is
+         *     idempotent).
+         */
+        post: operations["purge_internal_accounts__user_id__purge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/facilityos/administration/configuration": {
         parameters: {
             query?: never;
@@ -2528,6 +2552,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    purge_internal_accounts__user_id__purge_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "X-MedApp-Deletion-Request"?: string | null;
+            };
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
