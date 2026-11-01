@@ -1,4 +1,12 @@
+import * as Sentry from "@sentry/nextjs";
+import { serverSentryOptions } from "@medapp/portal-server/observability";
+
 export async function register() {
+  // Opt-in error tracking for the Node.js and Edge runtimes, read from the
+  // runtime env (SENTRY_DSN → PUBLIC_SENTRY_DSN, self-hosted only) with the
+  // shared allowlist filters; a no-op without a valid DSN.
+  const sentry = serverSentryOptions(process.env);
+  if (sentry) Sentry.init(sentry);
   if (
     process.env.NEXT_RUNTIME !== "nodejs" ||
     process.env.NODE_ENV !== "production"
@@ -18,3 +26,6 @@ export async function register() {
   if (problems.length)
     throw new Error(`FacilityOS startup configuration: ${problems.join("; ")}`);
 }
+
+/** Reports server render/route errors; a no-op while Sentry is not initialised. */
+export const onRequestError = Sentry.captureRequestError;

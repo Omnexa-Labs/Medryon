@@ -14,6 +14,20 @@ to infinite retry on a poison-pill payload). This module now:
 
 The exchange name and routing-key convention are unchanged
 (`medapp.events` topic + `routing_key == event.type`).
+
+Tracing: every publish is a PRODUCER span whose W3C `traceparent` (and
+`tracestate`) is written into the AMQP message headers; every delivery is
+a CONSUMER span parented on it, and the handler runs inside that span, so
+the HTTP calls and outbox writes it makes join the publisher's trace. A
+requeued or redelivered message keeps its headers, so each attempt is a
+sibling consumer span under the same producer (`medapp.delivery_attempt`
+says which). This is explicit rather than
+`opentelemetry-instrumentation-aio-pika`: that instrumentor reaches into
+aio-pika private attributes, cannot see the handler's outcome (we catch
+and reject inside the callback) and records the broker host; here the
+span carries the event id and the failure type, and nothing from the body.
+The broker is internal, so consumers trust the producer's sampling
+decision. Baggage is never propagated.
 """
 
 from __future__ import annotations
@@ -23,10 +37,18 @@ import logging
 from collections.abc import Awaitable, Callable
 
 import aio_pika
+from opentelemetry import trace
+from opentelemetry.trace import Span, SpanKind, Status, StatusCode
+from opentelemetry.trace.propagation.tracecontext import TraceContextTextMapPropagator
 
 from .schema import DomainEvent
 
 logger = logging.getLogger(__name__)
+
+# W3C trace context only. Not the global propagator: an edge process (the
+# gateway) disables extraction from HTTP clients, but the broker is ours.
+_PROPAGATOR = TraceContextTextMapPropagator()
+_MESSAGING_SYSTEM = "rabbitmq"
 
 Handler = Callable[[DomainEvent], Awaitable[None]]
 
@@ -95,22 +117,43 @@ class EventBus:
         # NOT an assert. Asserting "not connected" turns a recoverable broker
         # blip into a 500 on whatever request happened to be publishing, and
         # asserts vanish under -O.
-        await self._ensure_connected()
-        assert self._exchange is not None, "EventBus not connected"
-        body = event.model_dump_json().encode()
-        await self._exchange.publish(
-            aio_pika.Message(
-                body=body,
-                content_type="application/json",
-                delivery_mode=(
-                    aio_pika.DeliveryMode.PERSISTENT
-                    if self._reliable_publish
-                    else aio_pika.DeliveryMode.NOT_PERSISTENT
-                ),
-            ),
-            routing_key=routing_key or event.type,
-            mandatory=True,
-        )
+        key = routing_key or event.type
+        with _tracer().start_as_current_span(
+            f"{key} publish",
+            kind=SpanKind.PRODUCER,
+            attributes={
+                "messaging.system": _MESSAGING_SYSTEM,
+                "messaging.operation": "publish",
+                "messaging.destination.name": self._exchange_name,
+                "messaging.rabbitmq.destination.routing_key": key,
+                "messaging.message.id": str(event.id),
+            },
+            record_exception=False,
+            set_status_on_exception=False,
+        ) as span:
+            headers: dict[str, str] = {}
+            _PROPAGATOR.inject(headers)
+            try:
+                await self._ensure_connected()
+                assert self._exchange is not None, "EventBus not connected"
+                body = event.model_dump_json().encode()
+                await self._exchange.publish(
+                    aio_pika.Message(
+                        body=body,
+                        content_type="application/json",
+                        headers=headers or None,
+                        delivery_mode=(
+                            aio_pika.DeliveryMode.PERSISTENT
+                            if self._reliable_publish
+                            else aio_pika.DeliveryMode.NOT_PERSISTENT
+                        ),
+                    ),
+                    routing_key=key,
+                    mandatory=True,
+                )
+            except Exception as exc:
+                _mark_failed(span, exc)
+                raise
 
     async def subscribe(
         self,
@@ -147,38 +190,73 @@ class EventBus:
         dlq = await channel.declare_queue(dlq_name, durable=True)
         await dlq.bind(self._dlx, routing_key=queue_name)
 
+        await queue.consume(self._consumer(queue_name, handler, retries))
+
+    def _consumer(
+        self, queue_name: str, handler: Handler, retries: int
+    ) -> Callable[[aio_pika.abc.AbstractIncomingMessage], Awaitable[None]]:
+        """The delivery callback: trace span, handler, ack / requeue / DLQ."""
+
         async def _on_message(message: aio_pika.abc.AbstractIncomingMessage) -> None:
             attempt = _count_redeliveries(message) + 1
-            try:
-                payload = json.loads(message.body)
-                event = DomainEvent.model_validate(payload)
-                await handler(event)
-                # Success — ack so the message is removed from the queue.
-                await message.ack()
-            except Exception:
-                logger.exception(
-                    "event_handler_failed queue=%s attempt=%s/%s event_id=%s",
+            parent = _PROPAGATOR.extract(_trace_carrier(message.headers))
+            with _tracer().start_as_current_span(
+                f"{queue_name} process",
+                context=parent,
+                kind=SpanKind.CONSUMER,
+                attributes={
+                    "messaging.system": _MESSAGING_SYSTEM,
+                    "messaging.operation": "process",
+                    "messaging.destination.name": queue_name,
+                    "messaging.rabbitmq.destination.routing_key": str(message.routing_key or ""),
+                    "medapp.delivery_attempt": attempt,
+                },
+                record_exception=False,
+                set_status_on_exception=False,
+            ) as span:
+                await self._handle(message, span, queue_name, handler, retries, attempt)
+
+        return _on_message
+
+    async def _handle(
+        self,
+        message: aio_pika.abc.AbstractIncomingMessage,
+        span: Span,
+        queue_name: str,
+        handler: Handler,
+        retries: int,
+        attempt: int,
+    ) -> None:
+        try:
+            payload = json.loads(message.body)
+            event = DomainEvent.model_validate(payload)
+            span.set_attribute("messaging.message.id", str(event.id))
+            await handler(event)
+            # Success — ack so the message is removed from the queue.
+            await message.ack()
+        except Exception as exc:
+            _mark_failed(span, exc)
+            logger.exception(
+                "event_handler_failed queue=%s attempt=%s/%s event_id=%s",
+                queue_name,
+                attempt,
+                retries,
+                _maybe_event_id(message),
+            )
+            if attempt >= retries:
+                # Done — reject without requeue so the DLX takes it to
+                # the DLQ for human review.
+                logger.error(
+                    "event_dlq_routed queue=%s attempts=%s event_id=%s",
                     queue_name,
                     attempt,
-                    retries,
                     _maybe_event_id(message),
                 )
-                if attempt >= retries:
-                    # Done — reject without requeue so the DLX takes it to
-                    # the DLQ for human review.
-                    logger.error(
-                        "event_dlq_routed queue=%s attempts=%s event_id=%s",
-                        queue_name,
-                        attempt,
-                        _maybe_event_id(message),
-                    )
-                    await message.reject(requeue=False)
-                else:
-                    # Requeue to retry. RabbitMQ adds an entry to x-death
-                    # on the next delivery; we read it on the next loop.
-                    await message.reject(requeue=True)
-
-        await queue.consume(_on_message)
+                await message.reject(requeue=False)
+            else:
+                # Requeue to retry. RabbitMQ adds an entry to x-death
+                # on the next delivery; we read it on the next loop.
+                await message.reject(requeue=True)
 
     async def close(self) -> None:
         if self._connection:
@@ -186,6 +264,32 @@ class EventBus:
 
 
 # ── Helpers ─────────────────────────────────────────────────────────────────
+
+
+def _tracer() -> trace.Tracer:
+    # Looked up per call (cheap) so a provider installed after import — or
+    # replaced between tests — is the one used.
+    return trace.get_tracer(__name__)
+
+
+def _mark_failed(span: Span, exc: BaseException) -> None:
+    """Error status + type only; the message may quote the payload."""
+    span.set_status(Status(StatusCode.ERROR))
+    span.set_attribute("error.type", type(exc).__name__)
+
+
+def _trace_carrier(headers: object) -> dict[str, str]:
+    """`traceparent`/`tracestate` from AMQP headers (str or bytes values)."""
+    carrier: dict[str, str] = {}
+    if not isinstance(headers, dict):
+        return carrier
+    for key in _PROPAGATOR.fields:
+        value = headers.get(key)
+        if isinstance(value, bytes):
+            value = value.decode("ascii", "replace")
+        if isinstance(value, str):
+            carrier[key] = value
+    return carrier
 
 
 def _count_redeliveries(message: aio_pika.abc.AbstractIncomingMessage) -> int:

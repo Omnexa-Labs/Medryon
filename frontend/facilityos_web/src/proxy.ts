@@ -3,6 +3,7 @@ import {
   contentSecurityPolicy,
   cspNonce,
 } from "@medapp/portal-server/security-headers";
+import { observabilityCsp } from "@medapp/portal-server/observability";
 
 /**
  * Per-request, nonce-based Content-Security-Policy. The policy travels on the
@@ -12,7 +13,10 @@ import {
  */
 export function proxy(request: NextRequest) {
   const nonce = cspNonce();
-  const csp = contentSecurityPolicy({ nonce });
+  // Self-hosted Sentry/PostHog origins from the runtime env, read per request
+  // (the proxy runs on the Node.js runtime; `process.env` is not inlined).
+  // PostHog never loads scripts, so only `connect-src` grows.
+  const csp = contentSecurityPolicy({ nonce, ...observabilityCsp(process.env) });
   const headers = new Headers(request.headers);
   headers.set("x-nonce", nonce);
   headers.set("Content-Security-Policy", csp);

@@ -1,3 +1,4 @@
+from .error_tracking import init_error_tracking, scrub_breadcrumb, scrub_event
 from .logging import (
     REDACTED,
     configure_logging,
@@ -16,7 +17,7 @@ from .request_id import (
     get_request_id,
     valid_request_id,
 )
-from .telemetry import instrument_app
+from .telemetry import init_process_telemetry, instrument_app
 
 __all__ = [
     "REDACTED",
@@ -31,6 +32,8 @@ __all__ = [
     "database_check",
     "get_logger",
     "get_request_id",
+    "init_error_tracking",
+    "init_process_telemetry",
     "instrument_app",
     "is_sensitive_key",
     "redact_phi_processor",
@@ -38,5 +41,7 @@ __all__ = [
     "redact_value",
     "route_template",
     "run_checks",
+    "scrub_breadcrumb",
+    "scrub_event",
     "valid_request_id",
 ]

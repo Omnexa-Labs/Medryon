@@ -1,6 +1,6 @@
 # `@medapp/api-types` — TypeScript API types (generated)
 
-Request/response types for every backend service and agent, generated from
+Request/response types for every backend service and the agent runtime, generated from
 [`packages/openapi/*.json`](../../openapi/README.md) by
 [openapi-typescript](https://openapi-ts.dev). One module per service:
 
@@ -23,10 +23,11 @@ bash scripts/gen-clients.sh --check   # CI mode: fail if src/ is stale
 
 ## Adoption
 
-The mobile app (`frontend/mobile/MedAPP`) and the four Next.js portals still
+The mobile app (`frontend/mobile/MedAPP`) and the Next.js portals (`admin_web`, `hms_web`,
+`partner_web`, `pms_web`) still
 use hand-written typed fetch wrappers. They can adopt these types
 incrementally by adding `"@medapp/api-types": "file:../../packages/clients/typescript"`
-to `package.json` and replacing local interface declarations with
+(one more `../` from `frontend/mobile/MedAPP`) to `package.json` and replacing local interface declarations with
 `components["schemas"][...]`. No runtime client is generated (deliberately:
 the portals proxy server-side and the mobile client owns auth/refresh).
 

@@ -1,5 +1,7 @@
 import { fileURLToPath } from "node:url";
+import { withSentryConfig } from "@sentry/nextjs/config";
 import { staticSecurityHeaders } from "@medapp/portal-server/security-headers";
+import { sentryUploadOptions } from "@medapp/portal-server/observability";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -16,4 +18,10 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+// Source maps go to our self-hosted Sentry only, and only when the build has
+// SENTRY_AUTH_TOKEN (CI: BuildKit secret on main). With a token the build
+// fails unless SENTRY_URL (self-hosted), SENTRY_ORG, SENTRY_PROJECT and
+// SENTRY_RELEASE are set; maps are deleted after upload. Without a token the
+// config is not wrapped and the build makes no Sentry requests.
+const sentryUpload = sentryUploadOptions(process.env);
+export default sentryUpload ? withSentryConfig(nextConfig, sentryUpload) : nextConfig;

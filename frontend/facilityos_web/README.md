@@ -34,6 +34,40 @@ Open `http://127.0.0.1:3005`. Configure core API, platform identity and Redis on
 
 For the isolated training fixture, let the [backend seed CLI](../../backend/services/facilityos_service/README.md#isolated-synthetic-demonstration) create `.env.local` instead of copying the example. The demo never sends real patient records and is forbidden in production. Role switching closes the old synthetic session. The production Docker build excludes all private env files and keys.
 
+Optional observability (self-hosted Sentry and PostHog only; everything is off
+while unset). All settings are read at **runtime**, so one image is promoted
+across environments; there are no `NEXT_PUBLIC_*` observability variables.
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `SENTRY_DSN` | server | Node.js/Edge error tracking; falls back to `PUBLIC_SENTRY_DSN` |
+| `PUBLIC_SENTRY_DSN` | browser (via meta tag) | Browser error tracking, e.g. `https://<key>@sentry.test.medapp.example/<id>` |
+| `SENTRY_ENVIRONMENT` | server | Optional; defaults to `PUBLIC_APP_ENV` |
+| `PUBLIC_SENTRY_TRACES_SAMPLE_RATE` | both | Tracing; default 0 (off), capped at 0.2 |
+| `PUBLIC_POSTHOG_HOST`, `PUBLIC_POSTHOG_KEY` | browser | Page views; both required, e.g. `https://posthog.test.medapp.example` |
+| `PUBLIC_APP_ENV` | both | Environment tag |
+| `SENTRY_RELEASE` | both | Set in the image from the build arg (CI: git SHA) |
+
+The root layout renders the public values per request into
+`<meta name="medapp-observability">` (no inline script, so the nonce CSP is
+unchanged), and `src/proxy.ts` adds exactly the configured Sentry and PostHog
+origins to `connect-src`. DSNs/hosts on `sentry.io` or `posthog.com`, non-https
+URLs and PostHog personal API keys are refused. Filtering is the shared
+allowlist in `@medapp/portal-server/observability`: Sentry keeps exception
+types and stack frames but no exception values, messages, user, extra, request
+data, query strings or record ids; PostHog sends only sanitized `$pageview`
+events from memory-only storage, never identifies users and resets on sign-out
+or account change. Portal glue: `src/lib/observability/`,
+`src/instrumentation*.ts`.
+
+Source maps: the image build accepts the non-secret build args
+`SENTRY_RELEASE`, `SENTRY_URL`, `SENTRY_ORG` and `SENTRY_PROJECT`; the upload
+runs only when the BuildKit secret `sentry_auth_token` is supplied
+(`--secret id=sentry_auth_token,env=SENTRY_AUTH_TOKEN`). With a token the build
+fails unless `SENTRY_URL` names the self-hosted Sentry and the other three are
+set; maps are deleted from the output after upload. Without a token nothing is
+uploaded and no Sentry request is made.
+
 ## Checks
 
 ```sh

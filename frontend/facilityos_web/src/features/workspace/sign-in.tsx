@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { request } from "@/lib/api";
+import { analytics } from "@/lib/observability/analytics";
 import type { Identity } from "@/lib/types";
 import { Workspace } from "./workspace";
 import { Administration } from "@/features/administration/administration";
@@ -31,6 +32,12 @@ export function FacilityApplication({
       .finally(() => setLoading(false));
     return () => controller.abort();
   }, []);
+  // A different signed-in session (or none) starts a new anonymous analytics
+  // identity once the session state has settled, so two staff members on one
+  // browser are never linked.
+  useEffect(() => {
+    if (!loading) analytics.sessionChanged(identity?.scope ?? null);
+  }, [identity, loading]);
   async function select(scope: string, grantId: string) {
     await request("/api/session/context", scope, {
       method: "POST",
@@ -87,6 +94,8 @@ export function FacilityApplication({
     setBusy(true);
     try {
       await request("/api/session", identity!.scope, { method: "DELETE" });
+      // New anonymous analytics identity and session for whoever signs in next.
+      analytics.reset();
       setIdentity(null);
       setPassword("");
     } catch (e) {
