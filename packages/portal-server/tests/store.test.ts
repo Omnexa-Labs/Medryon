@@ -39,6 +39,29 @@ describe("redis client accessor", () => {
     redis();
     expect(fake.constructed).toHaveLength(2);
   });
+  it("trusts the configured Memorystore CA for rediss:// only, keeping verification on", () => {
+    const fake = new FakeRedis();
+    const make = (url: string, ca?: string) =>
+      createRedisClient({
+        url: () => url,
+        unavailable: "x",
+        caPem: () => ca,
+        Redis: class {
+          constructor(public url: string, public options: unknown) {
+            fake.constructed.push({ url, options });
+            return fake as never;
+          }
+        } as never,
+      })();
+    make("rediss://:auth@10.0.0.3:6378/3", "-----BEGIN CERTIFICATE-----\nX\n-----END CERTIFICATE-----");
+    make("redis://127.0.0.1:6379", "-----BEGIN CERTIFICATE-----");
+    make("rediss://:auth@10.0.0.3:6378/3");
+    const [tls, plain, noCa] = fake.constructed.map((c) => c.options as Record<string, unknown>);
+    expect(tls.tls).toEqual({ ca: "-----BEGIN CERTIFICATE-----\nX\n-----END CERTIFICATE-----" });
+    expect(tls).not.toHaveProperty("tls.rejectUnauthorized");
+    expect(plain).not.toHaveProperty("tls");
+    expect(noCa).not.toHaveProperty("tls");
+  });
   it("hashes the cookie value into the key", () => {
     expect(key(id)).not.toContain(id);
     expect(key(id)).toMatch(/^medapp:hms:web:\{[0-9a-f]{64}\}$/);

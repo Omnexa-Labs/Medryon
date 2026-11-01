@@ -28,6 +28,8 @@ export interface RedisClientOptions {
   maxRetriesPerRequest: number;
   connectTimeout: number;
   retryStrategy: () => null;
+  /** TLS for `rediss://`: trust exactly this CA (Memorystore's own, not the public roots). */
+  tls?: { ca: string };
 }
 export type RedisConstructor = new (
   url: string,
@@ -40,6 +42,12 @@ export interface RedisClientConfig {
   /** 503 message when the URL is missing. */
   unavailable: string;
   Redis: RedisConstructor;
+  /**
+   * PEM of the CA a `rediss://` server certificate must chain to. Memorystore
+   * serves TLS with its own CA (Terraform `server_ca_certs`), which no default
+   * trust store holds. Defaults to `process.env.REDIS_CA_PEM`.
+   */
+  caPem?: () => string | undefined;
 }
 
 /**
@@ -54,11 +62,14 @@ export function createRedisClient(config: RedisClientConfig): () => RedisLike {
     if (!client) {
       const url = config.url();
       if (!url) throw new HttpError(503, config.unavailable);
+      const ca = (config.caPem ?? (() => process.env.REDIS_CA_PEM))()?.trim();
       client = new config.Redis(url, {
         lazyConnect: true,
         maxRetriesPerRequest: 1,
         connectTimeout: 1500,
         retryStrategy: () => null,
+        // Certificate verification stays on: only the trusted root changes.
+        ...(url.startsWith("rediss://") && ca ? { tls: { ca } } : {}),
       });
       client.on("error", () => {
         /* Report command failures without logging credentials. */
