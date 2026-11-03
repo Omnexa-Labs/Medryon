@@ -1,11 +1,10 @@
 /**
  * Observability policy shared by the portals: runtime settings for the
- * self-hosted Sentry and PostHog services, and the allowlist filters applied
+ * self-hosted Sentry and PostHog Cloud services, and the allowlist filters applied
  * to everything either SDK sends.
  *
- * - Self-hosted only. Nothing is enabled by default and there are no SaaS
- *   defaults; Sentry DSNs and PostHog hosts that point at the vendors' SaaS
- *   domains are refused, so data stays on our own infrastructure.
+ * - Explicit endpoints only. PostHog US/EU Cloud ingestion is supported;
+ *   Sentry stays self-hosted. Neither SDK has an implicit vendor endpoint.
  * - Runtime settings. One image is promoted across environments, so nothing
  *   here is baked at build time: the server reads `PUBLIC_*` variables per
  *   request (`publicObservabilitySettings`), renders them into a
@@ -76,7 +75,7 @@ function isSaasHost(hostname: string): boolean {
  * An https URL on our own infrastructure. Plain http is accepted only for a
  * loopback host and only when `allowLocalHttp` (development) is set.
  */
-function selfHostedUrl(value: string | undefined, allowLocalHttp: boolean): URL | null {
+function selfHostedUrl(value: string | undefined, allowLocalHttp: boolean, allowPostHogCloud = false): URL | null {
   if (!value) return null;
   let url: URL;
   try {
@@ -88,7 +87,8 @@ function selfHostedUrl(value: string | undefined, allowLocalHttp: boolean): URL 
     url.protocol === "https:" ||
     (url.protocol === "http:" && allowLocalHttp && isLocalHost(url.hostname));
   if (!secure || url.password || url.search || url.hash) return null;
-  if (isSaasHost(url.hostname)) return null;
+  const cloudIngest = ["us.i.posthog.com", "eu.i.posthog.com"].includes(url.hostname);
+  if (isSaasHost(url.hostname) && !(allowPostHogCloud && cloudIngest)) return null;
   return url;
 }
 
@@ -111,7 +111,7 @@ export function parsePostHogHost(
   value: string | undefined,
   options: { allowLocalHttp?: boolean } = {},
 ): string | undefined {
-  const url = selfHostedUrl(value, options.allowLocalHttp ?? false);
+  const url = selfHostedUrl(value, options.allowLocalHttp ?? false, true);
   if (!url || url.username || url.pathname !== "/") return undefined;
   return url.origin;
 }
@@ -156,7 +156,7 @@ export function publicObservabilitySettings(
   if (dsn) settings.sentryDsn = dsn;
   const key = clean(env.PUBLIC_POSTHOG_KEY, POSTHOG_KEY);
   const host = parsePostHogHost(env.PUBLIC_POSTHOG_HOST, { allowLocalHttp });
-  // PostHog stays off unless both the key and our own host are configured.
+  // PostHog stays off unless both its project key and explicit host are configured.
   if (key && host) {
     settings.posthogKey = key;
     settings.posthogHost = host;
@@ -201,7 +201,7 @@ export function serializePublicSettings(settings: PublicObservabilitySettings): 
 
 /**
  * Parses the meta tag content, re-validating every value (shape, https,
- * SaaS refusal). Loopback http is accepted here because only a development
+ * Sentry SaaS refusal and PostHog Cloud allowlist). Loopback http is accepted here because only a development
  * server can have emitted it.
  */
 export function parsePublicSettings(
@@ -251,8 +251,14 @@ export function observabilityCsp(
       : publicObservabilitySettings(source as ObservabilityEnv);
   const connectSrc: string[] = [];
   if (settings.sentryDsn) connectSrc.push(new URL(settings.sentryDsn).origin);
-  if (settings.posthogKey && settings.posthogHost)
+  if (settings.posthogKey && settings.posthogHost) {
     connectSrc.push(settings.posthogHost);
+    const cloudAssets: Record<string, string> = {
+      "https://us.i.posthog.com": "https://us-assets.i.posthog.com",
+      "https://eu.i.posthog.com": "https://eu-assets.i.posthog.com",
+    };
+    if (cloudAssets[settings.posthogHost]) connectSrc.push(cloudAssets[settings.posthogHost]);
+  }
   return { connectSrc: [...new Set(connectSrc)] };
 }
 

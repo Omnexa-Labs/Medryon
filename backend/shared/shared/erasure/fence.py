@@ -60,6 +60,8 @@ from sqlalchemy.engine import Connection, Engine
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 from sqlalchemy.orm import Session
 
+from .sentinel import ERASED_ACCOUNT_ID_STR
+
 logger = logging.getLogger(__name__)
 
 ERASURE_FENCE_TABLE = "erasure_fences"
@@ -248,6 +250,9 @@ def _check_caller(session: Session, transaction, connection: Connection) -> None
     subject = _subject.get()
     if subject is None or connection.engine not in _guarded or session.info.get(_PURGE_FLAG):
         return
+    if subject == ERASED_ACCOUNT_ID_STR:
+        # The erased-account sentinel is never a caller (no token carries it).
+        raise ErasureFenced(subject)
     _lock_shared(connection, [subject])
     if _fenced_among(connection, [subject]):
         logger.info("erasure.fenced_caller")
@@ -287,6 +292,11 @@ def _check_writes(session: Session, flush_context, instances) -> None:
     subjects = _referenced_subjects(session)
     if not subjects:
         return
+    if ERASED_ACCOUNT_ID_STR in subjects:
+        # Only a purge writes the erased-account sentinel; nothing else may
+        # attach new data to it (it stands for every erased account).
+        logger.info("erasure.sentinel_write")
+        raise ErasedAccountReferenced(ERASED_ACCOUNT_ID_STR)
     connection = session.connection()
     _lock_shared(connection, subjects)
     fenced = _fenced_among(connection, subjects)
@@ -310,6 +320,8 @@ async def fence_subject(
     normal = _normal(subject)
     if normal is None:
         raise ValueError("erasure fences are keyed by account id")
+    if normal == ERASED_ACCOUNT_ID_STR:
+        raise ValueError("the erased-account sentinel is never fenced")
     mark_erasure_session(session)
     connection = await session.connection()
     if connection.dialect.name == "postgresql":

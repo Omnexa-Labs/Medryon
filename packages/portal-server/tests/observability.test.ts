@@ -101,8 +101,6 @@ describe("settings", () => {
   });
 
   it.each([
-    "https://us.i.posthog.com",
-    "https://eu.i.posthog.com",
     "https://posthog.com",
     "https://app.posthog.com",
     "http://posthog.test.medapp.example",
@@ -118,6 +116,13 @@ describe("settings", () => {
     });
     expect(settings.posthogKey).toBeUndefined();
     expect(observabilityCsp(settings).connectSrc).toEqual([]);
+  });
+
+  it.each(["us", "eu"])("accepts %s Cloud ingestion and its regional asset origin", (region) => {
+    const host = `https://${region}.i.posthog.com`;
+    const settings = publicObservabilitySettings({ ...PROD, PUBLIC_POSTHOG_HOST: host, PUBLIC_POSTHOG_KEY: KEY });
+    expect(settings.posthogHost).toBe(host);
+    expect(observabilityCsp(settings).connectSrc).toEqual([host, `https://${region}-assets.i.posthog.com`]);
   });
 
   it("needs both the PostHog key and host; refuses personal API keys", () => {
@@ -203,12 +208,12 @@ describe("meta tag round trip", () => {
     expect(parsePublicSettings(json)).toEqual(settings);
   });
 
-  it("treats a tampered or SaaS meta value as off", () => {
+  it("rejects tampered Sentry SaaS settings while preserving valid PostHog Cloud settings", () => {
     expect(
       parsePublicSettings(
         JSON.stringify({ sentryDsn: "https://0123456789abcdef@o1.ingest.sentry.io/4", posthogKey: KEY, posthogHost: "https://eu.i.posthog.com" }),
       ),
-    ).toEqual({ tracesSampleRate: 0 });
+    ).toEqual({ tracesSampleRate: 0, posthogKey: KEY, posthogHost: "https://eu.i.posthog.com" });
     expect(parsePublicSettings("{not json")).toEqual({ tracesSampleRate: 0 });
     expect(parsePublicSettings(null)).toEqual({ tracesSampleRate: 0 });
     expect(parsePublicSettings(JSON.stringify({ tracesSampleRate: 5 }))).toEqual({ tracesSampleRate: 0.2 });

@@ -13,13 +13,17 @@ from fastapi import Depends, FastAPI
 from httpx import ASGITransport, AsyncClient
 from shared.auth import issue_access_token, make_principal_dependency
 from shared.erasure import (
+    ERASED_ACCOUNT_ID,
+    ERASED_ACCOUNT_NAME,
     SUBJECT_COLUMNS,
     ErasedAccountReferenced,
     ErasureFenced,
     ReceiptError,
     current_subject,
+    erased_link,
     fence_subject,
     install_erasure_fence,
+    is_erased_account,
     issue_receipt,
     purge_response,
     subject_context,
@@ -114,6 +118,46 @@ async def test_the_purge_session_may_record_its_own_evidence(sessionmaker):
         await session.commit()
     async with sessionmaker() as session:
         assert await fence_subject(session, patient) is False  # idempotent
+
+
+@pytest.mark.asyncio
+async def test_the_erased_account_sentinel_is_written_only_by_a_purge(sessionmaker):
+    """`ERASED_ACCOUNT_ID` replaces a departing account in rows kept for others:
+    fixed, never fenced, never a caller, and nothing but a purge may write it."""
+    sentinel = str(ERASED_ACCOUNT_ID)
+    assert sentinel == "00000000-0000-0000-0000-00000000dead"
+    assert ERASED_ACCOUNT_NAME == "Deleted user"
+    assert is_erased_account(ERASED_ACCOUNT_ID) and is_erased_account(sentinel)
+    assert not is_erased_account(uuid.uuid4()) and not is_erased_account("x")
+    assert erased_link(nullable=True) is None
+    assert erased_link(nullable=False) == ERASED_ACCOUNT_ID
+    async with sessionmaker() as session:
+        with pytest.raises(ValueError):
+            await fence_subject(session, sentinel)
+    # A purge session re-points a kept row at the sentinel.
+    other = str(uuid.uuid4())
+    async with sessionmaker() as session:
+        await fence_subject(session, str(uuid.uuid4()))
+        session.add(_note(sentinel))
+        await session.commit()
+    # Nobody else may attach data to it ...
+    for actor in (other, None):
+        with subject_context(actor):
+            async with sessionmaker() as session:
+                session.add(_note(sentinel))
+                with pytest.raises(ErasedAccountReferenced):
+                    await session.flush()
+    # ... but rows already carrying it stay readable and editable otherwise.
+    with subject_context(other):
+        async with sessionmaker() as session:
+            row = await session.scalar(select(Note).where(Note.patient_id == sentinel))
+            row.body = "edited"
+            await session.commit()
+    # And no request can act as it.
+    with subject_context(sentinel):
+        async with sessionmaker() as session:
+            with pytest.raises(ErasureFenced):
+                await session.scalar(select(Note.id))
 
 
 @pytest.mark.asyncio

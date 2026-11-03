@@ -64,7 +64,9 @@ ERASURE_MEMBERSHIP = "account_erasure"
 DELETED_NAME = "Deleted user"
 FINAL_STATUSES = frozenset({"declined", "terminated"})
 
-#: What erasure deliberately keeps about the account (the receipt's `retained`).
+#: What erasure deliberately keeps about the account (the receipt's `retained`):
+#: one entry per kept identifier, with every place it stays (`table.column`, or
+#: `table.column.key` inside JSON) and the form it is stored in.
 RETAINED = [
     {
         "category": "erasure_fence",
@@ -72,13 +74,27 @@ RETAINED = [
     },
     {
         "category": "deidentified_membership",
+        "columns": "fos_membership.id, fos_membership.subject",
+        "form": "membership id (a FacilityOS-local id, never the account id); subject "
+        "is the per-membership marker 'erased:<membership id>'",
         "reason": "membership rows keep their id and role for other members' clinical "
         "evidence; subject, name and credential references replaced",
     },
     {
         "category": "immutable_clinical_audit",
+        "columns": "fos_audit.actor, fos_receipt.actor, fos_receipt.response.resource."
+        "subject, fos_receipt.response.resource.display_name, fos_receipt.response."
+        "resource.practitioner_id, fos_receipt.response.resource.credential_reference, "
+        "fos_receipt.response.resource.medapp_subject, "
+        "fos_receipt.response.resource.eligibility_snapshot, "
+        "fos_credential_review.eligibility_snapshot.subject, "
+        "fos_credential_review.eligibility_snapshot.practitioner_id, "
+        "fos_credential_review.eligibility_snapshot.reference",
+        "form": "raw account id as recorded; in fos_receipt.response also the "
+        "membership's display name and credential references as they were",
         "reason": "audit entries, operation receipts and credential reviews keep the "
-        "acting account id as recorded: immutable clinical evidence",
+        "acting account id as recorded: immutable clinical evidence (PostgreSQL "
+        "triggers reject UPDATE/DELETE); removing it is an open records decision",
     },
 ]
 

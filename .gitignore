@@ -62,6 +62,8 @@ packages/clients/typescript/src/generated/
 /*.png
 scratch_*
 scratchpad_*
+/aws/
+/awscliv2.zip
 
 # Temporary capture harness — auth-bypass routes and the store seeder used to
 # reach guarded screens on a device/emulator with no backend. Deliberately never
