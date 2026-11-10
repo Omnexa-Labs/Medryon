@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     amqp_url: SecretStr = SecretStr("amqp://guest:guest@rabbitmq/")
     otlp_endpoint: str | None = None
     log_level: str = "INFO"
+    # MedAPP unified intelligence gateway (MIL; ADR 0032) for medicine identity
+    # in the prescribing review. Empty = the review says `unavailable`.
+    medical_intelligence_service_url: str = ""
+    medication_identity_timeout_seconds: float = Field(5.0, gt=0, le=15)
 
     @model_validator(mode="after")
     def isolate_tenants(self):

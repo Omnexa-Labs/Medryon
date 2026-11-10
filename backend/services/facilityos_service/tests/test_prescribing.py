@@ -104,7 +104,9 @@ async def test_draft_review_issue_and_what_each_role_sees(harness):
         "duplicate_therapy": "unavailable",
         "dose_range": "unavailable",
         "knowledge_source": "none_approved",
+        "medication_identity": "unavailable",
     }
+    assert frozen["safety"]["medication_identity"]["reason"] == "not_configured"
     assert (
         frozen["safety"]["allergies"] == [] and frozen["safety"]["allergy_review"] == "not_reviewed"
     )

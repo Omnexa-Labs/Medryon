@@ -39,7 +39,13 @@ async def current_workspace(
     actor = await services.contexts.resolve(user, handle)
     async with services.tenants.lease(actor.authority_id) as sessions:
         yield RequestWorkspace(
-            actor, workspace(sessions, services.signer, getattr(services, "eligibility", None))
+            actor,
+            workspace(
+                sessions,
+                services.signer,
+                getattr(services, "eligibility", None),
+                getattr(services, "knowledge", None),
+            ),
         )
 
 

@@ -15,7 +15,7 @@ from app.domain.records import identifier
 
 from .chart import heads, snapshot
 from .commands import Commands, Context, digest
-from .ports import Signer
+from .ports import MedicationKnowledge, Signer
 
 
 def signature_payload(prescription, intent, authority: str, epoch: int) -> dict:
@@ -45,11 +45,28 @@ def signature_payload(prescription, intent, authority: str, epoch: int) -> dict:
     }
 
 
-async def safety_review(c: Context, prescription: Prescription) -> dict:
+async def medication_identity(knowledge: MedicationKnowledge | None, items: list[dict]) -> dict:
+    names = [str(item.get("medication") or "") for item in items if item.get("medication")]
+    if not names:
+        return {"status": "not_applicable", "reason": None, "source": None, "medicines": []}
+    if knowledge is None:
+        return {
+            "status": "unavailable",
+            "reason": "not_configured",
+            "source": None,
+            "medicines": [],
+        }
+    return await knowledge.identify(names)
+
+
+async def safety_review(
+    c: Context, prescription: Prescription, knowledge: MedicationKnowledge | None = None
+) -> dict:
     """What the prescriber is shown, taken from the chart at this moment.
 
     It lists recorded facts and says which checks do not exist. It never says "safe".
     """
+    identity = await medication_identity(knowledge, prescription.items)
     records, facility = c.uow.records, prescription.facility_id
     allergy_heads = await heads(records, "allergy", c.person, facility)
     allergies = [a for a in allergy_heads if current_concern(a)]
@@ -87,7 +104,13 @@ async def safety_review(c: Context, prescription: Prescription) -> dict:
             for m in medications
         ],
         "name_matches": name_matches(prescription.items, allergies),
-        "checks": CHECKS,
+        "medication_identity": identity,
+        "checks": {
+            **CHECKS,
+            "medication_identity": "rxnorm_via_medapp_gateway"
+            if identity["status"] == "checked"
+            else "unavailable",
+        },
     }
 
 
@@ -154,7 +177,9 @@ async def cancel(c: Context) -> Prescription:
     return prescription
 
 
-def install(commands: Commands, signer: Signer) -> None:
+def install(
+    commands: Commands, signer: Signer, knowledge: MedicationKnowledge | None = None
+) -> None:
     async def freeze(c: Context) -> PrescriptionIntent:
         prescription = await editable(c)
         require(
@@ -180,7 +205,7 @@ def install(commands: Commands, signer: Signer) -> None:
             signing_key_id=signer.key_id,
             signing_scheme=signer.scheme,
             signing_approval_reference=signer.approval_reference,
-            safety=await safety_review(c, prescription),
+            safety=await safety_review(c, prescription, knowledge),
             expires_at=c.at + timedelta(minutes=5),
         )
         intent.payload_hash = digest(

@@ -43,3 +43,6 @@ Thumbs.db
 # Alembic version cache (the migrations themselves DO ship — that's
 # `alembic/versions/` — but the local-state cache doesn't)
 **/.terraform/
+
+# Local FAOSTAT MCP worker venv (the image builds its own at /opt/faostat-mcp).
+**/.faostat-mcp-venv/

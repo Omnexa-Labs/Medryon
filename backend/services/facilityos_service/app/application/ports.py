@@ -90,3 +90,12 @@ class Signer(Protocol):
 
 class EligibilityVerifier(Protocol):
     def verify(self, assertion: str): ...
+
+
+class MedicationKnowledge(Protocol):
+    """What prescribed medicine names ARE (identity), from an approved source.
+
+    Returns {"status": "checked"|"unavailable", "reason", "source", "medicines": [...]}.
+    Never raises; identity only — not interactions, doses or suitability."""
+
+    async def identify(self, names: list[str]) -> dict: ...

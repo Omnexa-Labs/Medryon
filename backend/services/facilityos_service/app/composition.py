@@ -25,6 +25,7 @@ from app.application.erasure import AccountErasure
 from app.application.queries import Queries
 from app.application.signing import SigningWorkflow
 from app.config import Settings
+from app.infrastructure.medication_knowledge import GatewayMedicationKnowledge
 from app.infrastructure.persistence.tenants import TenantPools
 from app.infrastructure.persistence.uow import SqlUnitOfWork
 from app.infrastructure.security.contexts import Contexts
@@ -50,7 +51,7 @@ class Workspace:
     laboratory: laboratory.LaboratoryQueries
 
 
-def workspace(sessions, signer, eligibility=None) -> Workspace:
+def workspace(sessions, signer, eligibility=None, knowledge=None) -> Workspace:
     def factory():
         return SqlUnitOfWork(sessions)
 
@@ -68,7 +69,7 @@ def workspace(sessions, signer, eligibility=None) -> Workspace:
     notifications.install(commands)
     orders.install(commands)
     laboratory.install(commands)
-    prescribing.install(commands, signer)
+    prescribing.install(commands, signer, knowledge)
     queries = Queries(factory)
     return Workspace(
         commands,
@@ -117,6 +118,18 @@ class Services:
             settings.eligibility_public_keys,
             settings.eligibility_issuer,
             settings.eligibility_max_age_seconds,
+        )
+        # Medicine identity for the prescribing review (MedAPP intelligence gateway).
+        self.knowledge = (
+            GatewayMedicationKnowledge(
+                settings.medical_intelligence_service_url,
+                secret=settings.jwt_secret.get_secret_value(),
+                audience=settings.jwt_audience,
+                issuer=settings.jwt_issuer,
+                timeout=settings.medication_identity_timeout_seconds,
+            )
+            if settings.medical_intelligence_service_url
+            else None
         )
         self.signer = (
             InstitutionalSigner(

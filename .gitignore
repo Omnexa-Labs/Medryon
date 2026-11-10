@@ -72,3 +72,4 @@ scratchpad_*
 # before this line existed.
 frontend/mobile/MedAPP/src/app/(public)/zp*.tsx
 frontend/mobile/MedAPP/src/features/auth/__preview-seed.ts
+.faostat-mcp-venv/
