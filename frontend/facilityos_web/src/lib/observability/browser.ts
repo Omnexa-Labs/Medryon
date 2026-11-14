@@ -1,13 +1,13 @@
 /**
  * Browser side of the observability glue. All policy (validation, filters,
- * SDK options) lives in `@medapp/portal-server/observability`; this file only
+ * SDK options) lives in `@facilityos/portal-server/observability`; this file only
  * reads the settings the root layout rendered into `<head>` for this request.
  * Nothing here reads build-time `NEXT_PUBLIC_*` variables.
  */
 import {
   browserSentryOptions,
   readPublicSettings,
-} from "@medapp/portal-server/observability";
+} from "@facilityos/portal-server/observability";
 
 /** Settings from `<meta name="medapp-observability">`; all off when absent. */
 export function browserObservabilitySettings() {

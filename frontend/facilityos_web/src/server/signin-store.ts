@@ -1,7 +1,7 @@
 import "server-only";
 import Redis from "ioredis";
-import { createAttemptStore } from "@medapp/portal-server/signin-store";
-import { createRedisClient, hashedKey } from "@medapp/portal-server/store";
+import { createAttemptStore } from "@facilityos/portal-server/signin-store";
+import { createRedisClient, hashedKey } from "@facilityos/portal-server/store";
 
 interface SigninAttempt {
   deviceId: string;

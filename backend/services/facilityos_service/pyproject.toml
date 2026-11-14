@@ -14,7 +14,7 @@ dependencies = [
   "sqlalchemy[asyncio]>=2.0",
   "structlog>=24.1",
   "aio-pika>=9.4",
-  "medapp-shared",
+  "facilityos-runtime",
 ]
 
 
@@ -38,10 +38,12 @@ where = ["."]
 include = ["app*"]
 
 [tool.uv.sources]
-# Shared library, resolved relative to this file (../../shared == /shared in
-# backend/Dockerfile). Declared here so `uv sync` / `uv pip install -r pyproject.toml`
-# work per service (repo-state audit O-5).
-medapp-shared = { path = "../../shared" }
+# Product-owned runtime, resolved inside this checkout (../../shared). The image
+# installs it as a wheel, so its runtime does not depend on the build source path.
+facilityos-runtime = { path = "../../shared" }
+
+[dependency-groups]
+dev = ["ruff>=0.11,<1"]
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]

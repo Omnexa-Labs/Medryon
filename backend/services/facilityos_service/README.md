@@ -1,5 +1,7 @@
 # FacilityOS clinical core — outpatient care and workforce administration
 
+Standalone install/build commands and the extraction boundary are in [README.txt](../../../README.txt). The existing identity adapter remains MedAPP-backed; references below to the former deployment tooling describe the preserved implementation baseline.
+
 This implements the outpatient care and workforce administration increments of the [reconciled design](../../../docs/architecture/facilityos/README.md). It supports a local, unlinked walk-in patient, registration, named outpatient responsibility, repeated manual observations, encounter documentation, institutional signing, owned follow-up and accepted same-facility handoff. It does not qualify the full FacilityOS release profile. See the [implementation ledger](../../../docs/architecture/facilityos/06_IMPLEMENTATION_STATUS.md) for remaining work and evidence limits.
 
 ## Separation of concerns
@@ -93,7 +95,7 @@ The CLI refuses production, other database names, an existing authority/key/envi
 
 ```sh
 uv run pytest -q -p no:cacheprovider
-MEDAPP_TEST_DATABASE_URL=postgresql+asyncpg://TEST_USER:TEST_PASSWORD@127.0.0.1:5432/facilityos_test uv run pytest -q -p no:cacheprovider
+FACILITYOS_TEST_DATABASE_URL=postgresql+asyncpg://TEST_USER:TEST_PASSWORD@127.0.0.1:5432/facilityos_test uv run pytest -q -p no:cacheprovider
 ```
 
 SQLite provides fast functional checks; PostgreSQL additionally proves row-lock races and executes both shipped migration branches on separate disposable databases. The PostgreSQL test user needs database/schema creation privileges. No production data is used. Current evidence and limitations are recorded in the implementation ledger.

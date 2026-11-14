@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
-import { boundedBody } from "@medapp/portal-server/http";
-import { HttpError } from "@medapp/portal-server/errors";
+import { boundedBody } from "@facilityos/portal-server/http";
+import { HttpError } from "@facilityos/portal-server/errors";
 import { http } from "@/server/http";
 import { sessions } from "@/server/sessions";
 export const runtime = "nodejs";

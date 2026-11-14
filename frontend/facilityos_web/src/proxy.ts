@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   contentSecurityPolicy,
   cspNonce,
-} from "@medapp/portal-server/security-headers";
-import { observabilityCsp } from "@medapp/portal-server/observability";
+} from "@facilityos/portal-server/security-headers";
+import { observabilityCsp } from "@facilityos/portal-server/observability";
 
 /**
  * Per-request, nonce-based Content-Security-Policy. The policy travels on the

@@ -68,12 +68,14 @@ gate_families.update(re.findall(r"F\d{2}", gate_table))
 assert gate_families == ids
 files = [
     *folder.glob("*.md"),
-    root / "docs/README.md",
-    root / "docs/PROJECT.md",
-    root / "docs/advance_docs/README.md",
     root / "docs/adr/0021-facility-product-line.md",
     root / "docs/adr/0028-facilityos-reconciled-system-design.md",
 ]
+# MedAPP's global documentation indexes are not owned by this checkout. Required
+# local documents still fail on read; only explicitly indexed historic links may
+# resolve outside the extracted document set.
+external = json.loads((root / "docs/extraction/EXTERNAL_DOCUMENT_REFERENCES.json").read_text())["documents"]
+external_links = 0
 links = 0
 diagrams = 0
 for p in files:
@@ -89,7 +91,12 @@ for p in files:
             continue
         path, sep, anchor = target.partition("#")
         dest = (p.parent / path).resolve() if path else p
-        assert dest.exists(), ("broken link", p, target)
+        if not dest.exists():
+            relative = dest.relative_to(root).as_posix()
+            record = external.get(relative)
+            assert record and record.get("source_commit") and record.get("source_git_blob") and len(record.get("sha256", "")) == 64, ("unindexed external historical reference", p, target)
+            external_links += 1
+            continue
         if anchor.startswith("f") and re.match(r"^f\d{2}$", anchor):
             assert f'id="{anchor}"' in dest.read_text(), ("anchor", p, target)
         links += 1
@@ -105,3 +112,5 @@ for p in files:
 print(
     f"PASS: 372 input sections; 46 requirement/design/gate mappings; 30 reconciliation decisions; 18 invariants; 30 architecture decisions; 30 acceptance gates; {links} local links; {diagrams} diagram blocks with balanced fences. Mermaid rendering is not verified by this structural check."
 )
+
+print(f"Historical references indexed outside this checkout: {external_links}")

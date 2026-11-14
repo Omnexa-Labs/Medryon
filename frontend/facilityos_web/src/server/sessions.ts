@@ -1,16 +1,16 @@
 import "server-only";
 import Redis from "ioredis";
-import { HttpError, createResponseError } from "@medapp/portal-server/errors";
-import { LockedSessionEngine } from "@medapp/portal-server/locked-session";
-import { MemoryCasStore } from "@medapp/portal-server/memory-store";
-import { createApiFetch } from "@medapp/portal-server/runtime";
-import { parseTokens, randomId } from "@medapp/portal-server/session-manager";
+import { HttpError, createResponseError } from "@facilityos/portal-server/errors";
+import { LockedSessionEngine } from "@facilityos/portal-server/locked-session";
+import { MemoryCasStore } from "@facilityos/portal-server/memory-store";
+import { createApiFetch } from "@facilityos/portal-server/runtime";
+import { parseTokens, randomId } from "@facilityos/portal-server/session-manager";
 import {
   createCasSessionStore,
   createRedisClient,
   hashedKey,
-} from "@medapp/portal-server/store";
-import type { Tokens } from "@medapp/portal-server/session-types";
+} from "@facilityos/portal-server/store";
+import type { Tokens } from "@facilityos/portal-server/session-types";
 import type {
   SessionRecord,
   SessionStore,

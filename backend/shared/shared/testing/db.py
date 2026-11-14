@@ -3,7 +3,7 @@
 Audit §3.4: all 20 suites run on SQLite with `create_all`, so `FOR UPDATE`,
 `SKIP LOCKED`, partial unique indexes and GiST exclusion constraints — the
 primitives every race finding hinges on — are never exercised. This module
-makes the switch a one-variable change: set `MEDAPP_TEST_DATABASE_URL` to an
+makes the switch a one-variable change: set `FACILITYOS_TEST_DATABASE_URL` to an
 asyncpg DSN and the same fixtures run against real Postgres, creating and
 dropping the schema around every test. Unset, they fall back to in-memory
 SQLite exactly as before.
@@ -46,7 +46,7 @@ from sqlalchemy.pool import NullPool
 
 from shared.erasure.fence import ERASURE_FENCE_TABLE, enable_erasure_guard
 
-TEST_DATABASE_URL_ENV = "MEDAPP_TEST_DATABASE_URL"
+TEST_DATABASE_URL_ENV = "FACILITYOS_TEST_DATABASE_URL"
 SQLITE_MEMORY_URL = "sqlite+aiosqlite:///:memory:"
 
 _sqlite_uuid_shim_installed = False
@@ -55,7 +55,7 @@ _sqlite_uuid_shim_installed = False
 def test_database_url() -> str:
     """The DSN test fixtures should use.
 
-    `MEDAPP_TEST_DATABASE_URL` (an `postgresql+asyncpg://` DSN pointing at a
+    `FACILITYOS_TEST_DATABASE_URL` (an `postgresql+asyncpg://` DSN pointing at a
     throwaway database) when set, otherwise in-memory SQLite.
     """
     return os.getenv(TEST_DATABASE_URL_ENV, "").strip() or SQLITE_MEMORY_URL

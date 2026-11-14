@@ -1,0 +1,286 @@
+FACILITYOS: INDEPENDENT PROJECT EXTRACTION PLAN
+14 November 2026
+
+Purpose and status
+
+Prepare the existing FacilityOS implementation for its own project at
+/home/kcapocheers/Desktop/FacilityOS, with an independent repository, build,
+workforce identity, data ownership, development environment and releases.
+Primary clients are tablet, web and desktop workspaces.
+
+This deliverable is the extraction plan and source manifest. Extraction, identity
+implementation, data migration, source removal and deployment have not occurred.
+Source inspection is evidence of dependencies, not a new functional acceptance run.
+The current MedAPP working tree contains unrelated, unfinished MedAI changes;
+those remain in place and must be preserved through the later extraction.
+
+02_EXTRACTION_MANIFEST.json records the exact source commit, working-file SHA-256
+hashes, Git blob identities, file actions and reference-review candidates. It is
+an inventory, not an executable deletion list. Regenerate or compare it against
+the working tree before moving anything; a changed file requires reconciliation.
+
+1. Product boundary
+
+FacilityOS owns the institutional clinical product: its staff workspace, tenant
+charts, patient registry, visits, encounters, responsibility, clinical documentation,
+signing, observations, workforce privileges/duty, queues, scheduling, laboratory
+workflows, prescriptions, timers, clinical audit and operational receipts.
+
+MedAPP owns its patient mobile app, personal health record, MedAI patient assistant,
+wellness/nutrition, Community, independent practitioner experience (ClinicianOS),
+provider discovery, patient commerce and the patient side of connected-care flows.
+ClinicianOS and FacilityOS have different product and clinical-record ownership.
+
+Keep hms_service/hms_web and pms_service/pms_web in their current project for this
+extraction. They are separately implemented legacy systems, not aliases for the
+new FacilityOS service. Their adoption or extraction needs its own parity and
+data-ownership decision. Do not move hospital_service, lab_service, pharmacy_service
+or practitioner services just because their names describe facility activities.
+
+FacilityOS and MedAPP may exchange explicitly authorized data through versioned
+APIs/events. Each record retains its original writer, identifiers, versions,
+provenance and disclosure rules. Linking an account is not permission to copy a
+chart. Neither project reads the other's database or imports the other's source.
+
+2. What exists and moves
+
+The inspected tracked inventory contains:
+- backend/services/facilityos_service: 142 files, including API, domain/application
+  code, infrastructure, worker, CLI, tests, packaging, locks and migrations.
+- frontend/facilityos_web: 93 files, including the Next.js staff workspace,
+  server-held sessions/BFF, configuration, Dockerfile, tests and package lock.
+- docs/architecture/facilityos: 24 design, implementation and traceability files.
+- packages/openapi/facilityos_service.json and its generated TypeScript contract:
+  FacilityOS becomes the producer; MedAPP may retain a versioned consumer copy.
+
+Copy historical input blueprints, ADR 0021/0028 and the functional assessment into
+the new repository as provenance. Keep historical copies/references in MedAPP.
+Carry forward existing implementation gaps and acceptance limits explicitly.
+An extraction does not complete the full FacilityOS roadmap or certify a release.
+
+Initially preserve existing relative source directories inside the new repository:
+
+FacilityOS/
+  frontend/facilityos_web/       staff workspace and server-side web adapter
+  backend/services/facilityos_service/   API, worker, domain, migrations and tests
+  backend/shared/               narrowly extracted runtime package
+  packages/portal-server/       product-owned, versioned portal runtime fork
+  packages/openapi/             FacilityOS-produced API contract
+  packages/clients/typescript/  focused contract package
+  infra/                       independently scoped local/deployment definitions
+  scripts/                     standalone install/build/migrate/verify commands
+  docs/                        product, architecture, delivery and extraction record
+
+This first layout reduces path and history churn. The repository root, dependency
+resolution, Docker contexts and commands must all point inside FacilityOS. No
+symlink, editable install or absolute path may reach back into the MedAPP checkout.
+
+3. Shared code: precise extraction rather than a platform copy
+
+The web app currently uses file:../../packages/portal-server. Its Next build uses
+the monorepo root, and its Dockerfile copies both portal-server and all generated
+client types. Its tsconfig also points into the shared clients directory, although
+no current source import of @medapp/api-types was found in the workspace.
+
+Carry the portal runtime and its tests into the new repository with source
+provenance. Establish FacilityOS ownership/versioning and update its package/import
+names during extraction. MedAPP keeps its own current package. A later shared
+published package is possible; do not make a registry/service project a prerequisite
+for this split, and do not leave two working trees coupled by file links.
+
+The backend depends on medapp-shared through ../../shared. Static import traversal
+from shared.auth, shared.observability, shared.erasure, shared.events and the event
+schema reaches 29 Python files. The manifest lists that closure, including package
+initializers and the transitive db, deployment_profile and professions modules.
+Auth imports erasure fencing; events imports erasure and db. Preserve those links.
+
+Extract that closure as a FacilityOS-owned runtime package with its own dependency
+metadata/lock. Keeping the Python module namespace shared during the first move
+reduces churn; its distribution and installation must be local to the new project.
+Review metadata rather than copying every dependency of medapp-shared, which also
+serves unrelated MedAPP domains. Adapt relevant shared auth, erasure, outbox and
+observability tests/fixtures. Static reachability is a starting inventory; a clean
+install, package-data inspection, tests and cold startup must establish completeness.
+
+4. Independent workforce identity is required
+
+Current reality: web login calls /v1/auth/login and the MedAPP MFA endpoint. The
+session engine refreshes/revokes platform tokens. The core uses the platform JWT
+secret/audience/issuer. Simply moving files preserves that operational dependency.
+
+Target: introduce a workforce identity adapter backed by an independently
+configured standards-based identity provider, including MFA, recovery, session
+renewal, logout and revocation. Avoid building a new custom password service or
+copying MedAPP's entire consumer user service. The concrete provider/credentials
+are deployment inputs, not invented test-only authentication for normal use.
+
+Map (trusted issuer, external subject) to a stable FacilityOS staff principal.
+Existing membership, authorship and audit subject IDs must keep their meaning.
+Provide a verified mapping for existing platform subjects; an identical email or
+an unqualified subject string is insufficient to merge identities across issuers.
+Do not require a new identity provider to emit UUID-shaped subject values.
+
+Authentication is separate from professional eligibility and facility privileges.
+Keep current membership, scoped responsibility, credential evidence, duty,
+suspension/revocation and capability checks. An IdP role claim cannot grant care
+authority. The eligibility verifier currently pins a MedAPP provider-network issuer
+and a FacilityOS-specific audience. Configure an independently governed eligibility
+issuer/authority and preserve expiry, sequence and revocation checks; do not turn
+an unsigned administrator approval into professional qualification.
+
+MedAPP SSO can be an optional federation adapter. Core sign-in and manual care
+must work with MedAPP unavailable, using FacilityOS's own configured authorities
+and their documented validity rules. Expired or unavailable authority is not
+permission to continue clinical access. Synthetic demo credentials prove neither
+real identity independence nor credential approval.
+
+5. External contracts that remain after the split
+
+Account linking: the staff starts a link; the MedAPP holder confirms/revokes it.
+Today both endpoints use the same platform token verifier. Split staff identity
+from the narrowly scoped MedAPP-holder integration boundary. Preserve link-code
+limits, holder proof, separation of local patient IDs and revocation. No implicit
+chart disclosure follows a successful link.
+
+Account deletion: MedAPP user_service currently fans out to FacilityOS's internal
+purge endpoint. Preserve this cross-product obligation while links exist. Define
+separate staff offboarding, MedAPP account unlink/erasure, receipt verification,
+retention and immutable clinical evidence handling. Deleting a patient-app account
+must not silently destroy institutional clinical records or misidentify a staff
+account. Pending requests/receipts must survive the move. Service credentials and
+receipt verification must be explicitly configured across the new trust boundary.
+
+Medicine knowledge: FacilityOS already calls the MIL normalize_medication API with
+consumer=facilityos and a service token. Preserve its typed adapter and explicit
+unavailable state. Replace implicit shared-signing-secret trust with separately
+scoped integration credentials. MIL, medical provider keys and MedAI remain in
+MedAPP. An independently deployed knowledge service can be introduced separately;
+the extraction must not claim interactions/dose validation that this identity-only
+adapter does not perform. Confirm source/provider entitlements for a new deployment.
+
+Gateway/contract publication: MedAPP's /v1/facilityos route may temporarily proxy
+the independently configured external endpoint. Preserve only required external
+routes; do not expose a generic internal staff/admin proxy. FacilityOS owns API
+generation/versioning; MedAPP consumes pinned contracts. Remove default Docker
+hostnames that assume FacilityOS is a locally owned MedAPP service.
+
+Search hits containing FacilityOS are not all dependencies. For example, nutrition
+care referrals use ClinicianOS, and some Community files mention FacilityOS only
+to state a product boundary. The manifest's reference index is a review queue;
+do not delete those features or mechanically replace every matching word.
+
+6. Data, migrations and running operations
+
+Control and clinical tenant databases remain separate, with distinct credentials
+and runtime roles. The current tracked migration branches extend through
+fos_control_0003 and fos_tenant_0013. Preserve the complete history and schema
+helpers, even where an older README names an earlier head. Control and tenant
+upgrades require explicit branch/authority selection; a generic upgrade head
+must not combine their independent histories.
+
+Repository extraction initially leaves databases where they are. A separate
+runtime cutover can transfer ownership/configuration without changing clinical
+IDs. Rehearse a backup/restore on isolated copies before any real database move.
+Reconcile chart/audit revisions, signatures, identity mappings, open visits,
+appointments, prescriptions, results awaiting review, timers, outbox/inbox items,
+idempotency receipts and unknown command outcomes. Record counts and relationships
+before and after; matching totals alone do not prove referential integrity.
+
+Preserve institution signing keys, key IDs and historical approval references via
+controlled secret configuration. Do not regenerate keys, rewrite old signatures
+or re-sign records as part of a repository move. Rotate integration credentials
+without invalidating historical verification or losing pending deletion receipts.
+Clinical signing keys stay separate from identity and service-integration keys.
+
+One runtime owns each database and timer/publisher stream at a time. Before
+switching, stop/fence old writers and workers and reconcile in-flight operations.
+Do not allow old/new deployments to process the same pending work concurrently.
+A code rollback after new clinical writes is not a database rollback: preserve
+receipts and use compatible forward recovery or an explicitly reconciled transfer.
+
+No private .env, account file, token, signing key, patient database, attachment,
+node_modules, .venv, .next or Terraform state belongs in the source export. Supply
+new example configuration with names/empty placeholders; provision private runtime
+values separately. Existing source history needs a secret review before publication.
+
+7. Build, infrastructure, documentation and history
+
+Give FacilityOS its own locked installs, Docker build contexts, compose project,
+ports, volumes, database credentials, Redis session namespace, RabbitMQ namespace,
+image names, CI jobs, migration jobs, health checks and worker monitoring.
+Shared physical infrastructure is possible with explicit separate ownership;
+copying an entire MedAPP stack/state creates a second platform dependency.
+
+Extract scoped definitions from the existing backend Dockerfile, compose profile,
+Helm API/worker/portal/signing/migration templates, Terraform database/service
+entries and CI matrices. Rework secret references/monitoring and the deployment
+tests. Never copy Terraform state or apply removal that destroys a retained
+database, key, secret or volume. New pipelines must not deploy from the MedAPP tree.
+
+The current FacilityOS design verifier reaches MedAPP docs indexes, ADRs and frozen
+blueprint hashes. Preserve frozen sources/specification and traceability as
+historical evidence; adapt verifier roots/link checks for the standalone project.
+Record this independent-product decision as a new ADR rather than editing history
+to claim the old embedded design was always independent. Update current ownership,
+startup and deployment docs, with working local links in both repositories.
+
+Preserve relevant Git history using an isolated repository copy/export, including
+renames and the transitive support files. Do not run history filtering on MedAPP's
+working repository. Preserve current uncommitted/untracked work separately; history
+tools alone export committed content. Compare resulting tracked bytes with this
+manifest before intentional adaptations, then record every deliberate difference.
+The extracted repository must exclude unrelated patient-app and AI Doctor changes.
+
+8. Ordered implementation tasks and exit evidence
+
+E0: Freeze the extraction baseline and review this manifest. Capture relevant
+    history, protected dirty changes, tracked-file hashes and migration heads.
+    Complete: a reconciled file/action map and a recoverable source snapshot.
+
+E1: Create the independent repository and carry owned code/docs/contracts plus
+    qualified support packages. Adapt packaging, Docker contexts, scripts and
+    configuration. Complete: clean install, typecheck, lint, tests and production
+    build from a new checkout while the MedAPP directory is inaccessible.
+    A build that finds MedAPP's node_modules/.venv or sibling files is a failure.
+
+E2: Implement and qualify workforce identity and eligibility adapters, existing-
+    subject mapping, MFA/session lifecycle and optional MedAPP federation. Complete:
+    real independent sign-in, renewal, revocation/offboarding and scoped manual care
+    with MedAPP unavailable; no demo bypass or enlarged privileges.
+
+E3: Qualify standalone control/tenant migrations, signing configuration, worker,
+    backup/restore, timer heartbeat and deterministic operation reconciliation.
+    Complete: preserved records/receipts and a single active writer per authority.
+
+E4: Qualify optional integration contracts: link/confirm/revoke, deletion delivery
+    and receipts, medicine identity available/unavailable, API compatibility and
+    timeouts/retries. Complete: linked and unlinked operation without shared DB
+    access or implicit identity trust. MedAPP's patient/practitioner flows still work.
+
+E5: Verify existing role workflows in a browser at tablet portrait/landscape and
+    desktop widths, with touch, keyboard, large text, scrolling and session expiry.
+    Complete: no extraction regression in registration, queue, scoped chart access,
+    sign/amend, accepted handoff, scheduling, prescriptions and result review.
+    Dedicated tablet optimization/native desktop packaging is a later UX increment;
+    repository separation does not implement offline or native capabilities.
+
+E6: Cut over ownership, then remove extracted implementations from MedAPP and
+    update its build/deploy matrices, generated-contract ownership and documentation.
+    Keep API consumers and historical references that still have a purpose.
+    Complete: independent releases, no sibling-checkout dependency, no dual writer,
+    no orphaned data/work, and successful focused MedAPP regression after cleanup.
+
+Run required checks in the foreground and wait for completion. Inspect existing
+servers before starting any; reuse a suitable one. Phone availability is not a
+blocker for this tablet/web/desktop extraction. Keep native/physical-device evidence
+separate from browser and backend evidence. No tests/servers were started for this
+planning deliverable and no migration, cleanup or deployment is implied by it.
+
+9. Completion definition
+
+The split is complete when FacilityOS builds, authenticates, migrates, runs its
+qualified manual care workflows and releases independently; MedAPP connection is
+an explicitly configured integration; existing data/authority/evidence survive;
+and MedAPP contains its consumer contracts and product, without owning a duplicate
+FacilityOS implementation or deployment. Existing clinical acceptance and roadmap
+gaps remain explicitly tracked in the new project's implementation ledger.

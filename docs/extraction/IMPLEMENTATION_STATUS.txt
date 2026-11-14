@@ -1,0 +1,130 @@
+FACILITYOS EXTRACTION: IMPLEMENTATION AND VERIFICATION
+14 November 2026
+
+Current result
+
+The independent project is /home/kcapocheers/Desktop/FacilityOS, on branch
+codex/standalone-extraction. E0 and the application/build extraction in E1 are
+implemented and verified, including API and workspace image builds. The whole
+operational separation is not complete: workforce authentication still uses the
+explicit external MedAPP adapter. E2 is the next implementation phase.
+
+What this project owns
+
+The existing FacilityOS core API, worker, control/tenant migrations, staff web
+workspace, generated API contracts, architecture and relevant tests are here.
+The narrowly extracted Python runtime and portal package are product-owned forks.
+They resolve inside this checkout rather than through a sibling MedAPP checkout.
+The package names are facilityos-runtime, @facilityos/portal-server and
+@facilityos/api-types. The Python module namespace shared is retained.
+
+Make targets provide locked installs, separate backend/runtime test processes,
+type checking, lint, production builds and focused API contract generation.
+Docker definitions use this repository as the build context. The API and worker
+share a non-root runtime image; the web uses Next.js standalone output. Local
+Compose has its own project, volumes, database and queue namespace. The example
+signing override mounts the institutional private key into the API only.
+CI checks are configured in this repository; hosted CI has not been run.
+
+History and source protection
+
+The extraction retains 49 relevant historical commits using a path-filtered
+Git fast-export/fast-import. SOURCE_PROVENANCE.json maps rewritten commit IDs to
+the original IDs and records the original hashes of all 345 selected files.
+Authors, committers, dates and messages are preserved. Commit signatures cannot
+survive rewritten IDs. Unrelated MedAPP history and source are outside this set.
+The standalone packaging changes are recorded in the new repository's own commit.
+
+The source baseline is MedAPP commit
+cb9654e6de2a5d8fc723a0db2d0714735b5d0a7a. Its original Git status and all 76
+protected modified/untracked file hashes were checked unchanged after extraction.
+The existing MedAI work is untouched. The source Git repository was not filtered,
+reset or committed. A private recovery snapshot remains outside both repositories
+at /home/kcapocheers/.cache/facilityos-extraction/20261114.
+
+No private environment files, signing keys, patient data or build caches were
+imported. No remote was configured, image pushed or deployment performed. History
+still requires a publication review before making the repository public.
+
+Completed verification
+
+Locked Python and Node installs completed inside this project. A bubblewrap
+mount namespace made /home/kcapocheers/Desktop/MedAPP inaccessible while the
+checks ran. It did not rename or change the real MedAPP directory.
+
+The following completed successfully, with each started process awaited:
+- Runtime and core import-path independence checks.
+- Ruff, backend syntax/import checks, portal/workspace/contracts TypeScript
+  checks and workspace ESLint. ESLint retains one existing unused-disable warning
+  in tests/observability-sdk.test.ts; it has no errors.
+- Shared runtime: 122 tests passed.
+- FacilityOS core: 119 tests passed.
+- Portal/session runtime: 149 tests passed across six test files.
+- Staff workspace: 80 tests passed across fourteen test files.
+- Total: 470 passing tests. These counts are separate suites, not repeated runs.
+- Backend suites used a dedicated disposable PostgreSQL database/CREATEDB role
+  on the existing test server. Migration tests exercised separate control/tenant
+  databases. The temporary role, its owned database and credentials were removed.
+  Existing MedAPP databases, roles and running services were retained.
+- Production portal and workspace build, with MedAPP inaccessible. Next.js
+  compiled, checked types, generated pages and produced standalone output.
+- API/worker container build from this repository alone. A network-disabled,
+  non-root container imported app.main, app.worker and the installed shared wheel
+  and returned HTTP 200 for an in-process /healthz request. No server was started.
+- Workspace container build from this repository alone. The final build used
+  --network=host after registry download failures on the default Docker network.
+  Standalone compilation, TypeScript, page generation and image export passed.
+  A network-disabled container verified non-root execution, the standalone entry
+  point, Next runtime resolution and static assets. No browser workflow was run.
+- Base Compose configuration and optional signing configuration parsed correctly;
+  all build contexts are this repository and worker/web receive no signing secret.
+- OpenAPI and generated TypeScript checks. Both public contracts match the
+  extracted source bytes; no public API shape was changed by packaging.
+- Frozen design verification: 372 input sections, 46 requirement mappings,
+  30 reconciliation decisions, 18 invariants, 30 architecture decisions,
+  30 validation gates, 102 local links and seven structurally valid diagram blocks.
+  Nine historical links resolve through five explicitly indexed MedAPP documents.
+  Mermaid rendering and external historical document contents were not reverified.
+
+Raw suite summaries are in verification/TEST_RESULTS.txt. Structured evidence,
+image identities and selected-file adaptation counts are in VERIFICATION.json.
+
+The first workspace image build failed during npm download with ECONNRESET; a
+second attempt failed with ETIMEDOUT. Registry connectivity checks passed. The
+Dockerfile now retains verified npm downloads in a BuildKit cache and limits
+concurrent package transfers. The third attempt, using --network=host and this
+cache, passed. No host node_modules or prepared host npm cache was copied into
+the image. Application source came from the FacilityOS context. Default-network
+cold image construction has not passed
+on this machine. The preserved dependency set also emitted an ESLint deprecation
+notice during npm install. No dependency upgrade was made for this extraction.
+
+Remaining boundary and acceptance work
+
+E2: Replace the retained platform login/refresh/token adapter with independently
+configured workforce identity, MFA, session renewal/revocation and offboarding.
+Map issuer/subject pairs to stable staff principals without rewriting authorship.
+Keep professional eligibility, facility membership, local privileges and duty
+separate from identity-provider roles. Qualify manual care with MedAPP unavailable.
+
+E3: Qualify standalone workers, authority provisioning, signing, backup/restore
+and runtime cutover using explicit control/tenant ownership. Repository extraction
+did not move clinical data, institutional keys, open work or active writers.
+
+E4: Separate integration credentials and authority for holder account linking,
+account erasure receipts and optional medicine lookup. Current adapters and their
+unavailable states are preserved. Shared-secret trust has not been replaced.
+
+E5: Perform tablet portrait/landscape and desktop browser workflow acceptance,
+including keyboard/touch, large text and session expiry. Component tests and a
+production build do not establish browser or clinical acceptance. A tablet-first
+redesign, native desktop packaging and offline capability are not implemented here.
+The preserved FacilityOS implementation ledger and completion plan still apply.
+
+E6: Reconcile one active writer and pending operations, cut over releases, then
+remove the owned implementation/deployment from MedAPP while retaining required
+consumer contracts and historical references. No MedAPP source removal occurred
+in this increment. The retained copy must not be deployed as a second writer.
+
+Next entry point: README.txt for this repository's commands and
+docs/architecture/facilityos-separation/01_EXTRACTION_PLAN.txt for E0-E6.

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, it, expect, vi } from "vitest";
-import { MemoryCasStore } from "@medapp/portal-server/memory-store";
+import { MemoryCasStore } from "@facilityos/portal-server/memory-store";
 import { FacilitySessions } from "@/server/sessions";
 import type { SessionRecord } from "@/server/session-types";
 const membership = {

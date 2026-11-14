@@ -46,14 +46,14 @@ class _FakeBus:
 
 
 def test_test_database_url_env_override(monkeypatch):
-    monkeypatch.delenv("MEDAPP_TEST_DATABASE_URL", raising=False)
+    monkeypatch.delenv("FACILITYOS_TEST_DATABASE_URL", raising=False)
     assert test_database_url() == SQLITE_MEMORY_URL
-    monkeypatch.setenv("MEDAPP_TEST_DATABASE_URL", "postgresql+asyncpg://u:p@localhost/t ")
+    monkeypatch.setenv("FACILITYOS_TEST_DATABASE_URL", "postgresql+asyncpg://u:p@localhost/t ")
     assert test_database_url() == "postgresql+asyncpg://u:p@localhost/t"
 
 
 async def test_fresh_schema_creates_and_drops(monkeypatch):
-    monkeypatch.delenv("MEDAPP_TEST_DATABASE_URL", raising=False)
+    monkeypatch.delenv("FACILITYOS_TEST_DATABASE_URL", raising=False)
     engine = make_test_engine()
     async with fresh_schema(engine, Base.metadata) as factory, factory() as session:
         session.add(Widget(name="w", owner_id="0" * 8 + "-0000-4000-8000-000000000000"))
@@ -221,7 +221,7 @@ async def test_drain_outbox_skips_rows_past_max_attempts_and_respects_batch():
 
 async def test_drain_outbox_on_sqlite_does_not_use_for_update(monkeypatch):
     """The SKIP LOCKED branch is Postgres-only; SQLite must not crash."""
-    monkeypatch.delenv("MEDAPP_TEST_DATABASE_URL", raising=False)
+    monkeypatch.delenv("FACILITYOS_TEST_DATABASE_URL", raising=False)
     async with temporary_database(Base.metadata) as factory, factory() as session:
         assert session.bind.dialect.name == "sqlite"
         assert await drain_outbox(session, _FakeBus()) == 0

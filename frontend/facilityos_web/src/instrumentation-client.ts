@@ -2,7 +2,7 @@ import * as Sentry from "@sentry/nextjs";
 import {
   browserSentryOptions,
   whenPublicSettingsReady,
-} from "@medapp/portal-server/observability";
+} from "@facilityos/portal-server/observability";
 
 // Settings come from the request-time `<meta name="medapp-observability">`
 // tag; without a valid self-hosted DSN nothing is initialised or sent.

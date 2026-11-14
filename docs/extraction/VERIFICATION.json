@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-14",
+  "scope": "E0/E1 source and build extraction; operational identity split pending",
+  "source_head": "cb9654e6de2a5d8fc723a0db2d0714735b5d0a7a",
+  "imported_history_commits": 49,
+  "source_files": {
+    "selected": 345,
+    "unchanged": 306,
+    "adapted": [
+      {
+        "path": ".gitignore",
+        "source_sha256": "6bfa9cef06a8dd2f07d502b952ad9bcc696ffea4c9a1d363cc0c1610f37ccf56",
+        "extracted_sha256": "a5ec50fed0ef128236e70dbea837a181b02818651d8e2be8b25fa3875356298a"
+      },
+      {
+        "path": "backend/services/facilityos_service/README.md",
+        "source_sha256": "0d2a6b7be1336635e7b3acd20c493069a06a75ac6733ee3937503b248c27660c",
+        "extracted_sha256": "86f2f6aa04c27092eaf32976ef5179abfa7aaf474f217595f783c451668f2b13"
+      },
+      {
+        "path": "backend/services/facilityos_service/pyproject.toml",
+        "source_sha256": "ec46bfdc3743e9a86144d6446a23c484a612893445469496c02fcf8d7c0b6ebf",
+        "extracted_sha256": "7d87cc49b769cf28326078e75df013a4ab9913a7e14fd35b4888d606e4326efc"
+      },
+      {
+        "path": "backend/services/facilityos_service/tests/conftest.py",
+        "source_sha256": "f32b2e7ba86153255905c4be3de33dddc3a5a712318245d4df24b553d34a742d",
+        "extracted_sha256": "2513127060aa2fd8c27cf798bf0966f8eb2b31c8f28f1345f692a8c813e1d923"
+      },
+      {
+        "path": "backend/services/facilityos_service/tests/test_migrations.py",
+        "source_sha256": "faa7dd6b5a8845fa0179dc6eadd9c821b8a1166f3ffdd4784a55c645864eab11",
+        "extracted_sha256": "802ecb7ea49ad794b51b9fe15f08cf8181f91307705b5a636d0133c632ef31ed"
+      },
+      {
+        "path": "backend/services/facilityos_service/uv.lock",
+        "source_sha256": "1984caff1fdbbe60761802c14263529158b6cfa65351e4c09aee895cf66793b2",
+        "extracted_sha256": "e3e885e68324835e4c4feaa56c94057c8c23a6381775c3464249de11284aa46f"
+      },
+      {
+        "path": "backend/shared/pyproject.toml",
+        "source_sha256": "79cfacf05f82b418159954340548428c1befebf97039089a2fb10e116232b47f",
+        "extracted_sha256": "22648fae20f268aad119843de42dd1e3432f27ad890826d17e3ba054a118e7bb"
+      },
+      {
+        "path": "backend/shared/shared/testing/db.py",
+        "source_sha256": "c0465b094e4e6385ef0900d1347978b450c46c10b33ea5faca75dc1960fde421",
+        "extracted_sha256": "3aa3174a1bd8502a07bc778d51bbbc373aa10bda722045958adad4a8c7d17adc"
+      },
+      {
+        "path": "backend/shared/tests/test_db_and_outbox.py",
+        "source_sha256": "da7af38bcae7e80c657d7374414a29492422275e378d933f9efbc3b5f6f48278",
+        "extracted_sha256": "411c1561cabe42c01f7943be1739ca39c8368f55541c003f64aeccdad4cc84b9"
+      },
+      {
+        "path": "docs/architecture/facilityos/README.md",
+        "source_sha256": "87d7aa055b8c12910e600258aa8e122e35d429a9961170de5ae36831577ba4e2",
+        "extracted_sha256": "ed3d0cb0cddd52f0a7913b9b9f86664e76aa30ba6941189a3e3c4c5b41446637"
+      },
+      {
+        "path": "docs/architecture/facilityos/verify_design.py",
+        "source_sha256": "55c4786b98d031e919d84b89ab03a1a98f9698402ca4c5e8aa0ed968f6356efd",
+        "extracted_sha256": "3cd41a1632752759483dce7d46b3b0e7cc50751d8a84d59d9fe4b033633eef24"
+      },
+      {
+        "path": "frontend/facilityos_web/Dockerfile",
+        "source_sha256": "c24204e25d44558e487b5fe965cb340519304bbd924e7b6fc29ebb2333232fa6",
+        "extracted_sha256": "eccc7f3faec518aedb3fa85cf6abe065326d6b931bb4c5a245f0ec6b09e4e1ae"
+      },
+      {
+        "path": "frontend/facilityos_web/README.md",
+        "source_sha256": "da9010492363538fd64431994e6d098fcf4892889d7f35c9e11ec761735c4346",
+        "extracted_sha256": "9d47c3a56103d5b0e34aafd0827e098b0c19784a6e68d3d018feeebbaf8e53a8"
+      },
+      {
+        "path": "frontend/facilityos_web/next.config.mjs",
+        "source_sha256": "2be03f40cfcd8a8ce61360b2d9ae2ec36d672209e9e1eba6b8c51d73b7016498",
+        "extracted_sha256": "4a5e895bbc4cb5493dc9806a036038a1aa008d82eaa5fa8e819daabc30cc075d"
+      },
+      {
+        "path": "frontend/facilityos_web/package-lock.json",
+        "source_sha256": "b87b86bc21225cc80646f7064df06f30228a40c456f75a02d7b6426461bf345c",
+        "extracted_sha256": "bbc14728432515fc64560707c41fc5c3cba612f1fb46265636a67fa373f451e5"
+      },
+      {
+        "path": "frontend/facilityos_web/package.json",
+        "source_sha256": "d0f41ba80d30268225a5b0b62f7b314374ac9ef34a7b31c7298ffd2c9520aff5",
+        "extracted_sha256": "3de74dfa56532a67b57025f2e8e0c8a94c859d3a901180b1dceeb7ceafa49ffb"
+      },
+      {
+        "path": "frontend/facilityos_web/src/app/api/facilityos/[...path]/route.ts",
+        "source_sha256": "22993f2ff0e793c5d1744181049c35cbc39683de3cd599cbbe7d93cd195b570d",
+        "extracted_sha256": "a80a422f3a5614fd3fb74ffbd244c09d9f67b4618b3028c5da423e46c9a2b2ef"
+      },
+      {
+        "path": "frontend/facilityos_web/src/app/api/session/context/route.ts",
+        "source_sha256": "c679cfeac805df736fb5c2e96f2f6f039251d4d83f3ed39a957f11e8d046c43f",
+        "extracted_sha256": "9126697ccbab5b4189902256da4769107049a953cf6f67488ca4438b60460370"
+      },
+      {
+        "path": "frontend/facilityos_web/src/app/api/session/demo/route.ts",
+        "source_sha256": "7111146323e5ddaed0a9264f0fee0ca975f255a406eac547772930e6f8f2124c",
+        "extracted_sha256": "ead244113468531c310fa647ffdf96f86a514435c1a76e4d46b71a39a515fab9"
+      },
+      {
+        "path": "frontend/facilityos_web/src/instrumentation-client.ts",
+        "source_sha256": "960ece7d4092220aedc7abe7dd53ecf090f4fb75be6254c9c35bac86a143ec53",
+        "extracted_sha256": "91b0b6c5e86919d349349eac8b80906d07c03d14303f8d7e31dd034b10b11c75"
+      },
+      {
+        "path": "frontend/facilityos_web/src/instrumentation.ts",
+        "source_sha256": "f5421469ed9e0c4da13c48614e6aa911856b973c2fc7112f24e91f796d487c57",
+        "extracted_sha256": "ee3d8f20bd99d1dd8dd9b99b33bef34f37c9c0ffc405994dd7362f698bc62996"
+      },
+      {
+        "path": "frontend/facilityos_web/src/lib/observability/analytics.ts",
+        "source_sha256": "25161cf4cf04e3c95a96cc39ba6118f82cb42ab8de4856737e4992dd1e69b20d",
+        "extracted_sha256": "16b980bcd2725d1c89357c6e84524e495f3b15f440ac25b359a5bd38d8755aaa"
+      },
+      {
+        "path": "frontend/facilityos_web/src/lib/observability/browser.ts",
+        "source_sha256": "2ab208746a75ba92700feedcc9a84cc49d1543e0de366165fae012f4ffd66626",
+        "extracted_sha256": "dc47da0f99c0edf5c03ffca24a4d8a210e1570cc8a546536a524100f313c7ffa"
+      },
+      {
+        "path": "frontend/facilityos_web/src/lib/observability/meta.tsx",
+        "source_sha256": "7a7b23e60eef695bf1c5ec8732e1560a8d95c6658bdd64208ff164b2bce153a5",
+        "extracted_sha256": "10b60d47c2c15cfe1e8d85939bb9879b340acab47195e9ae8b0e10be408f7bc4"
+      },
+      {
+        "path": "frontend/facilityos_web/src/proxy.ts",
+        "source_sha256": "11cedcd455642d1078281f72330157d4eee876c262997af74e2e7f0c17fa4222",
+        "extracted_sha256": "acde609d600bc22d165cef0af405b6bf6c3d55df503b3476c779e70d8f404bb8"
+      },
+      {
+        "path": "frontend/facilityos_web/src/server/http.ts",
+        "source_sha256": "5789fbc35bd75dc3c6b41685d8e9c0737b1ccecb52bb5e1faa2f376c4267286a",
+        "extracted_sha256": "f9a9de0b2f0bc0a91f5735baab39b4a6bcd0705174b287730b8fc54e177a3130"
+      },
+      {
+        "path": "frontend/facilityos_web/src/server/session-types.ts",
+        "source_sha256": "20d5c667e07ca20bbdc40fe1c3066424a2c97e9d20ccdf4b88b2688757498611",
+        "extracted_sha256": "4ceb2ea488d995326908bbc97ad9f72de44cd522cb14b67398a811a2a84b2818"
+      },
+      {
+        "path": "frontend/facilityos_web/src/server/sessions.ts",
+        "source_sha256": "91bffd9fe480ad2431206d61fb878091bf6ca20cd97b0b0249c09a8b33add541",
+        "extracted_sha256": "e4e2fc685d8f1ac7ae94f8d9946f15594a170011610fb1bc6732355f8a220fbd"
+      },
+      {
+        "path": "frontend/facilityos_web/src/server/sign-in.ts",
+        "source_sha256": "f33c24a060966302d1502e771141e666cc7dc462ffa5adb093515a9ede11f83f",
+        "extracted_sha256": "5ea95a36739d44615fb694fad945a87edd143e78b142fbc1b234e00c97bde1e3"
+      },
+      {
+        "path": "frontend/facilityos_web/src/server/signin-store.ts",
+        "source_sha256": "1bcd4bcd070a606d666538a3129a3033255fff35bb4801aee5c2eeeb060b8884",
+        "extracted_sha256": "c9cfec93f05f5da9615157fa9fc99edc738684a2bdddda8d7d69e797cccc700a"
+      },
+      {
+        "path": "frontend/facilityos_web/tests/observability-sdk.test.ts",
+        "source_sha256": "19a41b883de3aef0f0eab5d36d3a01cb052eeb02f1ef49ef2f2bf6e7efaaa8b2",
+        "extracted_sha256": "e326a5d5464905f0371cfcbc8db82c2b1ce52660b4b12917987205f07bc3de7e"
+      },
+      {
+        "path": "frontend/facilityos_web/tests/observability-server-sdk.test.ts",
+        "source_sha256": "4f05e8ae8c8749572a2cc3fb172328a2413f68b0753ed67da6075d7e58ad6051",
+        "extracted_sha256": "1e8c800fc806fca4f056c9ab767d4e465d3f9c81c9321315d737c425c4aabef3"
+      },
+      {
+        "path": "frontend/facilityos_web/tests/sessions.test.ts",
+        "source_sha256": "17b3f781934e3e2a3f5c24db3128b9a5a9f453923b0eca6a05d925173b396e17",
+        "extracted_sha256": "5063821a6dd9333e642afcab859f1198f54e95d115adea5d7562094b33ba68ff"
+      },
+      {
+        "path": "frontend/facilityos_web/tsconfig.json",
+        "source_sha256": "58b737d287f66f036a3d001c65169ff16dfdb0c3b8772bacb47e65bea344b13c",
+        "extracted_sha256": "496a3979053ea3a7c5878c8fe0b11d618494e65d49430c2e99e6b87bb0183413"
+      },
+      {
+        "path": "packages/clients/typescript/package-lock.json",
+        "source_sha256": "ac5eed02837986d8dd1d6f4a864050e886258ea1316a0dfc32face4817fae182",
+        "extracted_sha256": "4f2611a57d97b560dc2239594cfff3092be47956c8dd1099060603f48c7107f6"
+      },
+      {
+        "path": "packages/clients/typescript/package.json",
+        "source_sha256": "9990a1584c56b521b302f08718ea9a766fb743a74821d7dfd3d197a934abe628",
+        "extracted_sha256": "b177a64628a55c000c75fc9a774826d83e9ec5dffd6861babff98ff460595af9"
+      },
+      {
+        "path": "packages/portal-server/package-lock.json",
+        "source_sha256": "cc1cd57c01cfe1a801bbf15a85daed6ba305bd73c9bc52b2c69d4caf3abcb80f",
+        "extracted_sha256": "4a38151f11f41fad5e57d236b2bd99bdd7a0813a07edff70916a71e98c433333"
+      },
+      {
+        "path": "packages/portal-server/package.json",
+        "source_sha256": "b40ebdaeddd5c73f4614a3f5bab6839dbefd543e600c50a8061b9bd3aa531e61",
+        "extracted_sha256": "737a4f806afaa0e2c0c8634ee3c052d9956149de94b6bc4c14347572c5f3673f"
+      },
+      {
+        "path": "pyproject.toml",
+        "source_sha256": "7bcd814de5293fb23332a09c998a3d743356286aadd14815c68ddce6a4c6c767",
+        "extracted_sha256": "35f8455d4e2138f0f4333c4be0aec603ec00718869bac11ff36889aa06529d14"
+      }
+    ]
+  },
+  "isolation": "bubblewrap mount namespace: MedAPP checkout hidden by tmpfs during own-environment checks, tests and production workspace build; Docker context contains FacilityOS only",
+  "checks": {
+    "make_check": "passed; one existing ESLint unused-disable warning",
+    "runtime_tests": 122,
+    "core_postgres_tests": 119,
+    "portal_tests": 149,
+    "workspace_tests": 80,
+    "total_passed": 470,
+    "production_workspace_build": "passed",
+    "contracts_check": "passed; source bytes unchanged",
+    "design_verifier": "passed; structural diagram checks only",
+    "compose_base": "passed",
+    "compose_signing_override": "passed; API-only secret"
+  },
+  "contracts_sha256": {
+    "packages/openapi/facilityos_service.json": "8be286948211fa157ef25f8410d586d12ddb483c36c26e31d5a38545034ac49a",
+    "packages/clients/typescript/src/facilityos_service.ts": "eb30581f784d58c8225f8a5c6faaee9788e4fd21c8e0a1b700e3af3b1ede0164"
+  },
+  "containers": {
+    "core": {
+      "tag": "facilityos/core:local",
+      "image_id": "sha256:587b6ec90f61cb6b0b82a1ba8d861e975719b9fe21c2aa96cfee575e4fee12a9",
+      "build": "passed",
+      "isolated_import_and_health": "passed",
+      "user": "10001:10001"
+    },
+    "workspace": {
+      "tag": "facilityos/workspace:local",
+      "image_id": "sha256:a6d0dc7d7dbcb38ece6d1998fec0db66568078d4b0b521fa694e1e8f0683c344",
+      "build": "passed with --network=host and BuildKit npm cache",
+      "initial_attempt": "failed: npm network read ECONNRESET",
+      "second_attempt": "failed: npm network read ETIMEDOUT",
+      "change": "BuildKit npm cache; npm_config_maxsockets=5",
+      "packaging_check": "passed in network-disabled container: non-root, standalone server, Next runtime and static assets",
+      "user": "node",
+      "default_network_cold_build": "not qualified on this machine"
+    }
+  },
+  "source_protection": {
+    "protected_files": 76,
+    "all_hashes_unchanged": true,
+    "original_git_status_unchanged": true,
+    "original_head_unchanged": true,
+    "source_removed": false
+  },
+  "test_database_cleanup": {
+    "status": "removed",
+    "role": "facilityos_e1_158991a0a59e",
+    "databases": [
+      "facilityos_e1_158991a0a59e"
+    ],
+    "existing_medapp_databases_untouched": true
+  },
+  "limits": [
+    "Workforce login/refresh still uses explicitly configured MedAPP adapter.",
+    "Professional eligibility and cross-product integration trust separation pending.",
+    "No clinical data, signing key or active writer cutover.",
+    "No tablet/desktop browser workflow or clinical acceptance in this increment.",
+    "No native desktop or offline implementation.",
+    "Hosted CI has not run; no remote, push or deployment."
+  ],
+  "build_log_sha256": {
+    "core-container-build.log": "c85147e0bc1730c4dabb52954e5bb07fee1e394d15ec9384e4d08ffcb2e385e1",
+    "workspace-container-build.log": "c0cc0ab5fba65951c16b979cffcce16dac39679f9d88bc9df9f96649a6f088a8",
+    "workspace-container-build-retry.log": "9d6021b971146d7a3329652ef0a11ed6b481a95bddb9fb2f6e28d4d3d084de99",
+    "workspace-container-build-host-network.log": "e29765d57726dc7026592ff3832cee8ed01edd7540983d500f505d3256bc20e0",
+    "production-workspace-build.log": "ea4ecde10f8d3d04ed0e004697e7cb45d0c16d8fb4af7892809e167578a3e461"
+  }
+}

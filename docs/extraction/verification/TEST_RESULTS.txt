@@ -1,0 +1,39 @@
+Completed local suites, 14 November 2026.
+MedAPP checkout hidden with bubblewrap; disposable PostgreSQL data for backend suites.
+
+cd backend/shared && ENV=test /home/kcapocheers/Desktop/FacilityOS/.venv/bin/python -m pytest -q
+........................................................................ [ 59%]
+..................................................                       [100%]
+122 passed in 26.83s
+cd backend/services/facilityos_service && ENV=test /home/kcapocheers/Desktop/FacilityOS/.venv/bin/python -m pytest -q
+........................................................................ [ 60%]
+...............................................                          [100%]
+119 passed in 444.28s (0:07:24)
+
+npm --prefix packages/portal-server test
+npm notice run @facilityos/portal-server@0.1.0 test
+npm notice run vitest run
+
+ RUN  v5.0.0 /home/kcapocheers/Desktop/FacilityOS/packages/portal-server
+
+
+ Test Files  6 passed (6)
+      Tests  149 passed (149)
+   Start at  10:48:55
+   Duration  4.48s (transform 46%, tests 35%, import 16%, worker 3%)
+
+  Transform  transforming modules took 2.96s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+npm --prefix frontend/facilityos_web test
+npm notice run facilityos_web@0.1.0 test
+npm notice run vitest run
+
+ RUN  v5.0.0 /home/kcapocheers/Desktop/FacilityOS/frontend/facilityos_web
+
+
+ Test Files  14 passed (14)
+      Tests  80 passed (80)
+   Start at  10:49:03
+   Duration  101.29s (tests 44%, environment 34%, import 9%, setup 7%, transform 5%)

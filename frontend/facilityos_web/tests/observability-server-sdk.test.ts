@@ -6,7 +6,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import * as Sentry from "@sentry/node";
 import { serializeEnvelope } from "@sentry/core";
-import { serverSentryOptions } from "@medapp/portal-server/observability";
+import { serverSentryOptions } from "@facilityos/portal-server/observability";
 
 const PATIENT = "3f2a9c1e-1111-4222-8333-444455556666";
 const DSN = "https://0123456789abcdef0123456789abcdef@sentry.test.medapp.example/7";

@@ -2,7 +2,7 @@ import type {
   CasSessionStore,
   LockedSessionRecord,
   Tokens,
-} from "@medapp/portal-server/session-types";
+} from "@facilityos/portal-server/session-types";
 
 export interface Membership {
   status?: string;

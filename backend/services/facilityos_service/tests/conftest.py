@@ -78,7 +78,7 @@ class Harness:
 @pytest_asyncio.fixture
 async def harness(tmp_path):
     url = os.getenv(
-        "MEDAPP_TEST_DATABASE_URL", os.getenv("TEST_DATABASE_URL", "sqlite+aiosqlite://")
+        "FACILITYOS_TEST_DATABASE_URL", os.getenv("TEST_DATABASE_URL", "sqlite+aiosqlite://")
     )
     options = {}
     schema = "fos_test_" + uuid4().hex

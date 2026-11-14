@@ -1,6 +1,5 @@
-# Repo-wide tool configuration only. This is NOT a uv/PEP 621 project: each
-# backend service and the agents package has its own pyproject.toml, and local
-# development uses one root .venv built by `make install` (scripts/install-deps.sh).
+# FacilityOS repository tool configuration. The core service owns the Python
+# project/lockfile; make install-backend creates this repository's .venv.
 
 [tool.ruff]
 line-length = 100
@@ -27,12 +26,9 @@ extend-immutable-calls = [
 # Router packages re-export their submodules for `from .routers import x`.
 "**/routers/__init__.py" = ["F401"]
 
-# Root pytest settings apply only when pytest is launched from the repo root
-# without a nearer pyproject.toml. Backend suites are normally run per service
-# via scripts/service_tests.py so each service's own [tool.pytest.ini_options]
-# wins; agents suites are run with PYTHONPATH=. (see agents/README.md).
+# Run make test so the runtime and core suites use separate Python processes.
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-testpaths = ["backend", "agents"]
+testpaths = ["backend"]
 addopts = "-ra --strict-markers --import-mode=importlib"

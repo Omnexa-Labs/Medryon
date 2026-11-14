@@ -1,3 +1,5 @@
+Current ownership: see [the independent-product decision](../0001_INDEPENDENT_PRODUCT.txt) and [the extraction status](../../extraction/IMPLEMENTATION_STATUS.txt). The embedded-platform baseline below is preserved historical design evidence.
+
 # FacilityOS design baseline
 
 **Prepared 2026-10-04 at the owner's request, before building FacilityOS.** Main repository checkout; no elm/oak worktree. This package is the normative FacilityOS design baseline where the three original blueprints disagree. It is a target design, not implementation or clinical deployment approval.

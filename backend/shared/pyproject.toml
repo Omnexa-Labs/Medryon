@@ -1,7 +1,7 @@
 [project]
-name = "medapp-shared"
+name = "facilityos-runtime"
 version = "0.1.0"
-description = "Shared libraries used by all MedApp backend services"
+description = "FacilityOS-owned authentication, data, events and observability runtime"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.121",
@@ -10,9 +10,7 @@ dependencies = [
   "sqlalchemy[asyncio]>=2.0",
   "aiosqlite>=0.21",
   "asyncpg>=0.29",
-  "psycopg2-binary>=2.9",
   "alembic>=1.13",
-  "motor>=3.5",
   "aio-pika>=9.4",
   "httpx>=0.27",
   "pyjwt[crypto]>=2.9",

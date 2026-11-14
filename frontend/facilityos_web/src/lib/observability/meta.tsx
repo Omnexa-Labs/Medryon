@@ -2,7 +2,7 @@ import {
   OBSERVABILITY_META_NAME,
   publicObservabilitySettings,
   serializePublicSettings,
-} from "@medapp/portal-server/observability";
+} from "@facilityos/portal-server/observability";
 
 /**
  * Renders the public Sentry/PostHog settings for the browser, read from the

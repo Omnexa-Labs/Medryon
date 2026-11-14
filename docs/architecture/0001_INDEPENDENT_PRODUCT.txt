@@ -1,0 +1,60 @@
+DECISION 0001: FACILITYOS AS AN INDEPENDENT PRODUCT
+14 November 2026
+
+Decision
+
+FacilityOS has its own repository, dependency graph, API contract production,
+build commands, tests and release configuration. Its primary workspace targets
+tablets, browsers and desktop displays. Existing clinical implementation and data
+semantics are preserved during extraction.
+
+E1 is the build extraction. Independent identity and external-integration trust
+are subsequent phases; E1 does not claim a complete operational split.
+
+Ownership
+
+This repository owns the staff workspace, FacilityOS core API/worker, tenant/control
+migrations, clinical/domain code, operational receipts and the narrowly extracted
+runtime/portal packages. Source provenance and rewritten-history mappings are in
+docs/extraction/SOURCE_PROVENANCE.json.
+
+MedAPP remains an external product. Its patient app, personal health record,
+independent practitioner experience, MedAI, Community, commerce and platform
+services are not imported here. Legacy HMS/PMS remain separate from this core.
+
+Dependency and history policy
+
+Application dependency paths resolve inside this checkout. Python/Node runtimes,
+package registries and configured infrastructure are explicit external inputs.
+The extracted shared packages are product-owned forks with original file hashes
+and relevant history; they do not use a sibling-checkout link. Their future fixes
+must be reviewed/versioned rather than copied automatically between products.
+
+The frozen reconciled specification and original blueprints describe an embedded
+MedAPP product. Preserve their hashes, requirements and historical meaning. This
+decision changes future ownership. External historical document references are
+indexed by original commit/blob/hash instead of fabricating missing local files.
+The adapted design verifier checks the preserved requirements and local references
+and reports external historical references separately.
+
+Trust and data boundaries
+
+The existing external MedAPP login/session adapter remains for compatibility.
+Its platform JWT verification, holder linking, eligibility issuer and deletion
+receipts require explicit trust separation in E2/E4. No new local authentication
+bypass was introduced. Independent workforce sign-in must preserve original
+authorship and verify issuer/subject mappings, live membership, professional
+eligibility and privileges. An identity-provider role is not clinical authority.
+
+Clinical records, institutional keys, account mappings and open work were not
+moved by this source extraction. Preserve one writer per authority during any
+later runtime cutover. Independent builds do not authorize dual workers/writers
+against the same production database.
+
+Verification
+
+Qualify the build with the MedAPP checkout inaccessible, using this project's
+own environment, packages and lockfiles. Run PostgreSQL-backed clinical/migration
+tests with disposable data and browser/component checks separately. Record actual
+results in docs/extraction/IMPLEMENTATION_STATUS.txt. No test count establishes
+clinical approval, native-device acceptance or a production deployment.

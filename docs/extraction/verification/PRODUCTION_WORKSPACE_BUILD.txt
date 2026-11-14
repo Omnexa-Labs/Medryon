@@ -1,0 +1,35 @@
+npm --prefix packages/portal-server run build
+npm notice run @facilityos/portal-server@0.1.0 build
+npm notice run tsc -p tsconfig.build.json
+npm --prefix frontend/facilityos_web run build
+npm notice run facilityos_web@0.1.0 build
+npm notice run next build
+▲ Next.js 16.3.8 (Turbopack)
+✓ Running next.config.mjs took 670ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 21.3s
+  Running TypeScript ...
+  Finished TypeScript in 11.7s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/7) ...
+  Generating static pages using 3 workers (1/7)
+  Generating static pages using 3 workers (3/7)
+  Generating static pages using 3 workers (5/7)
+✓ Generating static pages using 3 workers (7/7) in 471ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/facilityos/[...path]
+├ ƒ /api/session
+├ ƒ /api/session/context
+├ ƒ /api/session/demo
+├ ƒ /api/session/login
+└ ƒ /api/session/verify
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand

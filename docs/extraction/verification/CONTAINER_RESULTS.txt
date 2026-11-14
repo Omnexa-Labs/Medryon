@@ -1,0 +1,21 @@
+Completed container qualification, 14 November 2026.
+
+API/worker image: sha256:587b6ec90f61cb6b0b82a1ba8d861e975719b9fe21c2aa96cfee575e4fee12a9
+Workspace image: sha256:a6d0dc7d7dbcb38ece6d1998fec0db66568078d4b0b521fa694e1e8f0683c344
+
+API/worker: locked production dependencies, non-root image; network-disabled API/worker imports and in-process health HTTP 200.
+Workspace: standalone production compilation, TypeScript, page generation and image export passed.
+Workspace runtime file check: non-root UID, standalone server.js, resolvable Next runtime and static assets.
+
+Initial workspace attempt: npm download ECONNRESET.
+Second workspace attempt: npm download ETIMEDOUT.
+Final workspace attempt: passed with --network=host and the Dockerfile BuildKit npm cache.
+No host node_modules or prepared host npm cache was supplied to the image build.
+Default-network cold workspace image build remains unqualified on this machine.
+
+Commands:
+docker build -f backend/Dockerfile -t facilityos/core:local .
+docker build --network=host -f frontend/facilityos_web/Dockerfile -t facilityos/workspace:local .
+
+No application server, Compose stack, clinical migration, image push or deployment was started for container verification.
+Browser/workforce sign-in and clinical workflow acceptance remain separate work.

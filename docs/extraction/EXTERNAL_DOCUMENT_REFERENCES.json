@@ -1,0 +1,30 @@
+{
+  "scope": "Historical MedAPP documents referenced by the frozen embedded-product baseline; not local implementation dependencies.",
+  "documents": {
+    "docs/architecture/MEDAPP_AGENT_PLATFORM_ARCHITECTURE.md": {
+      "source_commit": "cb9654e6de2a5d8fc723a0db2d0714735b5d0a7a",
+      "source_git_blob": "6807530cfec28efc94823e717a127478f96431a4",
+      "sha256": "587e4a2467e727e04add15c4fe8c120093848697462ab0f1b303815c8d6ae26c"
+    },
+    "docs/adr/0027-live-family-care-authority.md": {
+      "source_commit": "cb9654e6de2a5d8fc723a0db2d0714735b5d0a7a",
+      "source_git_blob": "bf31e124da3ddb3ea434c9185a56234a59dacbae",
+      "sha256": "72b9e0f31451225d6010466b4fa6b796ac88725145343df4c35a0f4ba9a59ac5"
+    },
+    "docs/advance_docs/README.md": {
+      "source_commit": "cb9654e6de2a5d8fc723a0db2d0714735b5d0a7a",
+      "source_git_blob": "173e0c90d70f534eb41769c52efc95307d467f9a",
+      "sha256": "3bbd5800e1af2fda7cfdb31bdc9ceacb043b1d7ece7fe8696df0231443bc9090"
+    },
+    "docs/adr/0001-microservices-from-day-1.md": {
+      "source_commit": "cb9654e6de2a5d8fc723a0db2d0714735b5d0a7a",
+      "source_git_blob": "b6471d77715e94e856d68be7abf39b94a1374d02",
+      "sha256": "c7ffb7b18531edc7fdbbd8bd82ff2969ae3f38eec53cd4a6e5792c4ec11bfaf0"
+    },
+    "docs/adr/0023-agent-platform-architecture.md": {
+      "source_commit": "cb9654e6de2a5d8fc723a0db2d0714735b5d0a7a",
+      "source_git_blob": "37cd676c58cd592fc69d1bd8d10dd15aaf81c784",
+      "sha256": "e696c5c6fe93bc88fed7ac6abbbc3543a8613ac97387c1ba18239e1ef6d3539a"
+    }
+  }
+}

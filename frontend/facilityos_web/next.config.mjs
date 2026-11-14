@@ -1,14 +1,14 @@
 import { fileURLToPath } from "node:url";
 import { withSentryConfig } from "@sentry/nextjs/config";
-import { staticSecurityHeaders } from "@medapp/portal-server/security-headers";
-import { sentryUploadOptions } from "@medapp/portal-server/observability";
+import { staticSecurityHeaders } from "@facilityos/portal-server/security-headers";
+import { sentryUploadOptions } from "@facilityos/portal-server/observability";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   agentRules: false,
   output: "standalone",
-  // `@medapp/portal-server` is a `file:` link into ../../packages; Turbopack
+  // `@facilityos/portal-server` is a `file:` link into ../../packages; Turbopack
   // only resolves files under its root, so the root is the repository.
   turbopack: { root: fileURLToPath(new URL("../..", import.meta.url)) },
   poweredByHeader: false,

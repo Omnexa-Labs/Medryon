@@ -53,7 +53,7 @@ The root layout renders the public values per request into
 unchanged), and `src/proxy.ts` adds exactly the configured Sentry and PostHog
 origins to `connect-src`. DSNs/hosts on `sentry.io` or `posthog.com`, non-https
 URLs and PostHog personal API keys are refused. Filtering is the shared
-allowlist in `@medapp/portal-server/observability`: Sentry keeps exception
+allowlist in `@facilityos/portal-server/observability`: Sentry keeps exception
 types and stack frames but no exception values, messages, user, extra, request
 data, query strings or record ids; PostHog sends only sanitized `$pageview`
 events from memory-only storage, never identifies users and resets on sign-out

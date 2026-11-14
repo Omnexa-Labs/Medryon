@@ -1,5 +1,5 @@
 import "server-only";
-import { createHttp } from "@medapp/portal-server/http";
+import { createHttp } from "@facilityos/portal-server/http";
 
 export const http = createHttp({
   cookie: { name: "medapp_facilityos", maxAge: 8 * 3600 },

@@ -20,7 +20,7 @@ async def test_actual_postgres_migrations_separate_stores_and_freeze_evidence(
 ):
     """Run the shipped Alembic branches on real separate DBs, not create_all fixtures."""
     h = harness
-    url = os.getenv("MEDAPP_TEST_DATABASE_URL", os.getenv("TEST_DATABASE_URL"))
+    url = os.getenv("FACILITYOS_TEST_DATABASE_URL", os.getenv("TEST_DATABASE_URL"))
     admin = create_async_engine(url, isolation_level="AUTOCOMMIT")
     names = ["fos_migration_" + uuid4().hex for _ in range(2)]
     engines = []

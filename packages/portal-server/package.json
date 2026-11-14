@@ -1,5 +1,5 @@
 {
-  "name": "@medapp/portal-server",
+  "name": "@facilityos/portal-server",
   "version": "0.1.0",
   "private": true,
   "description": "Shared server-side BFF engine for the MedApp Next.js portals: server-held sessions (refresh/lock/retry), Redis stores with CAS + lease, cookie/origin/scope helpers, bounded bodies, upstream fetch, sign-in attempts and mobile handoff validation. Zero runtime dependencies; portals inject their ioredis client.",

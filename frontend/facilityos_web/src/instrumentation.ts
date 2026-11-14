@@ -1,5 +1,5 @@
 import * as Sentry from "@sentry/nextjs";
-import { serverSentryOptions } from "@medapp/portal-server/observability";
+import { serverSentryOptions } from "@facilityos/portal-server/observability";
 
 export async function register() {
   // Opt-in error tracking for the Node.js and Edge runtimes, read from the

@@ -1,0 +1,15 @@
+# Optional operator-approved API signing configuration. Never add this key to Git.
+# Use together with compose.yml. It intentionally mounts no key into worker/web.
+services:
+  api:
+    environment:
+      FACILITYOS_SIGNING_PRIVATE_KEY_FILE: /run/facilityos-signing/attestation.pem
+      FACILITYOS_SIGNING_KEY_ID: ${FACILITYOS_SIGNING_KEY_ID:?Configure the approved key ID}
+      FACILITYOS_SIGNING_APPROVAL_REFERENCE: ${FACILITYOS_SIGNING_APPROVAL_REFERENCE:?Configure the approval reference}
+    secrets:
+      - source: institution_signing
+        target: /run/facilityos-signing/attestation.pem
+
+secrets:
+  institution_signing:
+    file: ${FACILITYOS_SIGNING_KEY_FILE:?Choose the private operator-provisioned key file}

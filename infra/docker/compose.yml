@@ -1,0 +1,88 @@
+name: facilityos
+
+x-core-environment: &core-environment
+  ENV: ${ENV:-development}
+  FACILITYOS_DATABASE_URL: postgresql+asyncpg://${FACILITYOS_DB_USER:-facilityos}:${FACILITYOS_DB_PASSWORD:?Configure a private local database password}@postgres:5432/facilityos_control
+  FACILITYOS_TENANT_DATABASES: ${FACILITYOS_TENANT_DATABASES:-{}}
+  FACILITYOS_JWT_SECRET: ${FACILITYOS_JWT_SECRET:?Configure the explicitly trusted identity adapter}
+  FACILITYOS_AMQP_URL: amqp://${FACILITYOS_BROKER_USER:-facilityos}:${FACILITYOS_BROKER_PASSWORD:?Configure a private local broker password}@rabbitmq:5672/facilityos
+  FACILITYOS_MEDICAL_INTELLIGENCE_SERVICE_URL: ${FACILITYOS_MEDICAL_INTELLIGENCE_SERVICE_URL:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    environment:
+      POSTGRES_USER: ${FACILITYOS_DB_USER:-facilityos}
+      POSTGRES_PASSWORD: ${FACILITYOS_DB_PASSWORD:?Configure a private local database password}
+      POSTGRES_DB: facilityos_control
+    ports: ["127.0.0.1:${FACILITYOS_POSTGRES_PORT:-5545}:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d facilityos_control"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  rabbitmq:
+    image: rabbitmq:3.13-management@sha256:e582c0bc7766f3342496d8485efb5a1df782b5ce3886ad017e2eaae442311f69
+    environment:
+      RABBITMQ_DEFAULT_USER: ${FACILITYOS_BROKER_USER:-facilityos}
+      RABBITMQ_DEFAULT_PASS: ${FACILITYOS_BROKER_PASSWORD:?Configure a private local broker password}
+      RABBITMQ_DEFAULT_VHOST: facilityos
+    volumes: ["broker_data:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    image: facilityos/core:local
+    environment: *core-environment
+    ports: ["127.0.0.1:${FACILITYOS_API_PORT:-8021}:8021"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  worker:
+    image: facilityos/core:local
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    command: ["python", "-m", "app.worker"]
+    environment: *core-environment
+    # The API image's HTTP health probe is not a worker-process probe.
+    # Monitor the API's /workerz heartbeat and supervise this process separately.
+    healthcheck: {disable: true}
+    depends_on:
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  web:
+    build:
+      context: ../..
+      dockerfile: frontend/facilityos_web/Dockerfile
+    environment:
+      ENV: ${ENV:-development}
+      FACILITYOS_WEB_ORIGIN: ${FACILITYOS_WEB_ORIGIN:-http://localhost:3005}
+      FACILITYOS_WEB_API_URL: http://api:8021
+      FACILITYOS_WEB_PLATFORM_URL: ${FACILITYOS_WEB_PLATFORM_URL:-}
+      FACILITYOS_WEB_REDIS_URL: redis://redis:6379/0
+    ports: ["127.0.0.1:${FACILITYOS_WEB_PORT:-3005}:3000"]
+    depends_on:
+      api: {condition: service_started}
+      redis: {condition: service_healthy}
+
+volumes:
+  postgres_data:
+  broker_data:

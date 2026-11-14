@@ -5,7 +5,7 @@
  * assertions run on the serialized payloads that would leave the browser.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { OBSERVABILITY_META_NAME } from "@medapp/portal-server/observability";
+import { OBSERVABILITY_META_NAME } from "@facilityos/portal-server/observability";
 
 const PATIENT = "3f2a9c1e-1111-4222-8333-444455556666";
 const OTHER_PATIENT = "9b8c7d6e-5555-4666-8777-888899990000";

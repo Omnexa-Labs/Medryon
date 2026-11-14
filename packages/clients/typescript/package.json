@@ -1,15 +1,17 @@
 {
-  "name": "@medapp/api-types",
+  "name": "@facilityos/api-types",
   "version": "0.1.0",
   "private": true,
-  "description": "TypeScript types generated from packages/openapi/*.json (one module per service). Regenerate with `make gen-clients`; do not edit src/ by hand.",
+  "description": "FacilityOS-owned generated API types.",
   "type": "module",
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "exports": {
     "./*": "./src/*.ts"
   },
   "scripts": {
-    "generate": "bash ../../../scripts/gen-clients.sh --types-only",
+    "generate": "python3 ../../../scripts/generate_types.py",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
