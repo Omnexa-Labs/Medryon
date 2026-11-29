@@ -95,3 +95,82 @@ Cleanup
  - OPEN: the orphaned processes must be stopped from a normal terminal
    (pkill -f 'target/release/facilityos-(api|worker)'; pkill -f next-server), then
    one up/down cycle re-run to verify the revised stop logic. First item of Day 3.
+
+----------------------------------------------------------------------------
+29 Nov 2026 (Sun, afternoon) - Two-day catch-up: Rust tooling, journey, tablet fixes
+----------------------------------------------------------------------------
+
+Summary and evidence index: 05_TWO_DAY_CATCHUP.txt; outputs in
+evidence/2026-11-29-catchup/. Decision: docs/architecture/0006.
+
+State found
+ - Clean tree at 1359274. No Rust build output in this checkout (cold debug build of the
+   core: about 9 minutes with two jobs). 7.1 GB RAM, 4.7 GB available, 4 cores; other
+   sessions' PostgreSQL containers on 127.0.0.1:55432/55433/55441 - left untouched.
+ - The OPEN item of the previous entry (orphaned API/worker/next processes holding 8021
+   and 3005) was not present: both ports were free at the start of this session.
+
+Python paths ported to Rust
+ - Schema upgrade: captured every statement each Alembic revision emits (statement log of
+   a real upgrade, one revision at a time), froze the DDL per revision, reproduced the two
+   Python data steps (0002 facility import with uuid5 identifiers, 0004 name keys) in Rust.
+   Compared against Alembic on a synthetic revision-1 database with legacy rows: equal
+   catalogs (apart from PostgreSQL's two renderings of IN-list CHECK constraints) and
+   equal rows. First attempt of the catalog comparison failed on exactly those
+   renderings; the comparison now ignores the casts in those constraints only.
+ - Seed: ported; first run of its test expected 22 receipts by my own miscount - the
+   Python seed produces 23, the Rust seed produces 23; the assertion was corrected after
+   comparing both seeded databases table by table.
+ - Contract: the Rust canonical JSON writer reproduced the committed OpenAPI document
+   byte for byte on the first run; route inventory equals the 98 documented operations.
+   One defect in the tool itself (relative --root broke the generator's working
+   directory) fixed before use.
+ - A unit test of mine wrongly matched the table name fos_context_grant as a GRANT
+   statement; corrected to look at statements, not substrings.
+
+Web tests
+ - Reproduced the prescribing timing (4906 ms of 5000 ms alone on a loaded machine).
+   After the prescribing fix one front-door interaction test still timed out under load
+   (8004 ms); the components project now has a 20 s limit. Final: 83 passed.
+
+Browser journey (first run with writes) - defects
+ Fixed
+  (a) section tabs overflowed by 60 px at 1024x768 (the horizontal overflow of the
+      previous entry);
+  (b) patient identity and allergies scrolled away (all three sizes);
+  (c) development indicator over form actions (dev only) - disabled;
+  (d) the 404 was /favicon.ico - an icon was added; the pre-sign-in 401 on /api/session
+      is the expected "no session yet" answer and remains;
+  (f) My work > "Open orders and results" opened the record on Overview.
+ Logged, not fixed
+  (e) brand still reads "MedAPP FacilityOS" (naming decision, ADR 0004);
+  (g) laboratory header shows the raw role code "lab_technician" and the service code
+      in lower case; its role selector lists four roles and sits after Notices;
+  (h) at 1024 px the "Choose the performing service" placeholder is cut short;
+  (i) switching the demo role while the workspace is still loading produces 401
+      responses for the old session's in-flight requests (nothing visible breaks);
+  (j) the pinned patient context takes about 150 px on tablets (112 px on desktop);
+  (k) a laboratory technician can verify their own entered values; the report says
+      "entered and verified by the same person". Existing behaviour, flagged here for
+      the clinical governance review - not changed.
+ Journey result on a freshly reset stack: 28 of 28 steps at 1440x900, 1024x768 and
+ 768x1024; no horizontal overflow on any step; patient context kept on all 17 patient
+ screens per run; no HTTP response >= 400 after sign-in.
+ Not exercised in the browser: see 05_TWO_DAY_CATCHUP.txt section 4.
+
+Demo launcher
+ - Rust seed; readiness wait with a configurable limit and an early failure when the
+   process has exited; lifecycle tests ported from Python unittest to bash and extended
+   (10 cases). One complete up / reset / cold start / loaded cold start / down sequence
+   run in this checkout; after the final down: no state directory, ports 5545/5673/8021/
+   3005 free, no demo container, volume, network or process.
+
+Cleanup
+ - Demo stack removed with scripts/demo/demo.sh down (verified as above).
+ - The session's disposable PostgreSQL container (fos-ff9cec22-work-pg) was removed with
+   its anonymous volume after the last test run; port 55461 verified free.
+ - Browser tooling (playwright-core), captured logs and all screenshots other than the 20
+   copied into the evidence directory stayed in the session scratch directory outside
+   the repository. The web build cache (.next) was deleted.
+ - Still open from the previous entry: per-process template databases of the Rust test
+   harness are not dropped (only matters on a long-lived disposable server).

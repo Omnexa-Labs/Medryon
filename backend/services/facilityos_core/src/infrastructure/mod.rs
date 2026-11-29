@@ -4,6 +4,7 @@ pub mod bus;
 pub mod control;
 pub mod db;
 pub mod medication_knowledge;
+pub mod migrations;
 pub mod outbox;
 pub mod repository;
 pub mod security;

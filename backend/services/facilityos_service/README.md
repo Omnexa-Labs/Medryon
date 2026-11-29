@@ -84,12 +84,12 @@ Patients, visits and work use bounded cursor pages. The initial chart projection
 Use two fresh databases whose names contain `fos_demo_`, a development-only JWT secret and a single route named `synthetic-demo-clinic`. Migrate both stores as above, with that authority. From this directory:
 
 ```sh
-uv run python -m app.cli.seed_demo \
+../facilityos_core/target/debug/facilityos-seed-demo \
   --key-file /tmp/facilityos-demo-attestation.pem \
-  --web-env ../../../frontend/facilityos_web/.env.local
+  --web-env /tmp/facilityos-demo-web.env
 ```
 
-The CLI refuses production, other database names, an existing authority/key/environment file, and token output to stdout. It creates seven synthetic roles (including administrator, credential reviewer and laboratory) and four training patients. Ama Demo has assigned care, triage and four clearly synthetic structured chart reports. Ama Demo also has one overdue synthetic follow-up in the service inbox. Kojo Demo waits untriaged and Esi Demo waits triaged in the outpatient queue; both stay outside the clinician panel until assigned or claimed. Demo Ama is a similar registration with an open identity review against Ama Demo. Tokens expire after two hours; membership eligibility expires after eight. Configure the API signing settings printed by the CLI with the generated key; the synthetic approval reference is rejected in production. Use fresh isolated databases to reseed instead of deleting clinical evidence. Run the [web workspace](../../../frontend/facilityos_web/README.md) at port 3005. Production build/deployment must exclude the demo environment and key.
+The fixture is now the Rust core's `facilityos-seed-demo` (the Python `app.cli.seed_demo` it was ported from was removed on 29 November 2026; `make demo-up` runs it for you). The CLI refuses production, other database names, an existing authority/key/environment file, and token output to stdout. It creates seven synthetic roles (including administrator, credential reviewer and laboratory) and four training patients. Ama Demo has assigned care, triage and four clearly synthetic structured chart reports. Ama Demo also has one overdue synthetic follow-up in the service inbox. Kojo Demo waits untriaged and Esi Demo waits triaged in the outpatient queue; both stay outside the clinician panel until assigned or claimed. Demo Ama is a similar registration with an open identity review against Ama Demo. Tokens expire after two hours; membership eligibility expires after eight. Configure the API signing settings printed by the CLI with the generated key; the synthetic approval reference is rejected in production. Use fresh isolated databases to reseed instead of deleting clinical evidence. Run the [web workspace](../../../frontend/facilityos_web/README.md) at port 3005. Production build/deployment must exclude the demo environment and key.
 
 ## Verification
 

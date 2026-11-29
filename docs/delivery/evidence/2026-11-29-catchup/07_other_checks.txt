@@ -1,0 +1,28 @@
+OTHER FOREGROUND CHECKS, 29 November 2026
+
+make contracts-check (Rust facilityos-contract --check):
+  FacilityOS OpenAPI is current: 98 operations, all routed by the Rust core.
+  FacilityOS TypeScript types are current.
+  (the Rust canonical writer reproduced packages/openapi/facilityos_service.json byte for
+   byte, 279,509 bytes; the generated types file is unchanged, 178,227 bytes)
+make check-core: cargo fmt --check clean; cargo clippy --all-targets --locked -D warnings clean.
+make check: independence check passed; ruff passed; portal, web and api-types typechecks
+  passed; web lint 0 errors, 1 pre-existing warning.
+make build: portal package and Next.js production build succeeded (49 s).
+make test-backend (preserved Python reference suite, SQLite mode, run once to confirm that
+  removing its seed CLI broke nothing): 112 passed, 7 skipped in 435 s. The 7 skips are the
+  PostgreSQL-only tests, which need FACILITYOS_TEST_DATABASE_URL and were not run here.
+make test-runtime (backend/shared Python suite, unchanged code): 120 passed, 2 skipped in 7 s.
+
+Not run: container image builds, hosted CI, physical tablet, real identity provider.
+
+Test resources created in this session and their removal:
+  PostgreSQL container fos-ff9cec22-work-pg (127.0.0.1:55461): see the last lines below.
+  Demo stack containers/volumes/network/key/env files: removed (05_demo_lifecycle.txt).
+  Browser tooling, logs and screenshots: session scratch directory outside the repository.
+  Containers of other sessions on this machine were not touched.
+
+Removal of the session's PostgreSQL container (docker rm -f -v fos-ff9cec22-work-pg):
+  containers named fos-ff9cec22*: 0
+  port 55461: free
+  other sessions' containers still present and untouched: facilityos-demo-f1b4550e1543a219-rabbitmq-1 facilityos-demo-f1b4550e1543a219-postgres-1 fos-f3-test-pg fos-rsport-capture-pg fos-catchup-test-pg

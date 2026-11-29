@@ -32,7 +32,7 @@ npm run dev
 
 Open `http://127.0.0.1:3005`. Configure core API, platform identity and Redis on the server. Actual login uses the existing MedAPP platform, including authenticator/recovery verification; it is not a new identity system. An existing platform account needs a pending invitation or active membership. Sign-in discovers its permitted workspaces from tenant-owned records. An invitee explicitly accepts and waits for credential/privilege/duty approval before clinical access.
 
-For the isolated training fixture, let the [backend seed CLI](../../backend/services/facilityos_service/README.md#isolated-synthetic-demonstration) create `.env.local` instead of copying the example. The demo never sends real patient records and is forbidden in production. Role switching closes the old synthetic session. The production Docker build excludes all private env files and keys.
+For the isolated training fixture, use `make demo-up` from the repository root: the Rust seed CLI (`facilityos-seed-demo`) writes the synthetic tokens to a private file that only the demo's web process reads; `.env.local` is never created or edited. The demo never sends real patient records and is forbidden in production. Role switching closes the old synthetic session. The production Docker build excludes all private env files and keys.
 
 Optional observability (self-hosted Sentry and PostHog only; everything is off
 while unset). All settings are read at **runtime**, so one image is promoted

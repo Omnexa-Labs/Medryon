@@ -1,0 +1,57 @@
+DEMO LAUNCHER: START-UP, RESET, TEARDOWN
+29 November 2026, foreground, this checkout (compose project facilityos-demo-4065434448bb).
+
+Launcher tests with fake external commands (make test-demo = bash scripts/demo/test_demo.sh):
+  ok      down_without_state_preserves_private_frontend_environment
+  ok      down_refuses_state_owned_by_another_checkout
+  ok      build_failure_cleans_only_generated_state
+  ok      busy_and_duplicate_ports_are_replaced
+  ok      partial_compose_failure_is_cleaned_up
+  ok      failed_infrastructure_cleanup_preserves_state_for_retry
+  ok      startup_diagnostics_survive_resource_cleanup
+  ok      stale_pid_does_not_kill_an_unrelated_process
+  ok      process_that_exits_fails_fast_and_is_cleaned_up
+  ok      slow_process_is_waited_for_up_to_the_configured_limit
+
+  10 passed, 0 failed
+
+1. First start (15:56:55), Rust build already compiled, web cache cold for this checkout:
+     schema: Rust migrator (Applied fos_control_0003 / fos_tenant_0013); seed: Rust CLI
+     API /readyz ready after 1s; worker /workerz ready after 1s; web ready after 37s; total 59s
+2. Reset (down + up) with a warm web cache:
+     [demo] demo resources removed (owned containers, volumes, key and env files)
+     [demo] API /readyz ready after 1s
+     [demo] worker heartbeat /workerz ready after 1s
+     [demo] web workspace ready after 6s
+     real	0m31.309s
+3. Down, web build cache (.next, 241 MB) deleted, cold start, load average about 2.5:
+     [demo] API /readyz ready after 1s
+     [demo] worker heartbeat /workerz ready after 1s
+     [demo] web workspace ready after 15s
+     real	0m35.095s
+4. Down, cache deleted again, cold start while eight busy loops saturated the four cores
+   (load average 14.9), i.e. the condition under which the previous start-up timed out:
+     [demo] API /readyz ready after 2s
+     [demo] worker heartbeat /workerz ready after 3s
+     [demo] web workspace ready after 70s
+     real	1m42.851s
+   The previous wait gave up after 60 attempts; the new wait allows DEMO_WEB_TIMEOUT
+   (default 420 s), reports progress every 30 s and stops at once if the process exits.
+5. Final teardown:
+     [demo] demo resources removed (owned containers, volumes, key and env files)
+     after final down:
+       ls: cannot access '.demo': No such file or directory
+       port 5545 free
+       port 5673 free
+       port 8021 free
+       port 3005 free
+       demo containers: 0
+       demo volumes: 0
+       demo networks: 0
+       api/worker/next processes: 0
+
+Database evidence left by the three browser journeys before teardown (fos_demo_tenant):
+  signed notes 3, all institutional_attestation_ed25519_v1
+  issued prescriptions 3, all institutional_attestation_ed25519_v1
+  receipts 77 (23 from the seed + 18 commands x 3 journeys); outbox 77, all 77 published
+  by the worker to RabbitMQ; audit entries 707; laboratory results 3; patients 7.

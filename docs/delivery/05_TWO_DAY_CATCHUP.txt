@@ -1,0 +1,115 @@
+FACILITYOS / MEDRYON: TWO-DAY CATCH-UP (PLAN DAYS 3-4)
+29 November 2026 - delivery status, evidence index and what is still incomplete
+
+Scope given by the owner
+
+Rust/Axum for Medryon's backend, React for web/tablet, Python only for MedMD. Port the
+remaining Python seeding, schema-upgrade and contract-generation paths to Rust while
+preserving migration history and compatibility. Fix the prescribing-test failures, the
+web start-up timeout, the tablet overflow and the scrolling patient context. Verify
+registration, triage, consultation, signing, laboratory results and prescribing in a
+real browser on desktop and both tablet orientations. Preserve tenant isolation,
+professional eligibility, signatures, audit history, idempotency and unresolved
+operations. Foreground checks, synthetic data, evidence in .txt, clean up, commit.
+
+Sources used: 01_TWO_WEEK_DEMO_PLAN.txt, 03_IMPLEMENTATION_LOG.txt,
+04_MAIN_INTEGRATION.txt, 00_CORPUS_INDEX.txt, decisions 0002 and 0003. The research
+corpus itself was NOT re-read in this session; its requirements were taken from the
+plan's synthesis and traceability (for example 014/015: persistent patient banner with
+identity certainty and allergies, urgency never by colour alone, "not recorded" never
+shown as none).
+
+1. What was delivered
+
+Backend paths moved from Python to the Rust core (decision
+docs/architecture/0006_RUST_OPERATIONAL_TOOLING.txt)
+ - Schema upgrades: facilityos-migrate now upgrades an older database through the
+   preserved revision history (same revision identifiers and alembic_version table as
+   the Alembic chain), in one transaction, with --check, and refuses anything it does not
+   recognise. Frozen per-revision SQL in backend/services/facilityos_core/schema/chain.
+ - Seeding: facilityos-seed-demo replaces app/cli/seed_demo.py (same guards, same stable
+   identifiers and records, created through the ordinary command boundary).
+ - Contract: facilityos-contract replaces scripts/export_openapi.py and
+   scripts/generate_types.py; the route table now reports its own inventory and the
+   check fails in both directions.
+ - Makefile (contracts, contracts-check, test-demo, migrate-control-rust), CI and READMEs
+   follow. The demo launcher no longer needs Python.
+
+Web workspace
+ - Prescribing tests: root cause was time, not logic. The issue journey typed about 120
+   characters one keystroke at a time and took 4.9 s of a 5 s limit on an idle run; when
+   it timed out, its remaining steps typed into the next test's form, which then failed
+   with the wrong withdrawal reason. Fields are now filled with one input event each, and
+   interaction tests have a 20 s limit (the same class of timeout hit a front-door test
+   under load).
+ - Start-up timeout: the launcher waited a fixed 60 attempts for the web's first, on-demand
+   compilation. It now waits up to DEMO_WEB_TIMEOUT (default 420 s), reports progress,
+   and fails immediately if the process has exited. Reproduced: 70 s to ready under CPU
+   saturation, which the old wait would not have survived reliably.
+ - Tablet overflow: at 1024 px the patient section tabs ran 60 px past the viewport. They
+   now wrap and do not break words.
+ - Scrolling patient context: the patient name, record number, identity certainty, date of
+   birth, a short allergy line (with certainty and review state) and acuity are pinned at
+   the top of the record while it scrolls. The allergy line uses the same function as the
+   full allergy summary and never states an absence of allergies; more than three entries
+   are counted, not hidden.
+ - Found by the browser journey and fixed: "Open orders and results" in My work opened the
+   record on Overview; the development indicator covered form actions on tablets; a
+   missing icon produced a 404 on every load.
+
+2. Evidence (all in docs/delivery/evidence/2026-11-29-catchup/)
+
+ 01_rust_tests.txt            cargo test: 144 passed, 0 failed (14 unit, 130 integration)
+ 02_schema_upgrade_parity.txt Rust chain vs Alembic on a legacy fixture; catalogs and rows
+ 03_seed_parity.txt           Rust seed vs Python seed, table by table
+ 04_web_tests.txt             web suite before/after: 83 passed; portal package 149 passed
+ 05_demo_lifecycle.txt        launcher tests (10), start/reset/cold/loaded start, teardown
+ 06_browser_journey.txt       28 steps x 3 viewports, per-step overflow and context checks
+ 07_other_checks.txt          contract check, lint, build, Python reference suites, cleanup
+ screenshots/                 18 journey screenshots and 2 "before" screenshots
+
+3. How the preserved properties were checked (and where they were not)
+
+ - Tenant isolation, professional eligibility, signatures, audit history, idempotency,
+   unresolved operations: no command, policy, signing or receipt code was changed. The
+   existing Rust suites that cover them (cross-tenant and cross-patient refusal, duty and
+   credential expiry, sign/issue races, duplicate key replay and payload conflict, stale
+   If-Match, erasure fences, outbox) all passed again: 01_rust_tests.txt.
+ - The only change to request handling is that the route table records what it routes;
+   tests/contract.rs proves the recorded inventory is what the router answers.
+ - The seed creates records through the command boundary: 23 receipts, 23 outbox events
+   and audit entries, as the Python seed did. It does not insert clinical rows directly.
+   Its membership rows carry "SYNTHETIC-NOT-A-LICENSE"; they are fixtures, not eligibility.
+ - The upgrade chain grants nothing: a test asserts no GRANT statement in any revision,
+   and the legacy memberships keep exactly their previous privileges.
+ - In the browser: three notes were signed and three prescriptions issued with the
+   institutional Ed25519 attestation of the demo key; 77 receipts and 77 delivered outbox
+   events were recorded. The idempotent "Retry same request" path for an uncertain
+   response and cross-tenant denial were NOT exercised in the browser (single synthetic
+   tenant); they are covered by the Rust and component suites only.
+
+4. Still incomplete (also listed in section 0 of the plan)
+
+ - Medryon shell: design tokens and ADR 0004, role-aware layout, product naming.
+ - Safe patient switching with draft quarantine.
+ - Keyboard-only and automated accessibility checks; physical tablet.
+ - Browser coverage of administration, appointments, handoff, visit completion, structured
+   chart entry, prescription withdrawal/replacement/print, result amendment.
+ - Minor defects logged in 03_IMPLEMENTATION_LOG.txt and not fixed.
+ - The Python reference service, its Alembic files, its two test suites, the CI job that
+   runs them and scripts/verify_independence.py are still Python. They are off every
+   operational path; removing them is an owner decision (0006) and was not done.
+ - Contract schemas are maintained in the OpenAPI document, not derived from Rust types.
+ - Container image builds and hosted CI were not run. The CI file was edited (contract
+   check and launcher tests moved to the Rust job) and has NOT been executed.
+ - A fresh clone with a cold Rust build was not re-qualified end to end.
+ - Days 5-10 of the plan are not started.
+
+5. Runbook changes (replaces the corresponding lines of 04_MAIN_INTEGRATION.txt)
+
+  make demo-up | demo-status | demo-reset | demo-down      unchanged commands
+  make test-demo                                           now bash, no Python
+  make contracts-check | make contracts                    now the Rust tool
+  DEMO_API_TIMEOUT (90) and DEMO_WEB_TIMEOUT (420)          seconds to wait for readiness
+  The seed is the Rust CLI; `make install-backend` is no longer needed for the demo.
+  Browser journey: scripts/demo/browser_journey.mjs (instructions in its header).

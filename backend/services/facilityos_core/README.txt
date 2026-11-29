@@ -12,8 +12,10 @@ Layout
   src/infrastructure  PostgreSQL unit of work and repository, tenant pools, control store,
                       tokens/eligibility/signing, outbox, RabbitMQ, worker timers
   src/api             Axum routes (the executable route inventory), extractors, middleware
-  src/bin             facilityos-api, facilityos-worker, facilityos-migrate, facilityos-bootstrap
-  schema              frozen schema snapshots of Alembic heads fos_control_0003 / fos_tenant_0013
+  src/bin             facilityos-api, facilityos-worker, facilityos-migrate, facilityos-bootstrap,
+                      facilityos-seed-demo (synthetic fixture), facilityos-contract (contract tooling)
+  schema              frozen head snapshots (fos_control_0003 / fos_tenant_0013) and, in
+                      schema/chain, the frozen SQL of every revision of the preserved history
   tests               integration suites ported from the Python tests, plus Python parity checks
 
 Configuration
@@ -34,10 +36,26 @@ Commands (from this directory)
   facilityos-api
   facilityos-worker
 
-facilityos-migrate applies the frozen head only to an EMPTY database and stamps the
-Alembic revision. A database already at the head is verified and left alone. Anything
-else (an older revision, tables without a revision) is refused: existing deployments
-keep using the frozen Alembic chain for upgrades.
+facilityos-migrate applies the frozen head to an EMPTY database and stamps its revision.
+A database already at the head is left alone. A database at an older revision of the same
+store is upgraded through the preserved revision history (same identifiers and
+alembic_version bookkeeping as the Alembic chain) in one transaction; --check reports
+what is pending without changing anything. Anything else (tables without a revision, a
+revision of the other store or one this release does not know, a revision that does not
+match the schema) is refused and the database is left unchanged. No revision grants a
+privilege or configures a clinical limit, and there is no downgrade. To add a schema
+change, add the next revision to src/infrastructure/migrations.rs with a new frozen file
+in schema/chain and regenerate the head snapshot; never edit an existing revision.
+
+  facilityos-seed-demo --key-file NEW_KEY --web-env NEW_ENV_FILE
+      Operator-only synthetic clinic for an isolated demo. Development/test settings and
+      fos_demo_* databases only; refuses an existing authority, key or environment file;
+      prints no token. Not shipped in the container image. Synthetic tokens and
+      eligibility dates are fixtures, not workforce authentication or eligibility.
+  facilityos-contract --root REPOSITORY_ROOT [--check]
+      Verifies that the committed OpenAPI document and the route inventory are the same
+      set of operations, keeps the document canonical and generates the TypeScript types
+      (make contracts / make contracts-check). No database or network.
 
 Verification
 

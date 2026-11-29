@@ -10,7 +10,6 @@ PROJECT="facilityos-demo-$(printf '%s' "$ROOT" | sha256sum | cut -c1-12)"
 COMPOSE=(docker compose --project-name "$PROJECT" --env-file "$STATE/compose.env"
   -f "$ROOT/infra/docker/compose.yml" -f "$ROOT/infra/docker/compose.demo.yml")
 CORE="$ROOT/backend/services/facilityos_core"
-SERVICE="$ROOT/backend/services/facilityos_service"
 WEB="$ROOT/frontend/facilityos_web"
 AUTHORITY="synthetic-demo-clinic"
 PG_PORT="${DEMO_PG_PORT:-5545}"
@@ -18,6 +17,10 @@ AMQP_PORT="${DEMO_AMQP_PORT:-5673}"
 API_PORT="${DEMO_API_PORT:-8021}"
 WEB_PORT="${DEMO_WEB_PORT:-3005}"
 BUILD_PROFILE="${DEMO_BUILD_PROFILE:-debug}"
+# Seconds allowed for each process to become ready. The web workspace compiles its first
+# page on demand in development mode; on a cold or busy machine that takes minutes.
+API_TIMEOUT="${DEMO_API_TIMEOUT:-90}"
+WEB_TIMEOUT="${DEMO_WEB_TIMEOUT:-420}"
 TARGET="${CARGO_TARGET_DIR:-$CORE/target}"
 [[ "$TARGET" = /* ]] || TARGET="$CORE/$TARGET"
 
@@ -94,10 +97,22 @@ ENVFILE
 load_core_env() { set -a; # shellcheck disable=SC1091
   . "$STATE/core.env"; set +a; }
 
+# wait_for NAME SECONDS OWNER COMMAND...: poll until COMMAND succeeds. Fails early when the
+# owning process (a name with a pid file in the state directory) has exited, and otherwise
+# only after SECONDS, so a slow first compilation is not mistaken for a failed start.
 wait_for() {
-  local name="$1"; shift
-  for _ in {1..60}; do "$@" >/dev/null 2>&1 && { log "$name ready"; return 0; }; sleep 1; done
-  die "$name did not become ready"
+  local name="$1" limit="$2" owner="$3" started=$SECONDS waited; shift 3
+  [[ "$limit" =~ ^[0-9]{1,4}$ ]] || { die "timeout for $name must be whole seconds"; return 1; }
+  while :; do
+    "$@" >/dev/null 2>&1 && { log "$name ready after $((SECONDS - started))s"; return 0; }
+    waited=$((SECONDS - started))
+    if [[ -n "$owner" ]] && ! owned_alive "$owner"; then
+      die "$name: the $owner process exited after ${waited}s; see its log"; return 1
+    fi
+    ((waited < limit)) || { die "$name not ready within ${limit}s"; return 1; }
+    ((waited == 0 || waited % 30)) || log "still waiting for $name (${waited}s of ${limit}s)"
+    sleep 1
+  done
 }
 
 # Linux /proc start time prevents a stale PID file from signalling a reused PID.
@@ -109,6 +124,14 @@ process_token() {
   local fields; read -ra fields <<<"$stat"
   [[ "${fields[0]}" != Z ]] || return 1
   printf '%s\n' "${fields[19]}"
+}
+
+owned_alive() {
+  local pid token current
+  [[ -f "$STATE/$1.pid" ]] || return 1
+  read -r pid token <"$STATE/$1.pid"
+  current="$(process_token "$pid")" || return 1
+  [[ -n "$token" && "$token" = "$current" ]]
 }
 
 start_bg() {
@@ -165,13 +188,13 @@ up() {
   log "applying schema with the Rust migrator"
   "$TARGET/$BUILD_PROFILE/facilityos-migrate" --store control
   "$TARGET/$BUILD_PROFILE/facilityos-migrate" --store tenant --authority "$AUTHORITY"
-  log "seeding synthetic records (Python operator CLI)"
-  (cd "$SERVICE" && "$ROOT/.venv/bin/python" -m app.cli.seed_demo \
-      --key-file "$STATE/attestation.pem" --web-env "$STATE/web.env")
+  log "seeding synthetic records (Rust operator CLI)"
+  "$TARGET/$BUILD_PROFILE/facilityos-seed-demo" \
+      --key-file "$STATE/attestation.pem" --web-env "$STATE/web.env"
   start_bg api "$STATE/api.log" "$TARGET/$BUILD_PROFILE/facilityos-api"
-  wait_for "API /readyz" curl --max-time 3 -fsS "http://127.0.0.1:$API_PORT/readyz"
+  wait_for "API /readyz" "$API_TIMEOUT" api curl --max-time 3 -fsS "http://127.0.0.1:$API_PORT/readyz"
   start_bg worker "$STATE/worker.log" "$TARGET/$BUILD_PROFILE/facilityos-worker"
-  wait_for "worker heartbeat /workerz" curl --max-time 3 -fsS "http://127.0.0.1:$API_PORT/workerz"
+  wait_for "worker heartbeat /workerz" "$API_TIMEOUT" worker curl --max-time 3 -fsS "http://127.0.0.1:$API_PORT/workerz"
   if [[ ! -f "$ROOT/packages/portal-server/dist/security-headers.js" ]]; then
     npm --prefix "$ROOT/packages/portal-server" run build --silent
   fi
@@ -190,7 +213,8 @@ up() {
     cd "$WEB"
     start_bg web "$STATE/web.log" node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port "$WEB_PORT"
   )
-  wait_for "web workspace" curl --max-time 3 -fsS -o /dev/null "http://127.0.0.1:$WEB_PORT/"
+  # The first request starts the on-demand compilation; give each attempt time to finish.
+  wait_for "web workspace" "$WEB_TIMEOUT" web curl --max-time 30 -fsS -o /dev/null "http://127.0.0.1:$WEB_PORT/"
   trap - ERR INT TERM
   log "open http://127.0.0.1:$WEB_PORT and choose a synthetic role"
 }

@@ -1,5 +1,42 @@
 FACILITYOS (MEDRYON CLINICAL WORKSPACE): TWO-WEEK DELIVERY PLAN
 29 November 2026 - owned by the delivery engineer; supersedes no historical document
+Revised 29 November 2026 (evening) after the two-day catch-up; see section 0 and
+05_TWO_DAY_CATCHUP.txt. Changed lines are marked [catch-up].
+
+0. Status after the catch-up (29 November, honest summary)
+
+DONE and verified in the foreground (evidence/2026-11-29-catchup/):
+ - Day 3: reproducible stack on the Rust core, now without Python on the demo path
+   (Rust migrator, Rust seed CLI); one complete up / reset / down cycle qualified,
+   including a cold start under CPU saturation; first FULL browser journey with writes:
+   registration, triage, consultation, signing, laboratory results and prescribing, on
+   desktop 1440x900 and tablet 1024x768 and 768x1024, 28 of 28 steps each.
+ - Day 4 (part): walkthrough defects fixed - section tabs overflowing at 1024 px,
+   patient identity/allergy context scrolling away, development indicator over form
+   actions, missing icon (404), result review opening the wrong section. Patient context
+   stays pinned on every patient screen. Web suite green (83 tests).
+ - Owner direction applied: seeding, schema upgrades and contract tooling moved from
+   Python to the Rust core, with the revision history preserved (decision 0006).
+
+NOT DONE - still owed from Days 3-4 (carried into Day 5 onwards, nothing dropped):
+ - M3 Medryon shell: semantic design tokens and ADR 0004, role-aware three-region
+   layout, product naming (the workspace still reads "MedAPP FacilityOS").
+ - M3 safe patient switching with draft quarantine (not started).
+ - The pinned patient context is a first version: it takes about 150 px on tablets;
+   acuity is shown for clinical roles only.
+ - Keyboard-only pass and automated accessibility (axe) checks: not run.
+ - Physical tablet: not tested (emulated viewports with touch enabled, mouse-style clicks).
+ - Browser journey not yet covering: administration, appointments, handoff, visit
+   completion, structured chart entry, prescription withdrawal/replacement/print,
+   result amendment, duplicate-registration decision, the idempotent-retry banner.
+ - Minor defects logged, not fixed: raw role code "lab_technician" and service code in
+   the laboratory header; shorter role selector in the laboratory workspace; a select
+   placeholder truncated at 1024 px; 401 responses if the demo role is switched while
+   the workspace is still loading.
+ - Days 5-10 (M4-M8, pharmacy, governed evidence review, safety pack, rehearsals):
+   not started. Container image builds and hosted CI: not run.
+ - Independent workforce identity (E2) is unchanged: synthetic demo tokens and fixture
+   eligibility dates are not authentication or professional approval.
 
 1. Goal and calendar
 
@@ -58,14 +95,15 @@ browser (06 ledger, E5). Therefore the highest-value work is:
 
 4. Engineering decisions (recorded as ADRs in docs/architecture/, .txt)
 
- E-01 Single writer. The demo runs the Rust core API and worker only. The Python
-      service is used for the Alembic chain and the synthetic seed CLI, never as a
-      concurrent API/worker (0002).
- E-02 New capabilities are Rust-first. New tables go through the frozen Alembic
-      chain first (additive, no grants, no limits), the Rust schema snapshot is
-      regenerated, and the Rust core implements the endpoints. The Python reference
-      is frozen at the 98-operation contract. The OpenAPI document gains a
-      Rust-owned extension section; contract tests cover both. Recorded in 0003.
+ E-01 Single writer. The demo runs the Rust core API and worker only. [catch-up] The
+      Python service is no longer used by the demo at all: the Rust core migrates,
+      upgrades and seeds (0006). It stays in the repository as the frozen reference.
+ E-02 New capabilities are Rust-first. [catch-up] New tables are the next revision of
+      the Rust-owned schema history (additive, no grants, no limits; frozen SQL file,
+      regenerated head snapshot) - no longer an Alembic revision first (0006 changes
+      this part of 0003). The Python reference is frozen at the 98-operation contract.
+      The OpenAPI document gains a Rust-owned extension section; the contract tool and
+      tests cover both, in both directions. Recorded in 0003 and 0006.
  E-03 Design system: MED-ARCH-001 s15 palette as semantic CSS tokens, contrast
       checked to WCAG 2.2 AA; status never by colour alone (015-R01). Recorded in 0004.
  E-04 Read projections (summary, timeline, My Clinical Work) are composed from
@@ -120,23 +158,29 @@ WON'T (explicitly out; roadmap slides only)
 
 6. Day-by-day plan (each day ends with green foreground checks and a commit)
 
-Day 3 (Mon 30 Nov) - Protect, stand up, observe
- - Commit Days 1-2 work and the corpus/plan documents.
- - scripts/demo/: up (port check, compose project facilityos, PG 5545, RabbitMQ,
-   migrate control+tenant with the Rust migrator, seed via Python CLI into
+Day 3 (Mon 30 Nov) - Protect, stand up, observe   [catch-up: DONE on 29 Nov]
+ - DONE Commit Days 1-2 work and the corpus/plan documents.
+ - DONE scripts/demo/: up (port check, per-checkout compose project, PG 5545, RabbitMQ,
+   migrate control+tenant with the Rust migrator, seed with the RUST CLI into
    fos_demo_* databases, start Rust API/worker, web on 3005), reset, down (removes
-   containers, volumes, generated key and .env.local).
- - First full browser walkthrough; defect log in 03_IMPLEMENTATION_LOG.txt.
- Exit: a fresh clone reaches a signed-in synthetic clinician in one command.
+   containers, volumes, generated key and private env files; never .env.local).
+ - DONE First full browser walkthrough with writes; defects in 03_IMPLEMENTATION_LOG.txt.
+ Exit met on this machine with the dependencies already installed. A truly fresh clone
+ (make install, cold Rust build of about 10-20 minutes) was NOT re-qualified.
 
-Day 4 (Tue 1 Dec) - Fix the journey, lay the design foundation
- - Fix walkthrough defects (BFF allowlist, session, layout, polling).
- - Tokens (globals.css), ADR 0004; shell layout and role-aware navigation from
+Day 4 (Tue 1 Dec) - Fix the journey, lay the design foundation   [catch-up: PARTLY done]
+ - DONE Fix walkthrough defects found so far (layout, overflow, result section, icon).
+   No BFF allowlist, session or polling defect was found in the journey that was run.
+ - OPEN Tokens (globals.css), ADR 0004; shell layout and role-aware navigation from
    server-provided grants (navigation is never authorisation, 004 s16).
- - Patient banner + safe switching with draft quarantine; component tests.
- Exit: walkthrough passes on desktop; banner visible on every patient screen.
+ - PART Patient banner: pinned patient context with identity certainty, allergies and
+   acuity, with component tests. OPEN: safe switching with draft quarantine.
+ Exit: walkthrough passes on desktop AND both tablet orientations (met); banner visible
+ on every patient screen (met for the screens in the journey).
 
 Day 5 (Wed 2 Dec) - Work and evidence surfaces
+ - [catch-up] First: the OPEN Day 4 items above (tokens/ADR 0004, shell, safe switching).
+   If they do not fit, S-items absorb the slippage as section 9 R2 already provides.
  - My Clinical Work view (M4) from existing my-work, result-reviews, service
    inbox, handoffs and notifications.
  - Summary + timeline (M5) with evidence classes: Reported (nurse/patient),
@@ -146,9 +190,10 @@ Day 5 (Wed 2 Dec) - Work and evidence surfaces
  Exit: clinician story from queue to signed note uses the new surfaces.
 
 Day 6 (Thu 3 Dec) - Pharmacy C1, backend
- - Alembic fos_tenant_0014: pharmacy_reviews, supply_records (append-only,
-   PostgreSQL immutability triggers), privileges prescription.verify,
-   supply.record (none granted by migration); Rust snapshot regenerated.
+ - [catch-up] Schema revision fos_tenant_0014 in the Rust-owned history (0006):
+   pharmacy_reviews, supply_records (append-only, PostgreSQL immutability triggers),
+   privileges prescription.verify, supply.record (none granted by migration); head
+   snapshot regenerated; upgrade test from 0013 with existing rows.
  - Rust commands: verify (accept/query/reject, binds prescription version),
    record supply (row-locked remaining quantity incl. repeats); worklist query.
  - Tests: happy path, 6-against-5 refused, concurrent supply race, duplicate key
@@ -162,8 +207,8 @@ Day 7 (Fri 4 Dec) - Pharmacy C1, workspace + internal preview
  Exit: prescription > verification > supply works in the browser.
 
 Day 8 (Mon 7 Dec) - Governed evidence review (M7)
- - Alembic fos_tenant_0015: snapshot_manifests, clinical_proposals,
-   proposal_reviews, facility capability switch.
+ - [catch-up] Schema revision fos_tenant_0015 (Rust-owned history): snapshot_manifests,
+   clinical_proposals, proposal_reviews, facility capability switch.
  - Rust: generate snapshot manifest (source versions, coverage, missing domains);
    deterministic producer of evidence-gap proposals (e.g. allergy review not
    done, medication history not recorded, result awaiting acknowledgement);
@@ -214,12 +259,20 @@ Day 10 (Wed 9 Dec) - Demo
  - Additive, frozen migrations; no privilege grants; no clinical limits.
  - Each new command ships duplicate/stale/unauthorised tests (016-R01).
  - Each day's work committed when green; status in 03_IMPLEMENTATION_LOG.txt.
+ - [catch-up] Check available memory before a build or a full test run (this machine has
+   7 GB and is shared); do not overlap a browser run with a compile or a test suite.
  - Frozen historical documents are never rewritten; new decisions get new ADRs.
 
 9. Risks and owner decisions
 
- R1 Seed CLI vs Rust-migrated databases: mitigated Day 3 (fallback: Alembic
-    migrate, which is the authoritative chain anyway).
+ R1 Seed CLI vs Rust-migrated databases: [catch-up] closed. The seed is now the Rust
+    CLI and was compared table by table with the Python CLI before the latter was
+    removed. New risk R6 replaces it.
+ R6 [catch-up] The Rust schema history is now authoritative while the Alembic files
+    remain as a record. Running both tools against one database in an uncoordinated way
+    would be an operator error; the revision table makes either tool see the other's
+    result, and facilityos-migrate refuses states it does not recognise. Request and
+    response schemas in the contract document are still maintained by hand (0006).
  R2 First browser run exposes many defects: Day 4 is reserved; SHOULD items absorb
     slippage.
  R3 Docker registry instability for image builds (seen before): local runs do not

@@ -31,7 +31,6 @@ jobs:
       - run: .venv/bin/python scripts/verify_independence.py --runtime
       - run: .venv/bin/python -m ruff check backend scripts
       - run: make test-runtime test-backend
-      - run: .venv/bin/python scripts/export_openapi.py --check
 
   core:
     runs-on: ubuntu-latest
@@ -51,6 +50,12 @@ jobs:
       - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
       - run: make check-core
       - run: make test-core
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "22"
+      - run: npm --prefix packages/clients/typescript ci --no-audit --no-fund
+      - run: make contracts-check
+      - run: make test-demo
 
   workspace:
     runs-on: ubuntu-latest
@@ -70,4 +75,3 @@ jobs:
       - run: npm --prefix frontend/facilityos_web run lint
       - run: npm --prefix packages/clients/typescript run typecheck
       - run: make test-frontend build
-      - run: python3 scripts/generate_types.py --check

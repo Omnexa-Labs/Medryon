@@ -11,7 +11,7 @@
     "./*": "./src/*.ts"
   },
   "scripts": {
-    "generate": "python3 ../../../scripts/generate_types.py",
+    "generate": "make -C ../../.. contracts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {

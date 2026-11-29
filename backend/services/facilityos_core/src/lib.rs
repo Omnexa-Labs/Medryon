@@ -14,9 +14,11 @@ pub mod api;
 pub mod application;
 pub mod canonical;
 pub mod config;
+pub mod contract;
 pub mod domain;
 pub mod error;
 pub mod infrastructure;
+pub mod seed_demo;
 pub mod services;
 pub mod time;
 

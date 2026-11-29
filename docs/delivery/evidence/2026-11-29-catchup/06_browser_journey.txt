@@ -1,0 +1,128 @@
+BROWSER JOURNEY IN A REAL BROWSER (headless Google Chrome 157, playwright-core)
+29 November 2026, 16:31-16:35, against a freshly reset synthetic demo stack: Rust API and
+worker, PostgreSQL and RabbitMQ containers, Next.js web workspace in development mode
+(the only mode with the synthetic sign-in). Script: scripts/demo/browser_journey.mjs.
+Every write was made through the user interface (clicks and typing). Each run registered
+its own synthetic patient. Roles were switched with the demonstration role selector.
+
+Per step: ok = the step completed and its expected text appeared; overflow = the page was
+wider than the viewport; context = on patient screens, after scrolling to the bottom of the
+page, the pinned patient context was still inside the viewport and showed this patient's
+name (n/a on screens that are not a patient record).
+
+DESKTOP  viewport="desktop"  patient={"name": "Gjjb Eicbsynth", "mrn": "JRN-1795969914821"}
+  01 0-sign-in       sign-in                                ok=yes overflow=no context=n/a http>=400=0
+       note: ignored 1 expected "GET /api/session 401" before sign-in
+       console: Failed to load resource: the server responded with a status of 401 (Unauthorized) [/api/session]
+  02 1-registration  registrar-registration-form            ok=yes overflow=no context=n/a http>=400=0
+  03 1-registration  registrar-patient-created              ok=yes overflow=no context=kept http>=400=0
+  04 1-registration  registrar-visit-registered             ok=yes overflow=no context=kept http>=400=0
+       note: services offered: Outpatient, Laboratory; chose Outpatient
+  05 2-triage        nurse-queue                            ok=yes overflow=no context=n/a http>=400=0
+  06 2-triage        nurse-triage-form                      ok=yes overflow=no context=n/a http>=400=0
+  07 2-triage        nurse-triage-saved                     ok=yes overflow=no context=n/a http>=400=0
+  08 2-triage        nurse-open-record-from-queue           ok=yes overflow=no context=kept http>=400=0
+       note: nurse sees the chart of Gjjb Eicbsynth; section tabs shown: yes; screen text starts: Gjjb Eicbsynth JRN-1795969914821 · Patient-reported identity · born 1990-04-12 · female Allergies: no current entries displayed. Not reviewed for
+  09 3-consultation  clinician-queue                        ok=yes overflow=no context=n/a http>=400=0
+  10 3-consultation  clinician-claimed-patient-overview     ok=yes overflow=no context=kept http>=400=0
+  11 3-consultation  clinician-encounter-started            ok=yes overflow=no context=kept http>=400=0
+  12 3-consultation  clinician-note-draft-saved             ok=yes overflow=no context=kept http>=400=0
+  13 4-signing       clinician-signing-review               ok=yes overflow=no context=kept http>=400=0
+  14 4-signing       clinician-note-signed                  ok=yes overflow=no context=kept http>=400=0
+  15 5-laboratory    clinician-order-form                   ok=yes overflow=no context=kept http>=400=0
+       note: performing services offered: Outpatient, Laboratory; chose Laboratory
+  16 5-laboratory    clinician-order-placed                 ok=yes overflow=no context=kept http>=400=0
+  17 5-laboratory    specimen-collected                     ok=yes overflow=no context=kept http>=400=0
+       note: specimen collected by the clinician
+  18 5-laboratory    lab-worklist                           ok=yes overflow=no context=n/a http>=400=0
+  19 5-laboratory    lab-specimen-received                  ok=yes overflow=no context=n/a http>=400=0
+       note: accession typed from the specimen line: 261129-HJYW54W
+  20 5-laboratory    lab-values-entered                     ok=yes overflow=no context=n/a http>=400=0
+  21 5-laboratory    lab-result-verified                    ok=yes overflow=no context=n/a http>=400=0
+       note: reported view shows: Verified by Demo lab technician · 11/29/2026, 4:32:41 PM · entered and verified by the same person
+  22 5-laboratory    clinician-my-work-result-awaiting      ok=yes overflow=no context=n/a http>=400=0
+  23 5-laboratory    clinician-result-opened                ok=yes overflow=no context=kept http>=400=0
+  24 5-laboratory    clinician-result-acknowledged          ok=yes overflow=no context=kept http>=400=0
+  25 5-laboratory    clinician-result-review-closed         ok=yes overflow=no context=kept http>=400=0
+  26 6-prescribing   clinician-prescription-draft           ok=yes overflow=no context=kept http>=400=0
+  27 6-prescribing   clinician-prescription-review          ok=yes overflow=no context=kept http>=400=0
+  28 6-prescribing   clinician-prescription-issued          ok=yes overflow=no context=kept http>=400=0
+  SUMMARY desktop patient="Gjjb Eicbsynth" mrn=JRN-1795969914821 steps=28/28 stages=0-sign-in:ok,1-registration:ok,2-triage:ok,3-consultation:ok,4-signing:ok,5-laboratory:ok,6-prescribing:ok layoutFindings=0 httpErrors=0 consoleErrors=1 exit=0
+
+TABLET-LANDSCAPE  viewport="tablet-landscape"  patient={"name": "Gjji Accisynth", "mrn": "JRN-1795969980228"}
+  01 0-sign-in       sign-in                                ok=yes overflow=no context=n/a http>=400=0
+       note: ignored 1 expected "GET /api/session 401" before sign-in
+       console: Failed to load resource: the server responded with a status of 401 (Unauthorized) [/api/session]
+  02 1-registration  registrar-registration-form            ok=yes overflow=no context=n/a http>=400=0
+  03 1-registration  registrar-patient-created              ok=yes overflow=no context=kept http>=400=0
+  04 1-registration  registrar-visit-registered             ok=yes overflow=no context=kept http>=400=0
+       note: services offered: Outpatient, Laboratory; chose Outpatient
+  05 2-triage        nurse-queue                            ok=yes overflow=no context=n/a http>=400=0
+  06 2-triage        nurse-triage-form                      ok=yes overflow=no context=n/a http>=400=0
+  07 2-triage        nurse-triage-saved                     ok=yes overflow=no context=n/a http>=400=0
+  08 2-triage        nurse-open-record-from-queue           ok=yes overflow=no context=kept http>=400=0
+       note: nurse sees the chart of Gjji Accisynth; section tabs shown: yes; screen text starts: Gjji Accisynth JRN-1795969980228 · Patient-reported identity · born 1990-04-12 · female Allergies: no current entries displayed. Not reviewed for
+  09 3-consultation  clinician-queue                        ok=yes overflow=no context=n/a http>=400=0
+  10 3-consultation  clinician-claimed-patient-overview     ok=yes overflow=no context=kept http>=400=0
+  11 3-consultation  clinician-encounter-started            ok=yes overflow=no context=kept http>=400=0
+  12 3-consultation  clinician-note-draft-saved             ok=yes overflow=no context=kept http>=400=0
+  13 4-signing       clinician-signing-review               ok=yes overflow=no context=kept http>=400=0
+  14 4-signing       clinician-note-signed                  ok=yes overflow=no context=kept http>=400=0
+  15 5-laboratory    clinician-order-form                   ok=yes overflow=no context=kept http>=400=0
+       note: performing services offered: Outpatient, Laboratory; chose Laboratory
+  16 5-laboratory    clinician-order-placed                 ok=yes overflow=no context=kept http>=400=0
+  17 5-laboratory    specimen-collected                     ok=yes overflow=no context=kept http>=400=0
+       note: specimen collected by the clinician
+  18 5-laboratory    lab-worklist                           ok=yes overflow=no context=n/a http>=400=0
+  19 5-laboratory    lab-specimen-received                  ok=yes overflow=no context=n/a http>=400=0
+       note: accession typed from the specimen line: 261129-CYZ9KYD
+  20 5-laboratory    lab-values-entered                     ok=yes overflow=no context=n/a http>=400=0
+  21 5-laboratory    lab-result-verified                    ok=yes overflow=no context=n/a http>=400=0
+       note: reported view shows: Verified by Demo lab technician · 11/29/2026, 4:33:43 PM · entered and verified by the same person
+  22 5-laboratory    clinician-my-work-result-awaiting      ok=yes overflow=no context=n/a http>=400=0
+  23 5-laboratory    clinician-result-opened                ok=yes overflow=no context=kept http>=400=0
+  24 5-laboratory    clinician-result-acknowledged          ok=yes overflow=no context=kept http>=400=0
+  25 5-laboratory    clinician-result-review-closed         ok=yes overflow=no context=kept http>=400=0
+  26 6-prescribing   clinician-prescription-draft           ok=yes overflow=no context=kept http>=400=0
+  27 6-prescribing   clinician-prescription-review          ok=yes overflow=no context=kept http>=400=0
+  28 6-prescribing   clinician-prescription-issued          ok=yes overflow=no context=kept http>=400=0
+  SUMMARY tablet-landscape patient="Gjji Accisynth" mrn=JRN-1795969980228 steps=28/28 stages=0-sign-in:ok,1-registration:ok,2-triage:ok,3-consultation:ok,4-signing:ok,5-laboratory:ok,6-prescribing:ok layoutFindings=0 httpErrors=0 consoleErrors=1 exit=0
+
+TABLET-PORTRAIT  viewport="tablet-portrait"  patient={"name": "Haae Cdfasynth", "mrn": "JRN-1795970042350"}
+  01 0-sign-in       sign-in                                ok=yes overflow=no context=n/a http>=400=0
+       note: ignored 1 expected "GET /api/session 401" before sign-in
+       console: Failed to load resource: the server responded with a status of 401 (Unauthorized) [/api/session]
+  02 1-registration  registrar-registration-form            ok=yes overflow=no context=n/a http>=400=0
+  03 1-registration  registrar-patient-created              ok=yes overflow=no context=kept http>=400=0
+  04 1-registration  registrar-visit-registered             ok=yes overflow=no context=kept http>=400=0
+       note: services offered: Outpatient, Laboratory; chose Outpatient
+  05 2-triage        nurse-queue                            ok=yes overflow=no context=n/a http>=400=0
+  06 2-triage        nurse-triage-form                      ok=yes overflow=no context=n/a http>=400=0
+  07 2-triage        nurse-triage-saved                     ok=yes overflow=no context=n/a http>=400=0
+  08 2-triage        nurse-open-record-from-queue           ok=yes overflow=no context=kept http>=400=0
+       note: nurse sees the chart of Haae Cdfasynth; section tabs shown: yes; screen text starts: Haae Cdfasynth JRN-1795970042350 · Patient-reported identity · born 1990-04-12 · female Allergies: no current entries displayed. Not reviewed for
+  09 3-consultation  clinician-queue                        ok=yes overflow=no context=n/a http>=400=0
+  10 3-consultation  clinician-claimed-patient-overview     ok=yes overflow=no context=kept http>=400=0
+  11 3-consultation  clinician-encounter-started            ok=yes overflow=no context=kept http>=400=0
+  12 3-consultation  clinician-note-draft-saved             ok=yes overflow=no context=kept http>=400=0
+  13 4-signing       clinician-signing-review               ok=yes overflow=no context=kept http>=400=0
+  14 4-signing       clinician-note-signed                  ok=yes overflow=no context=kept http>=400=0
+  15 5-laboratory    clinician-order-form                   ok=yes overflow=no context=kept http>=400=0
+       note: performing services offered: Outpatient, Laboratory; chose Laboratory
+  16 5-laboratory    clinician-order-placed                 ok=yes overflow=no context=kept http>=400=0
+  17 5-laboratory    specimen-collected                     ok=yes overflow=no context=kept http>=400=0
+       note: specimen collected by the clinician
+  18 5-laboratory    lab-worklist                           ok=yes overflow=no context=n/a http>=400=0
+  19 5-laboratory    lab-specimen-received                  ok=yes overflow=no context=n/a http>=400=0
+       note: accession typed from the specimen line: 261129-MJCSPJ8
+  20 5-laboratory    lab-values-entered                     ok=yes overflow=no context=n/a http>=400=0
+  21 5-laboratory    lab-result-verified                    ok=yes overflow=no context=n/a http>=400=0
+       note: reported view shows: Verified by Demo lab technician · 11/29/2026, 4:34:44 PM · entered and verified by the same person
+  22 5-laboratory    clinician-my-work-result-awaiting      ok=yes overflow=no context=n/a http>=400=0
+  23 5-laboratory    clinician-result-opened                ok=yes overflow=no context=kept http>=400=0
+  24 5-laboratory    clinician-result-acknowledged          ok=yes overflow=no context=kept http>=400=0
+  25 5-laboratory    clinician-result-review-closed         ok=yes overflow=no context=kept http>=400=0
+  26 6-prescribing   clinician-prescription-draft           ok=yes overflow=no context=kept http>=400=0
+  27 6-prescribing   clinician-prescription-review          ok=yes overflow=no context=kept http>=400=0
+  28 6-prescribing   clinician-prescription-issued          ok=yes overflow=no context=kept http>=400=0
+  SUMMARY tablet-portrait patient="Haae Cdfasynth" mrn=JRN-1795970042350 steps=28/28 stages=0-sign-in:ok,1-registration:ok,2-triage:ok,3-consultation:ok,4-signing:ok,5-laboratory:ok,6-prescribing:ok layoutFindings=0 httpErrors=0 consoleErrors=1 exit=0

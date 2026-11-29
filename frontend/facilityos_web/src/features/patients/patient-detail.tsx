@@ -9,6 +9,7 @@ import type {
 } from "@/lib/types";
 import type { OperationRunner } from "@/features/workspace/use-operation";
 import { VisitFlow } from "./visit-flow";
+import { PatientContext } from "./patient-context";
 import { Observations } from "@/features/clinical/observations";
 import { Documentation } from "@/features/clinical/documentation";
 import { FollowUp } from "@/features/care/follow-up";
@@ -32,6 +33,7 @@ export function PatientDetail({
   member,
   operations,
   sessionScope,
+  initialTab,
   onVisit,
   onMoreVisits,
   onMoreRoster,
@@ -45,12 +47,14 @@ export function PatientDetail({
   member: Membership;
   operations: OperationRunner;
   sessionScope: string;
+  /** The section a work item points at; the record otherwise opens on Overview. */
+  initialTab?: string;
   onVisit?: (id: string) => void;
   onMoreVisits?: () => void;
   onMoreRoster?: () => void;
   onPatient?: (patient: Patient) => void;
 }) {
-  const [tab, setTab] = useState("Overview"),
+  const [tab, setTab] = useState(initialTab ?? "Overview"),
     [encounterId, setEncounterId] = useState(""),
     [disposition, setDisposition] = useState("");
   const sorted = [...visits].sort((a, b) =>
@@ -78,41 +82,38 @@ export function PatientDetail({
     registrar = member.role === "registrar";
   return (
     <section className="detail">
-      <header className="patient-heading">
-        <div>
-          <h1>{patient.display_name}</h1>
-          <p>
-            {patient.mrn} ·{" "}
-            {patient.identity_certainty === "patient_reported"
-              ? "Patient-reported identity"
-              : patient.identity_certainty.replaceAll("_", " ")}
-          </p>
-        </div>
-        {clinician && visit ? (
-          <button
-            className="primary"
-            disabled={
-              operations.busy ||
-              operations.uncertain ||
-              visit.status !== "active" ||
-              !scope
-            }
-            onClick={async () => {
-              const result = await operations.execute<{ id: string }>(
-                `visits/${visit.id}/encounters`,
-                {},
-                visit.version,
-              );
-              if (result) {
-                setEncounterId(result.resource.id);
-                setTab("Overview");
+      <PatientContext
+        patient={patient}
+        visit={registrar ? undefined : visit}
+        structured={chart?.structured}
+        chartLoaded={!registrar && !!chart}
+        action={
+          clinician && visit ? (
+            <button
+              className="primary"
+              disabled={
+                operations.busy ||
+                operations.uncertain ||
+                visit.status !== "active" ||
+                !scope
               }
-            }}
-          >
-            New encounter
-          </button>
-        ) : null}
-      </header>
+              onClick={async () => {
+                const result = await operations.execute<{ id: string }>(
+                  `visits/${visit.id}/encounters`,
+                  {},
+                  visit.version,
+                );
+                if (result) {
+                  setEncounterId(result.resource.id);
+                  setTab("Overview");
+                }
+              }}
+            >
+              New encounter
+            </button>
+          ) : null
+        }
+      />
       {registrar ? (
         <>
           <VisitFlow

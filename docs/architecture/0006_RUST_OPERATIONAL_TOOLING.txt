@@ -1,0 +1,93 @@
+0006 THE RUST CORE OWNS SEEDING, SCHEMA UPGRADES AND CONTRACT TOOLING
+29 November 2026 - Status: accepted - Owner: delivery engineer - Review: after demo
+
+(0004 and 0005 are reserved by the delivery plan for the design-token and intelligence
+decisions; they are not written yet.)
+
+Context
+
+0002 made the Rust core the runtime and left three paths in Python: the synthetic demo
+seed CLI, schema evolution through Alembic, and the export of the OpenAPI document and
+its TypeScript types. 0003 kept "Alembic first" for new tables. The owner's direction
+for Medryon is now: Rust/Axum for the backend, React for web/tablet, Python only for
+MedMD. This record changes the parts of 0002 ("Not ported in this increment") and 0003
+("Schema", "Contract") that said otherwise. Those documents are left as written.
+
+Decision
+
+1. Schema history (facilityos-migrate, src/infrastructure/migrations.rs).
+   - The revision identifiers, their order and the alembic_version table are exactly
+     those of the Alembic chain: fos_control_0001..0003 and fos_tenant_0001..0013. A
+     database stamped by either tool is read correctly by the other and by /readyz.
+   - Each revision is the SQL that Alembic emitted for it, captured from a real
+     `alembic upgrade` on PostgreSQL 16 and frozen in schema/chain/<revision>.sql. The
+     two revisions that carried data forward in Python are reproduced in Rust:
+     fos_tenant_0002 (imported facility, general unit and existing service codes, with
+     the same uuid5 identifiers) and fos_tenant_0004 (patient name comparison keys).
+   - Empty database: the head snapshot, as before. Older revision of the same store:
+     every later revision in ONE transaction (all or nothing, as Alembic ran them).
+     At the head: nothing. Anything else is refused and left unchanged: tables without
+     a revision, an empty or multi-row revision table, a revision of the other store,
+     a revision this release does not know, or a recorded revision that does not match
+     the schema (the failing statement aborts the transaction).
+   - --check reports the pending revisions and changes nothing. There is no downgrade.
+   - No revision grants a privilege or configures a clinical limit (tested).
+   - New schema changes are the next revision in migrations.rs with a new frozen file
+     and a regenerated head snapshot. Existing revisions are never edited.
+   - The Alembic files stay in backend/services/facilityos_service/alembic as the
+     historical record; a test asserts the Rust chain equals them (identifiers and
+     parents). Use one tool at a time on a given database.
+
+2. Synthetic seed (facilityos-seed-demo, src/seed_demo.rs).
+   - Same guards as the Python CLI: development/test settings only, fos_demo_* database
+     names only, refuses an existing authority, never overwrites the key or the
+     environment file (created exclusively, mode 0600), prints no token.
+   - Same stable identifiers, members, privileges, records and idempotency keys. Records
+     are created through the ordinary command boundary (authorization, receipts, audit,
+     outbox), not by inserting clinical rows.
+   - The binary is not copied into the container image.
+   - The Python app/cli/seed_demo.py was removed; Git history keeps it.
+
+3. Contract (facilityos-contract, src/contract.rs; make contracts / contracts-check).
+   - The committed packages/openapi/facilityos_service.json is the contract of record
+     (contract-first). The Python service is frozen, so nothing can regenerate it from
+     FastAPI any more; scripts/export_openapi.py and scripts/generate_types.py were
+     removed.
+   - The route table now records what it routes (api::inventory). The tool fails if the
+     documented operations and the routed operations differ in EITHER direction; only
+     GET /readyz and GET /metrics are routed without being documented, as before.
+   - The document must be in the canonical form the Python exporter wrote
+     (json.dumps(indent=2, sort_keys=True)); the Rust writer reproduces the committed
+     file byte for byte.
+   - TypeScript types are generated with the locked openapi-typescript of
+     packages/clients/typescript, as before. An optional Rust-owned extension document
+     (0003) is merged for generation and may add, never replace, baseline entries.
+
+Consequences and limits (stated so they are not assumed away)
+
+ - Request and response SCHEMAS are not derived from Rust types. A changed Rust input
+   struct does not change the document automatically; the existing behavioural suites
+   and the document must be updated together. Deriving schemas from the Rust types is
+   possible later and is not done here.
+ - The frozen revision SQL was captured from Alembic on PostgreSQL 16. PostgreSQL only.
+ - The Python reference service, its Alembic files and its test suites remain in the
+   repository. They are not used by the demo, migration, seed or contract paths. Removing
+   them (and the Python CI job, `make test-backend`, `make migrate-control`) is a
+   separate owner decision; it would also remove the parity reference of 0002.
+ - scripts/verify_independence.py (a repository hygiene check) is still Python.
+ - The demo launcher tests were ported from Python unittest to bash
+   (scripts/demo/test_demo.sh); they still use fake external commands only.
+
+Verification (29 November 2026; details and outputs in
+docs/delivery/evidence/2026-11-29-catchup/)
+
+ - Schema: a synthetic database at fos_tenant_0001 with legacy rows was upgraded once by
+   Alembic and once by facilityos-migrate. The catalogs (columns, indexes, constraints,
+   triggers, functions) are equal to the head snapshot, and the carried-forward rows
+   (facility, unit and service imports, name keys, suspended memberships) are equal to
+   Alembic's, value for value. tests/migrate.rs pins this without needing Python.
+ - Seed: twin fos_demo_* databases seeded by the Python CLI and by the Rust CLI have
+   equal row counts in every table and equal members, patients, visits, receipts
+   (action, actor, key) and context grants.
+ - Contract: the Rust canonical writer reproduces the committed document byte for byte;
+   98 documented operations equal the route inventory; generated types are unchanged.

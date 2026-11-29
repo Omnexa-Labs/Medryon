@@ -1,0 +1,85 @@
+SCHEMA UPGRADE: RUST CHAIN VERSUS ALEMBIC
+29 November 2026. Synthetic rows only (tests/fixtures/legacy_fos_tenant_0001.sql).
+
+Method
+ 1. Every Alembic revision was run one at a time against empty PostgreSQL 16 databases
+    with statement logging; the DDL of each became schema/chain/<revision>.sql.
+    Statements kept per revision (bookkeeping and introspection statements excluded):
+      fos_control_0001         3 statements
+      fos_control_0002         1 statements
+      fos_control_0003         1 statements
+      fos_tenant_0001         53 statements
+      fos_tenant_0002         24 statements
+      fos_tenant_0003         21 statements
+      fos_tenant_0004         23 statements
+      fos_tenant_0005          5 statements
+      fos_tenant_0006          4 statements
+      fos_tenant_0007         13 statements
+      fos_tenant_0008          8 statements
+      fos_tenant_0009         18 statements
+      fos_tenant_0010          1 statements
+      fos_tenant_0011          4 statements
+      fos_tenant_0012          8 statements
+      fos_tenant_0013          1 statements
+ 2. A database was created at fos_tenant_0001 by Alembic, the synthetic legacy rows
+    were inserted, and Alembic upgraded it to fos_tenant_0013 (reference).
+ 3. tests/migrate.rs builds the same starting point from the frozen first revision,
+    inserts the same rows and runs facilityos-migrate. It asserts the catalog equals
+    the head snapshot and the carried-forward rows equal the reference values below.
+
+Catalog fingerprint (columns, indexes, constraints, triggers, functions), lines:
+  1157   snap_tenant
+  1157   cap_tenant
+  1157   legacy_alembic
+  3471 total
+  cap_tenant vs legacy_alembic (both Alembic-built): 0 differing lines
+  snap_tenant (head snapshot) vs cap_tenant: 40 differing lines, all of the form
+    CHECK (x = ANY (ARRAY[('a'::character varying)::text, ...]))   (reloaded dump)
+    CHECK (x = ANY ((ARRAY['a'::character varying, ...])::text[])) (first creation)
+  i.e. the same constraints rendered differently (already noted in decision 0002).
+  Lines differing for any other reason: 0
+
+Reference rows produced by ALEMBIC for the legacy fixture (pinned in tests/migrate.rs)
+                  id                  |    name_key     |   sex   | record_status | chart_revision
+--------------------------------------+-----------------+---------+---------------+----------------
+ 40000000-0000-4000-8000-000000000001 | ama demo test x | unknown | active        |              4
+ 40000000-0000-4000-8000-000000000002 | kofi strasse    | unknown | active        |              1
+ 40000000-0000-4000-8000-000000000003 | brien o sile    | unknown | active        |              1
+(3 rows)
+
+                  id                  |  status   | on_duty | credential_status
+--------------------------------------+-----------+---------+-------------------
+ 10000000-0000-4000-8000-000000000001 | active    | t       | legacy
+ 10000000-0000-4000-8000-000000000002 | suspended | f       | legacy
+(2 rows)
+
+                  id                  |   display_name    |  organization_name  | country | timezone
+--------------------------------------+-------------------+---------------------+---------+----------
+ aaaaaaaa-0000-4000-8000-000000000001 | Imported facility | Needs configuration | ZZ      | UTC
+ bbbbbbbb-0000-4000-8000-000000000002 | Imported facility | Needs configuration | ZZ      | UTC
+(2 rows)
+
+                  id                  |             facility_id              |  code
+--------------------------------------+--------------------------------------+---------
+ 05e8fe97-7228-5f43-81d3-002a3b90cd73 | aaaaaaaa-0000-4000-8000-000000000001 | general
+ 2450950a-2cdb-5bbb-9e92-67b9884abffd | bbbbbbbb-0000-4000-8000-000000000002 | general
+(2 rows)
+
+                  id                  |    code    |               unit_id
+--------------------------------------+------------+--------------------------------------
+ 8d133ec1-7b96-55d3-992a-af1358140c0b | outpatient | 2450950a-2cdb-5bbb-9e92-67b9884abffd
+ a6fffc72-f328-585a-91bb-a8c5f6086707 | outpatient | 05e8fe97-7228-5f43-81d3-002a3b90cd73
+ eb3b432c-50db-5e4a-be52-1ae2cc9c7ff9 | maternity  | 05e8fe97-7228-5f43-81d3-002a3b90cd73
+ f60eb845-1a72-5586-a69a-4a1c9be1931f | dental     | 05e8fe97-7228-5f43-81d3-002a3b90cd73
+(4 rows)
+
+   version_num
+-----------------
+ fos_tenant_0013
+(1 row)
+
+Rust result: test upgrades_legacy_databases_like_the_alembic_chain ... ok (see 01_rust_tests.txt).
+Also asserted there: --check lists 12 pending revisions and changes nothing; the control
+store upgrades 0001 -> 0003; a second run is a no-op; a recorded revision that does not
+match the schema, a revision of the other store and an unknown revision are refused with
+the database unchanged.

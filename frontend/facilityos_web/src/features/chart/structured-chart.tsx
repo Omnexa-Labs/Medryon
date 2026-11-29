@@ -13,12 +13,27 @@ import {
   type StructuredChart as Data,
 } from "./types";
 
-export function AllergySummary({ data, visit }: { data?: Data; visit: Visit }) {
+/** The allergy facts and review state shown for a visit, in one place for every view. */
+export function allergyStatus(data: Data | undefined, visit: Visit) {
   const section = data?.allergy;
   const concerns = section?.items.filter(currentConcern) ?? [];
   const review = section?.reviews.find((r) => r.visit_id === visit.id);
   const current =
     review && !review.stale && review.facts_hash === section?.facts_hash;
+  return {
+    concerns,
+    review: !current
+      ? "Not reviewed for this visit or review is out of date."
+      : review.decision === "none_reported"
+        ? "No current allergies reported at this visit’s review."
+        : review.decision === "unable_to_review"
+          ? "Unable to complete allergy review."
+          : "Allergy list reviewed for this visit.",
+  };
+}
+
+export function AllergySummary({ data, visit }: { data?: Data; visit: Visit }) {
+  const { concerns, review } = allergyStatus(data, visit);
   return (
     <aside className="allergy-summary" aria-label="Allergy summary">
       <strong>Allergies</strong>
@@ -36,15 +51,7 @@ export function AllergySummary({ data, visit }: { data?: Data; visit: Visit }) {
           explicit review.
         </p>
       )}
-      <small>
-        {!current
-          ? "Not reviewed for this visit or review is out of date."
-          : review.decision === "none_reported"
-            ? "No current allergies reported at this visit’s review."
-            : review.decision === "unable_to_review"
-              ? "Unable to complete allergy review."
-              : "Allergy list reviewed for this visit."}
-      </small>
+      <small>{review}</small>
     </aside>
   );
 }

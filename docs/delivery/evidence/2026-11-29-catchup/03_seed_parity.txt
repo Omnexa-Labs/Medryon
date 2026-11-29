@@ -1,0 +1,56 @@
+SYNTHETIC SEED: RUST CLI VERSUS PYTHON CLI
+29 November 2026. Twin fos_demo_* databases on the disposable test server, both migrated
+by facilityos-migrate; one seeded by the Python app.cli.seed_demo (before its removal),
+one by facilityos-seed-demo.
+
+Row counts per table (identical in both; tables with zero rows omitted):
+  alembic_version|1
+  fos_context_grant|7
+  alembic_version|1
+  fos_allergy|1
+  fos_appointment|1
+  fos_audit|23
+  fos_authority|1
+  fos_clinic_session|1
+  fos_condition|1
+  fos_draft|1
+  fos_encounter|1
+  fos_escalation|1
+  fos_facility|1
+  fos_history|1
+  fos_identity_review|1
+  fos_medication|1
+  fos_membership|7
+  fos_notification|3
+  fos_observation|2
+  fos_order|1
+  fos_outbox|23
+  fos_patient|4
+  fos_patient_identifier|2
+  fos_receipt|23
+  fos_scope|1
+  fos_service|2
+  fos_task|1
+  fos_triage|2
+  fos_unit|1
+  fos_visit|3
+  diff of the complete count listings (all tables): 0 lines
+
+Compared row by row: receipts (action, actor, membership, facility, authority,
+idempotency key with record identifiers masked, state), audit (action, actor,
+membership, resource version), memberships (stable ids, subject, role, service, name,
+practitioner, credential fields, status, duty, privileges), patients, visits, context
+grants. Lines compared: 75. Differing lines: 7
+All differing lines are the 7 memberships, and only in JSON whitespace of the
+privileges column (Python writes ["a", "b"], the Rust core writes ["a","b"], as it
+does for every membership it stores). Same values in the same order:
+  differing lines after removing that whitespace: 0
+Two of the comparison queries (escalation and notification columns) used a column
+name that does not exist and returned an error on both sides; those two tables were
+compared by row count only (1 and 3 rows in both).
+
+Private files written by the Rust CLI: key and web environment file, both mode 0600;
+environment file format identical to the Python one (three lines, tokens not shown):
+FACILITYOS_WEB_ORIGIN=http://127.0.0.1:3005
+FACILITYOS_WEB_API_URL=http://127.0.0.1:8021
+FACILITYOS_WEB_DEMO_ACTORS='{"registrar":{"access_token":"<token>","expires_at":<ms>},"nurse":{"access_token":"<token>","expires_at":<ms>},"clinician":{"access_token":"<token>","expires_at":<ms>},"cover":{"access_token":"<token>","expires_at":<ms>},"administrator":{"access_token":"<token>","expires_at":<ms>},"credential_reviewer":{"access_token":"<token>","expires_at":<ms>},"lab_technician":{"acce

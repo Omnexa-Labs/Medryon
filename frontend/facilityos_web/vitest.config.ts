@@ -26,6 +26,11 @@ export default defineConfig({
         test: {
           name: "components",
           environment: "jsdom",
+          // Interaction tests drive whole forms through user-event in jsdom. On a
+          // loaded 4-core machine several ran past the 5 s default (29 Nov: up to
+          // 8 s); a timed-out test also keeps typing into the next test's DOM and
+          // makes it fail for an unrelated reason. Real hangs still fail here.
+          testTimeout: 20_000,
           include: ["tests/**/*.test.tsx"],
           setupFiles: ["tests/setup.ts"],
         },

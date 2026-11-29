@@ -134,7 +134,7 @@ it("saves the draft, freezes it and issues only after both confirmations and a r
     uncertain: false,
     error: "",
   } as unknown as OperationRunner;
-  const user = userEvent.setup();
+  const user = userEvent.setup({ delay: null });
   const { rerender } = render(panel(operations, chart({})));
   await user.click(screen.getByRole("button", { name: "New prescription" }));
   for (const [label, text] of [
@@ -147,8 +147,14 @@ it("saves the draft, freezes it and issues only after both confirmations and a r
     ["Duration", line.duration],
     ["Quantity to supply", line.quantity],
     ["Indication", line.indication],
-  ])
-    await user.type(screen.getByLabelText(label), text);
+  ]) {
+    // One input event per field: per-keystroke typing of ~120 characters re-rendered
+    // the form each time and ran within 2% of the 5 s default timeout even on an idle
+    // machine. When it timed out, its remaining steps typed into the next test's form
+    // (the wrong withdrawal "reason" seen on 29 Nov). See testTimeout in vitest.config.ts.
+    await user.click(screen.getByLabelText(label));
+    await user.paste(text);
+  }
   await user.type(screen.getByLabelText("Valid until"), "2027-01-01");
   await user.clear(screen.getByLabelText("Repeats allowed"));
   await user.type(screen.getByLabelText("Repeats allowed"), "1");
@@ -220,7 +226,7 @@ it("shows an issued prescription with its attestation and withdraws it with a re
     uncertain: false,
     error: "",
   } as unknown as OperationRunner;
-  const user = userEvent.setup();
+  const user = userEvent.setup({ delay: null });
   const issued = {
     id: "issued",
     visit_id: "visit",

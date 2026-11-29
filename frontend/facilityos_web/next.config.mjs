@@ -12,6 +12,9 @@ const nextConfig = {
   // only resolves files under its root, so the root is the repository.
   turbopack: { root: fileURLToPath(new URL("../..", import.meta.url)) },
   poweredByHeader: false,
+  // The development indicator floats over the bottom-left of the workspace, where the
+  // tablet layout places form actions; build errors still appear in the overlay.
+  devIndicators: false,
   // Content-Security-Policy is set per request (nonce) in src/proxy.ts.
   async headers() {
     return [{ source: "/:path*", headers: staticSecurityHeaders() }];

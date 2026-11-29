@@ -67,6 +67,8 @@ export function Workspace({
     [rosterCursor, setRosterCursor] = useState<string | null>(null),
     [view, setView] = useState("Patients"),
     [register, setRegister] = useState(false),
+    // The patient section to open first when a work item leads to a record.
+    [section, setSection] = useState<string | null>(null),
     [error, setError] = useState("");
   const [work, setWork] = useState<{
     items: Task[];
@@ -161,7 +163,8 @@ export function Workspace({
         setError("");
       })
       .catch((e) => setError(e.message));
-  const open = (record: PatientSummary | Patient) => {
+  const open = (record: PatientSummary | Patient, section?: string) => {
+    setSection(section ?? null);
     setFound(null);
     setSearch("");
     setPicked(record as Patient);
@@ -244,6 +247,7 @@ export function Workspace({
               onSearch={setSearch}
               onSelect={(id) => {
                 if (!busy) {
+                  setSection(null);
                   setPicked(
                     (found?.items || patients).find((p) => p.id === id) || null,
                   );
@@ -286,6 +290,7 @@ export function Workspace({
               <PatientDetail
                 sessionScope={identity.scope}
                 key={patient.id}
+                initialTab={section ?? undefined}
                 patient={patient}
                 visits={visits.filter((v) => v.patient_id === patient.id)}
                 chart={chart?.patient.id === patient.id ? chart : null}
@@ -451,7 +456,8 @@ export function Workspace({
                       className="primary"
                       disabled={busy}
                       onClick={() => {
-                        open(r.patient!);
+                        // The button names where it goes; open that section.
+                        open(r.patient!, "Orders and results");
                         setVisitId(r.visit_id);
                       }}
                     >

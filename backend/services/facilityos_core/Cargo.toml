@@ -26,6 +26,14 @@ path = "src/bin/migrate.rs"
 name = "facilityos-bootstrap"
 path = "src/bin/bootstrap.rs"
 
+[[bin]]
+name = "facilityos-seed-demo"
+path = "src/bin/seed_demo.rs"
+
+[[bin]]
+name = "facilityos-contract"
+path = "src/bin/contract.rs"
+
 [dependencies]
 axum = { version = "0.8", features = ["macros"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time", "net"] }

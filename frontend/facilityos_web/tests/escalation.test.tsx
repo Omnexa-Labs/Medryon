@@ -316,6 +316,10 @@ it("reloads the chart for another visit and pages earlier visits and clinicians"
       onMoreVisits={moreVisits}
     />,
   );
+  // The patient's identity stays in the pinned context of every record view.
+  expect(
+    screen.getByRole("banner", { name: "Patient context" }),
+  ).toHaveTextContent(patient.display_name);
   // The server's selected visit is shown even though it is not the newest.
   const picker = screen.getByLabelText("Care visit");
   expect(picker).toHaveValue("old");
@@ -324,6 +328,25 @@ it("reloads the chart for another visit and pages earlier visits and clinicians"
   await user.click(screen.getByRole("button", { name: "Load earlier visits" }));
   expect(moreVisits).toHaveBeenCalledOnce();
   unmount();
+  // A work item that points at a section opens the record there, not on Overview.
+  const pointed = render(
+    <PatientDetail
+      patient={patient}
+      visits={visits}
+      chart={chart}
+      roster={[]}
+      services={[]}
+      member={member}
+      operations={ops()}
+      sessionScope="tab"
+      initialTab="Orders and results"
+    />,
+  );
+  expect(
+    screen.getByRole("button", { name: "Orders and results" }),
+  ).toHaveClass("active");
+  expect(screen.queryByRole("heading", { name: "Current visit" })).toBeNull();
+  pointed.unmount();
   render(
     <VisitFlow
       patient={patient}

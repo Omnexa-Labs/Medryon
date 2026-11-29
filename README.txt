@@ -17,9 +17,12 @@ and reports unavailable when not configured. No patient database was moved.
 
 Requirements
 
-Python 3.12, uv, Node.js 22 and npm. Docker is needed for container builds and
-PostgreSQL checks. The repository does not use the MedAPP virtual environment,
-node_modules or source checkout. Use the committed lockfiles.
+A stable Rust toolchain (cargo), Node.js 22 and npm. Docker is needed for container
+builds and PostgreSQL checks. Python 3.12 and uv are needed only to run the preserved
+Python reference service and its test suites; the demo, schema migration, synthetic
+seeding and contract tooling run on the Rust core without Python (see
+docs/architecture/0006_RUST_OPERATIONAL_TOOLING.txt). The repository does not use the
+MedAPP virtual environment, node_modules or source checkout. Use the committed lockfiles.
 
 Install and verify from the repository root
 
@@ -100,9 +103,19 @@ FACILITYOS_TEST_DATABASE_URL pointing at a disposable PostgreSQL server (CREATED
   docker build -f backend/services/facilityos_core/Dockerfile -t facilityos/core-rs:local .
   make app-up-rust
 
-The Python service stays the reference implementation and owns the frozen Alembic chain
-and the synthetic demo CLI. Never run the Python and Rust API/worker as simultaneous
-writers of one deployment.
+The Python service stays in the repository as the frozen reference implementation and
+keeps the original Alembic revision files as history. It is no longer on any operational
+path: the Rust core applies and upgrades both schemas through the same revision history
+(facilityos-migrate), seeds the synthetic demo (facilityos-seed-demo) and checks and
+generates the contract artefacts (facilityos-contract, make contracts / contracts-check).
+Never run the Python and Rust API/worker as simultaneous writers of one deployment, and
+upgrade a given database with one tool at a time.
+
+  facilityos-migrate --store control [--check]
+  facilityos-migrate --store tenant --authority AUTHORITY [--check]
+
+An empty database receives the head; a database at an older revision is upgraded in one
+transaction; an unrecognised state is refused unchanged. There is no downgrade.
 
 Synthetic stakeholder demo
 

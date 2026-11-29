@@ -1,0 +1,39 @@
+WEB WORKSPACE TESTS (npm --prefix frontend/facilityos_web test = vitest run)
+29 November 2026, foreground. Synthetic fixtures only.
+
+Reported state at takeover (04_MAIN_INTEGRATION.txt): 78 passed, 2 failed; an earlier
+overlapping run 74 passed, 6 failed (five timeouts, one wrong reason string).
+
+Reproduction before any change, prescribing file alone, machine load about 5:
+  saves the draft, freezes it and issues only after both confirmations and a reason  4906 ms
+  (default timeout 5000 ms: the test passed with 2% to spare; under more load it times out,
+   and its remaining typing lands in the next test's withdrawal form = the wrong reason).
+
+Run 1, after the prescribing fix only, whole suite, load average 5.4-8.0 (other work on
+the machine): 82 passed, 1 failed
+  Error: Test timed out in 5000ms.
+   FAIL  |components| tests/frontdoor.test.tsx > groups the queue, triages with the visit revision and reloads
+  (tests/frontdoor.test.tsx 'groups the queue, triages...' ran 8004 ms: the same class of
+   failure, an interaction test over the 5 s default on a loaded machine).
+
+Run 2, after setting the components project timeout to 20 s, load average 4.9-7.4:
+   Test Files  15 passed (15)
+        Tests  83 passed (83)
+     Duration  34.22s (tests 50%, environment 32%, import 6%, setup 6%, transform 5%)
+
+Final run, after all changes (patient context, section opening, icon), load average 8.4:
+   Test Files  15 passed (15)
+        Tests  83 passed (83)
+     Duration  33.31s (tests 50%, environment 31%, setup 7%, import 6%, transform 6%)
+  slowest tests in the final run:
+    frontdoor.test.tsx > shows similar records and requires a reason before a separate record 1114ms
+    frontdoor.test.tsx > creates a record directly only when the server finds no similar record 1113ms
+    prescribing.test.tsx > saves the draft, freezes it and issues only after both confirmations and a reason 1103ms
+    documentation.test.tsx > requires separate frozen-content review and professional confirmation 955ms
+    frontdoor.test.tsx > groups the queue, triages with the visit revision and reloads 674ms
+
+83 tests = the 80 existing tests plus 3 new (tests/patient-context.test.tsx); two
+assertions were added to an existing test in tests/escalation.test.tsx.
+Typecheck (tsc --noEmit): no errors. Lint: 0 errors, 1 warning that existed before
+(unused eslint-disable in tests/observability-sdk.test.ts).
+Portal/session package: 6 files, 149 tests passed.

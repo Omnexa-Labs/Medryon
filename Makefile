@@ -5,7 +5,7 @@ CORE := backend/services/facilityos_core
 CARGO ?= cargo
 COMPOSE := docker compose --project-name facilityos --env-file .env -f infra/docker/compose.yml
 
-.PHONY: install install-backend install-frontend check test test-backend test-runtime test-frontend build contracts contracts-check infra-up migrate-control app-up check-core test-core build-core app-up-rust demo-up demo-down demo-reset demo-status test-demo
+.PHONY: install install-backend install-frontend check test test-backend test-runtime test-frontend build contracts contracts-check infra-up migrate-control app-up check-core test-core build-core app-up-rust migrate-control-rust demo-up demo-down demo-reset demo-status test-demo
 
 install: install-backend install-frontend
 
@@ -41,13 +41,13 @@ build:
 	npm --prefix packages/portal-server run build
 	npm --prefix $(WEB) run build
 
+# The contract document is checked against the Rust route inventory and the TypeScript
+# types are generated from it by the Rust core (needs make install-frontend; no database).
 contracts:
-	$(PYTHON) scripts/export_openapi.py
-	$(PYTHON) scripts/generate_types.py
+	cd $(CORE) && $(CARGO) run --locked --quiet --bin facilityos-contract -- --root $(CURDIR)
 
 contracts-check:
-	$(PYTHON) scripts/export_openapi.py --check
-	$(PYTHON) scripts/generate_types.py --check
+	cd $(CORE) && $(CARGO) run --locked --quiet --bin facilityos-contract -- --root $(CURDIR) --check
 
 infra-up:
 	$(COMPOSE) up -d postgres redis rabbitmq
@@ -72,9 +72,14 @@ build-core:
 app-up-rust:
 	$(COMPOSE) -f infra/docker/compose.rust.yml up -d api worker web
 
+# Apply or upgrade the control schema with the Rust migrator (the same revision history).
+# Tenants are selected explicitly: facilityos-migrate --store tenant --authority AUTHORITY
+migrate-control-rust:
+	$(COMPOSE) -f infra/docker/compose.rust.yml run --rm api facilityos-migrate --store control
+
 # Isolated, synthetic-only Rust demo; settings/keys stay in ignored .demo/.
 demo-up demo-down demo-reset demo-status:
 	./scripts/demo/demo.sh $(patsubst demo-%,%,$@)
 
 test-demo:
-	$(PYTHON) -m unittest discover -s scripts/demo -p 'test_*.py' -v
+	bash scripts/demo/test_demo.sh

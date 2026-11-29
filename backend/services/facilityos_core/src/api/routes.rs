@@ -4,8 +4,9 @@
 use std::sync::Arc;
 
 use axum::extract::{Path, State};
+use axum::handler::Handler;
 use axum::http::{HeaderMap, StatusCode};
-use axum::routing::{get, patch, post};
+use axum::routing::MethodRouter;
 use axum::{Json, Router};
 use serde_json::{json, Value};
 
@@ -490,8 +491,69 @@ async fn purge(
     }
 }
 
-pub fn router() -> Router<Arc<Services>> {
-    let v1 = Router::new()
+/// The handlers of one path and the HTTP methods they answer.
+struct Operations {
+    methods: MethodRouter<Arc<Services>>,
+    names: Vec<&'static str>,
+}
+
+macro_rules! method {
+    ($name:ident) => {
+        fn $name<H, T>(handler: H) -> Operations
+        where
+            H: Handler<T, Arc<Services>>,
+            T: 'static,
+        {
+            Operations {
+                methods: axum::routing::$name(handler),
+                names: vec![stringify!($name)],
+            }
+        }
+    };
+}
+method!(get);
+method!(post);
+method!(patch);
+
+impl Operations {
+    fn post<H, T>(mut self, handler: H) -> Self
+    where
+        H: Handler<T, Arc<Services>>,
+        T: 'static,
+    {
+        self.methods = self.methods.post(handler);
+        self.names.push("post");
+        self
+    }
+}
+
+/// A router that remembers what it routes, so the contract tooling can compare the
+/// executable inventory with the published OpenAPI document in both directions.
+struct Table {
+    router: Router<Arc<Services>>,
+    operations: Vec<(&'static str, &'static str)>,
+}
+
+impl Table {
+    fn new() -> Self {
+        Table {
+            router: Router::new(),
+            operations: Vec::new(),
+        }
+    }
+
+    fn route(mut self, path: &'static str, operations: Operations) -> Self {
+        self.operations
+            .extend(operations.names.iter().map(|method| (*method, path)));
+        self.router = self.router.route(path, operations.methods);
+        self
+    }
+}
+
+pub const PREFIX: &str = "/v1/facilityos";
+
+fn tables() -> (Table, Table) {
+    let v1 = Table::new()
         .route("/contexts", get(list_contexts).post(select_context))
         .route("/patients", get(patients).post(register_patient))
         .route("/patients/search", post(search))
@@ -592,7 +654,25 @@ pub fn router() -> Router<Arc<Services>> {
         )
         .route("/prescriptions/{id}/cancel", post(cancel_prescription))
         .route("/prescription-intents/{id}/issue", post(issue_prescription));
-    Router::new()
-        .nest("/v1/facilityos", v1)
-        .route("/internal/accounts/{user_id}/purge", post(purge))
+    let root = Table::new().route("/internal/accounts/{user_id}/purge", post(purge));
+    (v1, root)
+}
+
+pub fn router() -> Router<Arc<Services>> {
+    let (v1, root) = tables();
+    root.router.nest(PREFIX, v1.router)
+}
+
+/// Every routed operation as (lower-case method, full path), in route order.
+pub fn inventory() -> Vec<(&'static str, String)> {
+    let (v1, root) = tables();
+    v1.operations
+        .into_iter()
+        .map(|(method, path)| (method, format!("{PREFIX}{path}")))
+        .chain(
+            root.operations
+                .into_iter()
+                .map(|(method, path)| (method, path.to_string())),
+        )
+        .collect()
 }

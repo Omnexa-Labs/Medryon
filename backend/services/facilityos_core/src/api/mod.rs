@@ -217,6 +217,21 @@ fn panic_response(_: Box<dyn std::any::Any + Send + 'static>) -> Response {
     response
 }
 
+/// Operational endpoints served beside the clinical routes.
+const OPERATIONAL: &[(&str, &str)] = &[
+    ("get", "/healthz"),
+    ("get", "/readyz"),
+    ("get", "/workerz"),
+    ("get", "/metrics"),
+];
+
+/// Every operation the application routes, as (lower-case method, path).
+pub fn inventory() -> Vec<(&'static str, String)> {
+    let mut operations = routes::inventory();
+    operations.extend(OPERATIONAL.iter().map(|(m, p)| (*m, p.to_string())));
+    operations
+}
+
 /// The complete application.
 pub fn app(services: Arc<Services>) -> Router {
     let _ = metrics_handle();
