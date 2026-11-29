@@ -1,0 +1,72 @@
+[package]
+name = "facilityos-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+description = "FacilityOS clinical core API and worker (Rust/Axum)"
+
+[lib]
+name = "facilityos"
+path = "src/lib.rs"
+
+[[bin]]
+name = "facilityos-api"
+path = "src/bin/api.rs"
+
+[[bin]]
+name = "facilityos-worker"
+path = "src/bin/worker.rs"
+
+[[bin]]
+name = "facilityos-migrate"
+path = "src/bin/migrate.rs"
+
+[[bin]]
+name = "facilityos-bootstrap"
+path = "src/bin/bootstrap.rs"
+
+[dependencies]
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time", "net"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["compression-gzip", "compression-br", "timeout", "limit", "catch-panic"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "json", "uuid", "derive", "migrate"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+chrono-tz = "0.10"
+uuid = { version = "1", features = ["v4", "v5", "serde"] }
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.8"
+jsonwebtoken = "9"
+ed25519-dalek = { version = "2", features = ["pkcs8", "pem"] }
+lapin = { version = "2", default-features = false, features = ["rustls"] }
+tokio-executor-trait = "2"
+tokio-reactor-trait = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+metrics = "0.24"
+metrics-exporter-prometheus = { version = "0.16", default-features = false }
+thiserror = "2"
+regex = "1"
+unicode-normalization = "0.1"
+unicode-general-category = "1"
+caseless = "0.2"
+futures = "0.3"
+clap = { version = "4", features = ["derive", "env"] }
+dotenvy = "0.15"
+url = "2"
+ryu = "1"
+http = "1"
+
+[dev-dependencies]
+http-body-util = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

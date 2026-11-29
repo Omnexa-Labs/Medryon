@@ -1,0 +1,18 @@
+# Opt-in override: run the Rust clinical core instead of the Python service.
+#   docker compose --project-name facilityos --env-file .env \
+#     -f infra/docker/compose.yml -f infra/docker/compose.rust.yml up -d api worker web
+# Same databases, schema heads, environment and HTTP contract. Never run the Python and
+# Rust API/worker as simultaneous writers of one deployment.
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: backend/services/facilityos_core/Dockerfile
+    image: facilityos/core-rs:local
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: backend/services/facilityos_core/Dockerfile
+    image: facilityos/core-rs:local
+    command: ["facilityos-worker"]

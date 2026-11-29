@@ -1,0 +1,113 @@
+0002 RUST CLINICAL CORE
+14 November 2026
+
+Decision
+
+The FacilityOS core API and worker are rewritten in Rust (Axum, Tokio, sqlx/PostgreSQL,
+lapin) as backend/services/facilityos_core. The React web workspace and its server-side
+BFF are unchanged: they keep calling the same /v1/facilityos contract. The Python service
+remains in the repository as the reference implementation, the owner of the frozen
+Alembic migration chain and of the synthetic demo seeding CLI. It must not run as a second
+writer next to the Rust core in one deployment.
+
+What is preserved exactly
+
+- Databases: the same control and tenant stores at Alembic heads fos_control_0003 and
+  fos_tenant_0013, the same tables and json columns, immutability triggers and erasure
+  fences. No data migration is needed to switch implementations.
+- HTTP contract: all 98 operations of packages/openapi/facilityos_service.json, with the
+  same paths, methods, status codes, headers (Idempotency-Key, If-Match,
+  X-Facility-Context, X-MedApp-Deletion-Request, X-Request-Id), error bodies
+  ({"error": {"code"}}, {"detail": "..."} and FastAPI-shaped {"detail": [...]}) and
+  Python isoformat timestamps.
+- The command boundary: authority epoch check, shared/exclusive facility lock, sorted
+  membership locks, live authorization before and after the serialization locks, person
+  (merged record) locking, resource access guards, idempotent receipt replay with payload
+  conflict detection, If-Match version checks, receipt + audit + outbox in the same
+  transaction, and institutional signing with no transaction open during key I/O.
+- Digests: idempotency payload hashes, note and prescription signing payload hashes,
+  chart section hashes and deletion-receipt HMACs use a canonical JSON writer that is
+  byte-identical to Python's json.dumps(sort_keys=True, separators=(",", ":")). A note
+  frozen by one implementation can be finalized by the other; an external verifier
+  computes the same hash. tests/python_parity.rs pins values produced by the Python code.
+- Name keys and identifier normalization (NFKD, case folding, Unicode letter/number
+  classes) match the Python functions, so duplicate detection agrees on existing rows.
+- Account erasure, deletion receipts, the outbox envelope and the CloudEvent body, worker
+  timers, heartbeat and /readyz, /workerz and Prometheus metric names.
+
+Web and tablet optimizations
+
+- Responses are gzip/brotli compressed when the client (the BFF) accepts it. Measured on
+  a synthetic chart with six observations and six allergies: 9,594 bytes uncompressed,
+  1,645 gzip, 1,555 brotli.
+- List projections that issued one query per row in Python (queue, appointments,
+  result reviews, laboratory worklist) load related patients/sessions/orders in one round
+  trip. Output is unchanged.
+- Every request has a bounded body (1 MiB) and a timeout (default 30 s, 503 so clients
+  treat it as retryable). An interrupted command is resolved by retrying its idempotency
+  key, the contract the tablet workspace already relies on for lost responses.
+- Bounded, lazily created, idle-evicted tenant pools; prepared statements are cached per
+  connection; the erasure write check caches subjects already verified in a transaction.
+- Request ids are validated, echoed and attached to structured JSON logs; responses stay
+  Cache-Control: no-store and X-Content-Type-Options: nosniff.
+- One small static binary per role, graceful shutdown on SIGTERM, a non-root container
+  with a built-in health probe.
+
+Deliberate differences
+
+- Receipts normalize every timestamp to UTC (+00:00). The Python service echoed a
+  caller's original offset for a few fields in the receipt written at creation; values
+  read back from the database were already UTC.
+- JSON bodies are validated strictly by type: a string is not coerced to an integer or
+  boolean (pydantic lax mode did). The workspace sends typed JSON.
+- A database failure other than an integrity conflict answers
+  {"error": {"code": "internal_error"}} with status 500 instead of a plain-text 500.
+- AMQP messages are published persistent with publisher confirms, so an acknowledged
+  event survives a broker restart. W3C traceparent propagation, OpenTelemetry export and
+  Sentry error tracking are not ported; logs are structured JSON with request ids.
+- The hosted test profile (MEDAPP_HOSTED_TEST_PROFILE) checks roster membership and roles
+  but does not validate the professions/capabilities catalog.
+- Clearing a credential review on a membership without an eligibility date answers 409
+  where the Python code raised an unhandled TypeError (500).
+- PostgreSQL only; the SQLite test mode is not carried over.
+
+Not ported in this increment
+
+- app/cli/seed_demo.py (operator-only synthetic fixture): run the Python CLI against the
+  same databases.
+- OpenAPI export: the committed packages/openapi document stays the contract; the Rust
+  routes are tested against it rather than generating it.
+- Schema evolution: new migrations still go through the frozen Alembic chain first; the
+  Rust snapshot is regenerated from it.
+
+Remaining acceptance
+
+Representative-volume load, a staged cutover (one writer, drained outbox, worker
+heartbeat), tablet portrait/landscape and desktop browser acceptance against the Rust
+core (E5), and clinical/legal review of the unchanged signing scheme. The separation
+plan items E2-E6 are unaffected by the language change.
+
+Verification (14 November 2026, disposable PostgreSQL 16 container)
+
+- cargo fmt --check and cargo clippy --all-targets -- -D warnings: clean.
+- cargo test --locked: 133 passed, 0 failed (8 unit, 125 integration).
+  The Python suites test_clinical_journey, test_history_pagination, test_structured_chart,
+  test_prescribing, test_medication_knowledge, test_front_door,
+  test_identity_merge_and_links, test_administration, test_account_erasure,
+  test_scheduling, test_escalation, test_orders_laboratory, test_api, test_tenancy and
+  test_outbox were ported scenario by scenario with their assertions unchanged; no
+  behavioral divergence from the Python service was found. A few tests that paused the
+  Python signer or clock mid-command use real lock waits or a second service composition.
+- tests/python_parity.rs: name keys, identifier normalization, signing digests and
+  idempotency payload hashes equal values produced by the Python code.
+- tests/contract.rs: all 98 operations of packages/openapi/facilityos_service.json route.
+- tests/migrate.rs and a pg_dump comparison: the snapshot schema equals the Alembic-built
+  schema (only PostgreSQL's re-rendering of CHECK ... = ANY(ARRAY[...]) text differs).
+- Binary smoke run: migrate (apply, then no-op), bootstrap (create, then no-op), API
+  /healthz and /readyz, worker heartbeat making /workerz healthy with RabbitMQ deliberately
+  unreachable while outbox retries backed off without losing the event.
+- cargo build --release --locked --bins succeeded. The container image build was not
+  completed: the base-image download from the registry did not finish within the time
+  limit on this machine. Hosted CI has not been run.
+- Not verified: browser/tablet workflows against the Rust core, RabbitMQ delivery to a
+  live broker, representative data volume.

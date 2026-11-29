@@ -1,9 +1,11 @@
 PYTHON := $(CURDIR)/.venv/bin/python
 SERVICE := backend/services/facilityos_service
 WEB := frontend/facilityos_web
+CORE := backend/services/facilityos_core
+CARGO ?= cargo
 COMPOSE := docker compose --project-name facilityos --env-file .env -f infra/docker/compose.yml
 
-.PHONY: install install-backend install-frontend check test test-backend test-runtime test-frontend build contracts contracts-check infra-up migrate-control app-up
+.PHONY: install install-backend install-frontend check test test-backend test-runtime test-frontend build contracts contracts-check infra-up migrate-control app-up check-core test-core build-core app-up-rust
 
 install: install-backend install-frontend
 
@@ -55,3 +57,17 @@ migrate-control:
 
 app-up:
 	$(COMPOSE) up -d api worker web
+
+# Rust clinical core (backend/services/facilityos_core). Integration tests need
+# FACILITYOS_TEST_DATABASE_URL: a disposable PostgreSQL server with a CREATEDB role.
+check-core:
+	cd $(CORE) && $(CARGO) fmt --check && $(CARGO) clippy --all-targets --locked -- -D warnings
+
+test-core:
+	cd $(CORE) && $(CARGO) test --locked
+
+build-core:
+	cd $(CORE) && $(CARGO) build --release --locked --bins
+
+app-up-rust:
+	$(COMPOSE) -f infra/docker/compose.rust.yml up -d api worker web

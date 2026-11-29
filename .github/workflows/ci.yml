@@ -33,6 +33,25 @@ jobs:
       - run: make test-runtime test-backend
       - run: .venv/bin/python scripts/export_openapi.py --check
 
+  core:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+        env:
+          POSTGRES_USER: facilityos
+          POSTGRES_PASSWORD: facilityos-ci-only
+          POSTGRES_DB: facilityos_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U facilityos -d facilityos_test" --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      FACILITYOS_TEST_DATABASE_URL: postgres://facilityos:facilityos-ci-only@127.0.0.1:5432/facilityos_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - run: make check-core
+      - run: make test-core
+
   workspace:
     runs-on: ubuntu-latest
     steps:

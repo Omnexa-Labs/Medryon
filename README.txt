@@ -87,9 +87,27 @@ after npm registry downloads reset/timed out on the default Docker network:
 The Dockerfile retains verified registry downloads in a BuildKit cache. See the
 extraction status for the failed attempts and final build evidence.
 
+Rust clinical core
+
+The core API and worker are rewritten in Rust (Axum, sqlx/PostgreSQL) in
+backend/services/facilityos_core. It uses the same databases, schema heads, environment
+variables and HTTP contract; the web workspace is unchanged. See
+docs/architecture/0002_RUST_CORE.txt and backend/services/facilityos_core/README.txt.
+Requires a stable Rust toolchain (cargo). Integration tests need
+FACILITYOS_TEST_DATABASE_URL pointing at a disposable PostgreSQL server (CREATEDB role).
+
+  make check-core test-core build-core
+  docker build -f backend/services/facilityos_core/Dockerfile -t facilityos/core-rs:local .
+  make app-up-rust
+
+The Python service stays the reference implementation and owns the frozen Alembic chain
+and the synthetic demo CLI. Never run the Python and Rust API/worker as simultaneous
+writers of one deployment.
+
 Project map
 
-  backend/services/facilityos_service  core API, worker, domain, migrations/tests
+  backend/services/facilityos_core     Rust core API, worker, migrate/bootstrap CLIs, tests
+  backend/services/facilityos_service  Python reference API, worker, domain, migrations/tests
   backend/shared                     FacilityOS-owned Python runtime
   frontend/facilityos_web             web workspace and server-side web adapter
   packages/portal-server             FacilityOS-owned session/HTTP runtime
