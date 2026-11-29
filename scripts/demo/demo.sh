@@ -1,16 +1,12 @@
 #!/usr/bin/env bash
-# FacilityOS synthetic demo stack: Rust core API/worker + staff workspace.
-#   scripts/demo/demo.sh up      check ports, start infra, migrate, seed, start processes
-#   scripts/demo/demo.sh status  show process, port and health state
-#   scripts/demo/demo.sh down    stop processes, remove containers, volumes and generated secrets
-#   scripts/demo/demo.sh reset   down + up (fresh synthetic databases; evidence is never deleted in place)
-# Synthetic data only. Generated secrets live in .demo/ (git-ignored) and are removed by `down`.
-# The demo token is a synthetic fixture: it is NOT independent workforce authentication.
-set -euo pipefail
+# Synthetic Rust API/worker + web workspace. See docs/delivery/04_MAIN_INTEGRATION.txt.
+# Generated credentials and keys stay in .demo/; real frontend settings are never edited.
+# Demo identities do not establish independent workforce authentication or eligibility.
+set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 STATE="$ROOT/.demo"
-PROJECT="facilityos-demo"
+PROJECT="facilityos-demo-$(printf '%s' "$ROOT" | sha256sum | cut -c1-12)"
 COMPOSE=(docker compose --project-name "$PROJECT" --env-file "$STATE/compose.env"
   -f "$ROOT/infra/docker/compose.yml" -f "$ROOT/infra/docker/compose.demo.yml")
 CORE="$ROOT/backend/services/facilityos_core"
@@ -19,33 +15,60 @@ WEB="$ROOT/frontend/facilityos_web"
 AUTHORITY="synthetic-demo-clinic"
 PG_PORT="${DEMO_PG_PORT:-5545}"
 AMQP_PORT="${DEMO_AMQP_PORT:-5673}"
-API_PORT=8021   # fixed by the seed's web env file
-WEB_PORT=3005   # fixed by the web dev script
+API_PORT="${DEMO_API_PORT:-8021}"
+WEB_PORT="${DEMO_WEB_PORT:-3005}"
+BUILD_PROFILE="${DEMO_BUILD_PROFILE:-debug}"
+TARGET="${CARGO_TARGET_DIR:-$CORE/target}"
+[[ "$TARGET" = /* ]] || TARGET="$CORE/$TARGET"
 
 log() { printf '[demo] %s\n' "$*"; }
-die() { printf '[demo] ERROR: %s\n' "$*" >&2; exit 1; }
-
-port_busy() { ss -ltnH "sport = :$1" 2>/dev/null | grep -q .; }
+die() { printf '[demo] ERROR: %s\n' "$*" >&2; return 1; }
+port_busy() { [[ -n "$(ss -ltnH "sport = :$1")" ]]; }
 
 check_ports() {
-  local busy=()
-  for p in "$PG_PORT" "$AMQP_PORT" "$API_PORT" "$WEB_PORT"; do
-    port_busy "$p" && busy+=("$p")
+  local name p candidate reserved=" "
+  for name in PG_PORT AMQP_PORT API_PORT WEB_PORT; do
+    p="${!name}"
+    [[ "$p" =~ ^[0-9]{1,5}$ ]] && ((10#$p >= 1024 && 10#$p <= 65435)) || {
+      die "$name must be between 1024 and 65435"; return 1;
+    }
+    p=$((10#$p))
+    for ((candidate=p; candidate<=p+100; candidate++)); do
+      [[ "$reserved" != *" $candidate "* ]] && ! port_busy "$candidate" && break
+    done
+    ((candidate<=p+100)) || { die "no available port near $p"; return 1; }
+    printf -v "$name" '%s' "$candidate"
+    reserved+="$candidate "
   done
-  ((${#busy[@]} == 0)) || die "ports in use: ${busy[*]} (inspect with: ss -ltnp). Nothing was started."
-  log "ports $PG_PORT $AMQP_PORT $API_PORT $WEB_PORT are free"
+  log "selected ports: PostgreSQL $PG_PORT, RabbitMQ $AMQP_PORT, API $API_PORT, web $WEB_PORT"
 }
 
-secret() { head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 40; }
+owned_state() {
+  [[ -d "$STATE" && ! -L "$STATE" && -f "$STATE/owner" && "$(cat "$STATE/owner")" = "$ROOT" ]] || {
+    die "unrecognised demo state at $STATE; leaving it untouched"; return 1;
+  }
+}
+
+load_ports() {
+  # Read numeric values only; do not execute a saved state file.
+  local name value
+  while IFS='=' read -r name value; do
+    case "$name" in PG_PORT|AMQP_PORT|API_PORT|WEB_PORT) ;; *) return 1 ;; esac
+    [[ "$value" =~ ^[0-9]{4,5}$ ]] && ((value >= 1024 && value <= 65535)) || return 1
+    printf -v "$name" '%s' "$value"
+  done <"$STATE/ports"
+}
+
+secret() { od -An -N24 -tx1 /dev/urandom | tr -d ' \n'; }
 
 write_env() {
-  mkdir -p "$STATE"; chmod 700 "$STATE"
   local db_pw broker_pw jwt
   db_pw="$(secret)"; broker_pw="$(secret)"; jwt="demo-only-$(secret)"
   local control="postgresql+asyncpg://facilityos:$db_pw@127.0.0.1:$PG_PORT/fos_demo_control"
   local tenant="postgresql+asyncpg://facilityos:$db_pw@127.0.0.1:$PG_PORT/fos_demo_tenant"
-  umask 077
-  cat >"$STATE/compose.env" <<EOF
+  printf 'PG_PORT=%s\nAMQP_PORT=%s\nAPI_PORT=%s\nWEB_PORT=%s\n' \
+    "$PG_PORT" "$AMQP_PORT" "$API_PORT" "$WEB_PORT" >"$STATE/ports"
+  cat >"$STATE/compose.env" <<ENVFILE
 FACILITYOS_DB_USER=facilityos
 FACILITYOS_DB_PASSWORD=$db_pw
 FACILITYOS_POSTGRES_PORT=$PG_PORT
@@ -53,8 +76,8 @@ FACILITYOS_BROKER_USER=facilityos
 FACILITYOS_BROKER_PASSWORD=$broker_pw
 FACILITYOS_JWT_SECRET=$jwt
 DEMO_AMQP_PORT=$AMQP_PORT
-EOF
-  cat >"$STATE/core.env" <<EOF
+ENVFILE
+  cat >"$STATE/core.env" <<ENVFILE
 ENV=development
 FACILITYOS_ENV=development
 FACILITYOS_DATABASE_URL=$control
@@ -62,35 +85,77 @@ FACILITYOS_TENANT_DATABASES='{"$AUTHORITY":"$tenant"}'
 FACILITYOS_JWT_SECRET=$jwt
 FACILITYOS_AMQP_URL=amqp://facilityos:$broker_pw@127.0.0.1:$AMQP_PORT/facilityos
 FACILITYOS_BIND=127.0.0.1:$API_PORT
-FACILITYOS_SIGNING_PRIVATE_KEY_FILE=$STATE/attestation.pem
 FACILITYOS_SIGNING_KEY_ID=synthetic-demo-key
 FACILITYOS_SIGNING_APPROVAL_REFERENCE=SYNTHETIC-TRAINING-ONLY-NO-CLINICAL-APPROVAL
-EOF
+ENVFILE
+  printf 'FACILITYOS_SIGNING_PRIVATE_KEY_FILE=%q\n' "$STATE/attestation.pem" >>"$STATE/core.env"
 }
 
 load_core_env() { set -a; # shellcheck disable=SC1091
   . "$STATE/core.env"; set +a; }
 
-wait_for() { # name, command...
+wait_for() {
   local name="$1"; shift
-  for _ in $(seq 60); do "$@" >/dev/null 2>&1 && { log "$name ready"; return 0; }; sleep 1; done
+  for _ in {1..60}; do "$@" >/dev/null 2>&1 && { log "$name ready"; return 0; }; sleep 1; done
   die "$name did not become ready"
 }
 
-start_bg() { # name, logfile, command...
-  local name="$1" logf="$2"; shift 2
+# Linux /proc start time prevents a stale PID file from signalling a reused PID.
+process_token() {
+  local stat
+  [[ "$1" =~ ^[0-9]+$ && -r "/proc/$1/stat" ]] || return 1
+  stat="$(cat "/proc/$1/stat" 2>/dev/null)" || return 1
+  stat="${stat##*) }"
+  local fields; read -ra fields <<<"$stat"
+  [[ "${fields[0]}" != Z ]] || return 1
+  printf '%s\n' "${fields[19]}"
+}
+
+start_bg() {
+  local name="$1" logf="$2" pid token; shift 2
   nohup "$@" >"$logf" 2>&1 &
-  echo $! >"$STATE/$name.pid"
-  log "$name started (pid $(cat "$STATE/$name.pid"), log $logf)"
+  pid=$!
+  token="$(process_token "$pid")"
+  printf '%s %s\n' "$pid" "$token" >"$STATE/$name.pid"
+  log "$name started (pid $pid, log $logf)"
+}
+
+startup_failed() {
+  local code="$1"
+  trap - ERR INT TERM
+  local logs=("$STATE"/*.log)
+  if [[ -f "${logs[0]}" ]]; then
+    local failure="$ROOT/.cache/demo-failures/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+    if mkdir -p -m 700 "$failure" && cp "${logs[@]}" "$failure/"; then
+      log "startup diagnostics saved privately in $failure"
+    else
+      log "could not retain startup diagnostics; continuing resource cleanup"
+    fi
+  fi
+  log "startup failed; removing this checkout's demo resources"
+  down || log "cleanup incomplete; state retained in $STATE for another down attempt"
+  exit "$code"
 }
 
 up() {
-  [[ -e "$STATE/compose.env" ]] && die "a demo stack already exists; run: $0 down (or reset)"
+  [[ ! -e "$STATE" && ! -L "$STATE" ]] || { die "demo state already exists; inspect status, then down or reset"; return 1; }
+  command -v ss >/dev/null
   check_ports
+  case "$BUILD_PROFILE" in debug|release) ;; *) die "DEMO_BUILD_PROFILE must be debug or release"; return 1 ;; esac
+  umask 077
+  mkdir -m 700 "$STATE"
+  printf '%s\n' "$ROOT" >"$STATE/owner"
+  trap 'startup_failed $?' ERR
+  trap 'startup_failed 130' INT
+  trap 'startup_failed 143' TERM
   write_env
-  log "building Rust core binaries (release)"
-  (cd "$CORE" && cargo build --release --locked --bins -q)
+  log "building Rust core binaries ($BUILD_PROFILE)"
+  local build=(cargo build --locked --bins)
+  [[ "$BUILD_PROFILE" != release ]] || build+=(--release)
+  (cd "$CORE" && "${build[@]}")
   log "starting PostgreSQL and RabbitMQ (compose project $PROJECT)"
+  # Mark before attempting startup: partial Compose failures also need cleanup.
+  touch "$STATE/infra-started"
   "${COMPOSE[@]}" up -d --wait postgres rabbitmq
   for db in fos_demo_control fos_demo_tenant; do
     "${COMPOSE[@]}" exec -T postgres psql -q -U facilityos -d facilityos_control \
@@ -98,65 +163,101 @@ up() {
   done
   load_core_env
   log "applying schema with the Rust migrator"
-  "$CORE/target/release/facilityos-migrate" --store control
-  "$CORE/target/release/facilityos-migrate" --store tenant --authority "$AUTHORITY"
+  "$TARGET/$BUILD_PROFILE/facilityos-migrate" --store control
+  "$TARGET/$BUILD_PROFILE/facilityos-migrate" --store tenant --authority "$AUTHORITY"
   log "seeding synthetic records (Python operator CLI)"
-  rm -f "$WEB/.env.local.demo-backup"
-  [[ -e "$WEB/.env.local" ]] && mv "$WEB/.env.local" "$WEB/.env.local.demo-backup"
   (cd "$SERVICE" && "$ROOT/.venv/bin/python" -m app.cli.seed_demo \
-      --key-file "$STATE/attestation.pem" --web-env "$WEB/.env.local")
-  start_bg api "$STATE/api.log" "$CORE/target/release/facilityos-api"
-  wait_for "API /readyz" curl -fsS "http://127.0.0.1:$API_PORT/readyz"
-  start_bg worker "$STATE/worker.log" "$CORE/target/release/facilityos-worker"
-  wait_for "worker heartbeat /workerz" curl -fsS "http://127.0.0.1:$API_PORT/workerz"
+      --key-file "$STATE/attestation.pem" --web-env "$STATE/web.env")
+  start_bg api "$STATE/api.log" "$TARGET/$BUILD_PROFILE/facilityos-api"
+  wait_for "API /readyz" curl --max-time 3 -fsS "http://127.0.0.1:$API_PORT/readyz"
+  start_bg worker "$STATE/worker.log" "$TARGET/$BUILD_PROFILE/facilityos-worker"
+  wait_for "worker heartbeat /workerz" curl --max-time 3 -fsS "http://127.0.0.1:$API_PORT/workerz"
   if [[ ! -f "$ROOT/packages/portal-server/dist/security-headers.js" ]]; then
-    log "building the local portal-server package (needed by next.config.mjs)"
     npm --prefix "$ROOT/packages/portal-server" run build --silent
   fi
-  start_bg web "$STATE/web.log" env -u ENV npm --prefix "$WEB" run dev
-  wait_for "web workspace" curl -fsS -o /dev/null "http://127.0.0.1:$WEB_PORT/"
+  # Only the web process receives demo tokens; never load or move .env.local here.
+  (
+    set -a
+    # shellcheck disable=SC1091
+    . "$STATE/web.env"
+    set +a
+    export FACILITYOS_WEB_ORIGIN="http://127.0.0.1:$WEB_PORT"
+    export FACILITYOS_WEB_API_URL="http://127.0.0.1:$API_PORT"
+    export FACILITYOS_WEB_REDIS_URL="" FACILITYOS_WEB_PLATFORM_URL=""
+    export ENV=development NODE_ENV=development
+    unset FACILITYOS_SIGNING_PRIVATE_KEY_FILE FACILITYOS_JWT_SECRET
+    unset FACILITYOS_DATABASE_URL FACILITYOS_TENANT_DATABASES FACILITYOS_AMQP_URL
+    cd "$WEB"
+    start_bg web "$STATE/web.log" node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port "$WEB_PORT"
+  )
+  wait_for "web workspace" curl --max-time 3 -fsS -o /dev/null "http://127.0.0.1:$WEB_PORT/"
+  trap - ERR INT TERM
   log "open http://127.0.0.1:$WEB_PORT and choose a synthetic role"
 }
 
-descendants() { # all descendant pids of $1, deepest first
+descendants() {
   local child
   for child in $(pgrep -P "$1" 2>/dev/null); do descendants "$child"; echo "$child"; done
+  return 0
 }
 
 stop_pid() {
-  local f="$STATE/$1.pid"
+  local f="$STATE/$1.pid" pid token current child
   [[ -f "$f" ]] || return 0
-  local pid; pid="$(cat "$f")"
-  if kill -0 "$pid" 2>/dev/null; then
-    local tree; tree="$(descendants "$pid") $pid"   # npm > sh > next-server: stop the whole tree
-    kill -TERM $tree 2>/dev/null || true
-    for _ in $(seq 20); do kill -0 $tree 2>/dev/null || break; sleep 0.5; done
-    kill -KILL $tree 2>/dev/null || true
+  read -r pid token <"$f"
+  current="$(process_token "$pid")" || current=""
+  if [[ -n "$token" && "$token" = "$current" ]]; then
+    local tree; tree="$(descendants "$pid") $pid"
+    local -A tokens=()
+    for child in $tree; do
+      tokens[$child]="$(process_token "$child")" || true
+      [[ -z "${tokens[$child]}" ]] || kill -TERM "$child" 2>/dev/null || true
+    done
+    for _ in {1..20}; do
+      local alive=0
+      for child in "${!tokens[@]}"; do
+        current="$(process_token "$child")" || current=""
+        [[ -z "$current" || "$current" != "${tokens[$child]}" ]] || alive=1
+      done
+      ((alive)) || break
+      sleep 0.5
+    done
+    for child in "${!tokens[@]}"; do
+      current="$(process_token "$child")" || current=""
+      [[ -z "$current" || "$current" != "${tokens[$child]}" ]] || kill -KILL "$child" 2>/dev/null || true
+    done
   fi
-  rm -f "$f"; log "$1 stopped"
+  rm -f "$f"
+  log "$1 stopped (or no matching owned process remains)"
 }
 
 down() {
-  for p in web worker api; do stop_pid "$p"; done
-  if [[ -f "$STATE/compose.env" ]]; then
-    "${COMPOSE[@]}" down --volumes --remove-orphans
+  [[ -e "$STATE" || -L "$STATE" ]] || { log "no demo state; nothing to stop"; return 0; }
+  owned_state || return 1
+  for p in web worker api; do stop_pid "$p" || return 1; done
+  if [[ -f "$STATE/infra-started" ]]; then
+    "${COMPOSE[@]}" down --volumes --remove-orphans || return 1
   fi
-  rm -f "$WEB/.env.local"
-  [[ -e "$WEB/.env.local.demo-backup" ]] && mv "$WEB/.env.local.demo-backup" "$WEB/.env.local"
-  rm -rf "$STATE"
-  log "demo resources removed (containers, volumes, key, env files)"
-  local busy=0
-  for p in "$API_PORT" "$WEB_PORT"; do port_busy "$p" && { log "ERROR: port $p still in use after down (inspect: ss -ltnp)"; busy=1; }; done
-  return "$busy"
+  rm -rf "$STATE" || return 1
+  log "demo resources removed (owned containers, volumes, key and env files)"
 }
 
 status() {
+  [[ -e "$STATE" || -L "$STATE" ]] || { log "no demo state"; return 0; }
+  owned_state
+  load_ports
   for p in api worker web; do
-    if [[ -f "$STATE/$p.pid" ]] && kill -0 "$(cat "$STATE/$p.pid")" 2>/dev/null; then
-      log "$p running (pid $(cat "$STATE/$p.pid"))"; else log "$p not running"; fi
+    local pid token current=""
+    if [[ -f "$STATE/$p.pid" ]]; then
+      read -r pid token <"$STATE/$p.pid"
+      current="$(process_token "$pid")" || current=""
+    fi
+    if [[ -n "$current" && "$current" = "$token" ]]; then
+      log "$p running (pid $pid)"; else log "$p not running"; fi
   done
-  curl -fsS "http://127.0.0.1:$API_PORT/readyz" >/dev/null 2>&1 && log "readyz ok" || log "readyz unavailable"
-  curl -fsS "http://127.0.0.1:$API_PORT/workerz" >/dev/null 2>&1 && log "workerz ok" || log "workerz stale/unavailable"
+  curl --max-time 3 -fsS "http://127.0.0.1:$API_PORT/readyz" >/dev/null 2>&1 && log "readyz ok" || log "readyz unavailable"
+  curl --max-time 3 -fsS "http://127.0.0.1:$API_PORT/workerz" >/dev/null 2>&1 && log "workerz ok" || log "workerz stale/unavailable"
+  log "workspace http://127.0.0.1:$WEB_PORT"
   docker ps --filter "label=com.docker.compose.project=$PROJECT" --format '[demo] container {{.Names}} {{.Status}}'
 }
 

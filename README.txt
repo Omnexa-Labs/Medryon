@@ -104,6 +104,18 @@ The Python service stays the reference implementation and owns the frozen Alembi
 and the synthetic demo CLI. Never run the Python and Rust API/worker as simultaneous
 writers of one deployment.
 
+Synthetic stakeholder demo
+
+The Medryon research review and ten-business-day plan are in docs/delivery/.
+See docs/delivery/04_MAIN_INTEGRATION.txt for the current runbook, merge evidence,
+verification limits and remaining work. After installing this checkout's locked
+dependencies, make demo-up starts isolated PostgreSQL/RabbitMQ, the Rust core API
+and worker, and the web workspace. It selects free loopback ports and prints the
+workspace URL. make demo-status inspects it; make demo-down removes its synthetic
+data, generated keys and credentials; make demo-reset starts a fresh fixture.
+The launcher never edits frontend .env.local files. Synthetic sign-in works only
+in development; it does not replace workforce authentication or clinical approval.
+
 Project map
 
   backend/services/facilityos_core     Rust core API, worker, migrate/bootstrap CLIs, tests

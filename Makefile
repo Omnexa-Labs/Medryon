@@ -5,7 +5,7 @@ CORE := backend/services/facilityos_core
 CARGO ?= cargo
 COMPOSE := docker compose --project-name facilityos --env-file .env -f infra/docker/compose.yml
 
-.PHONY: install install-backend install-frontend check test test-backend test-runtime test-frontend build contracts contracts-check infra-up migrate-control app-up check-core test-core build-core app-up-rust
+.PHONY: install install-backend install-frontend check test test-backend test-runtime test-frontend build contracts contracts-check infra-up migrate-control app-up check-core test-core build-core app-up-rust demo-up demo-down demo-reset demo-status test-demo
 
 install: install-backend install-frontend
 
@@ -71,3 +71,10 @@ build-core:
 
 app-up-rust:
 	$(COMPOSE) -f infra/docker/compose.rust.yml up -d api worker web
+
+# Isolated, synthetic-only Rust demo; settings/keys stay in ignored .demo/.
+demo-up demo-down demo-reset demo-status:
+	./scripts/demo/demo.sh $(patsubst demo-%,%,$@)
+
+test-demo:
+	$(PYTHON) -m unittest discover -s scripts/demo -p 'test_*.py' -v

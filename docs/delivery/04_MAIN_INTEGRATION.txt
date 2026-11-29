@@ -1,0 +1,136 @@
+FACILITYOS / MEDRYON: MAIN CHECKOUT INTEGRATION
+29 November 2026
+
+Decision and integration
+
+Trajectory A is the stronger handoff for the research-and-two-day task. Its
+corpus index maps the research to a dated ten-business-day plan, it protects the
+existing Rust clinical core, fixes an observed test-harness shutdown hang, and
+runs the demo with the Rust API and worker. Trajectory B provides useful research
+notes and a browser-journey script, but its default demo uses the Python service
+and defers Rust qualification. Neither handoff establishes full stakeholder or
+clinical acceptance.
+
+The main checkout is /home/kcapocheers/Desktop/FacilityOS on
+codex/standalone-extraction. The selected current run was the A copy under
+~/.cache/claude-hfi/c1f98c64/, not the older elm/oak Rust-port run.
+
+Before integration, the uncommitted main Rust/research files were compared with
+A's baseline: all 89 paths matched except the additive .demo ignore rule. A
+source-only recovery snapshot was saved outside the repository:
+/home/kcapocheers/.cache/facilityos-recovery/20261129-main-before-medryon-s13joive
+Existing main work was checkpointed as cb083b6; A's delivery commit 36ffc869 was cherry-picked
+as ec4b554. No B source, sibling MedAPP files, private settings, credentials,
+patient data or generated build directories were imported.
+
+The source files under backend/services/facilityos_core match A (75 files).
+All 30 extracted architecture documents match the retained archive bytes.
+The original research and frozen extraction/blueprint records were preserved.
+The corpus-reading statements in 00_CORPUS_INDEX.txt and runtime observations in
+03_IMPLEMENTATION_LOG.txt are A's historical records, not a claim that the merge
+review independently repeated every read or browser workflow.
+
+What is delivered, and what remains
+
+01_TWO_WEEK_DEMO_PLAN.txt is the programme plan. Its calendar assumes 26 November
+through 9 December, with days 1-2 credited to the Rust foundation already present
+at takeover. This integration does not present that existing work as two new days
+of feature development. The imported additions are the research synthesis, plan,
+Rust-first capability decision, harness fix and synthetic demo tooling/evidence.
+
+Days 3-10 still contain implementation and acceptance work: complete browser
+writes/signing/orders/lab/administration, tablet layout and persistent patient
+context, the Medryon shell, work/summary surfaces, pharmacy verification/supply,
+and governed evidence review. The supplied screenshots prove initial rendering,
+not those workflows. ADRs 0004/0005 and the Rust contract-extension artifact
+referenced in the plan are future work, not delivered files. Independent
+workforce identity remains E2; synthetic demo
+tokens and eligibility fixtures are not professional approval. No new pharmacy,
+AI, independent identity, native tablet app or production deployment is claimed.
+The tablet deliverable in this plan is the responsive web workspace.
+
+Integration fixes
+
+- Demo teardown no longer deletes or moves frontend .env.local or a backup.
+  Generated demo tokens stay in private, ignored .demo/web.env; private core
+  credentials are not passed to the web process.
+- Every checkout gets its own Compose project name and state ownership marker.
+  Unknown state is left untouched. Process start times guard stale PID files.
+- Failed startup cleans up its owned resources. Failed infrastructure cleanup
+  keeps the state/credentials needed to retry teardown. Startup diagnostics are
+  retained privately under ignored .cache/demo-failures/ without copying keys or
+  environment files.
+- Busy ports select free alternatives, including duplicate requested ports.
+  Selected ports are saved for status; web origin and API URL follow them.
+- Debug binaries are the development default to avoid a cold release build on
+  every initial demo. DEMO_BUILD_PROFILE=release opts into release binaries.
+- Make targets expose the launcher and focused failure-path tests. .demo is
+  excluded from both Git and the container build context.
+
+Runbook (synthetic data only)
+
+Install this checkout's locked dependencies using make install; install a stable
+Rust toolchain and have Docker available. Inspect existing servers first.
+
+  make test-demo
+  make demo-up
+  make demo-status
+  make demo-down
+  make demo-reset
+
+Default starting ports are PG 5545, RabbitMQ 5673, API 8021 and web 3005. The
+launcher checks listeners and chooses another free port when needed. It prints
+the actual workspace URL. DEMO_PG_PORT, DEMO_AMQP_PORT, DEMO_API_PORT and
+DEMO_WEB_PORT choose starting ports. CARGO_TARGET_DIR is supported as a compiler
+cache location; it is not a dependency on another application checkout.
+
+PostgreSQL and RabbitMQ are disposable, loopback-only containers. Rust applies
+the frozen control/tenant snapshots; the retained Python operator CLI seeds
+explicit fos_demo_* databases. Only Rust runs as API/worker. Use the synthetic
+role selector in the development web workspace. Credentials expire after two
+hours; reset creates a fresh fixture. down/reset irreversibly discard THIS demo's
+synthetic databases, volumes, generated key and tokens. No real accounts or
+clinical data may be used. Do not run old and new writers against one database.
+
+If startup or down fails, inspect the reported local logs and retry down. Startup
+logs survive successful automatic cleanup under .cache/demo-failures/. Do not
+remove state before cleanup succeeds. If ownership validation fails, inspect the
+state manually rather than deleting arbitrary files/processes. The older
+03_IMPLEMENTATION_LOG teardown instructions and fixed-port/.env.local behaviour
+are historical; this runbook describes the integrated launcher.
+
+Verification in the main checkout
+
+- Rust: 133 tests passed (8 unit, 125 integration/parity), using a dedicated,
+  disposable PostgreSQL 16 server. Includes clinical authority, cross-patient
+  scopes, signing/claim races, idempotency, migration states and all 98 baseline
+  OpenAPI operations. The test container was removed after the run.
+- cargo fmt --check and clippy --all-targets --locked -D warnings passed.
+  Source was compiled from the main checkout using CARGO_TARGET_DIR as a warm
+  compiler cache; no application dependency points at that cache/worktree.
+- Demo lifecycle: 8 tests passed. These use fake external commands to exercise
+  destructive/error paths without real accounts or Docker data. They cover
+  settings preservation, foreign state, busy ports, failed startup/cleanup,
+  stale PIDs and diagnostic retention. They do not establish browser acceptance.
+- Portal/session package: 149 tests passed. Web TypeScript check passed.
+- Web component suite: 78 passed, 2 failed on the final rerun. The draft/freeze/
+  issue prescribing test exceeds its default 5-second timeout; the following
+  withdrawal test receives an incorrect reason string. The first, overlapping
+  run had 74 pass and 6 fail (five timeouts and one reason-string assertion).
+  No frontend product/test source was changed in this integration. These are
+  unresolved checks, not a green frontend acceptance result.
+- Runtime independence, script syntax, focused Python lint and Git whitespace
+  checks passed. Selected source had no detected private keys/tokens/private
+  environment files or generated build directories.
+- Main demo attempt: real PostgreSQL/RabbitMQ started; Rust control and tenant
+  migrations, Python synthetic seed, Rust /readyz and /workerz passed. The web
+  exceeded startup readiness while its cold compilation overlapped other checks.
+  Automatic cleanup removed the owned processes, containers, volumes and private
+  state; ports 5545/5673/8021/3005 were verified free. That cleanup also removed
+  the database mistakenly shared with the initial Rust test attempt, causing
+  database-shutdown failures. The successful full Rust run used a separate server.
+  A successful complete web up/down cycle has NOT been qualified in main yet.
+- No new production/container build, hosted CI, browser writes, physical-tablet
+  acceptance or deployment was performed. Existing screenshot observations are
+  A's historical evidence. Day 3 must complete the web startup and browser journey
+  before stakeholder-readiness is claimed.
