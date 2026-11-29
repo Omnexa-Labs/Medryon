@@ -1,0 +1,49 @@
+0003 NEW CAPABILITIES ARE RUST-FIRST
+29 November 2026 - Status: accepted - Owner: delivery engineer - Review: after demo
+
+Context
+
+0002 made the Rust core the runtime implementation and kept the Python service as
+reference, Alembic owner and seed CLI. The two-week demo plan
+(docs/delivery/01_TWO_WEEK_DEMO_PLAN.txt) adds capabilities (pharmacist
+verification and supply, governed evidence review). Implementing every new
+capability twice would halve delivery capacity and create two writers' worth of
+behaviour to keep in parity.
+
+Options
+
+ A. Implement each new capability in Python and Rust (parity preserved, double cost).
+ B. Implement in Rust only; keep schema ownership in the Alembic chain; freeze the
+    Python reference at the 98-operation contract.
+ C. Move schema ownership to Rust migrations now.
+
+Decision
+
+B. New capabilities are implemented in the Rust core only.
+
+ - Schema: every new table/column is first an additive Alembic revision in the
+   frozen chain (no grants, no clinical limits), then the Rust schema snapshot is
+   regenerated from an Alembic-built database and compared (tests/migrate.rs).
+   facilityos-migrate keeps applying the snapshot only to empty databases.
+ - Contract: packages/openapi/facilityos_service.json remains the Python-exported,
+   frozen 98-operation baseline, so `make contracts-check` keeps its meaning.
+   New Rust-owned operations are documented in
+   packages/openapi/facilityos_core_extensions.json. tests/contract.rs asserts that
+   every operation in both documents is routed. Generated TypeScript types include
+   both documents.
+ - The Python reference does not serve new operations. Running it against a
+   database that contains newer tables is harmless (it never reads them), but it
+   must still never run as a second writer (0002, E-01 in the plan).
+
+Rationale
+
+Keeps one authoritative writer, preserves the historical schema chain and existing
+contract checks, and spends delivery time once.
+
+Consequences
+
+ - Behavioural parity claims in 0002 apply to the 98 baseline operations only.
+ - Retiring the Python reference later requires moving Alembic ownership (option C)
+   in its own decision.
+ - Every new operation must carry duplicate-key, stale-version and unauthorised
+   tests in the Rust suite (MED-ARCH-016-R01).

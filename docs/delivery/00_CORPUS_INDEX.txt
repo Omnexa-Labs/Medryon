@@ -1,0 +1,102 @@
+FACILITYOS / MEDRYON RESEARCH CORPUS: INDEX AND READING RECORD
+29 November 2026 - written by the engineer taking over delivery
+
+Purpose
+
+Records which documents exist, what each contributes, how they were read and how
+conflicts between them are resolved for the demo programme. It is a reading
+record, not a new specification. Frozen historical documents were not edited.
+
+Archive handling
+
+docs/Medryon_Architecture_Complete.zip (30 files, 362,109 bytes) was extracted to
+docs/medryon_architecture_unzipped/Medryon_Architecture/. The zip is kept as the
+original artifact. Four loose copies in docs/ are byte-identical to archive members
+(verified with cmp):
+  docs/Medryon_Master_Architecture.md                       = MED-ARCH-001
+  docs/MED-ARCH-002_FacilityOS_Migration_Architecture.md     = MED-ARCH-002
+  docs/MED-ARCH-003_Clinical_Operating_Kernel.md             = MED-ARCH-003
+  docs/MED-ARCH-004_Institutional_and_Department_Architecture.md = MED-ARCH-004
+Unique corpus: 45 documents (about 1.2 MB of text) plus machine-readable ledgers.
+
+How it was read
+
+Every document was read in full. The engineer read the scope-driving documents
+personally (MED-ARCH-001, 002, 026, 15_COMPLETION_PLAN, 0001, 0002, the extraction
+status and plan). Six parallel reviewers each read one group line by line and
+returned structured digests (requirements, state machines, invariants, phasing,
+2-week feasibility, conflicts). Their findings were checked against the code.
+
+Document groups and what each contributes
+
+A. Medryon architecture series (Omnexa Labs, v0.1 proposed, 28 Nov 2026)
+  001 Master architecture      Vision, 19 domains, kernel, MedMD, simulation,
+                               design palette (only concrete hex tokens in corpus),
+                               navigation, patient workspace, 10-phase roadmap.
+  002 FacilityOS migration     Invariants (one writer, no AI promotion), discovery
+                               gate, ownership epochs, MIG-001..011 work packages.
+  003 Clinical kernel          Command pipeline, information classes, proposal
+                               lifecycle ("acceptance is not execution").
+  004 Institution/department   Tenant>org>facility>unit, specialty packages,
+                               authorization chain, context switching.
+  005 Patient state            Epistemic classes, bitemporal facts, snapshot
+                               manifest, "missing is never normal or zero".
+  006 Workflow engine          Durable tasks/timers; notification != acknowledgement.
+  007 MedMD integration        Investigation lifecycle, proposal payload, hard
+                               blocks, review UI rules (not chat-only).
+  008 Intelligence infra       Model registry, NO_APPROVED_MODEL, capability kill
+                               switch, no PHI to external providers without approval.
+  009 Research                 Fully isolated research environment (long horizon).
+  010-030 (templated; real content is section 2 of each, 8-9 requirements):
+    010 interop, 011 safety, 012 security, 013 infra, 014 UI IA (three-region
+    layout, persistent banner, task inbox, state set), 015 design system (token
+    categories only, no values), 016 testing (duplicate/stale/unauthorized negative
+    triad), 017 engineering (vertical slice before AI, flags default off),
+    018-025 simulation/twins/visualization/pharmacology/HPC/V&V/virtual trials
+    (long horizon), 026 roadmap (phases 0-5, evidence-gated, no dates),
+    027 repository, 028 API/event standards, 029 ops runbooks, 030 ADR governance.
+
+B. MedMD documents
+  Clinical Intelligence Harness Blueprint (v1.0, 28 Nov)   Buildable harness:
+    hypothesis ledger, ClinicalReasoningArtifact, SafetyReport states, authority
+    states AI_SUGGESTION > UNSIGNED_PROPOSAL > SIGNED_INTENT > VERIFIED_COMMIT,
+    phases P0-P12, gates G0-G9, synthetic-only first milestone.
+  Research and Conversation Archive (14 Nov)   Rationale; explicitly not a plan.
+    Benchmark figures are unverified and must not be presented as product facts.
+
+C. Advance blueprints (historical inputs, MedAPP-embedded framing)
+  Master Implementation Plan, AI-First Clinical OS Blueprint, Partner Network
+  Blueprint. Provide golden journeys, My Clinical Work, transfer taxonomy, pharmacy
+  DoD. Their Python/FastAPI stack and folder trees are superseded by the Rust core.
+
+D. FacilityOS reconciled design (frozen, 4 Oct 2026) and ledgers
+  README, 01 spec (18 invariants, 46 families, profiles P0-P9), 02 architecture,
+  03 decisions D01-D30, 04 contracts/state machines, 05 validation gates G01-G30,
+  06 implementation ledger, 07-14/16/17 increment contracts, 15 completion plan
+  (stages A-I), design/README (visual contract), ADR 0021 (superseded), ADR 0028.
+
+E. Extraction and product decisions
+  0001 independent product, 0002 Rust core, extraction plan/manifest/status,
+  functional assessment of legacy HMS/PMS (probes FOS-01..05).
+
+Conflict resolution used for this programme (engineering decisions)
+
+ 1. Authority order: approved clinical policy > 18 invariants (I01-I18) > release
+    gates > chosen architecture (D01-D30, 0001, 0002) > blueprint examples.
+ 2. Stack: Rust core is the writer (0002). Blueprint Python/FastAPI layouts and the
+    Medryon crate tree are illustrative; no repository restructuring for the demo.
+ 3. Naming: product surfaces may say "Medryon"; code, routes and packages stay
+    FacilityOS (/v1/facilityos). Renaming is out of scope (002 section 18: "do not
+    rename existing APIs").
+ 4. AI timing: the completion plan puts governed AI last (Stage I); the Medryon
+    series puts MedMD centre stage. Resolution: a deterministic, non-LLM evidence
+    review and proposal slice behind a default-off flag, synthetic data only. Any
+    real model call needs owner approval of a provider for synthetic data.
+ 5. Medication checks: interaction/duplicate/dose stay "unavailable" (no invented
+    rules), overriding blueprint descriptions of such checks.
+ 6. State machines and event names: the repository contracts (04 and the
+    implemented outbox envelope) win over blueprint variants.
+ 7. Design tokens: MED-ARCH-001 section 15 palette, contrast-validated; 015 gives
+    categories only.
+ 8. Identity: the MedAPP-backed adapter remains (AGENTS.md, E2 pending). Demo
+    tokens are synthetic and are never described as independent authentication.

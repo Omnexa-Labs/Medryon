@@ -144,7 +144,12 @@ impl Drop for Harness {
                 .build()
                 .unwrap();
             runtime.block_on(async move {
-                services.close().await;
+                // Bounded: the test runtime is blocked in `join()` below, so a pooled
+                // connection still being returned by a task on that runtime would make an
+                // unbounded close wait forever (an intermittent full-suite hang). FORCE
+                // below terminates any remaining server connections.
+                let _ =
+                    tokio::time::timeout(std::time::Duration::from_secs(2), services.close()).await;
                 let mut conn = admin().await;
                 for name in databases {
                     let _ = conn

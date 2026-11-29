@@ -1,0 +1,6 @@
+# Synthetic demo override (scripts/demo/demo.sh). Publishes the broker on loopback so the
+# natively run Rust worker can reach it. Infrastructure only: API, worker and web run as
+# local processes managed by the demo script. Never use with clinical data.
+services:
+  rabbitmq:
+    ports: ["127.0.0.1:${DEMO_AMQP_PORT:-5673}:5672"]

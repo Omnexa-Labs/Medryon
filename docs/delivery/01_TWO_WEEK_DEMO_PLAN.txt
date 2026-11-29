@@ -1,0 +1,244 @@
+FACILITYOS (MEDRYON CLINICAL WORKSPACE): TWO-WEEK DELIVERY PLAN
+29 November 2026 - owned by the delivery engineer; supersedes no historical document
+
+1. Goal and calendar
+
+Present a WORKING application to stakeholders at the end of business week two.
+Calendar assumption: the programme started Thursday 26 November; ten business days
+end Wednesday 9 December. Days 1-2 are done. Days 3-10 are below. If the demo date
+moves, the day numbers move with it; the order does not.
+
+  Day 1-2   Thu 26 - Fri 27 Nov   DONE (see section 2)
+  Day 3     Mon 30 Nov
+  Day 4     Tue 1 Dec
+  Day 5     Wed 2 Dec
+  Day 6     Thu 3 Dec
+  Day 7     Fri 4 Dec            mid-point stakeholder preview (internal)
+  Day 8     Mon 7 Dec
+  Day 9     Tue 8 Dec            feature freeze 12:00, full rehearsal
+  Day 10    Wed 9 Dec            final rehearsal, DEMO
+
+What "working" means here: the full outpatient journey runs in a real browser, on
+tablet and desktop sizes, against the Rust core with real PostgreSQL, RabbitMQ and a
+running worker, using synthetic data that can be reset in one command. It is an
+engineering candidate (profile P3 slice) in a test environment. It is NOT a
+clinical release, NOT independent authentication, NOT a legal signature scheme.
+
+2. Credit for Days 1-2 (work found uncommitted at takeover and verified)
+
+ - Rust/Axum clinical core (backend/services/facilityos_core, about 26,600 lines):
+   API, worker, migrate and bootstrap binaries; all 98 OpenAPI operations; byte-
+   identical canonical JSON digests with the Python reference; ported test suites.
+ - Rust compose override (infra/docker/compose.rust.yml), Make targets check-core,
+   test-core, build-core, app-up-rust; CI "core" job with PostgreSQL service.
+ - Decision record docs/architecture/0002_RUST_CORE.txt.
+ - Research corpus: Medryon architecture series MED-ARCH-001..030 (zip), MedMD
+   harness blueprint and research archive.
+ Takeover verification (29 Nov): cargo fmt --check clean; clippy -D warnings clean;
+ full cargo test against a disposable PostgreSQL 16 container (results recorded in
+ 03_IMPLEMENTATION_LOG.txt). The work is committed as its own commit so it is no
+ longer at risk.
+
+3. What the corpus says to build first (synthesis)
+
+Every source agrees on the order: manual clinical kernel and vertical slice first,
+then department workflows, then governed intelligence; AI is never a prerequisite
+for care (I13, R22, 011-R04, 017-R03, 026-R02, completion plan Stage I last).
+Most of the P3 manual journey already exists in code but has NEVER been run in a
+browser (06 ledger, E5). Therefore the highest-value work is:
+
+  (a) prove and polish the existing journey end to end in a browser;
+  (b) apply the Medryon professional experience (shell, patient banner, work queue,
+      evidence labels) defined by MED-ARCH-001 s15, 014 and 015;
+  (c) close the largest functional gap in the journey: pharmacist verification and
+      supply (Stage C1), which also turns legacy probe FOS-03 into a positive test;
+  (d) show the Medryon intelligence boundary honestly: a governed, deterministic
+      evidence-review proposal that a clinician reviews and that cannot execute
+      anything, with a capability kill switch (003 s13, 007, 008, 011-R07).
+
+4. Engineering decisions (recorded as ADRs in docs/architecture/, .txt)
+
+ E-01 Single writer. The demo runs the Rust core API and worker only. The Python
+      service is used for the Alembic chain and the synthetic seed CLI, never as a
+      concurrent API/worker (0002).
+ E-02 New capabilities are Rust-first. New tables go through the frozen Alembic
+      chain first (additive, no grants, no limits), the Rust schema snapshot is
+      regenerated, and the Rust core implements the endpoints. The Python reference
+      is frozen at the 98-operation contract. The OpenAPI document gains a
+      Rust-owned extension section; contract tests cover both. Recorded in 0003.
+ E-03 Design system: MED-ARCH-001 s15 palette as semantic CSS tokens, contrast
+      checked to WCAG 2.2 AA; status never by colour alone (015-R01). Recorded in 0004.
+ E-04 Read projections (summary, timeline, My Clinical Work) are composed from
+      existing authorised endpoints in the web BFF/client first; no new disclosure
+      path, no contract change (I12). A core endpoint is added only if a measured
+      need appears.
+ E-05 Intelligence slice is deterministic and synthetic-only. No external model,
+      no PHI egress, default-off per facility, kill switch, review_only proposals,
+      stale when source versions change. An LLM adapter is a stretch item gated on
+      an owner decision (section 9). Recorded in 0005.
+ E-06 No invented clinical rules: thresholds, waiting limits and critical marks
+      are configured synthetic values labelled as such; interaction/dose checks
+      stay "unavailable".
+
+5. Scope
+
+MUST (demo fails without them)
+ M1 Reproducible local stack on the Rust core: one command up, seed, reset, down;
+    ports checked first; runbook. (029-R01, 027-R04)
+ M2 Browser walkthrough of the full journey on desktop 1440px and tablet
+    1024x768 / 768x1024; every defect fixed or logged. (E5, 014-R03)
+ M3 Medryon shell: tokens, role-aware three-region layout, persistent patient
+    banner with identity certainty, allergies and acuity; safe patient switching
+    (drafts never follow). (001 s15, 014-R01/R02/R03, 015)
+ M4 My Clinical Work: one owner-centred worklist (urgent/results/tasks/handoffs/
+    notices) with deadlines and text+icon urgency. (Master s17, 014-R04)
+ M5 Patient summary and timeline with provenance and evidence-class labels;
+    "Not recorded" never rendered as zero/normal. (005 s7/s19/s23, 015-R04)
+ M6 Pharmacist verification and supply (Stage C1): pharmacist worklist; accept,
+    query or reject an issued prescription; supply within authorised quantity;
+    concurrent supply cannot exceed authorisation (race test). (F16, I06, FOS-03)
+ M7 Governed evidence review (MedMD boundary slice): snapshot manifest, review_only
+    proposal of evidence gaps, clinician accept-for-consideration/reject, no order
+    created, stale on chart change, facility kill switch. (003 s13, 007, 008, 011)
+ M8 Safety evidence pack run in the foreground: idempotent replay, stale If-Match,
+    unauthorised actor, cross-tenant denial, admin chart denial, proposal cannot
+    execute, broker-down commit. (016-R01/R06/R07, G04, G10)
+
+SHOULD (in this order if time allows)
+ S1 Visit summary document (printable, assembled from signed records). (Stage E)
+ S2 Operations measures tiles with written definitions; admin sees counts only.
+    (Stage H, F45)
+ S3 Durable browser journal for unresolved commands (survives reload). (Stage H)
+ S4 Consult request/accept with scoped participation, no responsibility move.
+    (Stage D, I05)
+
+WON'T (explicitly out; roadmap slides only)
+ Independent workforce identity (E2), stock/batch ledger (C2 decision open),
+ MedAPP disclosure bridge (F40, needs MedAPP-side consumer), billing, inpatient,
+ imaging, FHIR/HL7, offline clinical writing, research environment, simulation,
+ digital twins, scientific visualisation, real LLM answers.
+
+6. Day-by-day plan (each day ends with green foreground checks and a commit)
+
+Day 3 (Mon 30 Nov) - Protect, stand up, observe
+ - Commit Days 1-2 work and the corpus/plan documents.
+ - scripts/demo/: up (port check, compose project facilityos, PG 5545, RabbitMQ,
+   migrate control+tenant with the Rust migrator, seed via Python CLI into
+   fos_demo_* databases, start Rust API/worker, web on 3005), reset, down (removes
+   containers, volumes, generated key and .env.local).
+ - First full browser walkthrough; defect log in 03_IMPLEMENTATION_LOG.txt.
+ Exit: a fresh clone reaches a signed-in synthetic clinician in one command.
+
+Day 4 (Tue 1 Dec) - Fix the journey, lay the design foundation
+ - Fix walkthrough defects (BFF allowlist, session, layout, polling).
+ - Tokens (globals.css), ADR 0004; shell layout and role-aware navigation from
+   server-provided grants (navigation is never authorisation, 004 s16).
+ - Patient banner + safe switching with draft quarantine; component tests.
+ Exit: walkthrough passes on desktop; banner visible on every patient screen.
+
+Day 5 (Wed 2 Dec) - Work and evidence surfaces
+ - My Clinical Work view (M4) from existing my-work, result-reviews, service
+   inbox, handoffs and notifications.
+ - Summary + timeline (M5) with evidence classes: Reported (nurse/patient),
+   Observed (measured), Assessed/Confirmed (clinician), Signed; amendment
+   drill-down via chart-fact history.
+ - Missing-value rendering rule enforced by a shared component and tests.
+ Exit: clinician story from queue to signed note uses the new surfaces.
+
+Day 6 (Thu 3 Dec) - Pharmacy C1, backend
+ - Alembic fos_tenant_0014: pharmacy_reviews, supply_records (append-only,
+   PostgreSQL immutability triggers), privileges prescription.verify,
+   supply.record (none granted by migration); Rust snapshot regenerated.
+ - Rust commands: verify (accept/query/reject, binds prescription version),
+   record supply (row-locked remaining quantity incl. repeats); worklist query.
+ - Tests: happy path, 6-against-5 refused, concurrent supply race, duplicate key
+   replay, payload conflict, stale If-Match, unauthorised role, cross-patient.
+ Exit: cargo test green on disposable PostgreSQL.
+
+Day 7 (Fri 4 Dec) - Pharmacy C1, workspace + internal preview
+ - Pharmacist workspace (worklist, review form, supply form, history); seed gains a
+   synthetic pharmacist; contract + generated types updated.
+ - Internal preview of the journey to the owner; collect changes.
+ Exit: prescription > verification > supply works in the browser.
+
+Day 8 (Mon 7 Dec) - Governed evidence review (M7)
+ - Alembic fos_tenant_0015: snapshot_manifests, clinical_proposals,
+   proposal_reviews, facility capability switch.
+ - Rust: generate snapshot manifest (source versions, coverage, missing domains);
+   deterministic producer of evidence-gap proposals (e.g. allergy review not
+   done, medication history not recorded, result awaiting acknowledgement);
+   review endpoint; stale detection; switch off = explicit "unavailable".
+ - Right-hand evidence panel in the patient workspace, labelled "Synthetic
+   research prototype - not clinical advice"; review never creates an order.
+ Exit: tests prove review_only, staleness, kill switch and cross-patient refusal.
+
+Day 9 (Tue 8 Dec) - Harden and freeze
+ - M8 safety pack in the foreground; tablet portrait/landscape pass; keyboard
+   pass; axe checks on key screens; container builds for core and web.
+ - Feature freeze 12:00. SHOULD items only if every MUST is green.
+ - Full rehearsal with the demo script; reset between runs.
+ Exit: two consecutive clean rehearsals from a reset stack.
+
+Day 10 (Wed 9 Dec) - Demo
+ - Morning: reset, smoke run, final rehearsal. Demo. Backup: recorded run-through
+   and screenshots captured on Day 9.
+ - Afterwards: tear down demo resources; write the post-demo status and next plan
+   (E2 identity, C2 stock decision, MedAPP bridge, real-model governance).
+
+7. Demo storyline (about 20 minutes, synthetic data only)
+
+ 1 Front desk registers a walk-in; duplicate candidate shown with reasons (I11).
+ 2 Queue by acuity; nurse triage and observations (text+colour acuity chip).
+ 3 Clinician claims from the queue; second claim loses (I10).
+ 4 Patient workspace: banner, summary, timeline with evidence classes; evidence
+   panel proposes "allergy review not completed for this visit" - review_only;
+   clinician accepts for consideration; nothing is ordered (I14).
+ 5 Note draft > frozen review > attestation; edit after freeze invalidates;
+   amendment keeps the original (I03).
+ 6 Lab order, wrong-patient specimen refused, critical result appears in My Clinical
+   Work, escalates until acknowledged (I08).
+ 7 Prescription with literal allergy flag needing a reason; interaction check shown
+   as unavailable (I17); issue.
+ 8 Pharmacist verifies and supplies; over-supply refused live (I06).
+ 9 Safety moments: admin denied chart; kill switch turns intelligence off and care
+   continues; worker stopped shows a heartbeat warning; same Idempotency-Key replay
+   returns the same receipt.
+10 Roadmap slide: Medryon phases and what is deliberately not claimed.
+
+8. Working rules for every change
+
+ - Foreground checks only; report real failures. Ports checked before any server.
+ - Every test resource (containers, databases, roles, keys, env files) is created
+   under a test-only name and removed after the run; removal is verified.
+ - Synthetic data and synthetic accounts only. No real accounts, keys or PHI.
+ - Additive, frozen migrations; no privilege grants; no clinical limits.
+ - Each new command ships duplicate/stale/unauthorised tests (016-R01).
+ - Each day's work committed when green; status in 03_IMPLEMENTATION_LOG.txt.
+ - Frozen historical documents are never rewritten; new decisions get new ADRs.
+
+9. Risks and owner decisions
+
+ R1 Seed CLI vs Rust-migrated databases: mitigated Day 3 (fallback: Alembic
+    migrate, which is the authoritative chain anyway).
+ R2 First browser run exposes many defects: Day 4 is reserved; SHOULD items absorb
+    slippage.
+ R3 Docker registry instability for image builds (seen before): local runs do not
+    need images built from scratch; use --network=host workaround documented.
+ R4 Time-sensitive steps (5-minute prescription review, duty expiry, token expiry):
+    seed fresh before each rehearsal; script avoids idle gaps.
+ R5 Scope creep toward "AI doctor": the evidence slice is the only intelligence
+    shown; narrative states it is deterministic and synthetic.
+ Owner decisions requested (work proceeds without them on the stated defaults):
+  D1 Is any hosted LLM provider approved for SYNTHETIC data? Default: no model call.
+  D2 Stock source for Stage C2 (PMS contract vs native ledger). Default: C1 only.
+  D3 Who may mark a result critical; demo escalation limits. Default: synthetic
+     1-minute limits labelled as demo configuration.
+  D4 Demo date confirmation (assumed Wed 9 Dec).
+
+10. Traceability
+
+Each MUST item maps to sources: M1 029/027; M2 E5/014-R03/06 ledger; M3 001 s15,
+014, 015, 004 s16/s18; M4 Master s17, 014-R04, 006 s10; M5 005, 015-R04, 011-R03;
+M6 15 Stage C1, I06, FOS-03, 17_PRESCRIBING; M7 003 s13, 005 s12, 007 s14-21, 008
+s6, 011-R06/R07, MedMD blueprint P1-P3 and s29 steps 9-11; M8 016, 05 G04/G06/G10,
+012-R02. Evidence for each item is recorded in 03_IMPLEMENTATION_LOG.txt.

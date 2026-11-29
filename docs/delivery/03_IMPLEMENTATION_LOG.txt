@@ -1,0 +1,97 @@
+FACILITYOS DEMO PROGRAMME: IMPLEMENTATION LOG
+Append-only record of what was done, how it was verified and what remains open.
+Newest entries at the bottom. Plan: 01_TWO_WEEK_DEMO_PLAN.txt.
+
+----------------------------------------------------------------------------
+29 Nov 2026 (Sun) - Takeover, corpus reading, protection of Days 1-2 work
+----------------------------------------------------------------------------
+
+Corpus
+ - Extracted docs/Medryon_Architecture_Complete.zip (30 files) into
+   docs/medryon_architecture_unzipped/. Four loose docs are byte-identical copies
+   (cmp). 45 unique documents read in full; index in 00_CORPUS_INDEX.txt.
+
+State found at takeover
+ - Branch codex/standalone-extraction. The whole Rust core, its compose override,
+   ADR 0002 and the research corpus were UNTRACKED; Makefile/CI/README edits
+   uncommitted. Nothing was protected by Git.
+ - Other teams' containers run on 127.0.0.1:31xxx/35xxx; left untouched.
+
+Verification of Days 1-2 (disposable postgres:16-alpine on 127.0.0.1:55432)
+ - cargo fmt --check: clean. cargo clippy --all-targets -D warnings: clean.
+ - cargo test, first attempt: 113 passed, then the scheduling_escalation binary hung
+   (12+ minutes, ~3% CPU, idle DB sessions). Suite alone: 20/20 passed in 60 s.
+ - Second and third full attempts hung in administration
+   (assertion_signature_bindings_versions_and_self_review > 60 s); the suite alone
+   passed 18/18.
+ - Root cause (test harness, not product code): Harness::drop blocks the test's
+   current-thread runtime on thread join() while the joined thread awaits
+   services.close(). sqlx returns a released pooled connection via a task on the
+   ORIGINAL runtime, which is blocked, so close() can wait forever. Timing-
+   dependent, hence intermittent and suite-hopping.
+ - Fix: tests/common/mod.rs bounds the graceful close to 2 s; the subsequent
+   DROP DATABASE ... WITH (FORCE) terminates remaining server connections.
+ - After fix, full run: 133 passed, 0 failed (8 unit + 125 integration), equal to
+   the ADR 0002 record. fmt and clippy clean after the change.
+ - Cleanup: leftover fos_rs_* databases from killed runs dropped; the container
+   was removed (docker rm -f) and port 55432 verified free.
+ - Known harness leak (pre-existing, logged, not fixed yet): per-process template
+   databases fos_rs_tpl_* are never dropped (16 remained after a clean run). Only
+   affects disposable servers; to fix with a process-exit cleanup in Day 9 hardening.
+
+Commits
+ - 8299765 Days 1-2 work exactly as found (harness file in its original form).
+ - Next commit: harness fix, ADR 0003, delivery plan/index/log, demo tooling,
+   extracted corpus.
+
+Demo tooling drafted (Day 3 item pulled forward)
+ - scripts/demo/demo.sh up|status|down|reset; infra/docker/compose.demo.yml.
+ - Compose project "facilityos-demo" (separate from any other stack); refuses to
+   start if 5545/5673/8021/3005 are in use; random per-run secrets in .demo/
+   (mode 700, git-ignored); fos_demo_* databases; Rust migrator; Python seed CLI;
+   Rust API/worker as release binaries; web in development mode (the only mode in
+   which the synthetic sign-in route exists).
+ - down removes processes, containers, volumes, generated key and env files, and
+   restores any pre-existing web .env.local.
+
+Demo stack bring-up (first real run, 29 Nov)
+ - Defect 1 (script): sourcing core.env stripped JSON quotes from
+   FACILITYOS_TENANT_DATABASES; fixed by single-quoting. Failed stack torn down
+   with `down` (0 containers, 0 volumes remained).
+ - Defect 2 (script): next.config.mjs needs packages/portal-server/dist, never
+   built on this checkout; `up` now builds it when missing.
+ - `reset` from clean: Rust migrator applied fos_control_0003/fos_tenant_0013;
+   Python seed CLI succeeded against Rust-migrated databases (risk R1 retired);
+   API /readyz ok; worker heartbeat /workerz ok; web ready.
+ - Cold release build of the core takes ~22 min on this 4-core machine; later
+   `up` runs reuse it. Pinned postgres digest pulled successfully.
+ - BFF smoke (synthetic clinician): patients 1, my-work 1, queue 2, service-inbox
+   1, result-reviews 0, notifications 1, workforce 2 - matches the seed spec.
+   Scope rotation on facility selection confirmed (stale scope -> 409).
+ - Administrator: patients list 403, chart 403 action_disallowed (I12/FOS-17).
+
+First browser pass (headless system Chrome via playwright-core in a scratch
+directory, not added to the repo; screenshots in evidence/2026-11-29/)
+ - Sign-in > synthetic demonstration > facility > patient works at 1440x900,
+   1024x768 and 768x1024. This is the first browser render recorded for FacilityOS.
+ - Day 4 defects: (a) horizontal overflow at 1024x768; (b) patient identity and
+   allergy context scroll away on tablet, sign action far below the fold (M3);
+   (c) Next dev indicator overlaps content (dev only); (d) one 404 resource and
+   pre-sign-in 401 console errors to identify; (e) brand reads "MedAPP FacilityOS"
+   - product naming decision for the Medryon shell (ADR 0004).
+ - Not yet exercised in the browser: writes (sign, order, prescribe), queue claim,
+   lab workspace, administration. Day 3 completes the full journey.
+
+Cleanup
+ - Demo stack removed with scripts/demo/demo.sh down after the session.
+ - Defect 3 (script, found by the cleanup check): `down` stopped npm but not the
+   grand-child next-server, leaving port 3005 open. Stopped manually; port freed.
+ - Attempted fix with setsid/process groups made it worse inside the agent sandbox:
+   the API, worker and next-server of the verification cycle moved to a PID
+   namespace the agent cannot see or signal; ports 8021 and 3005 stayed bound after
+   `down` (containers, volumes, key and env files were removed; the orphans hold no
+   data). setsid reverted; `down` now stops each process's full descendant tree and
+   exits non-zero if 8021/3005 remain bound.
+ - OPEN: the orphaned processes must be stopped from a normal terminal
+   (pkill -f 'target/release/facilityos-(api|worker)'; pkill -f next-server), then
+   one up/down cycle re-run to verify the revised stop logic. First item of Day 3.
