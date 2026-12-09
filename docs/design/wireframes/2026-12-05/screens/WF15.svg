@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title description"><title id="title">WF15 Laboratory service work</title><desc id="description">Laboratory work starts from requests and specimens; it does not reuse a nursing patient panel. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF15 / Diagnostics</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Laboratory service work</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<rect x="24" y="243" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="243" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="264" font-size="12" fill="#17573e" font-weight="600">Service work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Specimens</text>
+<text x="44" y="374" font-size="12" fill="#65736b" font-weight="400">Analytical work &amp; QC</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Reporting</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Critical</text>
+<text x="44" y="501.04" font-size="12" fill="#65736b" font-weight="400">communication</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned laboratory service</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Diagnostics · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Laboratory professional</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Open selected specimen</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Laboratory service work</text>
+<rect x="228" y="271" width="656" height="410" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Worklist</text>
+<rect x="228" y="311" width="656" height="38" rx="0" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="242" y="334" font-size="11" fill="#65736b" font-weight="600">Request / specimen</text>
+<text x="465.04" y="334" font-size="11" fill="#65736b" font-weight="600">Work stage</text>
+<text x="615.9200000000001" y="334" font-size="11" fill="#65736b" font-weight="600">Responsibility</text>
+<text x="773.3600000000001" y="334" font-size="11" fill="#65736b" font-weight="600">Next action</text>
+<text x="242" y="375" font-size="12" fill="#29332e" font-weight="600">Specimen A · SYN-L001</text>
+<text x="465.04" y="375" font-size="12" fill="#65736b" font-weight="400">Received</text>
+<text x="615.9200000000001" y="375" font-size="12" fill="#65736b" font-weight="400">Reception team</text>
+<text x="773.3600000000001" y="375" font-size="12" fill="#65736b" font-weight="400">Check</text>
+<text x="773.3600000000001" y="392.04" font-size="12" fill="#65736b" font-weight="400">acceptance</text>
+<path d="M228 433L884 433" fill="none" stroke="#cdd4cf" />
+<text x="242" y="458" font-size="12" fill="#29332e" font-weight="600">Specimen B · SYN-L002</text>
+<text x="465.04" y="458" font-size="12" fill="#65736b" font-weight="400">Analytical work</text>
+<text x="615.9200000000001" y="458" font-size="12" fill="#65736b" font-weight="400">Assigned scientist</text>
+<text x="773.3600000000001" y="458" font-size="12" fill="#65736b" font-weight="400">Open workbench</text>
+<path d="M228 516L884 516" fill="none" stroke="#cdd4cf" />
+<text x="242" y="541" font-size="12" fill="#29332e" font-weight="600">Report C · SYN-L003</text>
+<text x="465.04" y="541" font-size="12" fill="#65736b" font-weight="400">Verification</text>
+<text x="465.04" y="558.04" font-size="12" fill="#65736b" font-weight="400">required</text>
+<text x="615.9200000000001" y="541" font-size="12" fill="#65736b" font-weight="400">Authorised reviewer</text>
+<text x="773.3600000000001" y="541" font-size="12" fill="#65736b" font-weight="400">Review report</text>
+<path d="M228 599L884 599" fill="none" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Scope</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Accepted service requests</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Clinical context</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Minimum required for this</text>
+<text x="920" y="504.79333333333335" font-size="13" fill="#29332e" font-weight="400">work</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Referring services</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">No general chart browsing</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Laboratory work starts from requests and specimens; it does not reuse a nursing patient panel.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF16: Process specimen / QC · WF18: Authorised report review · WF10: Return rejection / clarification</text>
+</g></svg>

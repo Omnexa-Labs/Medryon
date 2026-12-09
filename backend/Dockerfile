@@ -1,4 +1,6 @@
 # syntax=docker/dockerfile:1.7
+# Historical Python reference image only. Medryon defaults to the Rust/Axum image
+# in backend/services/facilityos_core/Dockerfile; see the root README.md.
 # Build from this repository root. API and worker use the same immutable image.
 ARG PYTHON_IMAGE=python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f
 FROM ${PYTHON_IMAGE} AS builder

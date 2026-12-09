@@ -11,6 +11,9 @@
   background: var(--white);
   font-synthesis: none;
 }
+.row-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.check-label { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
+.check-label input { flex: 0 0 auto; width: 22px; height: 22px; }
 * {
   box-sizing: border-box;
 }

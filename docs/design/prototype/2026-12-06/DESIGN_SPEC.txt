@@ -1,0 +1,62 @@
+MEDRYON VISUAL AND INTERACTION SPECIFICATION — 6 DECEMBER 2026
+
+Stage 5: review prototype only. Production React/Axum services are untouched.
+References: MDR-DES-001 through MDR-DES-004 and the 47-view wireframe inventory.
+
+Visual direction
+  White sidebar and surfaces; cool pale gray #f6f8f7 main workspace.
+  Ink #20382f; secondary #65736c; borders #dce4df; forest #17573e.
+  Inter variable, local licensed font; 36px primary heading (40px clinical worklist), 24px section heading,
+  15px body and controls, 13px metadata. Touch targets at least 44px.
+  Sidebar 256px on wide desktop, 208px on smaller desktop; 40px main gutters.
+  Tablet: collapsed drawer, 24px gutters, one main column and pinned context.
+  Navigation: pale green selected row with a 4px deep-green left marker.
+  Fine outlined icons, small 8px radii, aligned tables, no decorative imagery.
+  No colour overlays, gradients, large shadows, card-grid dashboards or metrics.
+
+Concept inventory
+  concepts/clinical-desktop.png: worklist, tabs, task actions, continuity rows.
+  concepts/administration-desktop.png: service table and selected-service rail.
+  concepts/clinical-tablet.png: patient banner, assessment and sticky actions.
+  Generated using the built-in Image Gen tool from exact screen briefs.
+  Concept prompts are recorded in CONCEPT_PROMPTS.txt.
+
+Component and copy inventory
+  Institution / professional header, fixed appointment text, sidebar navigation,
+  labelled search, segmented filters, aligned task table, detail rail, patient
+  banner, contextual tabs, labelled forms, sticky action footer and native dialog.
+  Clinical above fold: medryon., Reference Hospital, General Medicine, Clinical
+  workspace, My work, Patient & team lists, Requests, Evidence review, Handover,
+  My clinical work, Sunday, 6 December · Your assigned care responsibilities,
+  Review handover, All work, Needs attention, In progress, Find a patient or task,
+  Patient / work, Responsibility, Status, Action, Patient A-D, their SYN identifiers
+  and task types, Open case, Review, Review result, Continuity of care, Pending
+  handover, Unresolved delivery, Dr Alex Morgan, Clinical appointment.
+  Administrative copy follows the administration concept. Clinical tablet copy
+  follows its concept. Other views extend the same components using MDR-DES-004.
+
+Intentional concept corrections / functional necessities
+  Counts follow four actual visible synthetic tasks: 4 total / 2 attention /
+  2 in progress, rather than the generated image's inconsistent 6 / 3 / 3.
+  Solid forest buttons replace incidental generated raster shading.
+  A bottom design-review strip and a Journey guide dialog are outside the product
+  shell. They let reviewers inspect separate actors and configurations; they are
+  not a practitioner role or department switcher.
+  Tablet menus open only the current appointment's navigation. Desktop retains
+  date and actor details; compact layouts move less urgent chrome out of the way.
+
+Interaction scope
+  All 47 wireframe views are inspectable; all 31 profiles and 12 workflow families
+  remain mapped. Detailed simulated state exists for drafts, service request /
+  acceptance / report / clinical review, handover, and confirmation before signoff.
+  Administration supports service draft editing and appointment draft review.
+  Remaining specialised views demonstrate navigation and editable local drafts,
+  not completed specialist products. Scientific canvases never fabricate anatomy
+  or patient-specific results. Local state is synthetic and versioned; no network
+  data, backend calls, authentication, legal signatures or real eligibility exist.
+
+Architecture
+  App composition; reusable shell and primitives; inventory and actor mapping;
+  clinical views; institution views; specialised views; separate transition model.
+  Existing checkout React/Vite dependencies only, no sibling project dependencies.
+  Self-contained index.html permits review without an installed development stack.

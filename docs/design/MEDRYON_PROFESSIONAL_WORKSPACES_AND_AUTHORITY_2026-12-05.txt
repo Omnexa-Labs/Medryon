@@ -1,0 +1,625 @@
+MEDRYON PROFESSIONAL WORKSPACES AND AUTHORITY MAP
+Document: MDR-DES-003
+Date: 5 December 2026
+Stage: 3 - professional workspace, responsibility and authority design
+Status: First design draft for review; no application implementation or clinical
+validation is claimed.
+
+Predecessors:
+  MEDRYON_HOSPITAL_OPERATING_BLUEPRINT_2026-12-05.txt
+  MEDRYON_INTERDEPARTMENT_WORKFLOWS_2026-12-05.txt
+Research basis:
+  MEDRYON_TOP_DOWN_HOSPITAL_REFERENCE_MODEL_2026-12-05.txt
+
+1. PURPOSE AND DESIGN BOUNDARY
+
+Define what each institutional or professional appointment sees, owns, can request,
+can act on and must hand over. Cover the comprehensive hospital before drawing
+individual screens, while permitting combined services, independent diagnostic
+institutions, specialist facilities and compact clinical organisations.
+
+The profiles below describe work, not a fixed set of software roles or universal
+legal scopes of practice. Local role names can differ. Every listed action is a
+potential capability requiring its own authorisation, prerequisites and scope.
+For example, prescribing or result verification may be held by different qualified
+professionals under local policy; a job title alone neither grants nor resolves it.
+
+A department is the working context. Professional function and privileges shape
+the worklist and tools within that context. A specialty modifies documentation,
+pathways and permitted capabilities; it does not create a second patient record.
+Physical ward/theatre location and multidisciplinary team membership are separate.
+
+This design preserves the current identity-adapter boundary. A signed-in identity
+or synthetic fixture does not establish professional eligibility. It does not
+implement authentication, credentials, clinical authorisation or any work queue.
+
+2. ENTRY AND WORKSPACE RESOLUTION
+
+```mermaid
+flowchart TD
+    A["Verified staff identity"] --> B["Resolve active institutional appointments<br/>Facility, department or service scope"]
+    B --> C{"Authorised working contexts"}
+    C -->|"None"| D["Explain unavailable assignment<br/>Contact authorised workforce support"]
+    C -->|"One"| E["Open assigned workspace directly<br/>No department selector"]
+    C -->|"Several"| F["Choose among existing authorised contexts"]
+    F --> E
+    E --> G["Show relevant worklists, responsibilities<br/>Permitted tools and pending work"]
+    G --> H["Check action-specific professional authority<br/>And patient, case or service relationship"]
+```
+
+Entry rules
+  - Show only active authorised appointments and working contexts. Do not list the
+    hospital's complete department catalogue as a practitioner context selector.
+  - Selecting a context never creates an appointment, role or privilege.
+  - Shared-service appointments can span configured service areas without granting
+    every referring department's general patient access.
+  - A person with administrative and clinical appointments has clearly separate
+    working areas. Opening administration does not inherit clinical chart access.
+  - Explicitly display selected facility, service/department, professional function
+    and duty scope. Keep this context separate from the selected patient/case.
+  - An optional personal task summary can aggregate already authorised assignments.
+    Opening an item resolves its original working context; it grants no new access.
+  - Zero current clinical duties is different from zero valid appointment. An
+    authorised workspace can have an honest empty worklist.
+  - Temporary cover, visiting practice, supervision and delegation have explicit
+    validity, constraints, named responsibilities and handover requirements.
+
+3. WORKSPACE AREAS AND DISTINCT RESPONSIBILITIES
+
+Institution management and governance
+  Institution structure, service readiness, workforce appointments, credential and
+  privilege decisions, institutional resources, policy and permitted reporting.
+
+Department and service coordination
+  Local work queues, staffing/duty coverage, incoming requests, capacity, team
+  allocation and escalation within delegated management authority.
+
+Clinical and diagnostic work
+  Professional cases, patient/team responsibilities, service requests, evidence,
+  documentation, sign-off and follow-up within action-specific privileges.
+
+Operational support
+  Resources, supplies, equipment, logistics and financial/administrative activities;
+  clinical context is limited to what an authorised task requires.
+
+Education and medical science
+  Training, research and approved scientific planning, with distinct purposes,
+  authorisations, inputs, outputs and review requirements.
+
+These are working areas, not product editions or separate institutional databases.
+
+4. WORKSPACE PROFILE REGISTER
+
+Each profile uses the same design fields:
+  Start: first useful queue or overview.
+  Own: responsibility recorded against work items.
+  Act: potential operations after the required authority checks.
+  Route: sending/receiving relationships and workflow-family references.
+  Sign/recover: required evidence and continuity when work is interrupted.
+
+Workflow references W01-W12 resolve in MDR-DES-002. Profiles can be combined through
+explicit appointments or split into local professions and services. Their IDs are
+traceability identifiers for design review, not decorative product menu labels.
+
+WS-01 INSTITUTION ADMINISTRATOR / INSTITUTION LEADERSHIP
+  Start: institution/facility tree, service readiness, capacity and action inbox.
+  Own: configuration changes and administrative follow-up in delegated scope.
+  Act: configure real departments/services, locations, activation requests and
+       institutional arrangements; initiate approved workforce/resource processes.
+  Route: workforce, service leadership, governance and operations; W10.
+  Sign/recover: versioned change, reason and required approval; preserve open work
+       on service suspension/retirement. No automatic clinical chart/signing access.
+
+WS-02 WORKFORCE / APPOINTMENT MANAGER
+  Start: staff appointments, onboarding, coverage, expiry and assignment requests.
+  Own: employment/affiliation and department/service appointments in granted scope.
+  Act: propose or approve assignments, duty periods and coverage according to
+       delegated authority; request credential/privilege review separately.
+  Route: institution management, professional authorities and service leadership;
+       W10 with continuity across affected clinical/service workflows.
+  Sign/recover: effective dates and approval history; expired/revoked access triggers
+       accountable reassignment/escalation, never deletion of outstanding work.
+
+WS-03 PROFESSIONAL CREDENTIAL / PRIVILEGE AUTHORITY
+  Start: verification and privilege-review requests, restrictions and expiry work.
+  Own: decisions within separately designated professional/governance authority.
+  Act: review evidence, record approval/denial/conditions and applicable scope;
+       separate administrative appointment from competence and clinical privileges.
+  Route: workforce and relevant professional/service leadership; W10.
+  Sign/recover: decision evidence, reviewer authority, validity and restrictions;
+       enforce required separation of duties. No self-approval through a role picker.
+
+WS-04 DEPARTMENT / SERVICE LEAD OR DUTY COORDINATOR
+  Start: scoped service queues, staffing, capacity, delays and escalations.
+  Own: service coordination, duty coverage and delegated team/work allocation.
+  Act: allocate work, coordinate cover, manage service availability and escalate;
+       act clinically only when holding the separate required professional scope.
+  Route: referring services, workforce, bed/theatre/resource teams; W01-W10.
+  Sign/recover: allocation and handover records with prior owner/reason; department
+       leadership alone does not expose every chart or approve every clinical action.
+
+WS-05 PATIENT ACCESS / REGISTRATION / HEALTH-RECORDS SUPPORT
+  Start: appointment/referral intake, arrivals, identity queries and record requests.
+  Own: access coordination and permitted administrative record tasks.
+  Act: identify/register, manage appointments, route requests and update permitted
+       demographics; refer uncertain matching/merging and disclosure to authorised
+       review rather than silently combining records.
+  Route: clinical/service intake, care coordination and information governance;
+       W01-W03, W09, W10.
+  Sign/recover: retain source and correction history; an account/phone or optional
+       patient integration is not a prerequisite for manual professional care.
+
+WS-06 CLINICAL PRACTITIONER / SPECIALTY CLINIC OR WARD PRACTICE
+  Start: appointments, authorised patient/team lists, consultations, result reviews
+       and follow-up tasks; specialty views resolve from the active appointment.
+  Own: assigned episode/care responsibilities and decisions within clinical scope.
+  Act: assess, document, request investigations/services, propose or authorise
+       treatment, prescribe where privileged, review results and arrange follow-up.
+  Route: diagnostics, pharmacy, allied health, inpatient/acute and specialist teams;
+       W01-W03, W05-W09.
+  Sign/recover: clinical authorship, permitted signatures/amendments and pending-work
+       handover; preserve draft identity, source evidence and unsigned status.
+
+WS-07 SURGICAL / PROCEDURAL PRACTITIONER
+  Start: referrals, case/waiting lists, readiness, procedure plans and aftercare.
+  Own: procedural assessment, planning and explicitly assigned intervention duties.
+  Act: review cases, request supporting work, document consent within authority,
+       plan/propose procedures, use approved scientific tools and record intervention.
+  Route: anaesthesia, theatre/procedure coordination, diagnostics, transfusion,
+       recovery, ward and rehabilitation services; W04-W06, W08-W11.
+  Sign/recover: required procedural records and sign-offs; scheduling or simulation
+       approval does not authorise an intervention or prove it occurred.
+
+WS-08 ANAESTHESIA / PERIOPERATIVE PROFESSIONAL
+  Start: assessments, procedural lists, readiness issues and recovery responsibilities.
+  Own: assigned anaesthetic/perioperative assessment, plan, records and handover.
+  Act: assess, request relevant work, document plans and participate in procedures,
+       monitoring and recovery within verified privileges.
+  Route: procedural teams, pharmacy, diagnostics, recovery/critical care; W03-W07.
+  Sign/recover: scoped professional sign-offs and recovery handover; retain separate
+       responsibilities from surgical decisions and theatre bookings.
+
+WS-09 NURSING / MIDWIFERY PROFESSIONAL
+  Start: duty/team assignments, patient care, observations, administration work,
+       care plans, escalation and handover; local specialty tools where applicable.
+  Own: explicitly assigned/shared nursing or midwifery responsibilities and tasks.
+  Act: assess/triage where authorised, record care and observations, perform
+       permitted administration/interventions, coordinate care and escalate concerns.
+  Route: care professionals, diagnostic collection, pharmacy, therapy and receiving
+       teams; W01-W09.
+  Sign/recover: task/administration evidence and professional documentation; record
+       omitted/withheld/unconfirmed actions. Never repeat a dose on missing receipt.
+
+WS-10 ACUTE / CRITICAL-CARE TEAM APPOINTMENT
+  Start: acuity/work queues, active critical-care responsibilities and urgent reviews.
+  Own: named acute-care duties and escalation under locally approved protocols.
+  Act: activate permitted team workflows, assess/treat in parallel, request urgent
+       services and coordinate admission/transfer using the person's actual privileges.
+  Route: emergency, critical care, specialties, diagnostics and capacity teams;
+       W02-W07, W09, W10.
+  Sign/recover: urgent handover and later documentation reconciliation. This is an
+       appointment/workspace variant of relevant professions, not a new competence
+       granted by selecting an emergency department or critical-care screen.
+
+WS-11 MEDICAL LABORATORY SCIENTIST / ANALYTICAL SERVICE PROFESSIONAL
+  Start: specimen reception, accepted tests, analytical work, QC and review queues.
+  Own: assigned specimen/test/analytical tasks and traceability within the service.
+  Act: accept/reject according to service rules, process samples, document QC and
+       perform verification/release only where specifically privileged.
+  Route: collection teams, referring professionals, reporting specialists and
+       agreed external sources; W05.
+  Sign/recover: specimen identity, processing/QC and permitted verification evidence;
+       rejected/partial/repeated work remains linked to the original request.
+
+WS-12 PATHOLOGIST / AUTHORISED LABORATORY REPORTING SPECIALIST
+  Start: interpretation, reporting/verification, consultation and amended-result work.
+  Own: assigned diagnostic interpretation/report responsibility within specialties.
+  Act: interpret and sign/release reports where privileged; request further work,
+       consult with referring teams and issue governed corrections.
+  Route: analytical teams, clinical recipients and critical-result escalation;
+       W05 and relevant W01-W04 care pathways.
+  Sign/recover: report version and authorship; correction creates renewed recipient
+       review work and retains the earlier signed version and reason.
+
+WS-13 TRANSFUSION SERVICE PROFESSIONAL
+  Start: scoped blood-product/service requests, processing and traceability work.
+  Own: permitted transfusion-service activities and product/service evidence.
+  Act: perform authorised testing, review, preparation, allocation and issue work
+       according to the configured transfusion service and professional privileges.
+  Route: requesting team, laboratory and authorised bedside/transport workflows;
+       W02-W05, W10.
+  Sign/recover: service-specific verification and traceability. Product issue is
+       distinct from administration; incomplete confirmation requires reconciliation.
+
+WS-14 RADIOGRAPHER / IMAGING OR PHYSIOLOGICAL ACQUISITION PROFESSIONAL
+  Start: accepted acquisition requests, appointments, preparation and device tasks.
+  Own: assigned acquisition and permitted technical records.
+  Act: prepare/acquire according to approved protocol, document technical quality
+       and route incomplete work or safety concerns to the appropriate professional.
+  Route: requestors, protocol/reporting teams and equipment/capacity services; W06.
+  Sign/recover: source study/request and acquisition evidence. Acquisition completion
+       does not imply diagnostic report verification or clinical result review.
+
+WS-15 RADIOLOGIST / AUTHORISED DIAGNOSTIC REPORTING PROFESSIONAL
+  Start: protocol decisions, interpretation, urgent reporting and amendments.
+  Own: assigned diagnostic review/report; procedural duties require further scope.
+  Act: protocol/interpret/report within privileges, communicate critical findings,
+       consult and initiate governed amendments or further requests.
+  Route: acquisition, referring teams and interventional/procedural services;
+       W06, and W04 where separately privileged.
+  Sign/recover: diagnostic signature/version and critical communication evidence;
+       unread or corrected reports retain named follow-up owners.
+
+WS-16 PHARMACIST / CLINICAL PHARMACY PROFESSIONAL
+  Start: medication orders, reconciliation, clinical reviews, supply exceptions
+       and outstanding clarification/monitoring work.
+  Own: assigned pharmaceutical reviews, interventions and permitted dispensing work.
+  Act: reconcile, review, clarify, counsel, dispense/verify and perform any further
+       independently authorised professional function within local privileges.
+  Route: prescribers, nursing/administration professionals, stores and care teams;
+       W07 with W01-W04 and W09 continuity.
+  Sign/recover: review/intervention and supply evidence; an unresolved clarification
+       remains visible. Prescription, dispensing and administration stay distinct.
+
+WS-17 PHARMACY TECHNICIAN / PERMITTED MEDICINES-SUPPLY PROFESSIONAL
+  Start: preparation, dispensing-support, stock and supply work in assigned scope.
+  Own: delegated technical/supply tasks and required checks.
+  Act: prepare/process permitted work, record stock movements and route items for
+       required professional verification; local privileges determine final actions.
+  Route: pharmacist, procurement/stores and recipient care services; W07, W10.
+  Sign/recover: preparation/supply evidence and verifier requirements; job title or
+       stock access does not automatically grant prescribing or clinical review.
+
+WS-18 ALLIED-HEALTH / REHABILITATION / SUPPORTIVE-CARE PROFESSIONAL
+  Start: service referrals, appointments, assessments, treatment and follow-up work.
+  Own: assigned goals, professional care plans and scoped team contributions.
+  Act: assess, document, deliver permitted interventions, request relevant services
+       and coordinate continuing care; render profession-specific tools and forms.
+  Route: care teams, community services, equipment and permitted patient contacts;
+       W08, W09 with relevant W01-W04 collaboration.
+  Sign/recover: professional outcome and handover evidence. Therapy, nutrition,
+       social work and palliative-care variants retain their actual scope/privacy.
+
+WS-19 BED / WARD / CARE-FLOW COORDINATOR
+  Start: admission/transfer requests, beds/locations, readiness and discharge actions.
+  Own: allocated capacity/coordination tasks within delegated scope.
+  Act: coordinate suitable allocation, arrival/transfer logistics and readiness;
+       request clinical decisions from the accountable professional/team.
+  Route: acute/inpatient teams, receiving units, transport and environmental services;
+       W02-W04, W09, W10.
+  Sign/recover: allocation, arrival and handover are distinct evidence; unavailable
+       capacity is escalated without falsely completing a clinical transfer.
+
+WS-20 THEATRE / PROCEDURE-SERVICE COORDINATOR
+  Start: proposed case lists, readiness dependencies, capacity and schedule conflicts.
+  Own: delegated list/resource coordination, not the procedural clinical decision.
+  Act: coordinate bookings, staff, rooms, equipment, sterile supplies and recovery
+       capacity; route unmet prerequisites to their owners.
+  Route: procedural/anaesthetic teams, wards, support and capacity services;
+       W04, W10.
+  Sign/recover: confirmed booking/readiness evidence with changes and reasons;
+       cancellation reconciles related requests and clinical follow-up.
+
+WS-21 OPERATIONAL SUPPORT / RESOURCE SERVICE TEAM
+  Start: relevant transport, sterile-service, engineering, environmental, stock or
+       logistics requests and maintenance/capacity worklists.
+  Own: assigned fulfilment, resource readiness and traceability within the service.
+  Act: accept/allocate/perform permitted tasks, record availability and escalate
+       shortages or equipment problems using service-specific evidence.
+  Route: requesting services and operational leads; W10 and relevant care pathways.
+  Sign/recover: actual fulfilment/return/turnover evidence. Show only necessary
+       patient/location information; an operational job grants no general chart access.
+
+WS-22 FINANCE / PROCUREMENT / ADMINISTRATIVE OPERATIONS
+  Start: financial/coverage queries, invoices, purchasing and supply approvals.
+  Own: delegated financial or purchasing records and unresolved administrative work.
+  Act: perform permitted billing, procurement and reconciliation tasks with minimal
+       required case/service information and separate approval limits.
+  Route: patient access, stores, service management and institutional leadership;
+       W10 and authorised administrative parts of W01, W03, W09.
+  Sign/recover: financial approval/correction history; administrative completion
+       never substitutes for clinical evidence or gates emergency care.
+
+WS-23 QUALITY / PATIENT SAFETY / INFECTION-PREVENTION PROFESSIONAL
+  Start: permitted incidents, surveillance, reviews, safety actions and escalations.
+  Own: assigned safety investigations and improvement work within approved purposes.
+  Act: review minimum necessary evidence, record findings and route corrective
+       actions or urgent safety information to accountable teams.
+  Route: clinical/service leads, governance and relevant operational teams; W01-W10.
+  Sign/recover: purpose-bound review, evidence, confidentiality and action ownership;
+       an oversight dashboard grants no unrestricted browsing of patient records.
+
+WS-24 INFORMATION GOVERNANCE / PRIVACY / AUTHORISED DISCLOSURE REVIEWER
+  Start: information-release, consent/access review, correction and privacy requests.
+  Own: governed data-access/disclosure decisions within designated authority.
+  Act: review scope, basis and recipients; approve/deny governed exports/disclosures
+       and record approved handling of correction/retention requests.
+  Route: record support, professional/governance authorities and study/data teams;
+       W09, W10, W12 where specifically authorised.
+  Sign/recover: approval and disclosure receipts with purpose and restrictions;
+       disclosure approval does not rewrite signed clinical authorship or history.
+
+WS-25 IT / INTEGRATION / PLATFORM OPERATOR
+  Start: service health, integration delivery, reconciliation and configuration work.
+  Own: assigned technical operations and delivery outcomes within operator scope.
+  Act: inspect permitted operational metadata, manage approved integration changes
+       and reconcile failed delivery through established procedures.
+  Route: service owners, identity/security operations and approved external partners;
+       W01-W12 technical continuity, without ownership of clinical decisions.
+  Sign/recover: scoped change/audit evidence and uncertain-operation records; no
+       automatic patient-content, research-data or clinical-signing authority.
+
+WS-26 LEARNER / TRAINEE / SUPERVISED PRACTITIONER
+  Start: assigned supervised cases or educational work, feedback and review tasks.
+  Own: delegated work within current appointment and supervision constraints.
+  Act: observe/draft/perform permitted activities with required supervision;
+       training-only access and live-care placements are explicitly different scopes.
+  Route: named supervisor, relevant service and education team; W01-W09 or W11.
+  Sign/recover: identify trainee contribution and required supervisor review or
+       co-signature. Pending review is not silently displayed as final clinical work.
+
+WS-27 EDUCATOR / SIMULATION FACILITATOR
+  Start: training sessions, approved cases, participants, scenarios and debriefs.
+  Own: assigned educational programmes, scenario conduct and evaluation artifacts.
+  Act: prepare/run permitted training, allocate participants and review learning
+       outcomes using synthetic or explicitly approved educational inputs.
+  Route: professional education, participating teams and scientific-tool support;
+       W11.
+  Sign/recover: educational provenance and outcome; training results remain outside
+       the live clinical record and do not confer independent clinical privileges.
+
+WS-28 INVESTIGATOR / DELEGATED STUDY TEAM
+  Start: approved protocols/sites, recruitment or participant work, visits, queries
+       and study obligations appropriate to the person's study delegation.
+  Own: investigator, coordinator, study clinician or other explicitly delegated
+       responsibilities; these subroles do not automatically share all privileges.
+  Act: conduct permitted protocol/site work, review eligibility/consent and complete
+       delegated study records under the applicable approvals and supervision.
+  Route: approved clinical collaborators, study services and research governance;
+       W12.
+  Sign/recover: protocol/delegation versions, study sign-offs and continuing safety
+       obligations; study participation alone does not authorise ordinary care actions.
+
+WS-29 RESEARCH DATA / ANALYTICAL / COMPUTATIONAL PROFESSIONAL
+  Start: approved datasets, data queries, notebooks/pipelines, jobs and experiments.
+  Own: assigned analysis, dataset or experiment artifacts within purpose-bound grants.
+  Act: access permitted data, run approved analyses/models, compare reproducible
+       outputs and request controlled export or scientific review.
+  Route: study/data owners, scientific reviewers and permitted compute services;
+       W11, W12.
+  Sign/recover: dataset/input/model/environment lineage, run state and limitations;
+       analysis workers do not update authoritative clinical records or issue orders.
+
+WS-30 RESEARCH GOVERNANCE / MONITOR / SAFETY REVIEWER
+  Start: scoped approval references, monitoring/review work, deviations and safety
+       obligations; ethics, monitor and safety roles remain separately delegated.
+  Own: decisions/reviews within the person's independent designated authority.
+  Act: review only permitted study/data evidence, record institutional decisions,
+       conditions, findings and required corrective actions or escalation.
+  Route: study team, privacy/data governance and relevant safety authorities; W12.
+  Sign/recover: independent review trail, authority, approval conditions and follow-up;
+       no automatic participant-data, treatment or unrestricted unblinding access.
+
+WS-31 SCIENTIFIC MODEL / CAPABILITY CURATOR AND REVIEWER
+  Start: proposed models/tools, intended-use records, validation evidence, versions
+       and lifecycle/review tasks within assigned scientific authority.
+  Own: assigned model/tool evidence, review and release conditions; approval roles
+       and independence requirements remain explicit.
+  Act: register/review capabilities, restrictions and provenance; propose or approve
+       release only within governance delegation for a stated purpose.
+  Route: scientific execution, clinical/scientific reviewers and education/research
+       owners; W11, W12.
+  Sign/recover: reviewed version, intended use and limitations; model release or
+       planning review does not authorise actual patient treatment or procedures.
+
+5. ACTION AUTHORITY CATALOGUE
+
+The catalogue below is independent of profile names. Later implementation must
+check trusted actor, current appointment, professional scope, resource/context and
+applicable policy at the action boundary. Navigation visibility is not enforcement.
+
+A01 Institution/service configuration
+  Designated administrative scope, versioned change and required approvals.
+A02 Workforce appointment / duty allocation
+  Delegated workforce authority; effective scope/dates; explicit continuity.
+A03 Credential verification / privilege decision
+  Designated professional authority, evidence, restrictions and review independence.
+A04 Patient/case information access
+  Authorised care/team/service relationship, purpose and relevant consent/lawful
+  authority; minimum necessary fields. Assignment alone is not universal access.
+A05 Clinical assessment / documentation / signature
+  Applicable professional privilege and care scope; author, draft/final distinction,
+  required supervision/signature and amendment history.
+A06 Investigation / professional-service order
+  Permitted ordering scope and current patient/episode context; durable evidence
+  of authorised intent, routing, outcome and unresolved delivery.
+A07 Medication prescribing / modification
+  Explicit prescribing authority and applicable checks; distinct from medication
+  review, technical preparation, dispensing and administration.
+A08 Diagnostic verification / reporting
+  Test/modality-specific authority and completion evidence; report versions,
+  amendments and recipient acknowledgement remain separate.
+A09 Medication review / dispensing / administration
+  Separate privileges and records for each action and required independent checks.
+A10 Procedure / anaesthesia / intervention
+  Procedure-specific privileges, appropriate team/context and local safety rules;
+  scheduling, consent evidence and simulation are not substitutes for authorisation.
+A11 Team responsibility / consultation / transfer
+  Delegated assignment/acceptance authority and explicit care/service scope;
+  preserve responsibility until the relevant handover is confirmed.
+A12 Resource booking / fulfilment
+  Resource/service scope, suitability and actual confirmation; reservation does not
+  imply arrival, readiness, clinical completion or patient-care handover.
+A13 Education / training simulation
+  Educational appointment, permitted scenario/input and participant scope.
+A14 Patient-specific scientific planning
+  Approved intended use/model, permitted input snapshot and qualified review;
+  output remains evidence/proposal rather than an executed clinical order.
+A15 Research access / study action / export
+  Separate study/project delegation, purpose-bound data and approval conditions;
+  recruitment, analysis, monitoring and export can require different grants.
+A16 Clinical information disclosure / controlled data release
+  Designated disclosure authority, permitted recipient/purpose and evidence;
+  use approved exchange, not broad access through an administrative appointment.
+A17 Technical operation / integration change
+  Scoped operator authority and change/audit trail; delivery handling does not
+  authorise replaying uncertain clinical effects or browsing protected content.
+
+6. WHAT A WORKSPACE CONTAINS
+
+Common structure, adapted to the appointment and work rather than a fixed dashboard:
+  Context: institution, facility, department/service and professional function.
+  Worklist: relevant queues with urgency, state, owner, dependencies and ageing.
+  Main work: patient/case, specimen/study, medication, resource job or study artifact.
+  Supporting context: necessary evidence, team, history, source/freshness and tools.
+  Accountability: request/respond, sign/review, delegate/handover and open issues.
+
+```mermaid
+flowchart TD
+    A["Selected authorised appointment"] --> B["Relevant worklist"]
+    B --> C["Open original patient, case, request<br/>Resource job or scientific artifact"]
+    C --> D["See necessary evidence, owner<br/>Current state and dependencies"]
+    D --> E{"Permitted action and prerequisites?"}
+    E -->|"Yes"| F["Act or submit for required review<br/>Record author and durable outcome"]
+    E -->|"No"| G["Explain restriction or missing prerequisite<br/>Route to authorised owner"]
+    F --> H["Resolve own work or hand over explicitly<br/>Keep other outstanding responsibilities"]
+```
+
+Department home views can show permitted service readiness, capacity, team work
+and coordination. Personal views show assigned/claimable work within the same
+scope. A private self-service claim cannot bypass patient or professional policy.
+
+Patients are not mandatory for every work item. Equipment maintenance, stock,
+general education and an approved non-clinical research dataset have their own
+contexts. Do not expose patient lists simply to fill a workspace landing page.
+
+7. CONTEXT SWITCHING AND INTERRUPTION RECOVERY
+
+Switching context
+  Preserve draft with original author, patient/case, encounter, department/service
+  and document version. Offer appropriate save/stay/recovery handling before
+  leaving dirty work. Never silently attach an old draft to a newly selected case.
+  Clear unauthorised displayed/cached content. Recheck scope before new actions.
+
+Permission loss / appointment expiry
+  Stop restricted access/actions and show permitted recovery/escalation routes.
+  Preserve protected drafts under policy and route unfinished responsibilities to
+  an authorised service owner. Recovery is not a bypass for revoked chart access.
+
+Handover / delegation
+  Show offered, accepted, declined and unresolved responsibilities, with named
+  sender/recipient, scope, effective timing and outstanding tasks/results.
+  Keep clinical responsibility distinct from service/task and resource ownership.
+
+Signing / verification
+  Make author, reviewer, supervision and evidence state clear. Unsigned or submitted
+  work remains visibly different from verified/signed completion. Corrections add
+  new history rather than replacing previous signed evidence.
+
+Connectivity / uncertain operation
+  Distinguish local recovery, queued, received and authoritative confirmation.
+  Approved offline scope is explicit; show stale state and unresolved sync/conflict.
+  Reconcile before retrying potentially irreversible clinical or physical actions.
+
+Device layout
+  Desktop can show worklist, main task and supporting context concurrently where
+  appropriate. Tablet portrait prioritises the active task with reachable worklist
+  and evidence views; landscape can expose more context when readable. Keep
+  patient/case identity, ownership, warnings and unsaved/pending state available.
+  Preserve keyboard/touch accessibility and the deep-green active-menu indicator.
+
+8. CONFIGURATION REVIEW SCENARIOS
+
+These are pending design walkthroughs, not passed clinical or usability tests.
+
+R01 Single active appointment: enter its workspace directly, without a selector.
+R02 Several active appointments: list only authorised contexts; preserve original
+    work when changing between them. No self-assignment or arbitrary department.
+R03 Administrator with no clinical appointment: configure scoped services/staff;
+    cannot reach a patient chart through administration or a guessed route.
+R04 Person with separate administrative and clinical appointments: area/context
+    labels and permitted actions remain distinct with no silent privilege union.
+R05 Laboratory/shared service serving many specialties: see accepted service work
+    and necessary clinical context, without inheriting all referring patient lists.
+R06 Same department, different responsibility: membership alone does not expose
+    every case; explicit team duty, consultation or service scope is evaluated.
+R07 Temporary cover: active window, duties and receiving handover are explicit;
+    expiry stops restricted actions and retains unfinished-work escalation.
+R08 Trainee: contribution, supervision and required review/co-signature stay visible.
+R09 Clinical practitioner without research grant: scientific clinical-planning scope
+    does not open research datasets, recruitment lists or study unblinding.
+R10 Research-only appointment: approved study/data work is usable without a hospital
+    patient worklist or a path to clinical prescribing/signing.
+R11 Compact clinic: combined real services and several explicit professional scopes;
+    direct consultation where appropriate; external diagnostic request follow-up.
+R12 Specialist hospital: deep specialty/procedural tools without unrelated clinical
+    divisions; shared resources and aftercare responsibilities remain represented.
+R13 Independent diagnostic institution: intake, fulfilment, reporting and external
+    recipient follow-up; no fictional ward/bed or universal consultation pathway.
+R14 Network/external work: only agreed scope/data is exchanged; no unrestricted
+    patient traversal across organisation, facility or tenant boundaries.
+R15 Privilege revoked mid-task: restricted action stops; pending work is retained
+    and routed without revealing protected content through a recovery shortcut.
+R16 Shift change with pending results: accepted handover names review owners;
+    message delivery and result release alone do not resolve clinical follow-up.
+R17 Corrected result after discharge: original and corrected evidence remain;
+    authorised professional receives renewed review work with a named owner.
+R18 Unknown dispensing/administration/procedural outcome: reconcile actual effect;
+    no duplicate physical action merely because confirmation is missing.
+R19 Support/finance/IT appointment: useful operational tasks with minimum necessary
+    information; no automatic clinical-content or signing-key access.
+R20 Portrait/landscape tablet and desktop: selected context, original patient/case,
+    duties, warnings, accessible actions and recovery remain understandable.
+R21 Optional scientific outage: core professional care work remains available;
+    failed/pending scientific output is not displayed as completed clinical evidence.
+
+9. WIREFRAME HANDOFF: NEXT DESIGN STAGE
+
+Draw connected wireframes using this register and W01-W12. The first pass covers
+all five working areas in section 3, with depth prioritised by cross-department
+dependencies and uncertainty rather than one example profession or specialty.
+
+Required view families
+  Institution: overview/tree, department/service readiness and resources.
+  Workforce: staff appointment detail, assignment/coverage, credential/privilege
+             review and history, respecting separate approval authorities.
+  Context entry: direct single appointment, authorised multiple appointments,
+                 unavailable/revoked assignment and genuine empty-work states.
+  Coordination: service/department queues, staffing, capacity and work allocation.
+  Professional: relevant personal/team worklist and original case/service context.
+  Clinical: assessment, requests, evidence/result review, permitted treatment,
+            documentation/signature and follow-up.
+  Diagnostics: laboratory specimen/QC/report and imaging acquisition/report variants.
+  Medicines: prescribing, review, dispensing and administration as distinct work.
+  Procedures/inpatient: case/readiness, theatre/capacity, recovery and handover.
+  Operations: resource request, availability, fulfilment and exception handling.
+  Science: training, approved planning, research and review as distinct purposes.
+  Continuity: clarification/rejection, critical escalation, handover, unsigned work,
+              lost connection, stale/conflicting state and uncertain outcome.
+
+Keep the whole institution map as the navigation reference. Actual menu items and
+tools resolve from configured services and the person's active scope. Broad design
+coverage does not mean every capability is implemented or clinically approved.
+
+10. TRACEABILITY AND VERIFICATION LIMITS
+
+Local sources read for design alignment:
+  docs/Medryon_Master_Architecture.md
+  docs/MED-ARCH-003_Clinical_Operating_Kernel.md, especially professional UI contracts
+  docs/MED-ARCH-004_Institutional_and_Department_Architecture.md, especially workforce,
+    multidisciplinary collaboration and scoped institutional configuration
+  docs/medryon_architecture_unzipped/Medryon_Architecture/
+    MED-ARCH-009_Medical_Research_Architecture.md, study roles and governance
+    MED-ARCH-014_UI_UX_Information_Architecture.md, scoped navigation and workflow UX
+
+This document records 31 proposed workspace profiles, 17 action-authority categories
+and 21 pending review scenarios. These are design coverage counts, not test results.
+Profiles are extensible descriptions, not a claim to enumerate every profession.
+New documents preserve historical specifications. No product source, schema,
+deployment or identity integration changes are made in this design stage.
+
+Existing product constraints remain: tenant isolation, professional authority,
+signatures, audit history, idempotency and unresolved-operation handling; MedAPP
+is external. The established implementation direction remains Rust/Axum and React,
+with Python only for MedMD. Production validation and professional review remain
+separate from this design work.

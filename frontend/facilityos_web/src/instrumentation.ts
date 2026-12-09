@@ -24,7 +24,7 @@ export async function register() {
   if (process.env.FACILITYOS_WEB_DEMO_ACTORS)
     problems.push("Synthetic credentials forbidden in production");
   if (problems.length)
-    throw new Error(`FacilityOS startup configuration: ${problems.join("; ")}`);
+    throw new Error(`Medryon startup configuration: ${problems.join("; ")}`);
 }
 
 /** Reports server render/route errors; a no-op while Sentry is not initialised. */

@@ -1,0 +1,49 @@
+0008 MEDRYON REPOSITORY NAME, STACK AND CURRENT DOCUMENTATION
+9 December 2026 - Status: accepted - Direction: repository owner
+
+Context
+The product became Medryon, and 0006 moved operational tooling into Rust, but the
+root README, Make defaults and base Compose file still led with the Python
+reference. Some package READMEs described unrelated MedAPP applications. The
+connected hospital prototype and bounded care-transfer work also needed to be
+preserved in the repository alongside their source and evidence.
+
+Decision
+1. Medryon is the current product and repository name (Omnexa-Labs/Medryon).
+   README.md is the GitHub-facing entry; README.txt remains a short compatibility
+   pointer. docs/README.txt and docs/IMPLEMENTATION_STATUS.txt distinguish current
+   decisions, prototype coverage, production implementation and historical sources.
+   Current package documentation, metadata and visible UI use Medryon.
+2. Medryon backend APIs, workers and operational tooling use Rust/Axum. Web/tablet
+   use React/Next.js/TypeScript, including the existing server session adapter.
+   New Python development is reserved for MedMD agents. MedMD architecture and
+   implementation remain deferred. No new agent or Python backend is added.
+3. Default make install/check/test/build use Rust and Node; install-backend and
+   test-backend select Rust. make app-up and migrate-control use the Rust core;
+   migrate-tenant explicitly requires AUTHORITY. Base Compose builds the Rust
+   image. Existing *-rust aliases/override remain compatible. Python reference
+   checks move to install-reference/check-reference/test-reference; CI labels
+   them as historical compatibility checks. This supersedes the default-command
+   exception in 0006. The Python history is retained, not developed as a writer.
+4. No dependency versions or Rust edition are upgraded. Cargo edition remains
+   2021 with declared minimum rust-version 1.85. Rust 2024 was released with 1.85
+   in 2025; there is no edition called Rust 2025. Edition migration is separate.
+   Source: https://doc.rust-lang.org/edition-guide/rust-2024/index.html
+5. Preserve compatibility names: facilityos_* source paths/binaries/crate names,
+   @facilityos package names, FACILITYOS_* settings, API/session/event identifiers,
+   UUIDs, database names, signing semantics, Compose project/volume namespace and
+   migration IDs. Changing the product title must not create another database or
+   a second writer, lose outstanding operations or invalidate historical evidence.
+   The local checkout folder need not match the product name. A future internal
+   rename requires reviewed aliases/migration, not global text replacement.
+6. Original research archives, frozen specifications, old ADRs, provenance hashes,
+   migration history and dated delivery evidence keep their historical wording
+   and filenames. New navigation explains which later decision supersedes them.
+   The prototype is explicitly labelled synthetic and distinct from production.
+
+Validation and publication
+Actual checks and publication details belong in delivery report 08. Record failed
+or skipped checks as such. Include the self-contained prototype, its rebuildable
+source, fonts/licence, design artifacts and the authorised care-transfer change.
+Exclude private environments, credentials, patient data, generated infrastructure
+state and dependency/build caches. A Git push is source publication, not deployment.

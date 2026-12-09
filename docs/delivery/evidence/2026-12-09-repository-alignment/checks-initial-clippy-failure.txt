@@ -1,0 +1,14 @@
+cd backend/services/facilityos_core && cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings
+    Checking facilityos-core v0.1.0 (/home/kcapocheers/Desktop/FacilityOS/backend/services/facilityos_core)
+error: unnecessary use of `clone` to create a slice from a reference
+  --> src/application/orders.rs:96:17
+   |
+96 |                 &[receiver.id.clone()],
+   |                 ^^^^^^^^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&receiver.id)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cloned_ref_to_slice_refs
+   = note: `-D clippy::cloned-ref-to-slice-refs` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::cloned_ref_to_slice_refs)]`
+
+error: could not compile `facilityos-core` (lib) due to 1 previous error
+make: *** [Makefile:66: check-core] Error 101

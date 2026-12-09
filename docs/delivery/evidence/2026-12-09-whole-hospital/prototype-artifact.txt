@@ -1,0 +1,4 @@
+Self-contained artifact: docs/design/prototype/2026-12-06/index.html
+Bytes: 484610
+SHA256: a0c1fb593beaaef20abc29bcb25f7fb8fb8bb3c5d8562c420bf747ae56310a55
+No external script src or stylesheet link found. React/CSS and local font are bundled.

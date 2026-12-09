@@ -1,7 +1,15 @@
-# FacilityOS
+# Medryon
 
-This is the independent FacilityOS repository. Read README.txt and
-docs/extraction/IMPLEMENTATION_STATUS.txt before changing product boundaries.
+This is the independent Medryon repository (formerly FacilityOS). Read README.md,
+docs/IMPLEMENTATION_STATUS.txt and docs/README.txt before changing product boundaries.
+docs/extraction/IMPLEMENTATION_STATUS.txt is historical extraction evidence.
+
+- Use Rust/Axum for Medryon APIs, workers and operational tooling; React/TypeScript
+  for web and tablet. Python is reserved for MedMD agents, whose architecture and
+  implementation are deferred. The retained Python service is frozen reference only.
+- Use Medryon in current product documentation and visible UI. Preserve legacy
+  API, environment, package, database and migration identifiers for compatibility.
+- Distinguish the connected whole-hospital prototype from production features.
 
 - Resolve application code and build dependencies inside this checkout.
 - Preserve tenant isolation, clinical authority, signatures, audit history,

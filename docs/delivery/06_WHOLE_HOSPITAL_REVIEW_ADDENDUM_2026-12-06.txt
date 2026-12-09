@@ -1,0 +1,61 @@
+MEDRYON DELIVERY PLAN: WHOLE-HOSPITAL DESIGN REVIEW ADDENDUM
+6 December 2026
+
+Purpose
+Extend the delivery discussion beyond the older outpatient catch-up/demo scope.
+Preserve 01_TWO_WEEK_DEMO_PLAN.txt, 04_MAIN_INTEGRATION.txt and 05_TWO_DAY_CATCHUP.txt
+as historical implementation/evidence records. Their November results were not
+rerun or promoted to current production-readiness claims by this design review.
+
+Current result
+  Whole-hospital operating model, interdepartmental flows, professional authority
+  map, 47-view wireframes and connected prototype exist as design review candidates.
+  MDR-DES-006 records the first institution/workforce engineering walkthrough and
+  its corrections. Five structural configurations and actual appointment resolution
+  are demonstrated with synthetic local state. No production service was changed.
+
+Review sequence
+  1. Institution setup / staff appointments: first engineering walkthrough complete.
+     Stakeholder approval policy, credentials, shift timing and continuity decisions
+     remain pending. Prototype build and 28 model checks passed; 45 admin layouts
+     checked on desktop and both tablet orientations.
+  2. Patient intake / professional duty allocation: next. Review registration,
+     identity uncertainty, local routing, care teams, consultations, action-specific
+     authority and minimum patient access against the configured institution.
+  3. Cross-department fulfilment: diagnostics, medicines, procedures, inpatient and
+     continuing care. Separate service acceptance, reporting, clinical review,
+     physical actions and transfer of overall responsibility.
+  4. Operations / governance / education / research / simulation: review useful
+     work without automatic clinical authority; preserve purpose and provenance.
+  5. Interruption / recovery: assignment changes, lost delivery, uncertain physical
+     effects, corrected results and scientific outages. Keep original ownership,
+     idempotency, drafts, signatures and audit evidence.
+
+Proposed first production slice AFTER workflow review
+  Institution/service configuration -> scoped workforce appointment -> resolution
+  of that person's authorised workspace. Define the exact Rust/Axum contracts and
+  React web/tablet acceptance checks before implementation. Preserve the retained
+  MedAPP identity adapter; synthetic entry is not independent workforce identity.
+  Do not substitute an account/IdP role for professional eligibility or a patient
+  relationship. Do not create a second signing, audit or migration history.
+  Python remains limited to MedMD in the intended operational path.
+
+Completion gate for that slice
+  Agreed data/authority model and local configuration variants; versioned changes;
+  action-specific professional decisions; validity and revocation; no cross-tenant
+  or unassigned-context access; owned unresolved work and accepted handover;
+  browser verification on desktop and both tablet orientations; meaningful failure
+  and recovery checks; actual evidence and honest limitations.
+
+Calendar
+  The earlier plan named 9 December as a narrow engineering demo target. This
+  addendum does not claim a full hospital system can meet that date or silently
+  redefine what the earlier demo covered. No revised production delivery date is
+  committed by this review. Remaining review and implementation scope must inform
+  the next schedule. The whole-hospital prototype is not the completed rewrite.
+
+Resource practice
+  Foreground checks, existing checkout dependencies, synthetic data, one loopback
+  preview with an expiry, no Docker resources for prototype review. Keep evidence
+  in .txt, and clean up owned temporary resources. No public deployment, commit or
+  push is implied by the current design step.

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title description"><title id="title">WF29 Approved scientific planning</title><desc id="description">A scientific view is not a diagnosis, procedure authorisation or proof of clinical efficacy. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF29 / Medical science</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Approved scientific planning</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<text x="44" y="264" font-size="12" fill="#65736b" font-weight="400">Planning question</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Source &amp; model</text>
+<rect x="24" y="353" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="353" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="374" font-size="12" fill="#17573e" font-weight="600">Scenarios</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Results &amp; provenance</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Review</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Original patient-specific planning purpose</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Medical science · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Qualified planning professional</text>
+<rect x="932" y="183" width="220" height="49.599999999999994" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Review scenario and</text>
+<text x="944" y="222.04" font-size="12" fill="#ffffff" font-weight="400">limitations</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Approved scientific planning</text>
+<rect x="228" y="271" width="924" height="78" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="244" y="299" font-size="16" fill="#29332e" font-weight="600">Patient A · SYN-001</text>
+<text x="244" y="324" font-size="12" fill="#65736b" font-weight="400">Synthetic patient · original episode · assigned care scope</text>
+<text x="244" y="339" font-size="12" fill="#29332e" font-weight="400">Allergies: not recorded — review required</text>
+<text x="232" y="382" font-size="12" fill="#17573e" font-weight="600">Current work</text>
+<path d="M228 394L333 394" fill="none" stroke="#17573e" stroke-width="3"/>
+<text x="360" y="382" font-size="12" fill="#65736b" font-weight="400">Evidence</text>
+<text x="488" y="382" font-size="12" fill="#65736b" font-weight="400">History</text>
+<path d="M228 397L1152 397" fill="none" stroke="#cdd4cf" />
+<rect x="228" y="413" width="320" height="327" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="413" width="320" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="438" font-size="14" fill="#29332e" font-weight="600">Current work</text>
+<text x="244" y="476" font-size="12" fill="#29332e" font-weight="600">Question and intended use</text>
+<rect x="244" y="488" width="288" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="511" font-size="12" fill="#65736b" font-weight="400">Approved planning scope</text>
+<text x="244" y="567" font-size="12" fill="#29332e" font-weight="600">Patient input snapshot</text>
+<rect x="244" y="579" width="288" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="602" font-size="12" fill="#65736b" font-weight="400">Original source, version and reviewed</text>
+<text x="255" y="619.04" font-size="12" fill="#65736b" font-weight="400">suitability</text>
+<text x="244" y="658" font-size="12" fill="#29332e" font-weight="600">Scenario and model</text>
+<rect x="244" y="670" width="288" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="693" font-size="12" fill="#65736b" font-weight="400">Permitted capability, assumptions and</text>
+<text x="255" y="710.04" font-size="12" fill="#65736b" font-weight="400">limitations</text>
+<rect x="568" y="413" width="584" height="202" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="568" y="413" width="584" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="584" y="438" font-size="14" fill="#29332e" font-weight="600">Planning canvas · simulated</text>
+<rect x="586" y="473" width="548" height="77" rx="2" fill="#f1f3f1" stroke="#cdd4cf" />
+<path d="M586 473L1134 550" fill="none" stroke="#cdd4cf" />
+<path d="M1134 473L586 550" fill="none" stroke="#cdd4cf" />
+<rect x="602" y="477" width="516" height="93" rx="0" fill="#ffffff" stroke="none" />
+<text x="618" y="502" font-size="16" fill="#29332e" font-weight="600">Source / viewer area</text>
+<text x="618" y="532" font-size="12" fill="#65736b" font-weight="400">Wireframe placeholder. No acquired images or computed output.</text>
+<text x="586" y="588" font-size="11" fill="#65736b" font-weight="400">Source classification and provenance remain visible.</text>
+<text x="568" y="648" font-size="11" fill="#65736b" font-weight="400">Evidence class</text>
+<text x="568" y="668.4" font-size="12" fill="#29332e" font-weight="400">Simulated / hypothetical</text>
+<text x="769.3333333333334" y="648" font-size="11" fill="#65736b" font-weight="400">Execution</text>
+<text x="769.3333333333334" y="668.4" font-size="12" fill="#29332e" font-weight="400">Not run in this design</text>
+<text x="970.6666666666667" y="648" font-size="11" fill="#65736b" font-weight="400">Clinical action</text>
+<text x="970.6666666666667" y="668.4" font-size="12" fill="#29332e" font-weight="400">Independent professional</text>
+<text x="970.6666666666667" y="685.4399999999999" font-size="12" fill="#29332e" font-weight="400">authorisation</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">A scientific view is not a diagnosis, procedure authorisation or proof of clinical efficacy.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF19: Return reviewed evidence to procedure planning · WF09: Return contextual evidence to care · WF33: Model purpose / release evidence</text>
+</g></svg>

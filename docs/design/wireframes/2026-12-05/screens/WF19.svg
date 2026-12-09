@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title description"><title id="title">WF19 Procedure case planning</title><desc id="description">Procedure planning has separate clinical, anaesthetic, resource and scientific responsibilities. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF19 / Procedural care</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Procedure case planning</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<text x="44" y="264" font-size="12" fill="#65736b" font-weight="400">Case work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Readiness</text>
+<rect x="24" y="353" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="353" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="374" font-size="12" fill="#17573e" font-weight="600">Procedure plans</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Follow-up</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Handover</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned procedural service</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Procedural care · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Procedural / anaesthetic</text>
+<text x="932" y="140.62" font-size="11" fill="#65736b" font-weight="400">professional</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Record planning decision</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Procedure case planning</text>
+<rect x="228" y="271" width="924" height="78" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="244" y="299" font-size="16" fill="#29332e" font-weight="600">Patient A · SYN-001</text>
+<text x="244" y="324" font-size="12" fill="#65736b" font-weight="400">Synthetic patient · original episode · assigned care scope</text>
+<text x="244" y="339" font-size="12" fill="#29332e" font-weight="400">Allergies: not recorded — review required</text>
+<text x="232" y="382" font-size="12" fill="#17573e" font-weight="600">Current work</text>
+<path d="M228 394L333 394" fill="none" stroke="#17573e" stroke-width="3"/>
+<text x="360" y="382" font-size="12" fill="#65736b" font-weight="400">Evidence</text>
+<text x="488" y="382" font-size="12" fill="#65736b" font-weight="400">History</text>
+<path d="M228 397L1152 397" fill="none" stroke="#cdd4cf" />
+<rect x="228" y="413" width="656" height="327" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="413" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="438" font-size="14" fill="#29332e" font-weight="600">Current work</text>
+<text x="244" y="476" font-size="12" fill="#29332e" font-weight="600">Indication and assessment</text>
+<rect x="244" y="488" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="511" font-size="12" fill="#65736b" font-weight="400">Case scope and accountable professionals</text>
+<text x="244" y="544.75" font-size="12" fill="#29332e" font-weight="600">Readiness and consent evidence</text>
+<rect x="244" y="556.75" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="579.75" font-size="12" fill="#65736b" font-weight="400">Required local assessment and review</text>
+<text x="244" y="613.5" font-size="12" fill="#29332e" font-weight="600">Planning evidence</text>
+<rect x="244" y="625.5" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="648.5" font-size="12" fill="#65736b" font-weight="400">Source imaging, relevant reports and options</text>
+<text x="244" y="682.25" font-size="12" fill="#29332e" font-weight="600">Requested resources</text>
+<rect x="244" y="694.25" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="717.25" font-size="12" fill="#65736b" font-weight="400">Staff, procedure space, supplies and recovery</text>
+<rect x="904" y="413" width="248" height="327" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="413" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="438" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="472" font-size="11" fill="#65736b" font-weight="400">Planning tool</text>
+<text x="920" y="492" font-size="12" fill="#29332e" font-weight="400">Approved intended use only</text>
+<text x="920" y="561" font-size="11" fill="#65736b" font-weight="400">Clinical decision</text>
+<text x="920" y="581" font-size="12" fill="#29332e" font-weight="400">Separate from simulation</text>
+<text x="920" y="598.04" font-size="12" fill="#29332e" font-weight="400">outcome</text>
+<text x="920" y="650" font-size="11" fill="#65736b" font-weight="400">Urgent care</text>
+<text x="920" y="670" font-size="12" fill="#29332e" font-weight="400">Independent of optional compute</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Procedure planning has separate clinical, anaesthetic, resource and scientific responsibilities.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF20: Request theatre / procedure coordination · WF29: Open approved planning tool · WF22: Prepare recovery / ward handover</text>
+</g></svg>

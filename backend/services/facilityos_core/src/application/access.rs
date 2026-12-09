@@ -170,7 +170,7 @@ pub async fn require_resource_access(
             )?;
         }
     }
-    if action == "handoff.accept" {
+    if matches!(action, "handoff.accept" | "handoff.decline") {
         require(
             record.str("receiver_id") == Some(member.id.as_str()),
             "resource_unavailable",

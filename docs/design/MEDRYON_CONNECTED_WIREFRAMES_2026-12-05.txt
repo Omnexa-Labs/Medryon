@@ -1,0 +1,287 @@
+MEDRYON CONNECTED DESKTOP AND TABLET WIREFRAMES
+Document: MDR-DES-004
+Date: 5 December 2026
+Stage: 4 - first connected low-fidelity screen drawings
+Status: Static design draft for review. Not an interactive application, implemented
+workflow, production visual design or evidence of clinical/usability acceptance.
+
+Predecessors:
+  MEDRYON_HOSPITAL_OPERATING_BLUEPRINT_2026-12-05.txt
+  MEDRYON_INTERDEPARTMENT_WORKFLOWS_2026-12-05.txt
+  MEDRYON_PROFESSIONAL_WORKSPACES_AND_AUTHORITY_2026-12-05.txt
+
+1. WHAT IS DRAWN
+
+43 core desktop views (WF01-WF43), four institution-configuration variations
+(CF02-CF05) and four tablet layouts (TP01, TL01, TP02, TL02). Each has an editable
+SVG drawing and a PNG preview. Thirteen overview boards connect the view families.
+
+These are actual interface drawings rather than an additional textual-only plan.
+They cover the five working areas in MDR-DES-003, with role-specific worklists,
+original case/request context, potential actions, sign-off and continuity states.
+They use synthetic identifiers and generic institution labels, not patient data,
+real accounts, operational hospital metrics or claims about deployed capabilities.
+
+Asset root, relative to this document:
+  wireframes/2026-12-05/
+
+Start with:
+  boards/00-connected-map.png
+
+Then inspect the relevant overview board and its full-size screen drawings.
+Thumbnails establish composition and relationships; use individual drawings to
+read labels. SVG source retains editable text, shapes and accessible descriptions.
+
+2. HOW TO READ THE CONNECTIONS
+
+Every core drawing has an annotated screen identifier above the product frame,
+design notes below it and connection targets. The identifiers are design references
+and are not intended as decorative metadata in the final application.
+
+Connections represent two different things:
+  - Navigation within the same current professional/administrative authority.
+  - Workflow handoff to another professional or service, which opens its own view
+    under the receiving actor's independently resolved authority.
+
+A clinical request linked to a laboratory drawing does not mean the requester may
+open that laboratory workbench. A staff assignment linked to a staff-entry drawing
+describes the effect for the assigned staff member, not a change of logged-in actor.
+The diagram does not make all work areas accessible to every person.
+
+These files are static drawings. Buttons, tabs, menus, sign-off and connections
+are design proposals, not working controls. Behavioural acceptance belongs to the
+later interactive prototype and application implementation.
+
+3. OVERVIEW BOARDS
+
+All paths below are relative to wireframes/2026-12-05/.
+
+boards/00-connected-map.png
+  Entry branches into existing authorised working areas; continuity applies across
+  them. It is not one mandatory linear route through every hospital function.
+
+boards/01-administration.png
+  WF03 institution -> WF04 service configuration -> WF05 appointments -> WF06
+  separate professional-authority review.
+
+boards/02-care-and-requests.png
+  WF08 professional worklist -> WF09 original case -> WF10 service request ->
+  WF11 recipient evidence review.
+
+boards/03-diagnostics.png
+  WF15 laboratory service work, WF16 specimen/analytical evidence, WF17 imaging
+  acquisition, WF18 permitted diagnostic reporting and verification.
+
+boards/04-procedures-and-continuity.png
+  WF19 procedural planning, WF20 theatre/resource coordination, WF21 ward/bed
+  coordination and WF22 sending responsibility/handover.
+
+boards/05-operations-and-governance.png
+  WF24 resource/support work, WF25 finance/procurement, WF26 purpose-bound
+  governance and WF27 technical delivery/reconciliation.
+
+boards/06-medical-science.png
+  WF28 educational simulation, WF29 approved patient-specific planning, WF30
+  protocol/study work, WF31 research experiments, WF32 research review and WF33
+  purpose-specific scientific capability governance.
+
+boards/07-entry-and-supporting-work.png
+  WF01 unavailable appointment, WF02 authorised context selection, WF07 service
+  coordination, WF23 allied-health work, WF34 supervision and WF35 recovery.
+
+boards/08-tablet-adaptations.png
+  TP01 clinical task in portrait and TL01 the same responsibility in landscape.
+  Additional full-size tablet drawings: TP02 laboratory work and TL02 appointments.
+
+boards/09-decisions-and-access.png
+  WF36 receiving service decision, WF37 receiving handover, WF38 current-version
+  clinical sign-off and WF39 changed/revoked access with protected content hidden.
+
+boards/10-medicines.png
+  WF12 medication intent, WF13 separate pharmacy review/supply, WF14 administration
+  evidence and WF38 the action-specific clinical sign-off pattern. The overview
+  groups related views; each action retains its actual lifecycle and actor scope.
+
+boards/11-institution-configurations.png
+  CF02 compact practice, CF03 independent diagnostics, CF04 specialist institution
+  and CF05 network/external service exchange, using the same operating contracts.
+
+boards/12-intake-assessment-and-transition.png
+  WF40 patient access/arrivals, WF41 identity and episode intake, WF42 authorised
+  assessment/observations and WF43 discharge/continuing care. These are distinct
+  from staff appointments, institutional administration and universal nurse routing.
+
+4. SCREEN REGISTER AND WORKSPACE TRACEABILITY
+
+Full-size drawings:
+  screens/WF01.svg and screens/WF01.png through WF43
+  screens/CF02.svg and screens/CF02.png through CF05
+  screens/TP01.svg and screens/TP01.png
+  screens/TL01.svg and screens/TL01.png
+  screens/TP02.svg and screens/TP02.png
+  screens/TL02.svg and screens/TL02.png
+
+MANIFEST.txt records every drawing's title, area, workspace profiles and workflow
+families. SCREEN_CONNECTIONS.txt records all source/target relationships.
+WORKSPACE_COVERAGE.txt maps all 31 proposed workspace profiles and twelve workflow
+families to their candidate views. Shared templates do not merge the permissions
+of professions using similar layouts.
+
+Some profiles deliberately share a structural pattern:
+  Diagnostic reporting uses a source/evidence area plus authored report and review.
+  Governance uses purpose-bound evidence, a designated decision and follow-up.
+  Operational work uses request, availability, fulfilment and traceability.
+  Clinical specialty content extends the care/procedural frame within privileges.
+
+These patterns still require local forms, professional terminology and scientific
+tools to be specified with the applicable specialists. The first pass does not
+enumerate every procedure, assessment instrument or specialty-specific subview.
+
+5. DESKTOP COMPOSITION
+
+Full-size desktop drawings use a 1200 x 900 review canvas. The outside title and
+connection annotations are not part of the application viewport specification.
+
+Institutional scope remains in the header. Patient/case identity, when applicable,
+is a separate banner within the task area. It is not replaced by the institution
+selector or carried silently into another patient's draft.
+
+Navigation follows the selected working area and profession. It is not the complete
+hospital catalogue. The requested deep-green active-menu marker is retained.
+There is no free department/role selector in a single-appointment practitioner view.
+
+Worklists are primary when the task is queue-based. Case/source editors are primary
+when a particular item is open. Relevant supporting context sits alongside the
+work; administrative and operational views do not acquire clinical charts by default.
+
+Clinical, laboratory, acquisition/reporting, pharmacy, administration, resource and
+scientific views use different content and responsibility models. They do not all
+start from a nursing panel or a general consultation form.
+
+Forms and worklists show the intended information hierarchy. Persistent labels,
+local validation, preserved failed-form input, appropriate controls and accessible
+focus/keyboard behaviour must be resolved in the interactive prototype. Review
+notes and explanatory placeholder copy are not final product wording.
+
+6. TABLET TRANSFORMATIONS
+
+TP01 - 768 x 1024, based on WF09
+  Portrait prioritises the current case/task. Original patient identity and allergy
+  state remain above it. Supporting evidence has an explicit entry. Scoped navigation
+  is reached through Menu; it must not become a hospital-wide department picker.
+
+TL01 - 1024 x 768, based on WF09
+  Landscape shows a focused task beside original identity, allergy and outstanding
+  responsibilities. Evidence remains accessible through its task section. It does
+  not compress every desktop field into a single crowded tablet view.
+
+TP02 - 768 x 1024, based on WF16
+  Portrait laboratory work retains original specimen/request context. Analytical/QC
+  work and required verification stay distinguishable, with reachable supporting
+  information and traceability.
+
+TL02 - 1024 x 768, based on WF05
+  Administrative appointment work reflows to selected staff context and assignment
+  fields. Professional-authority review remains separate. Clinical patient content
+  does not appear just because the administrator is using a tablet.
+
+These drawings specify intended arrangements, not working sticky headers, scrolling,
+touch targets or device acceptance. Later testing must verify persistent identity,
+large text, touch/keyboard use, focus, accessible dialogs, drawer behaviour, zoom,
+portrait/landscape changes and safe recovery without hidden critical actions.
+
+7. INSTITUTION CONFIGURATIONS
+
+Reference comprehensive hospital
+  WF03 and the core service/professional families represent the full institution.
+  The institution's actual department names, divisions and capability packages are
+  configuration, not hard-coded organisational assumptions in this wireframe set.
+
+CF02 compact practice
+  A real combined clinical service, permitted individual/team duties and configured
+  external diagnostics. No fictional departments are required to make it work.
+  Several functions held by one person still require explicit professional scope.
+
+CF03 independent diagnostic institution
+  External service intake, specimen/acquisition work, verification/reporting and
+  recipient follow-up. No consultation, ward, theatre or prescribing dependency.
+
+CF04 specialist hospital
+  Specialist cases, relevant readiness/resources and aftercare. Unrelated departments
+  are not mandatory; specialty-specific depth remains configurable.
+
+CF05 network/external provider
+  Explicit recipient arrangement, purpose, minimum necessary exchange, sending care
+  responsibility and separate acceptance/delivery/review. No universal shared chart.
+
+These are configuration illustrations awaiting user/professional walkthroughs.
+They do not prove support for every institution or locally approved workflow.
+
+8. CONTINUITY AND ACTION STATES
+
+WF10 + WF36: sender request and receiving acceptance/clarification/decline. Service
+acceptance assigns service work and does not transfer overall patient care.
+
+WF22 + WF37: sender handover and receiving review/acceptance. Outstanding work has
+named owners. Physical arrival and receiving responsibility are separate evidence.
+
+WF38: current record/version, author, required reviewer, authority and prerequisites
+are reviewed before sign-off. Concurrent changes require a refreshed review.
+
+WF35: preserve original-context drafts, unconfirmed delivery, uncertain physical
+effects, conflict and unresolved responsibility. Reconciliation is not blind retry.
+
+WF39: hide protected content after authority changes; recovery does not bypass
+revocation. Administrative reassignment and professional privileges remain distinct.
+
+WF11/WF18: retain report versions and renewed review work for corrections.
+WF12-WF14: prescribing, pharmacy review/supply and administration are distinct.
+WF28-WF33: training, patient-specific planning and research have distinct inputs,
+purposes, evidence classification, outputs and approval requirements.
+WF34: trainee contribution remains distinct from required supervisor sign-off.
+WF40-WF43: identity uncertainty, urgent escalation and pending follow-up remain
+visible across intake, care and discharge; phone/account availability is optional.
+
+No image implements tenant isolation, professional authority, signatures, auditing,
+idempotency or clinical-operation reconciliation. Those established invariants are
+design requirements for the future application, not claims established by these files.
+
+9. PENDING REVIEW SCENARIOS FROM MDR-DES-003
+
+R01-R02 entry scope: WF01, WF02, WF08, WF39.
+R03-R04 administrative / clinical separation: WF02-WF06, WF08, TL02.
+R05 shared diagnostics: WF10, WF15-WF18, WF36, CF03.
+R06 patient/team/service relationship: WF08-WF11, WF36, WF39.
+R07 temporary coverage and expiry: WF05, WF22, WF37, WF39.
+R08 supervised work: WF34, WF38.
+R09-R10 distinct clinical and research grants: WF02, WF29-WF33, WF39.
+R11 compact practice: CF02, CF05, WF40-WF43.
+R12 specialist institution: CF04, WF19-WF22, WF29.
+R13 independent diagnostics: CF03, WF15-WF18, WF36.
+R14 network and external exchange: CF05, WF10, WF11, WF36.
+R15 mid-task privilege revocation: WF35, WF38, WF39.
+R16 shift change and pending results: WF11, WF22, WF37.
+R17 correction after discharge: WF11, WF18, WF43.
+R18 uncertain physical action: WF14, WF20, WF27, WF35.
+R19 operational information scope: WF24-WF27.
+R20 desktop/tablet adaptation: WF05, WF09, WF16, TP01, TL01, TP02, TL02.
+R21 optional scientific outage: WF09, WF28-WF33, WF35.
+
+These are mapped review targets. No professional walkthrough, interactive usability
+session, accessibility acceptance or physical tablet testing has passed in this step.
+
+10. ACTUAL CHECKS AND NEXT STAGE
+
+REVIEW_NOTES.txt and QA_STATIC_CHECKS.txt within the asset root record checks and
+limits. Images are locally rendered static designs using existing dependencies;
+no application server, database, test stack or dependency installation is required.
+
+Next: review/correct these connected layouts and their cross-role handoffs, then
+turn the reviewed flows into a coherent visual design and interactive prototype.
+The prototype should exercise selected complete cross-department journeys and
+institution configurations. The complete map remains the scope reference; it is
+not a request to implement isolated screens without their required relationships.
+
+No product source, schema, deployment, identity adapter or historical specification
+is changed. Medryon retains Rust/Axum and React, Python only for MedMD, MedAPP as an
+external integration and the established clinical/scientific governance boundaries.

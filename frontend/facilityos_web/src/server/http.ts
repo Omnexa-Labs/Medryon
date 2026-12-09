@@ -7,7 +7,7 @@ export const http = createHttp({
   onUnauthorized: "keep",
   messages: {
     originUnavailable: "The workspace origin is not configured.",
-    originForbidden: "Open this action from the FacilityOS workspace.",
+    originForbidden: "Open this action from the Medryon workspace.",
     scopeChanged: "Your workspace changed. Reload to continue.",
     unavailable: "The workspace is temporarily unavailable.",
   },

@@ -1,0 +1,6 @@
+PASS dependency versions, package identities and lockfiles unchanged; package descriptions only.
+PASS frozen specifications, research copies, provenance, original migrations and baseline OpenAPI unchanged.
+PASS 37 local Markdown links across active READMEs resolve.
+PASS default Make execution plan contains no Python/Alembic/uv commands.
+PASS migrate-tenant refuses missing AUTHORITY before invoking Docker.
+Unfiltered git diff --check identifies whitespace in preserved raw test output, the upstream font licence and the earlier wireframe manifest. Those artifact bytes were retained. Active edits pass whitespace checking with these explicitly identified files excluded.

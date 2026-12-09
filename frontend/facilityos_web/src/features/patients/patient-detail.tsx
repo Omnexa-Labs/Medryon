@@ -302,16 +302,20 @@ export function PatientDetail({
                 ))}
               {clinician &&
               encounter &&
-              encounter.author_id === member.id &&
               (tab === "Overview" || tab === "Documentation") ? (
                 <Documentation
-                  key={encounter.id}
+                  key={`${encounter.id}:${member.id}`}
                   patient={patient}
                   encounter={encounter}
                   draft={draft}
                   signed={chart.signed_notes}
                   operations={operations}
                   onFollowup={() => setTab("Follow-up")}
+                  canAuthor={encounter.author_id === member.id}
+                  authorLabel={
+                    roster.find((r) => r.id === encounter.author_id)
+                      ?.display_name
+                  }
                 />
               ) : null}
               {clinician && tab === "Follow-up" ? (

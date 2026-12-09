@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 1400" width="1440" height="1400" role="img" aria-labelledby="title description"><title id="title">Medryon connected wireframe map</title><desc id="description">Entry branches into the person’s authorised areas. These are alternative working contexts, not a sequence of compulsory hospital activities.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="1400" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="38" font-size="28" fill="#29332e" font-weight="600">Medryon · connected wireframe map</text>
+<text x="24" y="73" font-size="16" fill="#65736b" font-weight="400">Branch by existing authority. Cross-team connections describe handoffs, not permission inheritance.</text>
+<rect x="200" y="105" width="1216" height="112" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="224" y="141" font-size="22" fill="#29332e" font-weight="600">Staff entry · existing authorisations · WF01–02</text>
+<text x="224" y="180" font-size="16" fill="#65736b" font-weight="400">One assigned context opens directly. Several show only authorised choices. None shows assignment support.</text>
+<path d="M200 162L74 162" fill="none" stroke="#65736b" />
+<path d="M74 162L74 1020" fill="none" stroke="#65736b" />
+<rect x="132" y="250" width="1284" height="147" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="132" y="250" width="5" height="147" rx="0" fill="#17573e" stroke="none" />
+<path d="M74 323L132 323" fill="none" stroke="#65736b" />
+<path d="M125 318L132 323" fill="none" stroke="#65736b" />
+<path d="M125 328L132 323" fill="none" stroke="#65736b" />
+<text x="156" y="285" font-size="22" fill="#29332e" font-weight="600">Institution administration</text>
+<text x="156" y="328" font-size="17" fill="#29332e" font-weight="400">WF03 Institution → WF04 Services → WF05 Appointments → WF06 Professional review</text>
+<text x="156" y="366" font-size="15" fill="#65736b" font-weight="400">Structure, readiness, appointments and separately designated approval authorities</text>
+<rect x="132" y="424" width="1284" height="147" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="132" y="424" width="5" height="147" rx="0" fill="#17573e" stroke="none" />
+<path d="M74 497L132 497" fill="none" stroke="#65736b" />
+<path d="M125 492L132 497" fill="none" stroke="#65736b" />
+<path d="M125 502L132 497" fill="none" stroke="#65736b" />
+<text x="156" y="459" font-size="22" fill="#29332e" font-weight="600">Department and service coordination</text>
+<text x="156" y="502" font-size="17" fill="#29332e" font-weight="400">WF07 Service coordination / WF20–21 Capacity / WF40–41 Patient access</text>
+<text x="156" y="540" font-size="15" fill="#65736b" font-weight="400">Incoming work, duty coverage, resources, responsibility and escalation</text>
+<rect x="132" y="598" width="1284" height="147" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="132" y="598" width="5" height="147" rx="0" fill="#17573e" stroke="none" />
+<path d="M74 671L132 671" fill="none" stroke="#65736b" />
+<path d="M125 666L132 671" fill="none" stroke="#65736b" />
+<path d="M125 676L132 671" fill="none" stroke="#65736b" />
+<text x="156" y="633" font-size="22" fill="#29332e" font-weight="600">Clinical and diagnostic professional work</text>
+<text x="156" y="676" font-size="17" fill="#29332e" font-weight="400">WF08–11 Cases and requests / WF12–18 Medicines and diagnostics</text>
+<text x="156" y="714" font-size="15" fill="#65736b" font-weight="400">WF19 Procedure planning / WF22–23 Handover and allied health / WF34 Supervision / WF42–43 Assessment and transition</text>
+<rect x="132" y="772" width="1284" height="147" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="132" y="772" width="5" height="147" rx="0" fill="#17573e" stroke="none" />
+<path d="M74 845L132 845" fill="none" stroke="#65736b" />
+<path d="M125 840L132 845" fill="none" stroke="#65736b" />
+<path d="M125 850L132 845" fill="none" stroke="#65736b" />
+<text x="156" y="807" font-size="22" fill="#29332e" font-weight="600">Operational support and governance</text>
+<text x="156" y="850" font-size="17" fill="#29332e" font-weight="400">WF24 Resources / WF25 Finance / WF26 Scoped governance / WF27 Technical operations</text>
+<text x="156" y="888" font-size="15" fill="#65736b" font-weight="400">Service fulfilment, administrative decisions and confirmed delivery remain distinct from clinical completion</text>
+<rect x="132" y="946" width="1284" height="147" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="132" y="946" width="5" height="147" rx="0" fill="#17573e" stroke="none" />
+<path d="M74 1019L132 1019" fill="none" stroke="#65736b" />
+<path d="M125 1014L132 1019" fill="none" stroke="#65736b" />
+<path d="M125 1024L132 1019" fill="none" stroke="#65736b" />
+<text x="156" y="981" font-size="22" fill="#29332e" font-weight="600">Education and medical science</text>
+<text x="156" y="1024" font-size="17" fill="#29332e" font-weight="400">WF28 Training / WF29 Approved planning / WF30 Study / WF31 Research analysis</text>
+<text x="156" y="1062" font-size="15" fill="#65736b" font-weight="400">WF32 Research review / WF33 Capability governance / WF34 Supervised contributions</text>
+<rect x="24" y="1160" width="1392" height="166" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="48" y="1197" font-size="22" fill="#29332e" font-weight="600">Continuity and decision states across all authorised areas</text>
+<text x="48" y="1244" font-size="16" fill="#29332e" font-weight="400">WF35 Recovery / WF36 Service response / WF37 Receiving handover / WF38 Sign-off / WF39 Access changed</text>
+<text x="48" y="1289" font-size="15" fill="#65736b" font-weight="400">TP01–TL02: tablet adaptations retain original context, duties, warnings and review requirements.</text>
+<text x="24" y="1369" font-size="14" fill="#65736b" font-weight="400">Screen connections are design references. A recipient view is opened by the recipient’s own authority.</text>
+</g></svg>

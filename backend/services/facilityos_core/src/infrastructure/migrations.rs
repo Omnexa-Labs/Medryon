@@ -80,10 +80,11 @@ const TENANT_CHAIN: &[Revision] = &[
     revision!("fos_tenant_0011"),
     revision!("fos_tenant_0012"),
     revision!("fos_tenant_0013"),
+    revision!("fos_tenant_0014"),
 ];
 
 const CONTROL_SNAPSHOT: &str = include_str!("../../schema/control_fos_control_0003.sql");
-const TENANT_SNAPSHOT: &str = include_str!("../../schema/tenant_fos_tenant_0013.sql");
+const TENANT_SNAPSHOT: &str = include_str!("../../schema/tenant_fos_tenant_0014.sql");
 
 impl Store {
     pub fn chain(self) -> &'static [Revision] {

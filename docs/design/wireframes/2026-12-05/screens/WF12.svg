@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title description"><title id="title">WF12 Medication order</title><desc id="description">This drawing does not supply medication advice. Signing and required checks are a separate confirmation state. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF12 / Medicines</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Medication order</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<text x="44" y="264" font-size="12" fill="#65736b" font-weight="400">My work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Patient &amp; team lists</text>
+<rect x="24" y="353" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="353" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="374" font-size="12" fill="#17573e" font-weight="600">Medication orders</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Evidence review</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Handover</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Original patient / episode</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Medicines · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Explicitly authorised prescriber</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Review before signing</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Medication order</text>
+<rect x="228" y="271" width="924" height="78" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="244" y="299" font-size="16" fill="#29332e" font-weight="600">Patient A · SYN-001</text>
+<text x="244" y="324" font-size="12" fill="#65736b" font-weight="400">Synthetic patient · original episode · assigned care scope</text>
+<text x="244" y="339" font-size="12" fill="#29332e" font-weight="400">Allergies: not recorded — review required</text>
+<text x="232" y="382" font-size="12" fill="#17573e" font-weight="600">Current work</text>
+<path d="M228 394L333 394" fill="none" stroke="#17573e" stroke-width="3"/>
+<text x="360" y="382" font-size="12" fill="#65736b" font-weight="400">Evidence</text>
+<text x="488" y="382" font-size="12" fill="#65736b" font-weight="400">History</text>
+<path d="M228 397L1152 397" fill="none" stroke="#cdd4cf" />
+<rect x="228" y="413" width="656" height="327" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="413" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="438" font-size="14" fill="#29332e" font-weight="600">Current work</text>
+<text x="244" y="476" font-size="12" fill="#29332e" font-weight="600">Medication and formulation</text>
+<rect x="244" y="488" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="511" font-size="12" fill="#65736b" font-weight="400">Choose a configured medicine</text>
+<text x="244" y="544.75" font-size="12" fill="#29332e" font-weight="600">Dose, route and schedule</text>
+<rect x="244" y="556.75" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="579.75" font-size="12" fill="#65736b" font-weight="400">Required prescription details</text>
+<text x="244" y="613.5" font-size="12" fill="#29332e" font-weight="600">Duration / quantity and indication</text>
+<rect x="244" y="625.5" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="648.5" font-size="12" fill="#65736b" font-weight="400">Record applicable treatment intent</text>
+<text x="244" y="682.25" font-size="12" fill="#29332e" font-weight="600">Current safety evidence</text>
+<rect x="244" y="694.25" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="717.25" font-size="12" fill="#65736b" font-weight="400">Review allergies, relevant findings and policy</text>
+<rect x="904" y="413" width="248" height="327" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="413" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="438" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="472" font-size="11" fill="#65736b" font-weight="400">Order</text>
+<text x="920" y="492" font-size="12" fill="#29332e" font-weight="400">Unsigned draft</text>
+<text x="920" y="561" font-size="11" fill="#65736b" font-weight="400">Prescribing authority</text>
+<text x="920" y="581" font-size="12" fill="#29332e" font-weight="400">Action-specific privilege</text>
+<text x="920" y="598.04" font-size="12" fill="#29332e" font-weight="400">required</text>
+<text x="920" y="650" font-size="11" fill="#65736b" font-weight="400">Next review</text>
+<text x="920" y="670" font-size="12" fill="#29332e" font-weight="400">Separate pharmacy</text>
+<text x="920" y="687.04" font-size="12" fill="#29332e" font-weight="400">responsibility</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">This drawing does not supply medication advice. Signing and required checks are a separate confirmation state.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF13: Signed order enters pharmacy review · WF09: Save draft and return to case · WF35: Authority / evidence unavailable · WF38: Confirm the current medication-order</text>
+<text x="24" y="872.62" font-size="11" fill="#65736b" font-weight="400">version</text>
+</g></svg>

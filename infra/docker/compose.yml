@@ -1,3 +1,4 @@
+# Medryon. Retain the existing Compose project and volume namespace for compatibility.
 name: facilityos
 
 x-core-environment: &core-environment
@@ -47,19 +48,19 @@ services:
   api:
     build:
       context: ../..
-      dockerfile: backend/Dockerfile
-    image: facilityos/core:local
+      dockerfile: backend/services/facilityos_core/Dockerfile
+    image: medryon/core:local
     environment: *core-environment
     ports: ["127.0.0.1:${FACILITYOS_API_PORT:-8021}:8021"]
     depends_on:
       postgres: {condition: service_healthy}
 
   worker:
-    image: facilityos/core:local
+    image: medryon/core:local
     build:
       context: ../..
-      dockerfile: backend/Dockerfile
-    command: ["python", "-m", "app.worker"]
+      dockerfile: backend/services/facilityos_core/Dockerfile
+    command: ["facilityos-worker"]
     environment: *core-environment
     # The API image's HTTP health probe is not a worker-process probe.
     # Monitor the API's /workerz heartbeat and supervise this process separately.

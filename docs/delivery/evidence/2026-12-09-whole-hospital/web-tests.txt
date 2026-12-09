@@ -1,0 +1,9 @@
+
+ RUN  v5.0.0 /home/kcapocheers/Desktop/FacilityOS/frontend/facilityos_web
+
+
+ Test Files  16 passed (16)
+      Tests  90 passed (90)
+   Start at  01:53:52
+   Duration  174.66s (tests 47%, environment 31%, setup 8%, import 8%, transform 5%)
+

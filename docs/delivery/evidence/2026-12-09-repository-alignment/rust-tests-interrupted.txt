@@ -1,0 +1,7 @@
+cd backend/services/facilityos_core && cargo test --locked
+   Compiling facilityos-core v0.1.0 (/home/kcapocheers/Desktop/FacilityOS/backend/services/facilityos_core)
+warning: incremental compilation: could not create session directory lock file: No such file or directory (os error 2)
+  |
+  = help: incremental compilation can be disabled by setting the environment variable CARGO_INCREMENTAL=0 (see https://doc.rust-lang.org/cargo/reference/profiles.html#incremental)
+  = help: the entire build directory can be changed to a different filesystem by setting the environment variable CARGO_TARGET_DIR to a different path (see https://doc.rust-lang.org/cargo/reference/config.html#buildtarget-dir)
+

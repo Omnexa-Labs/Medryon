@@ -107,7 +107,7 @@ export function FacilityApplication({
   if (loading)
     return (
       <main className="signin">
-        <h1>MedAPP FacilityOS</h1>
+        <h1>Medryon</h1>
         <p>Loading workspace…</p>
       </main>
     );
@@ -156,7 +156,7 @@ export function FacilityApplication({
   }
   return (
     <main className="signin">
-      <h1>MedAPP FacilityOS</h1>
+      <h1>Medryon</h1>
       <p>Sign in to your facility workspace.</p>
       {identity ? (
         <section>

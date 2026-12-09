@@ -1,0 +1,17 @@
+export const walkthroughPeople = [
+  ["demo-care", "Dr Morgan Reed", "Clinical practice"],
+  ["demo-nurse", "Noah Blake", "Nursing care"],
+  ["demo-lab", "Avery Shah", "Analytical work"],
+  ["demo-imaging", "Dr Emery Cole", "Diagnostic reporting"],
+  ["demo-pharmacy", "Riley Chen", "Medicines review"],
+  ["demo-procedure", "Dr Jordan Ellis", "Procedural care"],
+  ["demo-allied", "Casey Rivers", "Allied professional care"],
+  ["demo-resources", "Alex Brooks", "Resource coordination"],
+  ["demo-finance", "Jamie Lane", "Financial operations"],
+  ["demo-governance", "Taylor Quinn", "Governance review"],
+  ["demo-auditor", "Emery Vale", "Governance review"],
+  ["demo-technical", "Robin Bell", "Technical operations"],
+  ["demo-science", "Drew Sage", "Scientific work"],
+  ["demo-reviewer", "Dr Cameron Wells", "Scientific review"],
+  ["demo-trainee", "Sam Rowan", "Supervised contribution"],
+];

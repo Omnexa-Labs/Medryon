@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 768" width="1024" height="768" role="img" aria-labelledby="title description"><title id="title">TL01 Clinical case · tablet landscape</title><desc id="description">Task canvas and supporting evidence share space; original patient context remains visible.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1024" height="768" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="20" y="28" font-size="17" fill="#29332e" font-weight="600">TL01 / Clinical case · tablet landscape</text>
+<text x="20" y="53" font-size="13" fill="#65736b" font-weight="400">Tablet layout study · synthetic content</text>
+<rect x="12" y="76" width="1000" height="608" rx="5" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="12" y="76" width="1000" height="65" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="28" y="107" font-size="17" fill="#17573e" font-weight="600">Menu</text>
+<text x="109" y="104" font-size="17" fill="#29332e" font-weight="600">Assigned clinical service</text>
+<text x="109" y="126" font-size="12" fill="#65736b" font-weight="400">Fixed assigned context</text>
+<text x="855" y="108" font-size="14" fill="#65736b" font-weight="400">My assignment</text>
+<rect x="30" y="168" width="964" height="105" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="46" y="196" font-size="20" fill="#29332e" font-weight="600">Patient A · SYN-001</text>
+<text x="46" y="221" font-size="16" fill="#65736b" font-weight="400">Synthetic patient · original episode · assigned care scope</text>
+<text x="46" y="250" font-size="16" fill="#29332e" font-weight="400">Allergies: not recorded — review required</text>
+<text x="33" y="312" font-size="16" fill="#17573e" font-weight="600">Care summary</text>
+<path d="M30 325L175 325" fill="none" stroke="#17573e" stroke-width="4"/>
+<text x="218" y="312" font-size="16" fill="#65736b" font-weight="400">Requests</text>
+<text x="403" y="312" font-size="16" fill="#65736b" font-weight="400">Evidence</text>
+<text x="588" y="312" font-size="16" fill="#65736b" font-weight="400">Notes</text>
+<path d="M30 328L994 328" fill="none" stroke="#cdd4cf" />
+<rect x="30" y="349" width="689" height="260" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="30" y="349" width="689" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="46" y="374" font-size="14" fill="#29332e" font-weight="600">Active care task</text>
+<text x="48" y="417" font-size="17" fill="#29332e" font-weight="600">Current assessment</text>
+<rect x="48" y="433" width="653" height="55" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="62" y="463" font-size="15" fill="#65736b" font-weight="400">Professional documentation · unsigned</text>
+<text x="48" y="521" font-size="17" fill="#29332e" font-weight="600">Care responsibilities</text>
+<rect x="48" y="537" width="653" height="55" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="62" y="567" font-size="15" fill="#65736b" font-weight="400">Named care team and assigned duties</text>
+<rect x="737" y="349" width="257" height="260" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="737" y="349" width="257" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="753" y="374" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="753" y="408" font-size="11" fill="#65736b" font-weight="400">Identity</text>
+<text x="753" y="428" font-size="12" fill="#29332e" font-weight="400">Confirm original patient and</text>
+<text x="753" y="445.04" font-size="12" fill="#29332e" font-weight="400">episode</text>
+<text x="753" y="474.6666666666667" font-size="11" fill="#65736b" font-weight="400">Allergies</text>
+<text x="753" y="494.6666666666667" font-size="12" fill="#29332e" font-weight="400">Not recorded · review required</text>
+<text x="753" y="541.3333333333334" font-size="11" fill="#65736b" font-weight="400">Outstanding work</text>
+<text x="753" y="561.3333333333334" font-size="12" fill="#29332e" font-weight="400">Linked requests, results and</text>
+<text x="753" y="578.3733333333333" font-size="12" fill="#29332e" font-weight="400">follow-up</text>
+<rect x="30" y="613" width="260" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="42" y="640" font-size="17" fill="#ffffff" font-weight="400">Save unsigned draft</text>
+<text x="317" y="642" font-size="13" fill="#65736b" font-weight="400">Original context and pending state retained</text>
+<text x="20" y="708" font-size="16" fill="#29332e" font-weight="400">Task canvas and supporting evidence share space; original patient context remains visible.</text>
+</g></svg>

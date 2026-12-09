@@ -1,0 +1,245 @@
+MEDRYON CONNECTED WHOLE-HOSPITAL PROTOTYPE
+MDR-DES-007 | 9 December 2026
+Status: implemented engineering review candidate; stakeholder acceptance pending
+
+1. Target and boundaries
+The owner authorised both the next prototype workflow and a production slice, then
+asked for autonomous completion of a working whole-Medryon prototype while excluding
+MedMD. This document extends MDR-DES-001..006; their historical claims remain intact.
+The target is a connected whole-hospital design that can be reviewed before the rest
+of production implementation. It is not a claim that every hospital requirement or
+clinical specialty has been implemented or clinically validated.
+
+Medryon is the institution-wide system. Departments, services, appointments and
+professional responsibilities are configured beneath the institution. A comprehensive
+hospital is the reference, with compact, specialist, diagnostic and network structures
+supported through configuration. A nurse, surgeon, laboratory scientist or other
+professional sees only approved assigned workspaces. The administrator reviews setup
+and appointments; that function alone supplies no clinical authority or chart access.
+
+MedMD implementation and architecture are excluded. Scientific planning, education,
+study and experiment screens record workflow metadata and review prerequisites only.
+They do not invoke MedMD, produce medical advice, simulate anatomy or fabricate results.
+
+2. Runnable deliverable
+  prototype/2026-12-06/index.html
+Self-contained React application with embedded assets; runs without an API or internet.
+Source and rebuild instructions are beside it. Browser storage holds synthetic state.
+The Journey guide offers an explicit whole-hospital walkthrough preparation, grouped
+journeys and all 47 views. Five institution examples hold separate state. Existing
+synthetic records remain intact when the richer walkthrough is prepared.
+
+3. Responsibility model demonstrated
+- Service configuration and workforce appointment reviews remain distinct from
+  action-specific professional privilege decisions and patient relationships.
+- Staff entry resolves zero, one or several approved appointments. A single-context
+  practitioner has no department dropdown. Cross-role review opens a separately
+  labelled actor preview; reviewer controls are outside the staff interface.
+- Intake records uncertainty rather than inventing verified identity. Temporary identity
+  requires a reason. Allocation names a responsible professional and explicit team.
+- Assessments retain original author and patient; unsigned drafts remain on their
+  original episode through navigation and reload. Supervised contributions need their
+  named supervisor's separate confirmation. All confirmations are simulated.
+- Consultation adds a scoped contribution; it does not transfer overall care. Transfer
+  needs a named eligible receiver, explicit acceptance and no unresolved unsigned work.
+- Requests name receiving responsibilities. Refusal retains current care ownership.
+  Refused work can be explicitly resolved by its sender with alternative evidence.
+- Linked ongoing responsibilities transfer only when the receiving appointment has
+  the required separate workflow privileges. Original request identity is retained.
+- Corrected reports retain original versions and reopen review. A returned medicines
+  order resets to a revised draft and requires fresh prescriber confirmation.
+- Discharge retains owners for outstanding work and is blocked by unsigned clinical
+  material, unresolved transfers or unavailable outstanding-work owners.
+- Uncertain operations block repeated progression pending reconciliation. Replay of
+  an identical operation is idempotent; changed payload reuse is rejected.
+- Appointment ending and service changes are guarded when unresolved duties exist.
+  Revocation hides protected work and blocks new decisions, retaining original state.
+
+4. Connected workflow catalogue
+The following 18 families use the same named-owner/evidence model. These are functional
+state transitions, with separate participant previews, return/refusal and history. The
+specialist evidence is entered as text references; it is not a complete specialist data
+model or clinical protocol.
+
+Laboratory investigation
+  Views: WF10, WF15, WF16, WF18, WF36, CF03
+  Submit request [care] -> Accept service duty [performer] -> Record specimen receipt [performer] -> Record analytical checks [performer] -> Release report version [performer] -> Record clinical review [care] -> Resolve follow-up [care]
+
+Imaging investigation
+  Views: WF10, WF17, WF18, WF36
+  Submit request [care] -> Accept service duty [performer] -> Record acquisition [performer] -> Release report version [performer] -> Record clinical review [care] -> Resolve follow-up [care]
+
+Medicines lifecycle
+  Views: WF12, WF13, WF14, WF38
+  Confirm order version [care] -> Record pharmacy review [pharmacy] -> Record supply [pharmacy] -> Record administration [nursing] -> Record monitoring review [care]
+
+Procedure & recovery
+  Views: WF19, WF20, CF04
+  Submit procedure plan [care] -> Accept procedural responsibility [procedure] -> Confirm readiness [procedure] -> Reserve procedure resources [operations] -> Record procedure completion [procedure] -> Accept recovery duty [nursing] -> Review continuing care [care]
+
+Bed & capacity coordination
+  Views: WF21
+  Request capacity [care] -> Reserve capacity [operations] -> Confirm physical arrival [nursing] -> Release capacity [operations]
+
+Professional referral
+  Views: WF23, WF36
+  Submit referral [care] -> Accept service duty [performer] -> Record professional plan [performer] -> Record service outcome [performer] -> Review recommendations [care]
+
+Discharge & continuing care
+  Views: WF43
+  Prepare transition [care] -> Confirm receiving arrangements [nursing] -> Confirm care transition [care]
+
+Network / external referral
+  Views: CF05, WF10
+  Submit external referral [care] -> Record external acceptance [care] -> Record returned evidence [care] -> Review external outcome [care]
+
+Resource & support request
+  Views: WF24
+  Submit support request [operations] -> Record fulfilment plan [operations] -> Record fulfilment evidence [operations]
+
+Finance & procurement
+  Views: WF25
+  Submit financial item [finance] -> Record delegated review [reviewer] -> Record completion [finance]
+
+Safety, quality & privacy review
+  Views: WF26
+  Open scoped review [caseOwner] -> Record review outcome [caseOwner] -> Verify corrective action [reviewer]
+
+Integration recovery
+  Views: WF27, WF35
+  Register unresolved operation [technical] -> Reconcile authoritative outcome [technical] -> Confirm recovery closure [technical]
+
+Education & simulation session
+  Views: WF28
+  Submit session plan [science] -> Approve session preparation [reviewer] -> Record session debrief [science]
+
+Scientific planning preparation
+  Views: WF29
+  Submit planning manifest [science] -> Review intended use [reviewer] -> Archive reviewed manifest [science]
+
+Study & protocol coordination
+  Views: WF30, WF32
+  Submit study protocol [science] -> Record governance decision [reviewer] -> Record study activity [science] -> Review study closure [reviewer]
+
+Research experiment manifest
+  Views: WF31, WF32
+  Submit experiment manifest [science] -> Review data permission [reviewer] -> Record reproducibility review [science]
+
+Scientific capability governance
+  Views: WF33
+  Submit capability evidence [science] -> Record purpose-specific decision [reviewer] -> Record monitoring review [reviewer]
+
+Supervised contribution
+  Views: WF34, WF38
+  Submit supervised contribution [trainee] -> Record supervisor review [care]
+
+5. View coverage
+All 47 planned views are reachable from the guide. This is navigation and workflow
+coverage of the existing design inventory, not an exhaustive requirements acceptance.
+
+WF01 | Workspace access | Entry
+WF02 | Your assigned workspaces | Entry
+WF03 | Institution overview | Administration
+WF04 | Department & service configuration | Administration
+WF05 | Staff appointments | Administration
+WF06 | Professional authority review | Administration
+WF07 | Service coordination | Coordination
+WF08 | My clinical work | Professional care
+WF09 | Patient care workspace | Professional care
+WF10 | Service request | Professional care
+WF11 | Evidence & result review | Professional care
+WF12 | Medication order | Medicines
+WF13 | Pharmacy review & supply | Medicines
+WF14 | Assigned medication administration | Medicines
+WF15 | Laboratory service work | Diagnostics
+WF16 | Specimen & analytical workbench | Diagnostics
+WF17 | Imaging acquisition work | Diagnostics
+WF18 | Diagnostic reporting & verification | Diagnostics
+WF19 | Procedure case planning | Procedural care
+WF20 | Theatre & procedure coordination | Procedural care
+WF21 | Ward & bed coordination | Inpatient care
+WF22 | Responsibility & handover | Continuity
+WF23 | Professional referral & care plan | Allied health
+WF24 | Resource & support work | Operations
+WF25 | Finance & procurement work | Operations
+WF26 | Governance & review work | Governance
+WF27 | Integration & technical operations | Operations
+WF28 | Education & simulation session | Medical science
+WF29 | Approved scientific planning | Medical science
+WF30 | Study & protocol workspace | Medical science
+WF31 | Research data & experiments | Medical science
+WF32 | Research governance & review | Medical science
+WF33 | Scientific capability governance | Medical science
+WF34 | Supervised work & sign-off | Supervision
+WF35 | Unresolved work & recovery | Continuity
+WF36 | Receiving service response | Shared-service decisions
+WF37 | Receiving handover review | Continuity
+WF38 | Review before clinical sign-off | Clinical sign-off
+WF39 | Working access has changed | Continuity
+CF02 | Compact practice work | Institution configuration
+CF03 | Independent diagnostic work | Institution configuration
+CF04 | Specialist service work | Institution configuration
+CF05 | Network / external service request | Institution configuration
+WF40 | Patient access & arrivals | Patient access
+WF41 | Patient identity & episode intake | Patient access
+WF42 | Assessment & observations | Professional care
+WF43 | Discharge & continuing care | Continuity
+
+6. Usability corrections in this stage
+Preserved the deep green left navigation marker and separate administrative/professional
+contexts. Actual selected appointment determines the displayed person and service.
+Patient context uses the measured header height on desktop and both tablet orientations.
+Long work-item dialogs keep original patient and work identity in their sticky header.
+Narrow workflow tables retain status, accountable owner and actions. Staff entry hides
+the reviewer workflow catalogue. Embedded sections use an h2, preserving one page h1.
+
+7. Actual verification
+75 prototype model checks pass, including all 18 complete workflow lifecycles, scope,
+separate action privilege, refusal, revised medicines confirmation, corrected reports,
+idempotency, uncertain outcomes, care transfer, discharge ownership and supervision.
+Build succeeded using existing checkout dependencies; no remote runtime dependency.
+141 browser layout observations cover 47 views at 1440x1000, 768x1024 and 1024x768:
+headings rendered and no document-level horizontal overflow. Revocation was separately
+activated and restored at each size. These are layout smoke checks, not 141 completed
+clinical journeys. Final small context/header edits were additionally checked on the
+care page and a long medicines record, rather than rerunning every unchanged view.
+Browser writes verified a complete laboratory loop and a returned/revised/reconfirmed
+medicines loop through pharmacy, administration and monitoring review. An education
+plan also passed submission, independent reviewer approval and original-author debrief
+with no patient chart or scientific execution. Staff entry
+showed only allocated work, without a department selector. An assessment draft survived
+leaving, reopening and reloading its original patient. Sticky patient context was
+measured at all three sizes. Screenshots and raw .txt evidence are indexed in the
+current delivery report.
+
+8. Separate production slice
+Rust/Axum and the existing React web app now implement same-facility cross-service care
+handoff acceptance and explicit refusal. Schema revision 0014 is additive; old migration
+files and the frozen 98-operation contract remain unchanged. A separate Rust extension
+adds refusal. Current ownership follows pending tasks, orders, result reviews and open
+alerts; original requester provenance remains. Later corrected results route to the
+current service. The receiver can read the original signed documentation without
+editing or amending another author's encounter. See architecture/0007_CARE_RESPONSIBILITY_TRANSFERS.txt and the current
+delivery report for checks. This does not connect the whole prototype to the Rust API.
+
+9. Remaining work and decisions
+- Stakeholder review of institutional structures, appointment/shift policy, clinical
+  authority and actual service workflows; specialist clinical usability acceptance.
+- Production institution/workforce architecture and independent identity phase; the
+  retained MedAPP adapter remains. Demo sign-in is not independent authentication.
+- Implement production workflows in bounded vertical slices against the approved
+  prototype; most whole-hospital functionality remains prototype-only.
+- Structured specialty forms, real pharmacy/stock, billing, instruments/PACS, integrations,
+  scheduling and validated offline clinical operation remain unimplemented here.
+- Local browser storage is not durable clinical audit, signature, concurrency or backup
+  infrastructure. Synthetic guards are not security enforcement.
+- Complete accessibility and screen-reader evaluation, physical tablet testing, and
+  broader integration/clinical acceptance remain outstanding. No certification claim.
+- MedMD architecture is deferred for the owner's separate discussion.
+
+Recommended next review
+Walk through institution setup -> approved staff entry -> allocated patient -> service
+request -> receiving work -> return/review -> continuing responsibility. Review the
+same relationships in all five institutional configurations. Decide which production
+vertical slice follows the verified handoff change. Do not restart interface design
+independently for each department.

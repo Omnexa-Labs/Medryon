@@ -78,7 +78,12 @@ const messages: Record<string, string> = {
   visit_already_assigned:
     "A clinician has already accepted this visit. Reload the queue.",
   receiver_ineligible:
-    "This clinician cannot accept responsibility for the visit's service right now.",
+    "This clinician cannot accept responsibility in the selected service right now.",
+  receiver_pending_work_ineligible:
+    "The receiver needs approved authority for the unfinished tasks and result reviews. Responsibility stays with the sender.",
+  handoff_destination_changed:
+    "The receiver's service has changed since this offer. Keep the current responsibility and arrange a new handoff.",
+  handoff_not_offered: "This handoff already has a decision. Reload to see its current state.",
   retriage_reason_required:
     "State why the triage category is being reassessed.",
   identifier_already_recorded:

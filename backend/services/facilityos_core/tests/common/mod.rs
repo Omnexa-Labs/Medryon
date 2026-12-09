@@ -52,7 +52,7 @@ pub const NAMES: &[&str] = &[
 ];
 
 const CONTROL_SCHEMA: &str = include_str!("../../schema/control_fos_control_0003.sql");
-const TENANT_SCHEMA: &str = include_str!("../../schema/tenant_fos_tenant_0013.sql");
+const TENANT_SCHEMA: &str = include_str!("../../schema/tenant_fos_tenant_0014.sql");
 
 static TEMPLATES: OnceCell<(String, String)> = OnceCell::const_new();
 static CLONE: Mutex<()> = Mutex::const_new(());

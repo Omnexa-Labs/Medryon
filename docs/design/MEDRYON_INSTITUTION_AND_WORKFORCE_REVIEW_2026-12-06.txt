@@ -1,0 +1,202 @@
+MEDRYON INSTITUTION SETUP AND STAFF APPOINTMENT WALKTHROUGH
+Document: MDR-DES-006
+Date: 6 December 2026
+Status: First engineering walkthrough completed; stakeholder/policy acceptance pending.
+Predecessors: MDR-DES-001 through MDR-DES-005. Historical drawings remain unchanged.
+
+1. SCOPE
+
+Review the first part of the whole-system design: institution structure, service
+arrangements, readiness decisions, workforce appointments, professional review and
+entry into assigned workspaces. Correct the separate React review prototype only.
+Production application, Rust/Axum services, migrations and identity adapters are
+unchanged. Python is still limited to MedMD in the intended operational boundary.
+
+This is not the completion of the hospital's clinical workflows or authority engine.
+The original research catalogue remains the broad reference. The configured example
+counts below are neither a required taxonomy nor a minimum/maximum hospital size.
+Services, specialties, professions, care teams and physical locations remain distinct.
+
+2. CONNECTED FLOW NOW DEMONSTRATED
+
+```mermaid
+flowchart TD
+    A[Institution structure] --> B[Real departments or combined service arrangements]
+    B --> C[Service proposal with owner, delivery arrangement and reason]
+    C --> D[Separate readiness review]
+    D -->|Return| C
+    D -->|Applicable prerequisites confirmed| E[Activate a new configuration version]
+    E --> F[Scoped workforce appointment proposal]
+    F --> G[Separate workforce review]
+    G -->|Return and revise| F
+    G -->|Approved and within validity| H[Resolve this person's active local contexts]
+    G --> I[Separate action-specific professional review]
+    H -->|None| J[No active workspace]
+    H -->|One| K[Open assigned workspace directly]
+    H -->|Several| L[Choose only among actual approved appointments]
+    L --> K
+    K --> M[Function and duty scope visible; patient duties evaluated separately]
+    I --> N[Evidence, conditions, validity and designated reviewer recorded]
+    N -.Does not itself allocate every patient.-> M
+    C -.Live version remains in place during review.-> E
+```
+
+The design-review guide can preview separate synthetic actors and institutions.
+That guide is outside the product interface. It is not a practitioner role picker.
+The prototype now opens at the institution overview by default for design review.
+Actual product entry must resolve the authenticated person's own appointments.
+
+3. FINDINGS AND CORRECTIONS
+
+F01 Service drafts replaced the displayed active arrangement.
+  Expected: a proposal should leave the current configuration authoritative until
+  the required review completes. Observed: editing the laboratory owner replaced
+  that owner immediately and changed the service display to draft/review required.
+  Consequence: a user could mistake proposed ownership for an active arrangement.
+  Correction: separate draft and active fields, readiness review, version increment
+  and visible prior configuration/decision history. New services stay unactivated.
+
+F02 Department and service structure was a fixed flat list.
+  Expected: real local accountable departments, combined services and different
+  provision arrangements. Observed: the same six example rows supported all admin
+  screens, with a hard-coded Clinical teams / Blood bank relationship.
+  Consequence: smaller or specialist institutions inherited inappropriate structure.
+  Correction: separate local department and service records; optional department
+  membership; named provider for external/network arrangements; dynamic summaries.
+  Adding a department neither activates a service nor assigns professional authority.
+
+F03 Workforce proposals lacked usable scope and validity.
+  Expected: an identified workforce member, service/function, duty scope, effective
+  dates, reason and any required supervision. Observed: free-text names and a fixed
+  Requested function field. No actual approval or expiry resolution followed.
+  Correction: structured synthetic directory selection, professional function,
+  dates, scope, reason, supervision, duplicate/overlap validation and separate review.
+  Returned proposals can be revised with their prior decision and scope retained.
+
+F04 Staff entry was disconnected from workforce assignments.
+  Expected: resolve only that person's actual current approved appointments.
+  Observed: the chooser always listed General Medicine and Acute care regardless
+  of the assignments created by the administrator.
+  Correction: real prototype resolution for zero, one and several contexts; draft,
+  future, expired, ended and non-local provider arrangements grant no local entry.
+  A single context opens directly. Multiple contexts show only actual appointments.
+  Staff-entry previews persist across reload, keep a fixed context, and show no
+  patient duties that have not been allocated in this review scenario.
+
+F05 Review and authority states were generic editable placeholders.
+  Expected: workforce approval, service readiness and professional action scope
+  are distinct decisions. Observed: no connected readiness or privilege decision.
+  Correction: separately labelled synthetic reviewers, required reasons, applicable
+  readiness prerequisites and action-specific evidence/conditions/validity records.
+  This does not validate credentials, confer clinical eligibility or create a signature.
+
+F06 Availability and appointment removal did not expose continuity decisions.
+  Expected: open duties remain owned and history remains available.
+  Correction: availability and appointment-end paths now preserve history and block
+  removal when the synthetic record has unresolved duties. There is no Clear all
+  duties shortcut. Live handover/work-ownership integration remains to be designed.
+
+F07 Navigation could retain a previous page's scroll position.
+  Expected: opening a different working view starts at its heading with usable
+  keyboard focus. Observed during browser review: a new page could open scrolled
+  below its title, and full-page evidence captured sticky headers mid-document.
+  Correction: reset document scroll and focus the current main region on view or
+  institution changes. Capture representative evidence at the top of the document.
+  Validation errors also appear inside the active modal, rather than only behind it.
+
+F08 Changing the appointment under professional review could retain typed fields.
+  Expected: evidence typed for one appointment must not follow another silently.
+  Correction: remount/reset the review form on appointment or institution change.
+  Prior recorded decisions remain available in the original appointment history.
+
+4. CONFIGURATIONS WALKED THROUGH
+
+  Comprehensive reference: broad clinical, diagnostic, medicines, operational,
+  governance and scientific families. Initial illustrative fixture: 14 accountable
+  departments and 15 services; this is extensible, not a universal hospital list.
+
+  Compact practice: zero compulsory departments, one combined local clinical
+  service and an external diagnostic arrangement. A real local unit can be added
+  later without inventing unrelated hospital departments.
+
+  Specialist institution: specialist/procedural services and shared resources,
+  with rehabilitation and diagnostic provision configured locally or through partners.
+
+  Diagnostic centre: analytical and acquisition services, with reporting/intake
+  duties represented by the wider prototype. No ward or consultation prerequisite.
+
+  Network/referring institution: a real local service plus named network provision;
+  a provider arrangement does not give local staff unrestricted cross-institution access.
+
+Changing these configurations in the review guide isolates institutional records.
+The prototype archives the synthetic clinical walkthrough state by institution.
+That local design model is not proof of Rust API tenant isolation.
+
+5. ACTUAL CHECKS
+
+  Foreground build: passed, using existing checkout React/Vite; no installs.
+  Prototype models: 28 checks passed, zero failed (11 existing continuity checks
+  plus 17 institution/workforce checks). No production backend suite run this stage.
+
+  Browser: Codex in-app browser via cua_repl. Page identity and meaningful render
+  checked; no captured application warnings/errors or framework error overlay.
+
+  Layouts: WF03 / WF04 / WF05 for all five institutions, each at desktop 1440x900,
+  portrait 768x1024 and landscape 1024x768: 45 measured screen states. No horizontal
+  document overflow. Scroll/focus was rechecked after the navigation correction.
+
+  Exercised: active/proposed owner separation; blocked premature activation;
+  reviewed version/history; blocked suspension with two unresolved duties; named
+  external provider requirement; new unactivated service; optional new local unit;
+  workforce draft -> return -> revise; draft/no-entry; approval/single direct entry;
+  two explicit appointments/assigned chooser; fixed selected context; reload;
+  no unallocated patient chart/banner in a staff-entry preview; separate professional
+  action, evidence, conditions and validity; retained old owner visible in history.
+
+  Exact-step observations, model/build outputs and screenshots:
+  /home/kcapocheers/.codex/visualizations/2026/11/14/01a1db33-b0e7-7eb3-baa3-63714e21f266/medryon-setup-review-20261206/
+  See BROWSER_WALKTHROUGH.txt, LAYOUT_CHECKS.txt, MODEL_CHECKS.txt, BUILD_CHECKS.txt.
+  Representative desktop and tablet screenshots were visually inspected. Existing
+  green navigation marker, white/cool-gray surfaces, Inter and touch controls retained.
+  No new visual concept or production design-system replacement was required.
+
+6. ACCEPTANCE STATUS AND POLICY QUESTIONS
+
+  Engineering review coverage only:
+    R01/R02: zero/one/several appointment resolution demonstrated with synthetic state.
+    R03/R04: separate actor labels and staff-entry UI scope demonstrated; real API
+      authorisation and identity/privilege union remain unverified.
+    R07: date validity and expiry model checked; exact shift timestamps and facility
+      timezone handling still need agreement and a fuller prototype.
+    R11-R14: institution setup/appointments reviewed. Downstream patient and shared-
+      service workflows across these arrangements have not yet been fully reviewed.
+    R15/R16: removal blocks and retained evidence demonstrated; actual duty transfer,
+      emergency cover, revocation propagation and receiving acceptance integration pending.
+    R20: desktop/portrait/landscape browser checks completed for this slice only.
+
+  No scenario is marked clinically accepted by these engineering checks.
+
+  Stakeholder decisions still required:
+    - Who can propose, review and activate which institutional/workforce changes;
+      required separation of duties and permissible local delegation.
+    - Professional credential verification, action-specific privilege catalogue,
+      several concurrent action grants, restrictions, suspension and expiry policy.
+      The current professional review demonstrates a scoped request/decision;
+      it is not the complete multi-grant authorisation registry.
+    - Exact duty/shift times, facility timezone, temporary cover and supervision.
+    - Named responsibility transfer when a service or appointment changes; which
+      pending results/orders/tasks prevent closure and how receivers accept them.
+    - Network/external exchange agreements, minimum data and acknowledgement ownership.
+
+7. NEXT REVIEW AND DELIVERY BOUNDARY
+
+Next: patient intake, care-team allocation and interdepartmental responsibility.
+Connect the configured service, professional action scope and patient/service
+relationship to the actual work shown. Then review diagnostics/medicines/procedures,
+supporting/scientific work and interruptions. Preserve manual care when optional
+scientific services are unavailable.
+
+Update sequencing through docs/delivery/06_WHOLE_HOSPITAL_REVIEW_ADDENDUM_2026-12-06.txt.
+Do not treat this prototype as delivery of independent workforce identity, a legal
+signature scheme, validated clinical software, or the complete top-class-hospital port.
+Production implementation follows an agreed complete slice after the design review.

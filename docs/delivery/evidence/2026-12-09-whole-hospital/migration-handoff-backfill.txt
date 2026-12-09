@@ -1,0 +1,9 @@
+Synthetic migration probe, 9 December 2026
+Disposable clone of owned synthetic browser database; replaced handoffs with same-service offered/accepted fixtures, removed exactly the four additive 0014 columns and stamped the fixture at 0013. This is a controlled legacy-shape fixture, not an actual historical customer database.
+Upgraded from fos_tenant_0013 to fos_tenant_0014: applied fos_tenant_0014.
+
+legacy-accepted|accepted|surgery|surgery|t|t
+legacy-offered|offered|surgery|surgery|t|t
+PASS: every legacy handoff field (including IDs, status, versions, summary, scope, accepted timestamp) unchanged.
+PASS: both service fields backfilled from scope; refusal fields empty.
+PASS: original signed-note rows byte-equivalent as canonical JSON.

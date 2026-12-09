@@ -1,0 +1,8 @@
+9 December 2026
+Owned Next development server on 3006 stopped; foreground session exited 0.
+Owned Rust API on 8022 stopped; foreground session exited 0.
+Owned PostgreSQL container medryon-whole-20261209-pg label verified before stopping. Immediate --rm check raced asynchronous removal; subsequent inventory confirms it is absent and port 5546 free. Tmpfs data and all synthetic databases discarded; no Docker volume was created.
+Disposable migration probe database dropped in finally block.
+Private generated environment/token files and synthetic attestation key directory removed.
+Unrelated containers, processes, volumes and shared repository build caches retained.
+Prototype loopback preview 4176 stopped; foreground session exited 0. Agent-created browser tabs closed; viewport override reset. Self-contained HTML and screenshots retained as deliverables.

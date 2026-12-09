@@ -1,6 +1,13 @@
-# FacilityOS staff workspace
+# Medryon web and tablet workspace
 
-One staff shell for the [manual outpatient core](../../backend/services/facilityos_service/README.md), with registration, nursing intake, scoped clinician documentation, exact-content signing review, follow-up work accepted handoff, and facility/workforce administration. This is an engineering increment; full FacilityOS and real facility acceptance remain pending.
+The React/Next.js staff workspace for the [Rust/Axum core](../../backend/services/facilityos_core/README.txt), with registration, nursing intake, scoped clinician documentation, exact-content signing review, follow-up work accepted handoff, and facility/workforce administration. This is an engineering increment; full Medryon production implementation and clinical acceptance remain pending.
+
+The [connected whole-hospital prototype](../../docs/design/prototype/2026-12-06/README.txt)
+covers the broader institution, workforce and departmental flow. It is a separate
+synthetic review artifact, not this production application. Read the
+[current status](../../docs/IMPLEMENTATION_STATUS.txt) and [root README](../../README.md)
+for the Rust/React development path. MedMD remains deferred. Internal folder/package,
+API and environment names are retained for compatibility.
 
 ## Structure
 
@@ -22,10 +29,11 @@ Tokens, MFA challenges and opaque clinical handles stay on the server. The clien
 
 ## Run
 
-From this directory:
+Install the linked packages from the repository root, then start this workspace:
 
 ```sh
-npm ci
+make install-frontend
+cd frontend/facilityos_web
 cp .env.example .env.local
 npm run dev
 ```
@@ -78,9 +86,9 @@ npm run build
 npm audit --omit=dev --audit-level=high
 ```
 
-Remove the private synthetic `.env.local` from the build environment before `npm run build`, then restore it for local development. Runtime configuration is validated at startup. Build-time module imports do not initialize Redis or session credentials.
+Keep private synthetic demo configuration out of the production build environment. The isolated demo reads its own private state and never writes `.env.local`. Runtime configuration is validated at startup. Build-time module imports do not initialize Redis or session credentials.
 
-The [visual reference and verification ledger](../../docs/architecture/facilityos/design/README.md) distinguish the generated concept from actual browser screenshots. Browser workflow/desktop/mobile visual verification is currently pending because a saved browser permission blocks the local origin. Component and server-session tests are separate evidence.
+The [visual reference and verification ledger](../../docs/architecture/facilityos/design/README.md) distinguish the generated concept from actual browser screenshots. Desktop and both tablet browser orientations were exercised in the [November catch-up](../../docs/delivery/05_TWO_DAY_CATCHUP.txt) and [December care-transfer delivery](../../docs/delivery/07_CONNECTED_HOSPITAL_PROTOTYPE_2026-12-09.txt). Those reports define exactly what ran. Physical-device, independent accessibility and clinical acceptance remain open. Component and server-session tests are separate evidence.
 
 Unknown command outcomes retain the exact original request/key in tab memory and block another mutation until resolved. This is not the later enrolled-device/offline durable command journal; reloading/closing a tab loses the pending request. Draft editing is disabled during an unresolved operation. The UI clears old chart data when scope/eligibility refresh fails and after accepted handoff. Large chart/history pagination, canonical practitioner profile integration, advanced workspace roles, specialty flows and hosted identity acceptance remain future increments.
 
@@ -92,12 +100,12 @@ Production credential review needs the backend's pinned eligibility issuer confi
 
 The **Structured chart** patient section captures allergies, reported medication use, medical/surgical/family/social history, problems and encounter diagnoses. It separates unconfirmed reporting from clinical confirmation, keeps conflicting entries visible, and requires reasons for linked corrections. An allergy summary remains visible across patient tabs. Empty, unable-to-review and explicitly negative review states are distinct; stale review is displayed and an unfinished review resets when its fact hash changes. New diagnoses bind to the selected owned open encounter. Medication statements do not create prescriptions. The backend remains the authority for all privileges, care scope, correction and review checks.
 
-New write controls require the corresponding approved chart privileges, which the database upgrade does not automatically add. The history viewer paginates immutable fact revisions; prior section-review events remain retained server-side pending a dedicated historical review UI. Component tests qualify these interactions separately from the still-pending browser/clinical acceptance.
+New write controls require the corresponding approved chart privileges, which the database upgrade does not automatically add. The history viewer paginates immutable fact revisions; prior section-review events remain retained server-side pending a dedicated historical review UI. Component tests qualify these interactions separately from the dated browser journeys and outstanding clinical acceptance.
 
 
 The **Queue** view lists waiting visits for the member's service (all services for registration) in the server's priority and arrival order, split into awaiting triage and triaged. Nursing and clinicians with the approved privileges triage from the queue or the patient overview; an eligible clinician takes responsibility for a waiting patient; registration or nursing records that a patient left or was cancelled. Registration compares a new record with existing ones first, shows similar records with reasons, and needs a stated reason to create a separate record. It never creates a record when the comparison fails. Registration staff manage identifiers and decide possible duplicates in the patient's identity panel. A chart whose patient has a possible or confirmed duplicate shows that facts on the other record are not merged.
 
-Directory search is sent to the server in a request body and returns only the member's existing scope. Queue, triage and claim controls require the corresponding approved privileges, which the database upgrade does not add. See the [front-door contract](../../docs/architecture/facilityos/09_FRONT_DOOR_IDENTITY_AND_TRIAGE.md) for the comparison rules, queue ordering and their limits. These screens have component tests and a development BFF run; browser and clinical acceptance remain pending.
+Directory search is sent to the server in a request body and returns only the member's existing scope. Queue, triage and claim controls require the corresponding approved privileges, which the database upgrade does not add. See the [front-door contract](../../docs/architecture/facilityos/09_FRONT_DOOR_IDENTITY_AND_TRIAGE.md) for the comparison rules, queue ordering and their limits. These screens have component tests and a development BFF run; the dated browser checks are recorded in the delivery reports above; clinical acceptance remains pending.
 
 
 **My work** shows a service inbox of overdue work for the member's service: patients waiting past the limit configured for the service, and required follow-ups past their due time. Its navigation entry carries the overdue count. A member records one acknowledgement with a note; this does not take the work or open the chart. An overdue follow-up names its owner but not the patient or the task. Administrators see counts per service under **Coverage** and set waiting limits per service under **Facility setup**; no limit is preset. The inbox is read when the workspace loads or reloads and does not refresh by itself.

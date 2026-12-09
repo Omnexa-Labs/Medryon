@@ -1,0 +1,55 @@
+MEDRYON: NAMED CARE RESPONSIBILITY TRANSFERS
+8 December 2026
+
+Scope
+Implement the first production extension of the whole-hospital care-flow design:
+an existing responsible clinician can offer a visit's scope to a named, eligible
+clinician in another configured service of the SAME facility. Acceptance transfers
+the scope, visit routing, owned pending follow-up, open orders and unresolved result
+reviews in the existing command transaction. Original requester and signed evidence
+remain unchanged. A consultation is not a transfer and is not implemented by this API.
+
+Decisions
+- Retain existing MedAPP identity/context, professional eligibility, membership,
+  patient lock, If-Match, receipt, audit and outbox boundaries.
+- Record source_service and target_service when offering; recheck destination,
+  service availability, current receiver authority/capacity and unsigned documentation
+  at acceptance. A changed destination requires a new offer. A failed decision keeps
+  responsibility and pending work with the original sender.
+- A named receiver can decline with a required reason. This is a new explicit
+  handoff.decline privilege; migration grants it to nobody. Synthetic fixtures use
+  ordinary role-action setup. Real grants remain an administrative/professional decision.
+- Show minimum identifying context and the sender's scope summary in the named
+  receiver's inbox. The offer does not grant chart access. Outgoing outstanding or
+  refused handoffs are shown only while the sender retains the live scope.
+- Physical movement, booking, transport and clinical responsibility are separate.
+  This slice records responsibility only; cross-institution transfers remain unavailable.
+
+Schema and compatibility
+Append Rust-owned fos_tenant_0014 to the existing revision history. Preserve every
+Python/Alembic revision and previous snapshot. Existing handoffs were same-service;
+backfill both service fields from their scope and preserve identifiers/status/times.
+The new head snapshot and upgrade path describe the same schema. The old Python
+reference migrator remains historical and does not know the new Rust-owned head.
+Use the Rust migrator; an older application expecting 0013 will fail readiness after
+upgrade. No downgrade is provided; normal reviewed deployment/backups are required.
+
+Contract
+Preserve the frozen baseline OpenAPI. Add POST /handoffs/{id}/decline through the
+Rust extension document using ReasonInput and the existing command response. Handoff
+responses add source_service, target_service, declined_at and decision_reason.
+GET /my-work additionally returns outgoing_handoffs; named handoffs include minimal
+patient identity and sender/receiver names. Existing response keys remain available.
+
+9 December browser verification correction
+The receiving clinician must see prior signed encounter history in the authorised
+chart. The React documentation panel now renders other authors' signed records as
+read-only history, retaining the author and timestamp. Draft editing, signing and
+amendment controls remain restricted to the encounter author. This changes no backend
+chart-disclosure rule; it displays records already returned by the authorised API.
+
+Wider work remains
+General multidisciplinary team allocations, scoped consultations, external acceptance,
+service-specific privilege catalogues, temporary cover and independent workforce identity
+are wider production phases. The connected prototype demonstrates some of these design
+relationships; synthetic frontend checks are not backend security or clinical acceptance.

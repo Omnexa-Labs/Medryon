@@ -24,6 +24,7 @@ import type { Coverage } from "@/features/administration/types";
 import { loadWorkspace } from "./data";
 import { QueueBoard } from "@/features/frontdoor/queue";
 import { ServiceInbox } from "@/features/care/service-inbox";
+import { HandoffInbox } from "@/features/care/handoff-inbox";
 import { SessionBoard } from "@/features/scheduling/session-board";
 import { NotificationBell } from "@/features/notifications/notification-bell";
 import type { PatientSummary } from "@/features/frontdoor/types";
@@ -73,6 +74,7 @@ export function Workspace({
   const [work, setWork] = useState<{
     items: Task[];
     handoffs: Handoff[];
+    outgoing_handoffs?: Handoff[];
     next_cursor: string | null;
   }>({ items: [], handoffs: [], next_cursor: null });
   const apply = useCallback(
@@ -176,7 +178,7 @@ export function Workspace({
   return (
     <div className="app-shell">
       <header className="topbar">
-        <strong className="brand">MedAPP FacilityOS</strong>
+        <strong className="brand">Medryon</strong>
         <span className="facility-name">{identity.context!.label}</span>
         <div className="session-controls">
           {identity.demo && onDemoChange ? (
@@ -467,22 +469,7 @@ export function Workspace({
                 ))}
               </section>
             ) : null}
-            {work.handoffs.map((h) => (
-              <article key={h.id} className="task-item">
-                <h2>Offered responsibility</h2>
-                <p className="preserve">{h.summary}</p>
-                <p>Patient reference: {h.patient_id}</p>
-                <button
-                  className="primary"
-                  disabled={busy}
-                  onClick={() =>
-                    operations.execute(`handoffs/${h.id}/accept`, {}, h.version)
-                  }
-                >
-                  Accept responsibility
-                </button>
-              </article>
-            ))}
+            <HandoffInbox incoming={work.handoffs} outgoing={work.outgoing_handoffs ?? []} canDecline={member.privileges.includes("handoff.decline")} operations={operations} />
             {work.items.map((t) => (
               <TaskItem key={t.id} task={t} operations={operations} owned />
             ))}

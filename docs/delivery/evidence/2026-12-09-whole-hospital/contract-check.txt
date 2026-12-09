@@ -1,0 +1,2 @@
+FacilityOS OpenAPI is current: 99 operations, all routed by the Rust core.
+FacilityOS TypeScript types are current.

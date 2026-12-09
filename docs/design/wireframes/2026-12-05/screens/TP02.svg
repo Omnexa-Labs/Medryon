@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 1024" width="768" height="1024" role="img" aria-labelledby="title description"><title id="title">TP02 Laboratory work · tablet portrait</title><desc id="description">Original specimen/request stays visible. Analytical evidence and verification remain separate.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="768" height="1024" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="20" y="28" font-size="17" fill="#29332e" font-weight="600">TP02 / Laboratory work · tablet portrait</text>
+<text x="20" y="53" font-size="13" fill="#65736b" font-weight="400">Tablet layout study · synthetic content</text>
+<rect x="12" y="76" width="744" height="864" rx="5" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="12" y="76" width="744" height="65" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="28" y="107" font-size="17" fill="#17573e" font-weight="600">Menu</text>
+<text x="109" y="104" font-size="17" fill="#29332e" font-weight="600">Assigned laboratory service</text>
+<text x="109" y="126" font-size="12" fill="#65736b" font-weight="400">Fixed assigned context</text>
+<text x="599" y="108" font-size="14" fill="#65736b" font-weight="400">My assignment</text>
+<rect x="30" y="168" width="708" height="91" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="47" y="200" font-size="20" fill="#29332e" font-weight="600">Specimen SYN-L002 · original request</text>
+<text x="47" y="229" font-size="15" fill="#65736b" font-weight="400">Synthetic analytical work · verification separate</text>
+<text x="33" y="298" font-size="16" fill="#17573e" font-weight="600">Traceability</text>
+<path d="M30 311L175 311" fill="none" stroke="#17573e" stroke-width="4"/>
+<text x="208" y="298" font-size="16" fill="#65736b" font-weight="400">Analytical work</text>
+<text x="383" y="298" font-size="16" fill="#65736b" font-weight="400">QC evidence</text>
+<text x="558" y="298" font-size="16" fill="#65736b" font-weight="400">Review</text>
+<path d="M30 314L738 314" fill="none" stroke="#cdd4cf" />
+<rect x="30" y="335" width="708" height="390" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="30" y="335" width="708" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="46" y="360" font-size="14" fill="#29332e" font-weight="600">Analytical task and evidence</text>
+<text x="48" y="403" font-size="17" fill="#29332e" font-weight="600">Original request and specimen</text>
+<rect x="48" y="419" width="672" height="55" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="62" y="449" font-size="15" fill="#65736b" font-weight="400">SYN-L002 · synthetic specimen</text>
+<text x="48" y="511" font-size="17" fill="#29332e" font-weight="600">Acceptance / traceability</text>
+<rect x="48" y="527" width="672" height="55" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="62" y="557" font-size="15" fill="#65736b" font-weight="400">Collection, receipt and recorded handling</text>
+<text x="48" y="619" font-size="17" fill="#29332e" font-weight="600">Analytical work and quality control</text>
+<rect x="48" y="635" width="672" height="55" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="62" y="665" font-size="15" fill="#65736b" font-weight="400">Record service-specific process and evidence</text>
+<text x="30" y="743" font-size="17" fill="#29332e" font-weight="600">Evidence &amp; responsibilities</text>
+<rect x="493" y="718" width="245" height="40" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="505" y="743" font-size="15" fill="#29332e" font-weight="400">Open supporting context</text>
+<rect x="30" y="869" width="708" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="42" y="896" font-size="17" fill="#ffffff" font-weight="400">Submit for required review</text>
+<text x="30" y="856" font-size="13" fill="#65736b" font-weight="400">Original context and pending state retained</text>
+<text x="20" y="964" font-size="16" fill="#29332e" font-weight="400">Original specimen/request stays visible. Analytical evidence and verification</text>
+<text x="20" y="986.72" font-size="16" fill="#29332e" font-weight="400">remain separate.</text>
+</g></svg>

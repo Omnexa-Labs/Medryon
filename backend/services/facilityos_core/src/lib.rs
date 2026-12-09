@@ -6,8 +6,8 @@
 //! - `infrastructure`: PostgreSQL stores, tenant pools, security adapters, outbox, timers.
 //! - `api`: HTTP transport (Axum), request validation and the route inventory.
 //!
-//! The service runs against the same control and tenant databases (Alembic heads
-//! `fos_control_0003` / `fos_tenant_0013`) and keeps the HTTP contract, idempotency,
+//! The service preserves the control and tenant databases (current Rust heads
+//! `fos_control_0003` / `fos_tenant_0014`) and keeps the baseline HTTP contract, idempotency,
 //! signature digests, audit, outbox envelopes and erasure fences byte-compatible.
 
 pub mod api;

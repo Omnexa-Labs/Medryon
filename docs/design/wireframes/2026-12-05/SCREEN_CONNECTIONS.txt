@@ -1,0 +1,257 @@
+MEDRYON SCREEN CONNECTIONS
+
+Connections may represent navigation or cross-actor handoff. Each recipient opens its own view under its own authority. These are static design references, not permission grants.
+
+
+
+WF01 Workspace access
+  After an authorised assignment is established -> WF02
+
+WF02 Your assigned workspaces
+  Administration appointment -> WF03
+  Clinical appointment -> WF08
+  Diagnostic appointment -> WF15
+
+WF03 Institution overview
+  Open a configured service -> WF04
+  Manage staff appointments -> WF05
+  Review institutional actions -> WF26
+
+WF04 Department & service configuration
+  Review staff appointments -> WF05
+  Resolve resource prerequisites -> WF24
+  Activated service workspace -> WF07
+
+WF05 Staff appointments
+  Request credential / privilege review -> WF06
+  Assignment appears at staff entry -> WF02
+  Resolve owned work before removing an assignment -> WF22
+
+WF06 Professional authority review
+  Return appointment / restriction outcome -> WF05
+  Revoked or expired authority state -> WF35
+
+WF07 Service coordination
+  Open professional worklist -> WF08
+  Triage a request -> WF10
+  Coordinate capacity -> WF21
+  Review handover -> WF22
+  Coordinate patient intake through its own appointment -> WF40
+
+WF08 My clinical work
+  Open assigned / authorised case -> WF09
+  Open result review -> WF11
+  Prepare handover -> WF22
+  Open authorised assessment or triage task -> WF42
+
+WF09 Patient care workspace
+  Request another service -> WF10
+  Review evidence -> WF11
+  Prescribing, only when authorised -> WF12
+  Transfer / hand over responsibility -> WF22
+  Review a record requiring signature -> WF38
+  Capture observations with provenance -> WF42
+  Coordinate discharge and continuing care -> WF43
+
+WF10 Service request
+  Laboratory request intake -> WF15
+  Imaging request intake -> WF17
+  Allied-health referral -> WF23
+  Uncertain delivery / rejection -> WF35
+  Receiving service decision in its own authority scope -> WF36
+
+WF11 Evidence & result review
+  Return to care plan -> WF09
+  Authorised medication decision -> WF12
+  Hand over pending review -> WF22
+
+WF12 Medication order
+  Signed order enters pharmacy review -> WF13
+  Save draft and return to case -> WF09
+  Authority / evidence unavailable -> WF35
+  Confirm the current medication-order version -> WF38
+
+WF13 Pharmacy review & supply
+  Request prescriber clarification -> WF12
+  Released supply informs administration -> WF14
+  Resolve stock / supply request -> WF24
+
+WF14 Assigned medication administration
+  Clarify medicine / supply -> WF13
+  Carry unresolved administration into handover -> WF22
+  Reconcile unknown outcome -> WF35
+
+WF15 Laboratory service work
+  Process specimen / QC -> WF16
+  Authorised report review -> WF18
+  Return rejection / clarification -> WF10
+
+WF16 Specimen & analytical workbench
+  Send to authorised report verification -> WF18
+  Return to specimen queue -> WF15
+  Handle rejection, conflict or uncertain action -> WF35
+
+WF17 Imaging acquisition work
+  Send acquired study to reporting -> WF18
+  Escalate equipment / capacity issue -> WF24
+  Request clinical clarification -> WF10
+
+WF18 Diagnostic reporting & verification
+  Released report reaches clinical reviewer -> WF11
+  Return laboratory work -> WF15
+  Request further acquisition -> WF17
+  Confirm authorised report sign-off -> WF38
+
+WF19 Procedure case planning
+  Request theatre / procedure coordination -> WF20
+  Open approved planning tool -> WF29
+  Prepare recovery / ward handover -> WF22
+
+WF20 Theatre & procedure coordination
+  Return clinical readiness issue -> WF19
+  Resolve resource dependency -> WF24
+  Coordinate recovery / ward capacity -> WF21
+
+WF21 Ward & bed coordination
+  Confirm care handover -> WF22
+  Request transport / readiness -> WF24
+  Receiving professional case view -> WF09
+
+WF22 Responsibility & handover
+  Receiving care workspace after accepted scope -> WF09
+  Pending result-review duty -> WF11
+  Declined or interrupted handover -> WF35
+  Named receiver reviews and accepts responsibility -> WF37
+
+WF23 Professional referral & care plan
+  Respond to referring team -> WF10
+  Arrange continuing-care handover -> WF22
+  Request supporting equipment -> WF24
+
+WF24 Resource & support work
+  Update procedure resource status -> WF20
+  Update bed / transport readiness -> WF21
+  Escalate unavailable service -> WF07
+  Route a supply or purchasing dependency -> WF25
+
+WF25 Finance & procurement work
+  Respond to supply / purchasing dependency -> WF24
+  Route approval / policy issue -> WF26
+  Reconcile uncertain administrative outcome -> WF35
+
+WF26 Governance & review work
+  Professional authority concern -> WF06
+  Route service corrective action -> WF07
+  Research-specific review when separately authorised -> WF32
+
+WF27 Integration & technical operations
+  Uncertain operation handling -> WF35
+  Notify service owner -> WF07
+  Approved change / incident review -> WF26
+
+WF28 Education & simulation session
+  Check permitted model / scenario -> WF33
+  Supervised work / feedback -> WF34
+  Unavailable training capability -> WF35
+
+WF29 Approved scientific planning
+  Return reviewed evidence to procedure planning -> WF19
+  Return contextual evidence to care -> WF09
+  Model purpose / release evidence -> WF33
+
+WF30 Study & protocol workspace
+  Open authorised dataset / experiment -> WF31
+  Request governance / safety review -> WF32
+  Required supervisor / investigator sign-off -> WF34
+
+WF31 Research data & experiments
+  Request review or controlled export -> WF32
+  Inspect model provenance / restrictions -> WF33
+  Return reviewed study artifact -> WF30
+
+WF32 Research governance & review
+  Return decision / conditions to study -> WF30
+  Approve or decline scoped data / export request -> WF31
+  Cross-governance issue within explicit scope -> WF26
+
+WF33 Scientific capability governance
+  Permitted training capability -> WF28
+  Approved planning capability -> WF29
+  Permitted research capability -> WF31
+
+WF34 Supervised work & sign-off
+  Return authorised clinical contribution -> WF09
+  Return delegated study contribution -> WF30
+  Record educational feedback -> WF28
+
+WF35 Unresolved work & recovery
+  Resolve responsibility / handover -> WF22
+  Technical outcome reconciliation -> WF27
+  Return to permitted professional work -> WF08
+  Restricted context after access changes -> WF39
+
+WF36 Receiving service response
+  Accepted laboratory work -> WF15
+  Accepted acquisition work -> WF17
+  Accepted allied-health work -> WF23
+  Return clarification or decline to sender -> WF10
+
+WF37 Receiving handover review
+  Open newly accepted care scope -> WF09
+  Receive result-review duties -> WF11
+  Return clarification / refusal to sender -> WF22
+  Escalate an interrupted handover -> WF35
+
+WF38 Review before clinical sign-off
+  Signed clinical documentation -> WF09
+  Authorised medication order proceeds to review -> WF13
+  Verified report reaches named recipient -> WF11
+  Return for required supervised review -> WF34
+
+WF39 Working access has changed
+  Authorised recovery / reassignment process -> WF35
+  Other still-authorised appointments, if any -> WF02
+
+CF02 Compact practice work
+  Open authorised clinical case -> WF09
+  Request configured external service -> CF05
+  Hand over unfinished care where needed -> WF22
+  Combined-service configuration retains patient-access duties -> WF40
+
+CF03 Independent diagnostic work
+  Accept or clarify external request -> WF36
+  Perform analytical work -> WF16
+  Release permitted diagnostic report -> WF18
+  Referring recipient reviews returned report -> WF11
+
+CF04 Specialist service work
+  Open specialist procedure planning when applicable -> WF19
+  Coordinate local shared procedure resources -> WF20
+  Arrange aftercare handover -> WF22
+
+CF05 Network / external service request
+  Receiving service responds under its own authority -> WF36
+  Original recipient reviews returned evidence -> WF11
+  Reconcile delayed or uncertain exchange -> WF35
+
+WF40 Patient access & arrivals
+  Identify / register and record episode intake -> WF41
+  Coordinate the configured receiving service -> WF07
+  Resolve identity / delivery uncertainty -> WF35
+
+WF41 Patient identity & episode intake
+  Assigned clinical team receives its work item -> WF08
+  Appropriately authorised assessment follows -> WF42
+  Return to access worklist -> WF40
+
+WF42 Assessment & observations
+  Return evidence to the care workspace -> WF09
+  Request further service work -> WF10
+  Hand over pending assessment duties -> WF22
+  Required professional sign-off where applicable -> WF38
+
+WF43 Discharge & continuing care
+  Required discharge documentation sign-off -> WF38
+  Receiving handover where applicable -> WF37
+  Later results / corrections reach their named owner -> WF11
+  Coordinate follow-up appointment / access -> WF40

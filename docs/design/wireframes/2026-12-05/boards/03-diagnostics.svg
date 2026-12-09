@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 1259" width="1440" height="1259" role="img" aria-labelledby="title description"><title id="title">Diagnostic work: request and specimen / acquisition → reporting → clinical review</title><desc id="description">Connected screen overview; full-size individual screens are stored alongside this board.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="1259" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="35" font-size="23" fill="#29332e" font-weight="600">Medryon · connected wireframe overview</text>
+<text x="24" y="72" font-size="17" fill="#65736b" font-weight="400">Diagnostic work: request and specimen / acquisition → reporting → clinical review</text>
+<text x="24" y="100" font-size="13" fill="#65736b" font-weight="400">Read screen connections in the notes below each view. Individual drawings retain full-size text.</text>
+<svg x="24" y="125" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF15-title WF15-description"><title id="WF15-title">WF15 Laboratory service work</title><desc id="WF15-description">Laboratory work starts from requests and specimens; it does not reuse a nursing patient panel. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF15 / Diagnostics</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Laboratory service work</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<rect x="24" y="243" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="243" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="264" font-size="12" fill="#17573e" font-weight="600">Service work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Specimens</text>
+<text x="44" y="374" font-size="12" fill="#65736b" font-weight="400">Analytical work &amp; QC</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Reporting</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Critical</text>
+<text x="44" y="501.04" font-size="12" fill="#65736b" font-weight="400">communication</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned laboratory service</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Diagnostics · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Laboratory professional</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Open selected specimen</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Laboratory service work</text>
+<rect x="228" y="271" width="656" height="410" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Worklist</text>
+<rect x="228" y="311" width="656" height="38" rx="0" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="242" y="334" font-size="11" fill="#65736b" font-weight="600">Request / specimen</text>
+<text x="465.04" y="334" font-size="11" fill="#65736b" font-weight="600">Work stage</text>
+<text x="615.9200000000001" y="334" font-size="11" fill="#65736b" font-weight="600">Responsibility</text>
+<text x="773.3600000000001" y="334" font-size="11" fill="#65736b" font-weight="600">Next action</text>
+<text x="242" y="375" font-size="12" fill="#29332e" font-weight="600">Specimen A · SYN-L001</text>
+<text x="465.04" y="375" font-size="12" fill="#65736b" font-weight="400">Received</text>
+<text x="615.9200000000001" y="375" font-size="12" fill="#65736b" font-weight="400">Reception team</text>
+<text x="773.3600000000001" y="375" font-size="12" fill="#65736b" font-weight="400">Check</text>
+<text x="773.3600000000001" y="392.04" font-size="12" fill="#65736b" font-weight="400">acceptance</text>
+<path d="M228 433L884 433" fill="none" stroke="#cdd4cf" />
+<text x="242" y="458" font-size="12" fill="#29332e" font-weight="600">Specimen B · SYN-L002</text>
+<text x="465.04" y="458" font-size="12" fill="#65736b" font-weight="400">Analytical work</text>
+<text x="615.9200000000001" y="458" font-size="12" fill="#65736b" font-weight="400">Assigned scientist</text>
+<text x="773.3600000000001" y="458" font-size="12" fill="#65736b" font-weight="400">Open workbench</text>
+<path d="M228 516L884 516" fill="none" stroke="#cdd4cf" />
+<text x="242" y="541" font-size="12" fill="#29332e" font-weight="600">Report C · SYN-L003</text>
+<text x="465.04" y="541" font-size="12" fill="#65736b" font-weight="400">Verification</text>
+<text x="465.04" y="558.04" font-size="12" fill="#65736b" font-weight="400">required</text>
+<text x="615.9200000000001" y="541" font-size="12" fill="#65736b" font-weight="400">Authorised reviewer</text>
+<text x="773.3600000000001" y="541" font-size="12" fill="#65736b" font-weight="400">Review report</text>
+<path d="M228 599L884 599" fill="none" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Scope</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Accepted service requests</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Clinical context</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Minimum required for this</text>
+<text x="920" y="504.79333333333335" font-size="13" fill="#29332e" font-weight="400">work</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Referring services</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">No general chart browsing</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Laboratory work starts from requests and specimens; it does not reuse a nursing patient panel.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF16: Process specimen / QC · WF18: Authorised report review · WF10: Return rejection / clarification</text>
+</g></svg>
+<text x="29" y="663" font-size="15" fill="#29332e" font-weight="600">WF15 · Laboratory service work</text>
+<svg x="738" y="125" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF16-title WF16-description"><title id="WF16-title">WF16 Specimen &amp; analytical workbench</title><desc id="WF16-description">Acceptance, analytical completion, professional verification and recipient review remain separate. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF16 / Diagnostics</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Specimen &amp; analytical workbench</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<text x="44" y="264" font-size="12" fill="#65736b" font-weight="400">Service work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Specimens</text>
+<rect x="24" y="353" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="353" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="374" font-size="12" fill="#17573e" font-weight="600">Analytical work &amp; QC</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Reporting</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Critical</text>
+<text x="44" y="501.04" font-size="12" fill="#65736b" font-weight="400">communication</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned laboratory service</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Diagnostics · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Assigned analytical professional</text>
+<rect x="932" y="183" width="220" height="49.599999999999994" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Submit analytical work for</text>
+<text x="944" y="222.04" font-size="12" fill="#ffffff" font-weight="400">review</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Specimen &amp; analytical workbench</text>
+<rect x="228" y="271" width="656" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Current work</text>
+<text x="244" y="334" font-size="12" fill="#29332e" font-weight="600">Original request and specimen</text>
+<rect x="244" y="346" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="369" font-size="12" fill="#65736b" font-weight="400">SYN-L002 · synthetic specimen</text>
+<text x="244" y="425" font-size="12" fill="#29332e" font-weight="600">Acceptance / traceability</text>
+<rect x="244" y="437" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="460" font-size="12" fill="#65736b" font-weight="400">Collection, receipt and recorded handling</text>
+<text x="244" y="516" font-size="12" fill="#29332e" font-weight="600">Analytical work and quality control</text>
+<rect x="244" y="528" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="551" font-size="12" fill="#65736b" font-weight="400">Record service-specific process and evidence</text>
+<text x="244" y="607" font-size="12" fill="#29332e" font-weight="600">Review requirement</text>
+<rect x="244" y="619" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="642" font-size="12" fill="#65736b" font-weight="400">Named permitted verifier / reporting scope</text>
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Patient context</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Minimum relevant request</text>
+<text x="920" y="368.46" font-size="13" fill="#29332e" font-weight="400">information</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Result state</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Draft analytical evidence</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Traceability</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">Original specimen and request</text>
+<text x="920" y="641.1266666666668" font-size="13" fill="#29332e" font-weight="400">retained</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Acceptance, analytical completion, professional verification and recipient review remain separate.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF18: Send to authorised report verification · WF15: Return to specimen queue · WF35: Handle rejection, conflict or uncertain action</text>
+</g></svg>
+<text x="743" y="663" font-size="15" fill="#29332e" font-weight="600">WF16 · Specimen &amp; analytical workbench</text>
+<svg x="24" y="687" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF17-title WF17-description"><title id="WF17-title">WF17 Imaging acquisition work</title><desc id="WF17-description">Acquisition readiness and diagnostic report completion are distinct. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF17 / Diagnostics</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Imaging acquisition work</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<rect x="24" y="243" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="243" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="264" font-size="12" fill="#17573e" font-weight="600">Acquisition work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Appointments</text>
+<text x="44" y="374" font-size="12" fill="#65736b" font-weight="400">Preparation</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Studies</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Equipment issues</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned imaging service</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Diagnostics · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Acquisition professional</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Open acquisition task</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Imaging acquisition work</text>
+<rect x="228" y="271" width="656" height="410" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Worklist</text>
+<rect x="228" y="311" width="656" height="38" rx="0" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="242" y="334" font-size="11" fill="#65736b" font-weight="600">Study request</text>
+<text x="465.04" y="334" font-size="11" fill="#65736b" font-weight="600">Preparation</text>
+<text x="615.9200000000001" y="334" font-size="11" fill="#65736b" font-weight="600">State</text>
+<text x="773.3600000000001" y="334" font-size="11" fill="#65736b" font-weight="600">Next action</text>
+<text x="242" y="375" font-size="12" fill="#29332e" font-weight="600">Study A · SYN-I001</text>
+<text x="465.04" y="375" font-size="12" fill="#65736b" font-weight="400">Protocol review</text>
+<text x="615.9200000000001" y="375" font-size="12" fill="#65736b" font-weight="400">Pending</text>
+<text x="773.3600000000001" y="375" font-size="12" fill="#65736b" font-weight="400">Review</text>
+<text x="773.3600000000001" y="392.04" font-size="12" fill="#65736b" font-weight="400">dependency</text>
+<path d="M228 433L884 433" fill="none" stroke="#cdd4cf" />
+<text x="242" y="458" font-size="12" fill="#29332e" font-weight="600">Study B · SYN-I002</text>
+<text x="465.04" y="458" font-size="12" fill="#65736b" font-weight="400">Prerequisites</text>
+<text x="465.04" y="475.04" font-size="12" fill="#65736b" font-weight="400">recorded</text>
+<text x="615.9200000000001" y="458" font-size="12" fill="#65736b" font-weight="400">Ready for</text>
+<text x="615.9200000000001" y="475.04" font-size="12" fill="#65736b" font-weight="400">acquisition</text>
+<text x="773.3600000000001" y="458" font-size="12" fill="#65736b" font-weight="400">Open task</text>
+<path d="M228 516L884 516" fill="none" stroke="#cdd4cf" />
+<text x="242" y="541" font-size="12" fill="#29332e" font-weight="600">Study C · SYN-I003</text>
+<text x="465.04" y="541" font-size="12" fill="#65736b" font-weight="400">Acquisition</text>
+<text x="465.04" y="558.04" font-size="12" fill="#65736b" font-weight="400">documented</text>
+<text x="615.9200000000001" y="541" font-size="12" fill="#65736b" font-weight="400">Reporting pending</text>
+<text x="773.3600000000001" y="541" font-size="12" fill="#65736b" font-weight="400">Track</text>
+<path d="M228 599L884 599" fill="none" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Source study</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Request and acquisition</text>
+<text x="920" y="368.46" font-size="13" fill="#29332e" font-weight="400">linked</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Equipment</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Availability and status</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Reporting</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">Separate professional</text>
+<text x="920" y="641.1266666666668" font-size="13" fill="#29332e" font-weight="400">authority</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Acquisition readiness and diagnostic report completion are distinct.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF18: Send acquired study to reporting · WF24: Escalate equipment / capacity issue · WF10: Request clinical clarification</text>
+</g></svg>
+<text x="29" y="1225" font-size="15" fill="#29332e" font-weight="600">WF17 · Imaging acquisition work</text>
+<svg x="738" y="687" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF18-title WF18-description"><title id="WF18-title">WF18 Diagnostic reporting &amp; verification</title><desc id="WF18-description">Imaging and pathology use service-specific source viewers. This shared structure does not merge their privileges. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF18 / Diagnostics</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Diagnostic reporting &amp; verification</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<rect x="24" y="243" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="243" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="264" font-size="12" fill="#17573e" font-weight="600">Reporting work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Studies &amp; specimens</text>
+<text x="44" y="374" font-size="12" fill="#65736b" font-weight="400">Reports</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Amendments</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Critical</text>
+<text x="44" y="501.04" font-size="12" fill="#65736b" font-weight="400">communication</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned reporting service</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Diagnostics · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Authorised reporting professional</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Review before report release</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Diagnostic reporting &amp; verification</text>
+<rect x="228" y="271" width="315" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="315" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Original diagnostic source</text>
+<rect x="246" y="331" width="279" height="344" rx="2" fill="#f1f3f1" stroke="#cdd4cf" />
+<path d="M246 331L525 675" fill="none" stroke="#cdd4cf" />
+<path d="M525 331L246 675" fill="none" stroke="#cdd4cf" />
+<rect x="262" y="452" width="247" height="93" rx="0" fill="#ffffff" stroke="none" />
+<text x="278" y="477" font-size="16" fill="#29332e" font-weight="600">Source / viewer area</text>
+<text x="278" y="507" font-size="12" fill="#65736b" font-weight="400">Wireframe placeholder. No</text>
+<text x="278" y="524.04" font-size="12" fill="#65736b" font-weight="400">acquired images or computed</text>
+<text x="278" y="541.08" font-size="12" fill="#65736b" font-weight="400">output.</text>
+<text x="246" y="713" font-size="11" fill="#65736b" font-weight="400">Source classification and provenance remain</text>
+<text x="246" y="728.62" font-size="11" fill="#65736b" font-weight="400">visible.</text>
+<rect x="561" y="271" width="323" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="561" y="271" width="323" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="577" y="296" font-size="14" fill="#29332e" font-weight="600">Current work</text>
+<text x="577" y="334" font-size="12" fill="#29332e" font-weight="600">Diagnostic source</text>
+<rect x="577" y="346" width="291" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="588" y="369" font-size="12" fill="#65736b" font-weight="400">Original acquisition / specimen</text>
+<text x="588" y="386.04" font-size="12" fill="#65736b" font-weight="400">evidence</text>
+<text x="577" y="425" font-size="12" fill="#29332e" font-weight="600">Interpretation and findings</text>
+<rect x="577" y="437" width="291" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="588" y="460" font-size="12" fill="#65736b" font-weight="400">Draft professional report</text>
+<text x="577" y="516" font-size="12" fill="#29332e" font-weight="600">Report version and status</text>
+<rect x="577" y="528" width="291" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="588" y="551" font-size="12" fill="#65736b" font-weight="400">Preliminary / verified / amended</text>
+<text x="577" y="607" font-size="12" fill="#29332e" font-weight="600">Communication and recipient</text>
+<rect x="577" y="619" width="291" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="588" y="642" font-size="12" fill="#65736b" font-weight="400">Named review owner and critical</text>
+<text x="588" y="659.04" font-size="12" fill="#65736b" font-weight="400">communication</text>
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Source viewer</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Acquired / measured evidence</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Signature</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Reporting privilege and</text>
+<text x="920" y="504.79333333333335" font-size="13" fill="#29332e" font-weight="400">current scope</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Correction</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">Preserve prior version and</text>
+<text x="920" y="641.1266666666668" font-size="13" fill="#29332e" font-weight="400">reason</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Imaging and pathology use service-specific source viewers. This shared structure does not merge their privileges.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF11: Released report reaches clinical reviewer · WF15: Return laboratory work · WF17: Request further acquisition · WF38: Confirm authorised report sign-off</text>
+</g></svg>
+<text x="743" y="1225" font-size="15" fill="#29332e" font-weight="600">WF18 · Diagnostic reporting &amp; verification</text>
+</g></svg>

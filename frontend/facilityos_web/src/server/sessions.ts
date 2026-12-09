@@ -222,7 +222,7 @@ function store(): SessionStore {
     return createCasSessionStore(redis, hashedKey("medapp:facilityos:web:"));
   }
   if (process.env.NODE_ENV === "production")
-    throw new Error("FacilityOS production sessions require Redis");
+    throw new Error("Medryon production sessions require Redis");
   return new MemoryCasStore<SessionRecord>();
 }
 const globalSessions = globalThis as typeof globalThis & {

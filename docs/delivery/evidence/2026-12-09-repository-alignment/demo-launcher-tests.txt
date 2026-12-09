@@ -1,0 +1,13 @@
+bash scripts/demo/test_demo.sh
+ok      down_without_state_preserves_private_frontend_environment
+ok      down_refuses_state_owned_by_another_checkout
+ok      build_failure_cleans_only_generated_state
+ok      busy_and_duplicate_ports_are_replaced
+ok      partial_compose_failure_is_cleaned_up
+ok      failed_infrastructure_cleanup_preserves_state_for_retry
+ok      startup_diagnostics_survive_resource_cleanup
+ok      stale_pid_does_not_kill_an_unrelated_process
+ok      process_that_exits_fails_fast_and_is_cleaned_up
+ok      slow_process_is_waited_for_up_to_the_configured_limit
+
+10 passed, 0 failed

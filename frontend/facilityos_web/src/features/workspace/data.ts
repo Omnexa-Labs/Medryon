@@ -16,6 +16,7 @@ import type { Coverage } from "@/features/administration/types";
 export interface WorkPage {
   items: Task[];
   handoffs: Handoff[];
+  outgoing_handoffs?: Handoff[];
   next_cursor: string | null;
 }
 const none = <T>(): Page<T> => ({ items: [], next_cursor: null });

@@ -1,0 +1,50 @@
+MEDRYON CONCEPT GENERATION BRIEFS
+Built-in Image Gen; three separate UI-mockup concepts, 6 December 2026.
+These record the final design instructions; code-native UI implements the concepts.
+
+Common constraints
+  Mature whole-hospital operating system, not marketing. Crisp Inter, true-white
+  surfaces, cool-gray #f6f8f7 workspace, ink #20382f, forest #17573e, fine #dce4df
+  borders, restrained eight-pixel radii. No photographs, illustrations, invented
+  charts/metrics, decorative gradients, or card-grid dashboards. Real UI controls
+  remain code-native. Single-appointment context is fixed, with no department
+  dropdown. Active navigation has a four-pixel deep-green LEFT EDGE marker.
+
+Clinical desktop — full primary screen, requested 1440x1000
+  Left sidebar: medryon., Reference Hospital, General Medicine; My work (active),
+  Patient & team lists, Requests, Evidence review, Handover. Dr Alex Morgan and
+  Clinical appointment at the bottom. Header: General Medicine / Clinical workspace,
+  6 Dec 2026, AM avatar. Main: My clinical work; Sunday, 6 December · Your assigned
+  care responsibilities; outlined Review handover. Tabs All work, Needs attention,
+  In progress; Find a patient or task. Aligned table with Patient / work,
+  Responsibility, Status, Action. Patient A / SYN-001 / Assessment / Assessment due;
+  B / SYN-002 / Consultation / Accepted; C / SYN-003 / Laboratory result / Review
+  required; D / SYN-004 / Follow-up / In progress. Open case, Review, Review result.
+  Below: Continuity of care, Pending handover, Unresolved delivery. Footer: Design
+  prototype · Synthetic data. Confident whitespace, legible controls, thin dividers.
+
+Administration desktop — full screen, requested 1440x1000
+  Separate Institution administration / Hospital configuration working area,
+  Jordan Lee, Administrative appointment. Sidebar Institution overview,
+  Departments & services (active), Workforce, Resources, Governance. Main:
+  Departments & services; Configure the services your institution provides.;
+  Add service. All services / Needs review / Not offered; Find a service.
+  Service, Delivery, Owner, State table with Emergency care, General Medicine,
+  Laboratory services, Surgical services (on site); Radiotherapy (network partner,
+  needs review); Rehabilitation (external provider). Laboratory row selected.
+  Detail rail: Laboratory services / On-site shared service; Accountable owner,
+  Readiness, Linked services; Edit configuration / Review appointments. Lower
+  Service arrangements explains local/network/external provision. No clinical charts.
+
+Clinical tablet portrait — full screen, requested 768x1024
+  Collapsed navigation, menu icon, medryon., AM avatar; fixed General Medicine /
+  Clinical workspace. Persistent original-patient banner: Patient A, SYN-001,
+  Episode EP-001, Allergies not recorded — review required. Patient care heading,
+  Assigned care team · Unsigned documentation. Overview, Assessment, Requests,
+  Evidence, History tabs. Current assessment / Clinical notes textarea, synthetic
+  assessment text. Responsibilities: care team and outstanding request. Evidence:
+  source and last reviewed. Sticky Request service / Save unsigned draft actions.
+  Vertical content scrolling, no horizontal overflow, minimum 44px touch controls.
+
+Generated concepts retain their original raster output. See DESIGN_SPEC.txt for
+intentional implementation corrections to counts, solid buttons and review chrome.

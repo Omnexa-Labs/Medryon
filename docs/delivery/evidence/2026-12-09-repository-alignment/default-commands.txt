@@ -1,0 +1,22 @@
+cd backend/services/facilityos_core && cargo fetch --locked
+npm --prefix packages/portal-server ci --no-audit --no-fund
+npm --prefix packages/clients/typescript ci --no-audit --no-fund
+npm --prefix frontend/facilityos_web ci --no-audit --no-fund
+cd backend/services/facilityos_core && cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings
+npm --prefix packages/portal-server run typecheck
+npm --prefix frontend/facilityos_web run typecheck
+npm --prefix frontend/facilityos_web run lint
+npm --prefix packages/clients/typescript run typecheck
+cd backend/services/facilityos_core && cargo run --locked --quiet --bin facilityos-contract -- --root /home/kcapocheers/Desktop/FacilityOS --check
+cd backend/services/facilityos_core && cargo test --locked
+npm --prefix packages/portal-server test
+npm --prefix frontend/facilityos_web test
+node --test docs/design/prototype/2026-12-06/src/*.test.mjs
+bash scripts/demo/test_demo.sh
+cd backend/services/facilityos_core && cargo build --release --locked --bins
+npm --prefix packages/portal-server run build
+npm --prefix frontend/facilityos_web run build
+docker compose --project-name facilityos --env-file .env -f infra/docker/compose.yml up -d api worker web
+docker compose --project-name facilityos --env-file .env -f infra/docker/compose.yml run --rm api facilityos-migrate --store control
+test -n "synthetic-preview" || (echo 'Set AUTHORITY to the configured tenant authority.' >&2; exit 1)
+docker compose --project-name facilityos --env-file .env -f infra/docker/compose.yml run --rm api facilityos-migrate --store tenant --authority "synthetic-preview"

@@ -541,6 +541,15 @@ impl Uow {
         Ok(builder.build_query_as().fetch_all(self.conn()).await?)
     }
 
+    pub async fn outgoing_handoffs(&mut self, member: &Membership) -> AppResult<Vec<Handoff>> {
+        let mut builder = select::<Handoff>();
+        builder.push(" AND facility_id = ").push_bind(member.facility_id.clone())
+            .push(" AND sender_id = ").push_bind(member.id.clone())
+            .push(" AND status IN ('offered', 'declined') AND scope_id IN (SELECT id FROM fos_scope WHERE holder_id = ")
+            .push_bind(member.id.clone()).push(" AND ended_at IS NULL) ORDER BY id");
+        Ok(builder.build_query_as().fetch_all(self.conn()).await?)
+    }
+
     /// Current (unsuperseded) facts of one record, oldest first.
     pub async fn fact_heads(
         &mut self,

@@ -14,6 +14,8 @@ export function Documentation({
   signed,
   operations,
   onFollowup,
+  canAuthor = false,
+  authorLabel,
 }: {
   patient: Patient;
   encounter: Encounter;
@@ -21,6 +23,8 @@ export function Documentation({
   signed: SignedNote[];
   operations: OperationRunner;
   onFollowup: () => void;
+  canAuthor?: boolean;
+  authorLabel?: string;
 }) {
   const [content, setContent] = useState(draft?.content || ""),
     [frozen, setFrozen] = useState<{ intent: Intent; content: string } | null>(
@@ -29,6 +33,7 @@ export function Documentation({
     [confirmed, setConfirmed] = useState(false),
     [amends, setAmends] = useState<string | null>(null);
   async function save(): Promise<Draft | null> {
+    if (!canAuthor) return null;
     const result = draft
       ? await operations.execute<Draft>(
           `notes/${draft.id}`,
@@ -44,6 +49,7 @@ export function Documentation({
     return result?.resource || null;
   }
   async function review() {
+    if (!canAuthor) return;
     const current = draft && content === draft.content ? draft : await save();
     if (!current) return;
     const result = await operations.execute<Intent>(
@@ -60,6 +66,13 @@ export function Documentation({
   return (
     <section className="section-rule">
       <h2>Clinical documentation</h2>
+      {!canAuthor && (
+        <p>
+          Signed history from {authorLabel || "the original author"}. Start your
+          own encounter to record new documentation; the original evidence is
+          retained.
+        </p>
+      )}
       {signed
         .filter((n) => n.encounter_id === encounter.id)
         .map((n) => (
@@ -70,7 +83,7 @@ export function Documentation({
               {new Date(n.signed_at).toLocaleString()} · Institutional
               attestation
             </small>
-            {!draft && !amends ? (
+            {canAuthor && !draft && !amends ? (
               <button
                 className="quiet"
                 disabled={disabled}
@@ -84,7 +97,7 @@ export function Documentation({
             ) : null}
           </article>
         ))}
-      {encounter.status === "in_progress" || draft || amends ? (
+      {canAuthor && (encounter.status === "in_progress" || draft || amends) ? (
         <div className="documentation-grid">
           <div>
             <label>
@@ -129,7 +142,7 @@ export function Documentation({
           </aside>
         </div>
       ) : null}
-      {frozen && draft ? (
+      {canAuthor && frozen && draft ? (
         <div
           className="review-panel"
           role="region"

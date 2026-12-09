@@ -1,0 +1,37 @@
+npm notice run facilityos_web@0.1.0 test
+npm notice run vitest run --maxWorkers=1
+
+ RUN  v5.0.0 /home/kcapocheers/Desktop/FacilityOS/frontend/facilityos_web
+
+ ❯ |components| tests/handoff.test.tsx (6 tests | 1 failed) 2523ms
+   × the transferred patient's documentation displays the sender's signed history read-only 52ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |components| tests/handoff.test.tsx > the transferred patient's documentation displays the sender's signed history read-only
+TypeError: Cannot read properties of undefined (reading 'replaceAll')
+ ❯ PatientContext src/features/patients/patient-context.tsx:36:36
+     34|     patient.identity_certainty === "patient_reported"
+     35|       ? "Patient-reported identity"
+     36|       : patient.identity_certainty.replaceAll("_", " ");
+       |                                    ^
+     37|   return (
+     38|     <header className="patient-context" aria-label="Patient context">
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 15 passed (16)
+      Tests  1 failed | 89 passed (90)
+   Start at  01:45:14
+   Duration  134.16s (tests 51%, environment 31%, import 7%, setup 6%, transform 4%)
+

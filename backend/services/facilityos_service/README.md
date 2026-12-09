@@ -1,4 +1,11 @@
-# FacilityOS clinical core — outpatient care and workforce administration
+# Historical Python reference — former FacilityOS clinical core
+
+This directory is frozen reference material. Current Medryon APIs, workers, migrations,
+seeding and contract tooling run in [Rust/Axum](../facilityos_core/README.txt). Use the
+[current README](../../../README.md) and [implementation status](../../../docs/IMPLEMENTATION_STATUS.txt).
+The original description below is retained as historical context, not the current
+setup or deployment guide. Python is reserved for future MedMD agent development;
+MedMD is excluded from the current implementation.
 
 Standalone install/build commands and the extraction boundary are in [README.txt](../../../README.txt). The existing identity adapter remains MedAPP-backed; references below to the former deployment tooling describe the preserved implementation baseline.
 

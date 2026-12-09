@@ -1,0 +1,16 @@
+9 December 2026 — Medryon repository alignment
+
+Both attempts used an owned PostgreSQL container named medryon-alignment-20261209-pg,
+labelled codex.task=medryon-repository-alignment-20261209. Data was on tmpfs, with
+no named Docker volume. EXIT traps removed the container after the interrupted
+attempt and after the successful full Rust suite. Final label-filtered docker
+inventory shows no remaining container from this task.
+
+The successful seed test removes its synthetic scratch directory, including its
+private environment and attestation key fixture. No actual identity account or
+clinical database was used. No product API or web server was started in this
+increment; Compose was validated without deployment. Prototype build intermediates
+were removed by the existing build script; the deliverable index.html remains.
+
+Unrelated Cadence containers, existing browser sessions, other project processes
+and shared dependency/build caches were preserved. No host OOM policy was changed.

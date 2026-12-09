@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 1821" width="1440" height="1821" role="img" aria-labelledby="title description"><title id="title">Authorised entry, service coordination, allied health, supervision and recovery</title><desc id="description">Connected screen overview; full-size individual screens are stored alongside this board.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="1821" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="35" font-size="23" fill="#29332e" font-weight="600">Medryon · connected wireframe overview</text>
+<text x="24" y="72" font-size="17" fill="#65736b" font-weight="400">Authorised entry, service coordination, allied health, supervision and recovery</text>
+<text x="24" y="100" font-size="13" fill="#65736b" font-weight="400">Read screen connections in the notes below each view. Individual drawings retain full-size text.</text>
+<svg x="24" y="125" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF01-title WF01-description"><title id="WF01-title">WF01 Workspace access</title><desc id="WF01-description">No active appointment. Do not expose the hospital department catalogue. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF01 / Entry</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Workspace access</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="1152" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="46" y="126" font-size="14" fill="#29332e" font-weight="600">Staff access</text>
+<text x="46" y="146" font-size="11" fill="#65736b" font-weight="400">Access requires a current authorised assignment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Authenticated staff</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Contact workforce support</text>
+<text x="48" y="209" font-size="22" fill="#29332e" font-weight="600">Workspace access</text>
+<rect x="158" y="271" width="884" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="158" y="271" width="884" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="174" y="296" font-size="14" fill="#29332e" font-weight="600">Assigned workspace access</text>
+<text x="186" y="359" font-size="24" fill="#29332e" font-weight="600">No active workspace assignment</text>
+<text x="186" y="403" font-size="15" fill="#65736b" font-weight="400">Your hospital workforce team manages department and service appointments. Existing recovery work</text>
+<text x="186" y="424.3" font-size="15" fill="#65736b" font-weight="400">remains protected.</text>
+<rect x="186" y="516" width="270" height="40" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="198" y="539" font-size="13" fill="#29332e" font-weight="400">Contact workforce support</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">No active appointment. Do not expose the hospital department catalogue.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF02: After an authorised assignment is established</text>
+</g></svg>
+<text x="29" y="663" font-size="15" fill="#29332e" font-weight="600">WF01 · Workspace access</text>
+<svg x="738" y="125" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF02-title WF02-description"><title id="WF02-title">WF02 Your assigned workspaces</title><desc id="WF02-description">Only explicit active appointments appear. A single appointment opens directly. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF02 / Entry</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Your assigned workspaces</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="1152" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="46" y="126" font-size="14" fill="#29332e" font-weight="600">Staff access</text>
+<text x="46" y="146" font-size="11" fill="#65736b" font-weight="400">Entry · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Existing authorised appointments</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Enter selected workspace</text>
+<text x="48" y="209" font-size="22" fill="#29332e" font-weight="600">Your assigned workspaces</text>
+<rect x="48" y="271" width="1104" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="48" y="271" width="1104" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="64" y="296" font-size="14" fill="#29332e" font-weight="600">Active appointments in this design fixture</text>
+<rect x="68" y="330" width="1064" height="77" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="86" y="357" font-size="17" fill="#29332e" font-weight="600">Institution administration</text>
+<text x="86" y="383" font-size="12" fill="#65736b" font-weight="400">Administrative appointment · Active</text>
+<rect x="962" y="347" width="150" height="40" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="974" y="369" font-size="12" fill="#29332e" font-weight="400">Enter workspace</text>
+<rect x="68" y="422" width="1064" height="77" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="86" y="449" font-size="17" fill="#29332e" font-weight="600">Assigned clinical service</text>
+<text x="86" y="475" font-size="12" fill="#65736b" font-weight="400">Professional appointment · Active</text>
+<rect x="962" y="439" width="150" height="40" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="974" y="461" font-size="12" fill="#29332e" font-weight="400">Enter workspace</text>
+<rect x="68" y="514" width="1064" height="77" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="86" y="541" font-size="17" fill="#29332e" font-weight="600">Assigned diagnostic service</text>
+<text x="86" y="567" font-size="12" fill="#65736b" font-weight="400">Reporting appointment · Active</text>
+<rect x="962" y="531" width="150" height="40" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="974" y="553" font-size="12" fill="#29332e" font-weight="400">Enter workspace</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Only explicit active appointments appear. A single appointment opens directly.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF03: Administration appointment · WF08: Clinical appointment · WF15: Diagnostic appointment</text>
+</g></svg>
+<text x="743" y="663" font-size="15" fill="#29332e" font-weight="600">WF02 · Your assigned workspaces</text>
+<svg x="24" y="687" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF07-title WF07-description"><title id="WF07-title">WF07 Service coordination</title><desc id="WF07-description">Allocate work only within delegated authority; clinical and resource ownership remain distinct. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF07 / Coordination</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Service coordination</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<rect x="24" y="243" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="243" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="264" font-size="12" fill="#17573e" font-weight="600">Service overview</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Incoming requests</text>
+<text x="44" y="374" font-size="12" fill="#65736b" font-weight="400">Team &amp; duty coverage</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Capacity</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Escalations</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned department / service</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Coordination · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Service lead or duty coordinator</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Review incoming work</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Service coordination</text>
+<rect x="228" y="271" width="656" height="410" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Worklist</text>
+<rect x="228" y="311" width="656" height="38" rx="0" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="242" y="334" font-size="11" fill="#65736b" font-weight="600">Work item</text>
+<text x="465.04" y="334" font-size="11" fill="#65736b" font-weight="600">Responsibility</text>
+<text x="615.9200000000001" y="334" font-size="11" fill="#65736b" font-weight="600">State</text>
+<text x="773.3600000000001" y="334" font-size="11" fill="#65736b" font-weight="600">Next action</text>
+<text x="242" y="375" font-size="12" fill="#29332e" font-weight="600">Incoming service request</text>
+<text x="465.04" y="375" font-size="12" fill="#65736b" font-weight="400">Receiving team</text>
+<text x="615.9200000000001" y="375" font-size="12" fill="#65736b" font-weight="400">Triage required</text>
+<text x="773.3600000000001" y="375" font-size="12" fill="#65736b" font-weight="400">Review</text>
+<path d="M228 433L884 433" fill="none" stroke="#cdd4cf" />
+<text x="242" y="458" font-size="12" fill="#29332e" font-weight="600">Coverage change</text>
+<text x="465.04" y="458" font-size="12" fill="#65736b" font-weight="400">Duty coordinator</text>
+<text x="615.9200000000001" y="458" font-size="12" fill="#65736b" font-weight="400">Handover pending</text>
+<text x="773.3600000000001" y="458" font-size="12" fill="#65736b" font-weight="400">Coordinate</text>
+<path d="M228 516L884 516" fill="none" stroke="#cdd4cf" />
+<text x="242" y="541" font-size="12" fill="#29332e" font-weight="600">Capacity exception</text>
+<text x="465.04" y="541" font-size="12" fill="#65736b" font-weight="400">Resource owner</text>
+<text x="615.9200000000001" y="541" font-size="12" fill="#65736b" font-weight="400">Alternative</text>
+<text x="615.9200000000001" y="558.04" font-size="12" fill="#65736b" font-weight="400">required</text>
+<text x="773.3600000000001" y="541" font-size="12" fill="#65736b" font-weight="400">Escalate</text>
+<path d="M228 599L884 599" fill="none" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Duty coverage</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Explicit active assignments</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Patient access</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Evaluated by purpose and</text>
+<text x="920" y="504.79333333333335" font-size="13" fill="#29332e" font-weight="400">relationship</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Department role</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">Does not grant all chart</text>
+<text x="920" y="641.1266666666668" font-size="13" fill="#29332e" font-weight="400">access</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Allocate work only within delegated authority; clinical and resource ownership remain distinct.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF08: Open professional worklist · WF10: Triage a request · WF21: Coordinate capacity · WF22: Review handover · WF40: Coordinate patient intake through its own</text>
+<text x="24" y="872.62" font-size="11" fill="#65736b" font-weight="400">appointment</text>
+</g></svg>
+<text x="29" y="1225" font-size="15" fill="#29332e" font-weight="600">WF07 · Service coordination</text>
+<svg x="738" y="687" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF23-title WF23-description"><title id="WF23-title">WF23 Professional referral &amp; care plan</title><desc id="WF23-description">Therapy, nutrition, social work and supportive-care variants retain their distinct professional requirements. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF23 / Allied health</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Professional referral &amp; care plan</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<text x="44" y="264" font-size="12" fill="#65736b" font-weight="400">Referral work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Appointments</text>
+<rect x="24" y="353" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="353" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="374" font-size="12" fill="#17573e" font-weight="600">Care plans</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Outcomes</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Community handover</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned allied-health service</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Allied health · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Therapy / supportive-care</text>
+<text x="932" y="140.62" font-size="11" fill="#65736b" font-weight="400">professional</text>
+<rect x="932" y="183" width="220" height="49.599999999999994" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Record plan and next</text>
+<text x="944" y="222.04" font-size="12" fill="#ffffff" font-weight="400">responsibility</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Professional referral &amp; care plan</text>
+<rect x="228" y="271" width="656" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Current work</text>
+<text x="244" y="334" font-size="12" fill="#29332e" font-weight="600">Accepted referral and purpose</text>
+<rect x="244" y="346" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="369" font-size="12" fill="#65736b" font-weight="400">Original referring team and agreed service scope</text>
+<text x="244" y="425" font-size="12" fill="#29332e" font-weight="600">Assessment and goals</text>
+<rect x="244" y="437" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="460" font-size="12" fill="#65736b" font-weight="400">Profession-specific assessment</text>
+<text x="244" y="516" font-size="12" fill="#29332e" font-weight="600">Interventions and reassessment</text>
+<rect x="244" y="528" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="551" font-size="12" fill="#65736b" font-weight="400">Permitted care activities and outcomes</text>
+<text x="244" y="607" font-size="12" fill="#29332e" font-weight="600">Continuing responsibility</text>
+<rect x="244" y="619" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="642" font-size="12" fill="#65736b" font-weight="400">Next review or community receiving team</text>
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Professional tools</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Resolved for actual</text>
+<text x="920" y="368.46" font-size="13" fill="#29332e" font-weight="400">discipline</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Shared care</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Record contribution and scope</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Privacy</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">Minimum necessary case</text>
+<text x="920" y="641.1266666666668" font-size="13" fill="#29332e" font-weight="400">information</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Therapy, nutrition, social work and supportive-care variants retain their distinct professional requirements.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF10: Respond to referring team · WF22: Arrange continuing-care handover · WF24: Request supporting equipment</text>
+</g></svg>
+<text x="743" y="1225" font-size="15" fill="#29332e" font-weight="600">WF23 · Professional referral &amp; care plan</text>
+<svg x="24" y="1249" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF34-title WF34-description"><title id="WF34-title">WF34 Supervised work &amp; sign-off</title><desc id="WF34-description">Teaching, clinical and research contributions retain their own purposes and required sign-off. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF34 / Supervision</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Supervised work &amp; sign-off</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<text x="44" y="264" font-size="12" fill="#65736b" font-weight="400">Assigned</text>
+<text x="44" y="281.04" font-size="12" fill="#65736b" font-weight="400">contributions</text>
+<rect x="24" y="298" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="298" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="319" font-size="12" fill="#17573e" font-weight="600">Pending review</text>
+<text x="44" y="374" font-size="12" fill="#65736b" font-weight="400">Feedback</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Supervision scope</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">History</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Original case / study / educational assignment</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Supervision · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Trainee and named authorised</text>
+<text x="932" y="140.62" font-size="11" fill="#65736b" font-weight="400">supervisor</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Submit for required review</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Supervised work &amp; sign-off</text>
+<rect x="228" y="271" width="656" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Current work</text>
+<text x="244" y="334" font-size="12" fill="#29332e" font-weight="600">Original contribution</text>
+<rect x="244" y="346" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="369" font-size="12" fill="#65736b" font-weight="400">Author and assigned case / task</text>
+<text x="244" y="425" font-size="12" fill="#29332e" font-weight="600">Supervision requirements</text>
+<rect x="244" y="437" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="460" font-size="12" fill="#65736b" font-weight="400">Named reviewer and permitted action scope</text>
+<text x="244" y="516" font-size="12" fill="#29332e" font-weight="600">Review outcome</text>
+<rect x="244" y="528" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="551" font-size="12" fill="#65736b" font-weight="400">Return for revision / approve within authority</text>
+<text x="244" y="607" font-size="12" fill="#29332e" font-weight="600">Evidence state</text>
+<rect x="244" y="619" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="642" font-size="12" fill="#65736b" font-weight="400">Draft / submitted / required co-signature</text>
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Trainee author</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Preserved separately</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Supervisor</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Current required authority</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Finality</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">Submitted is not final signed</text>
+<text x="920" y="641.1266666666668" font-size="13" fill="#29332e" font-weight="400">work</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Teaching, clinical and research contributions retain their own purposes and required sign-off.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF09: Return authorised clinical contribution · WF30: Return delegated study contribution · WF28: Record educational feedback</text>
+</g></svg>
+<text x="29" y="1787" font-size="15" fill="#29332e" font-weight="600">WF34 · Supervised work &amp; sign-off</text>
+<svg x="738" y="1249" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF35-title WF35-description"><title id="WF35-title">WF35 Unresolved work &amp; recovery</title><desc id="WF35-description">Saving locally, delivery, authoritative commit and clinical acknowledgement are different states. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF35 / Continuity</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Unresolved work &amp; recovery</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<text x="44" y="264" font-size="12" fill="#65736b" font-weight="400">Pending work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Local recovery</text>
+<rect x="24" y="353" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="353" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="374" font-size="12" fill="#17573e" font-weight="600">Awaiting</text>
+<text x="44" y="391.04" font-size="12" fill="#17573e" font-weight="600">confirmation</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Conflicts</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Escalation</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Original protected working context</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Continuity · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Current authorised owner /</text>
+<text x="932" y="140.62" font-size="11" fill="#65736b" font-weight="400">escalation recipient</text>
+<rect x="932" y="183" width="220" height="49.599999999999994" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Review original outcome and</text>
+<text x="944" y="222.04" font-size="12" fill="#ffffff" font-weight="400">next owner</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Unresolved work &amp; recovery</text>
+<rect x="228" y="271" width="656" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Worklist</text>
+<rect x="228" y="311" width="656" height="38" rx="0" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="242" y="334" font-size="11" fill="#65736b" font-weight="600">Work item</text>
+<text x="524.0799999999999" y="334" font-size="11" fill="#65736b" font-weight="600">Current state</text>
+<text x="242" y="375" font-size="12" fill="#29332e" font-weight="600">Clinical draft</text>
+<text x="524.0799999999999" y="375" font-size="12" fill="#65736b" font-weight="400">Original patient and author retained</text>
+<path d="M228 433L884 433" fill="none" stroke="#cdd4cf" />
+<text x="242" y="458" font-size="12" fill="#29332e" font-weight="600">Request delivery</text>
+<text x="524.0799999999999" y="458" font-size="12" fill="#65736b" font-weight="400">Not confirmed · do not assume received</text>
+<path d="M228 516L884 516" fill="none" stroke="#cdd4cf" />
+<text x="242" y="541" font-size="12" fill="#29332e" font-weight="600">Physical action outcome</text>
+<text x="524.0799999999999" y="541" font-size="12" fill="#65736b" font-weight="400">Unknown · reconcile before any repeat</text>
+<path d="M228 599L884 599" fill="none" stroke="#cdd4cf" />
+<text x="242" y="624" font-size="12" fill="#29332e" font-weight="600">Assignment change</text>
+<text x="524.0799999999999" y="624" font-size="12" fill="#65736b" font-weight="400">Restricted access · route to authorised owner</text>
+<path d="M228 682L884 682" fill="none" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Local recovery</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Not authoritative completion</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Protected scope</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">No access bypass after</text>
+<text x="920" y="504.79333333333335" font-size="13" fill="#29332e" font-weight="400">revocation</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Outstanding duty</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">Retain owner until safe</text>
+<text x="920" y="641.1266666666668" font-size="13" fill="#29332e" font-weight="400">disposition</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Saving locally, delivery, authoritative commit and clinical acknowledgement are different states.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF22: Resolve responsibility / handover · WF27: Technical outcome reconciliation · WF08: Return to permitted professional work · WF39: Restricted context after access</text>
+<text x="24" y="872.62" font-size="11" fill="#65736b" font-weight="400">changes</text>
+</g></svg>
+<text x="743" y="1787" font-size="15" fill="#29332e" font-weight="600">WF35 · Unresolved work &amp; recovery</text>
+</g></svg>

@@ -1,0 +1,11 @@
+npm notice run facilityos_web@0.1.0 test
+npm notice run vitest run
+
+ RUN  v5.0.0 /home/kcapocheers/Desktop/FacilityOS/frontend/facilityos_web
+
+
+ Test Files  16 passed (16)
+      Tests  90 passed (90)
+   Start at  08:50:22
+   Duration  79.17s (tests 50%, environment 31%, setup 7%, import 6%, transform 5%)
+

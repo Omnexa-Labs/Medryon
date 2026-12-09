@@ -1,0 +1,54 @@
+MEDRYON STATIC WIREFRAME REVIEW
+Date: 5 December 2026
+
+Scope
+First low-fidelity drawing pass: 43 core desktop views, four institution variations,
+four tablet layouts and thirteen overview boards. All content is synthetic.
+MDR-DES-004 documents the view families, interpretation and pending review work.
+
+Checks actually performed
+
+- Rendered the individual SVG drawings and overview boards locally to PNG using
+  existing local dependencies, in the foreground. No packages were installed.
+- Inspected local image previews across institution/workforce administration,
+  clinical work/requests, diagnostics, medicines, procedures/capacity/handover,
+  operations/governance, education/research, entry/recovery, decision/access states,
+  institution configurations and tablet layouts.
+- Inspected full-size clinical, institutional, medication-order and scientific
+  planning examples, and all four tablet layout variants.
+- Corrected context-panel text overflowing its allocated area in the initial
+  clinical drawing; panel spacing now adapts to the amount of supporting context.
+- Corrected landscape tablet field/action overlap by prioritising the active task
+  and keeping outstanding responsibilities in the supporting-context column.
+- Increased tablet administrative form-label/input sizing in the layout study.
+- Kept patient identity visible in the clinical request and result-review drawings,
+  rather than showing it only in the originating care workspace.
+- Corrected the master map to branch into existing authorised work areas. It no
+  longer visually suggests a required administration-to-care-to-research sequence.
+- Explicitly separated receiving service acceptance, receiving handover review,
+  current-version sign-off and changed/revoked access.
+- Retained the requested deep-green active-navigation marker. No single-appointment
+  professional drawing has an unrestricted hospital department dropdown.
+- Kept cross-actor handoff connections distinct from same-user navigation in the
+  specification and connection register; receiving views require their own authority.
+- Checked asset existence/dimensions, source descriptions, screen connections and
+  profile/workflow coverage. Actual results are in QA_STATIC_CHECKS.txt.
+- Kept individual drawings as editable vectors and reduced duplicated image data
+  in the overview boards. No application server or test infrastructure was started.
+
+Limits and pending work
+
+- These are static drawings, not browser screenshots of implemented software.
+- No buttons, tabs, drawers, forms, signature or handover operation is implemented.
+- Intended sticky context, scrolling, focus, screen-reader semantics, keyboard and
+  touch targets have not been exercised in a browser or on physical tablets.
+- Data access, clinical authority, signatures, audit, idempotency and reconciliation
+  are design requirements; their enforcement is not verified by a drawing.
+- Profile and workflow mappings indicate proposed design coverage, not completion
+  of every specialty form, clinical instrument, local policy or hospital workflow.
+- Professional walkthroughs and the 21 review scenarios from MDR-DES-003 remain
+  pending. No clinical validation, release readiness or independent authentication
+  claim follows from this design pass.
+- Next stage: review/correct these layouts, settle the visual design and make a
+  connected interactive prototype for complete cross-role journeys and institution
+  configurations, before changing the production application.

@@ -1,4 +1,4 @@
-# Opt-in override: run the Rust clinical core instead of the Python service.
+# Compatibility override: the base Compose stack already runs the Medryon Rust core.
 #   docker compose --project-name facilityos --env-file .env \
 #     -f infra/docker/compose.yml -f infra/docker/compose.rust.yml up -d api worker web
 # Same databases, schema heads, environment and HTTP contract. Never run the Python and
@@ -8,11 +8,11 @@ services:
     build:
       context: ../..
       dockerfile: backend/services/facilityos_core/Dockerfile
-    image: facilityos/core-rs:local
+    image: medryon/core:local
 
   worker:
     build:
       context: ../..
       dockerfile: backend/services/facilityos_core/Dockerfile
-    image: facilityos/core-rs:local
+    image: medryon/core:local
     command: ["facilityos-worker"]

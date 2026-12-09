@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 768" width="1024" height="768" role="img" aria-labelledby="title description"><title id="title">TL02 Appointments · tablet landscape</title><desc id="description">Administrative area stays distinct. Assignment, professional evidence and history remain separate.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1024" height="768" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="20" y="28" font-size="17" fill="#29332e" font-weight="600">TL02 / Appointments · tablet landscape</text>
+<text x="20" y="53" font-size="13" fill="#65736b" font-weight="400">Tablet layout study · synthetic content</text>
+<rect x="12" y="76" width="1000" height="608" rx="5" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="12" y="76" width="1000" height="65" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="28" y="107" font-size="17" fill="#17573e" font-weight="600">Menu</text>
+<text x="109" y="104" font-size="17" fill="#29332e" font-weight="600">Workforce administration</text>
+<text x="109" y="126" font-size="12" fill="#65736b" font-weight="400">Fixed assigned context</text>
+<text x="855" y="108" font-size="14" fill="#65736b" font-weight="400">My assignment</text>
+<text x="30" y="168" font-size="25" fill="#29332e" font-weight="600">Staff appointments</text>
+<rect x="764" y="145" width="230" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="776" y="171" font-size="16" fill="#ffffff" font-weight="400">Add assignment</text>
+<rect x="30" y="212" width="472" height="428" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="30" y="212" width="472" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="46" y="237" font-size="14" fill="#29332e" font-weight="600">Selected staff appointment</text>
+<text x="50" y="286" font-size="16" fill="#65736b" font-weight="400">Staff</text>
+<text x="50" y="314.9" font-size="17" fill="#29332e" font-weight="400">Staff A · synthetic fixture</text>
+<text x="50" y="377" font-size="16" fill="#65736b" font-weight="400">Assigned service</text>
+<text x="50" y="405.9" font-size="17" fill="#29332e" font-weight="400">Existing approved appointment</text>
+<text x="50" y="467" font-size="16" fill="#65736b" font-weight="400">Professional authority</text>
+<text x="50" y="495.9" font-size="17" fill="#29332e" font-weight="400">Separate evidence and reviewer</text>
+<rect x="522" y="212" width="472" height="428" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="522" y="212" width="472" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="538" y="237" font-size="14" fill="#29332e" font-weight="600">Assignment details</text>
+<text x="540" y="282" font-size="17" fill="#29332e" font-weight="600">Department / service</text>
+<rect x="540" y="298" width="436" height="50" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="552" y="329" font-size="16" fill="#65736b" font-weight="400">Configured real service</text>
+<text x="540" y="387" font-size="17" fill="#29332e" font-weight="600">Function and effective period</text>
+<rect x="540" y="403" width="436" height="50" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="552" y="434" font-size="16" fill="#65736b" font-weight="400">Requested working scope</text>
+<text x="540" y="492" font-size="17" fill="#29332e" font-weight="600">Assignment reason</text>
+<rect x="540" y="508" width="436" height="50" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="552" y="539" font-size="16" fill="#65736b" font-weight="400">Required recorded rationale</text>
+<text x="20" y="708" font-size="16" fill="#29332e" font-weight="400">Administrative area stays distinct. Assignment, professional evidence and history remain separate.</text>
+</g></svg>

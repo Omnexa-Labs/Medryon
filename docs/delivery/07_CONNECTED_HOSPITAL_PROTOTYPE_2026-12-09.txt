@@ -1,0 +1,133 @@
+MEDRYON DELIVERY: CONNECTED HOSPITAL PROTOTYPE AND CARE TRANSFER
+9 December 2026
+
+Owner target
+Continue autonomously to a working whole-hospital prototype, excluding MedMD. Earlier
+approval explicitly included prototype and production work. The concrete production
+scope in this delivery is named same-facility cross-service care transfer, not the full
+hospital rewrite. The previous delivery plans and their dated evidence are preserved.
+This report is the current addendum; it does not rewrite November completion claims.
+
+Delivered prototype
+Self-contained React prototype at docs/design/prototype/2026-12-06/index.html.
+All 47 planned views remain reachable. Eighteen connected workflow families now share
+institution-scoped state, named responsibility, separate action privileges, evidence
+versions, refusal/return, correction and uncertain-operation handling. Five configurable
+institution examples cover comprehensive, compact, specialist, diagnostic and network
+arrangements. The visual structure keeps administration separate from assigned staff
+workspaces and preserves the requested deep green left navigation marker.
+
+Read docs/design/MEDRYON_CONNECTED_HOSPITAL_PROTOTYPE_2026-12-09.txt for the complete
+view/workflow matrix, source mapping, review guide and limits. Open the HTML, select
+Journey guide and Prepare whole-hospital walkthrough. No backend or internet is required.
+Do not enter real data. Browser persistence is prototype storage, not a clinical record.
+
+Implemented production slice
+- Rust/Axum handoff acceptance across configured services within one facility; named
+  receiver refusal with a required reason. Explicit acceptance moves scope/visit,
+  pending owned tasks/orders/result reviews and open escalation responsibility.
+- Recheck receiver eligibility, privileges, service/destination, capacity and unsigned
+  documentation at acceptance. Refusal or a failed check keeps the sender responsible.
+- Retain original requester, signed evidence, audit/outbox and idempotency boundaries.
+  Corrected laboratory results and specimen rejection route to current responsibility.
+- React incoming/outgoing handoff work, explicit destination review, refusal reason,
+  busy/uncertain guards and read-only prior-author signed documentation.
+- Additive Rust-owned migration fos_tenant_0014 and matching new head snapshot.
+  All earlier migrations/snapshots remain unchanged. Frozen 98-operation OpenAPI stays
+  intact; a separate extension adds handoff.decline, with generated client coverage of
+  99 routed operations. The old Python migrator cannot apply this new Rust head.
+
+Engineering checks
+See evidence/2026-12-09-whole-hospital/ for raw .txt results.
+- Prototype: 75 passing model checks, successful standalone build; all 18 new workflow
+  lifecycles plus scope, replay, recovery, revisions, transfer, discharge and supervision.
+- Rust: 44 targeted tests passed: 6 care transfer, 22 clinical journey, 3 contract,
+  3 migration and 10 laboratory/order tests. cargo fmt --check and contract --check pass.
+- Migration probe: controlled legacy-shape fixture with offered and accepted same-service
+  handoffs upgrades 0013 -> 0014 without changing legacy handoff fields or signed-note
+  JSON. Both service fields are backfilled. Probe database then dropped.
+- Web: final full suite passed, 90 tests across 16 files. The two affected files also
+  passed a focused 9-test run. TypeScript checks pass. ESLint has zero errors and one
+  pre-existing unused eslint-disable warning in tests/observability-sdk.test.ts:99.
+  Earlier fixture failure and interrupted-run logs are retained alongside the final pass.
+
+Real browser verification
+Prototype: 141 distinct view/width observations (47 views x 1440x1000, 768x1024 and
+1024x768) render headings without document horizontal overflow. Revocation was activated
+and restored at each size. These are smoke checks, not 141 complete clinical journeys.
+Actual browser writes completed a laboratory request -> acceptance -> specimen -> QC ->
+report -> clinical review -> follow-up loop; medicines confirmation -> pharmacy return ->
+revision -> fresh prescriber confirmation -> supply -> administration -> review; and an
+education preparation -> independent review -> debrief loop with no scientific execution.
+Assessment author/episode context and draft survival through leaving/reopening/reload
+were checked. Staff entry exposed allocated work only. Patient context stayed pinned on
+all three layouts; long work-item dialogs retained original patient identity.
+
+Production: local synthetic Rust/PostgreSQL + React session. Added a synthetic surgery
+service and moved only the demo cover membership there to exercise the new boundary.
+Unsigned encounter prevented handoff with 409. Existing synthetic attestation flow then
+signed the training note. Named receiver initially had no chart, saw the offer summary,
+and declined with a reason. Sender retained patient, overdue task and refusal context.
+A second offer was explicitly accepted. Receiver gained the chart, service surgery,
+pending follow-up and open alert; sender then had no patient/chart/open task in scope.
+Prior signed note remained readable with original author/timestamp, without receiver
+amendment/edit controls. Refusal, acceptance controls and signed-history layout were
+checked at desktop and both tablet sizes. No real accounts or patient data were used.
+The worker/broker were not running: the UI correctly disclosed missing escalation timers.
+New timed escalation/event delivery was not validated by this browser run.
+
+Defects found and corrected
+1. Prototype returned medicines could progress without renewed confirmation. Revision
+   now resets to a draft, original versions remain, and the prescriber confirms again.
+2. Tablet workflow styling hid status information. Dedicated responsive table rules keep
+   status, next owner and actions visible.
+3. Patient context/header offsets and long dialog context could obscure identity. Both
+   now retain original context with measured header height or sticky dialog identity.
+4. Current-service result follow-up could still use historical requester service after
+   transfer. Result review and specimen-rejection routing follow current ownership.
+5. Production documentation hid the prior author's signed note from the receiver. The
+   authorised record now renders read-only; author-only write controls stay restricted.
+6. A new regression test initially omitted required identity_certainty in its fixture;
+   corrected fixture, not relaxed application validation. One later full-suite rerun
+   ended with SIGTERM (143) before reporting results. No systemd-oomd event appeared in
+   the checked interval; cause was not established. Retest evidence is retained.
+
+Startup and resource evidence
+Two earlier Next development attempts timed out during cold compilation under memory
+pressure. A sequential Webpack run with a 1536 MiB heap completed: ready 6.3s, first root
+request 42s, first demo sign-in route 61s, subsequent warmed requests typically below
+several seconds. This qualifies the browser journey, not a fix or performance acceptance
+for the cold-start problem. Do not interpret this as evidence of a Rust memory leak.
+Next officially documents memory/performance tradeoffs here; no speculative configuration
+change was introduced in this delivery:
+https://nextjs.org/docs/app/guides/memory-usage
+
+Cleanup
+Production test servers stopped. Owned PostgreSQL tmpfs container removed with all
+synthetic databases; no volume was created. Generated private environment/token files
+and synthetic attestation key removed. Other projects' processes, containers and volumes
+were preserved. Prototype preview also stopped; agent-created tabs closed and browser viewport reset.
+The self-contained HTML, source and evidence remain. See cleanup.txt.
+
+Remaining production work / next stage
+The whole-hospital interface is now a connected prototype, not a production hospital
+system. Most institution/workforce, specialist, pharmacy/stock, finance, integration and
+scientific workflows remain prototype-only. Broad production rewrite completion is not
+claimed. The production app still has older FacilityOS branding/layout outside this
+bounded change. Its cold-start performance remains open. Independent workforce identity,
+clinical/physical-device/accessibility acceptance, production build/hosted CI and clinical
+or legal-signature validation were not completed here. No public deployment was made. Changes are saved locally; no commit or push was made
+in this stage. Pre-existing design work was preserved.
+
+Next sequence:
+1. Review the connected institution -> staff entry -> patient/service work flows with
+   actual stakeholders across all five configurations. Resolve authority and continuity
+   policy, specialty data and usability decisions against this common prototype.
+2. Implement the production institution/service/appointment model and scoped workspace
+   resolution, keeping professional eligibility separate from identity roles.
+3. Connect production vertical workflows in priority order, with failure/recovery and
+   real-browser evidence per slice. Retain the current handoff and migration history.
+4. Schedule MedMD architecture separately with the owner; it remains excluded here.
+
+No new full-hospital production deadline is asserted. The prototype target is distinct
+from clinical release acceptance and from the historical two-week outpatient demo plan.

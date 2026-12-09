@@ -1,0 +1,71 @@
+MEDRYON: CURRENT IMPLEMENTATION STATUS
+9 December 2026
+
+Product and stack
+Medryon is the product; FacilityOS is its former name. Design begins with a
+comprehensive hospital and supports configurable smaller institutions. Departments,
+services and approved staff assignments define workspaces. An identity role does
+not establish professional eligibility, privileges, duty or patient relationship.
+
+Medryon APIs, workers, migration/bootstrap, synthetic seeding and contract tooling
+are implemented in Rust/Axum with PostgreSQL. The web/tablet application is React,
+Next.js and TypeScript. Server-side session adapters are part of the web boundary;
+clinical authority remains in Rust. Python is reserved for MedMD agents; MedMD
+architecture and implementation are excluded from the current delivery.
+
+Cargo currently declares edition 2021 and rust-version 1.85. No edition-2024
+migration or dependency upgrade is claimed. The Python reference service, original
+Alembic revisions and parity tests remain as history and optional validation.
+Default install/check/test/build and Compose API/worker paths now select Rust and
+React. Reference checks have explicitly named Make targets and a labelled CI job.
+
+Implemented production surface
+The Rust core and React staff workspace cover the retained outpatient increment:
+registration and identifiers, triage, service queues, patient/chart scope, clinical
+observations, documentation/signing and amendments, tasks/coverage, scheduling,
+laboratory specimens/results and review, prescribing and local administration.
+The current bounded addition is same-facility cross-service care transfer with
+named acceptance/refusal and movement of outstanding responsibilities. Tenant
+head is fos_tenant_0014; control head is fos_control_0003. Existing historical
+revision files and the 98-operation baseline contract remain frozen. Rust-owned
+contract extensions describe additive operations.
+
+The original MedAPP-backed login/refresh/token adapter remains an external
+integration. Repository independence does not mean independent authentication.
+No sibling MedAPP code or environment is a dependency of this checkout.
+
+Connected design prototype
+docs/design/prototype/2026-12-06/index.html is a self-contained offline React
+review artifact, with 47 views, 18 connected workflow families and five institution
+configurations. Source, fonts/licence, wireframes and model tests are committed
+with the artifact. Synthetic local state demonstrates institution configuration,
+staff entry, patient allocation and departmental work, authority distinctions,
+continuing responsibility, review and recovery. It is not connected to the Rust
+API, is not an independent authentication system and is not clinical offline sync.
+
+Evidence and remaining gaps
+docs/delivery/07_CONNECTED_HOSPITAL_PROTOTYPE_2026-12-09.txt records the previous
+prototype/care-transfer stage: 75 prototype model checks, 90 web tests and 44
+targeted Rust tests, plus desktop and both tablet browser orientations. Those are
+dated results; they are not a claim that every production workflow is accepted.
+docs/delivery/08_REPOSITORY_ALIGNMENT_AND_PUBLICATION_2026-12-09.txt records checks
+actually run for the naming/documentation/publication update.
+
+Most whole-hospital institution/workforce restructuring, specialist, finance,
+stock, integration, education and scientific workflows remain prototype-only or
+partial. Independent workforce identity, cold-start performance, production-wide
+build/deployment qualification, physical-device and clinical acceptance, legal
+signature validation and full accessibility acceptance remain outstanding. No
+scientific engine or MedMD implementation is delivered. Publishing source to GitHub
+does not deploy a clinical system.
+
+Next implementation sequence
+1. Review the connected institution-to-staff-to-patient flow across configurations.
+2. Implement production institution/service/staff-appointment models and scoped
+   workspace entry, preserving separate professional eligibility and privileges.
+3. Connect production workflows in priority order with browser, failure and
+   recovery evidence per slice; preserve audit/signature and migration history.
+4. Plan MedMD architecture separately with the owner.
+
+The November extraction status and two-week demo plan remain historical records.
+They do not replace this current status or establish a new full-hospital deadline.

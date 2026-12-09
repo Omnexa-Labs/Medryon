@@ -1,0 +1,14 @@
+npm notice run @facilityos/portal-server@0.1.0 test
+npm notice run vitest run --maxWorkers=1
+
+ RUN  v5.0.0 /home/kcapocheers/Desktop/FacilityOS/packages/portal-server
+
+
+ Test Files  6 passed (6)
+      Tests  149 passed (149)
+   Start at  08:50:12
+   Duration  7.07s (tests 49%, transform 29%, import 18%, worker 3%)
+
+    Isolate  6 workers spawned · ~548ms startup each (spawn + environment, per file)
+             at least ~2.74s faster with isolate: false — reuses workers across files instead of one per file
+

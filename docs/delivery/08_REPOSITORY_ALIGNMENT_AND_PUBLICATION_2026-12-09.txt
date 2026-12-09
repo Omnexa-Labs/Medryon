@@ -1,0 +1,93 @@
+MEDRYON REPOSITORY ALIGNMENT AND PROTOTYPE PUBLICATION
+9 December 2026
+
+Owner request
+Align the repository and its active documentation with Medryon, Rust/Axum and
+React web/tablet; reserve new Python development for MedMD agents; preserve the
+completed prototype in GitHub. This is a documentation/default-tooling and source
+publication increment, not a new hospital workflow or MedMD implementation.
+
+Changes
+- README.md is the GitHub-facing current project guide, with a real synthetic
+  prototype screenshot, source/run instructions, current scope and repository map.
+  README.txt remains a short pointer so old extraction links keep resolving.
+- AGENTS.md, current status and documentation indexes now distinguish current
+  application guidance, whole-hospital design, dated delivery evidence and frozen
+  research/provenance. Architecture decision 0008 records the current policy.
+- Rust core, web workspace, API types, OpenAPI and session-runtime documentation
+  describe the actual Rust/React implementation. A Rust-specific environment
+  template removes the need to start from the old Python service README.
+- Default make install/check/test/build use Rust and Node. Base Compose selects
+  the Rust API and worker. migrate-control uses the Rust migrator; migrate-tenant
+  requires an explicit authority. Existing *-rust aliases remain available.
+- Historical Python validation is labelled and isolated under reference Make
+  targets/CI. It remains a compatibility reference, not a second active backend.
+- Current web headings, page metadata, favicon label, session device label and
+  user-facing workspace messages use Medryon. Package descriptions and GitHub's
+  repository description now match the product. Dependency versions are unchanged.
+- The whole-hospital prototype, source, fonts/licence, concepts, connected wireframes
+  and actual evidence are included, together with the previously authorised Rust
+  care-transfer/refusal slice and additive migration. The self-contained HTML
+  rebuild matches the previously verified artifact byte for byte.
+- Fixed one Clippy issue in that prior care-transfer change: use a borrowed slice
+  instead of cloning a receiver ID solely to construct a slice. No policy change.
+
+Compatibility and history
+Omnexa-Labs/Medryon was already the GitHub repository name; no remote rename was
+needed. The local checkout name and facilityos_* source/package/binary identifiers,
+FACILITYOS_* settings, API/session/event identifiers, database names, migration
+IDs and existing Compose project/volume namespace remain compatible. Changing
+product branding must not create a new clinical store or a second writer.
+
+Original research archives, frozen specifications, provenance hashes, original
+Alembic revisions, earlier schema snapshots and the baseline OpenAPI are preserved.
+Current indexes explain which newer decisions supersede old setup guidance.
+The Cargo manifest still uses edition 2021 with declared minimum rust-version 1.85.
+Rust 2024 was released in 2025; no Rust 2025 edition or edition migration is claimed.
+MedMD architecture and implementation remain excluded.
+
+Verification
+Actual outputs are in evidence/2026-12-09-repository-alignment/.
+- Prototype: 75 model tests pass; standalone build succeeds and matches SHA256
+  a0c1fb593beaaef20abc29bcb25f7fb8fb8bb3c5d8562c420bf747ae56310a55.
+- make check succeeds: Rust format and Clippy, portal/web/API-types TypeScript,
+  web lint and contract check (99 routed operations). Lint retains one pre-existing
+  unused-disable warning in tests/observability-sdk.test.ts, with zero errors.
+- Four Compose configurations parse and select Rust API/worker, with preserved
+  namespaces and API-only signing access. No deployment or image build was run.
+- actionlint passes. Active README links resolve; dependency versions/lockfiles
+  and protected source material remain unchanged. Missing migration authority is
+  refused before Docker is invoked. Default Make execution plans contain no Python.
+- The first full Rust test attempt was terminated during compilation (exit 143),
+  before tests completed. Its raw log is retained. No matching systemd-oomd kill
+  was recorded; cause is unconfirmed. The fresh isolated retry passed all 150 Rust
+  tests with zero failures or ignored tests; rust-tests.txt contains the full output.
+- React workspace: all 90 tests pass across 16 files. Shared web session/HTTP
+  runtime: all 149 tests pass across six files. These suites ran sequentially with
+  one worker. Failed/interrupted attempts are not counted as passing runs.
+- Synthetic demo launcher harness: all 10 cases pass with fake external commands.
+- The owned PostgreSQL containers and their tmpfs data are removed. Seed-test
+  private scratch files are removed by the successful test; no product servers
+  were started. Unrelated processes and existing build caches were preserved.
+- Publication inspection excludes private environments, credentials, signing keys,
+  patient databases, infrastructure state and build/dependency caches. A limited
+  credential-pattern scan is recorded, not presented as a security certification.
+- Whitespace warnings in preserved raw logs, the upstream font licence and the
+  earlier wireframe manifest are retained with those original artifact bytes.
+
+Publication and limits
+Target: https://github.com/Omnexa-Labs/Medryon.git, branch main, as a fast-forward
+from the verified existing remote. The previously local cbaf408 Rust tooling commit
+is part of this publication history. Git commit/remote equality is verified after
+push and reported separately; a commit cannot embed its own final hash.
+No public website, GitHub Pages site, container image or clinical service is deployed.
+Hosted CI results must be checked on the pushed commit; local checks do not establish
+hosted success. Python reference suites and production container/web builds are not
+rerun by this documentation increment. Earlier browser evidence is retained and
+identified as earlier evidence, not newly rerun here.
+
+The whole-hospital prototype remains separate from the production application.
+Independent workforce identity, clinical/physical-device/accessibility acceptance,
+clinical offline operation, cold-start performance and unfinished hospital features
+remain open. The next milestone is the connected workflow review followed by the
+production institution/service/staff-assignment and authorised-workspace foundation.

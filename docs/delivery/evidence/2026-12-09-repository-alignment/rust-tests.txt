@@ -1,0 +1,273 @@
+cd backend/services/facilityos_core && cargo test --locked
+   Compiling facilityos-core v0.1.0 (/home/kcapocheers/Desktop/FacilityOS/backend/services/facilityos_core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 34.55s
+     Running unittests src/lib.rs (target/debug/build/facilityos-core/22ac296ef6366da3/out/facilityos-22ac296ef6366da3)
+
+running 14 tests
+test application::validate::tests::decimals ... ok
+test canonical::tests::floats ... ok
+test canonical::tests::matches_python_json_dumps ... ok
+test config::tests::accepts_sqlalchemy_urls ... ok
+test config::tests::rejects_shared_tenant_database ... ok
+test contract::tests::canonical_form_matches_python_json_dumps ... ok
+test contract::tests::extensions_add_and_never_replace ... ok
+test contract::tests::inventory_differences_are_reported_in_both_directions ... ok
+test domain::frontdoor::tests::identifiers_normalize ... ok
+test domain::frontdoor::tests::name_keys_match_python ... ok
+test infrastructure::migrations::tests::chains_end_at_the_heads_the_api_requires ... ok
+test infrastructure::migrations::tests::imported_identifiers_match_the_original_revision ... ok
+test infrastructure::migrations::tests::revisions_are_consecutive_and_never_cross_stores ... ok
+test time::tests::python_formats ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/api.rs (target/debug/build/facilityos-core/6816ec6a0125b00a/out/facilityos_api-6816ec6a0125b00a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/bootstrap.rs (target/debug/build/facilityos-core/f7a3b6bc69c55af9/out/facilityos_bootstrap-f7a3b6bc69c55af9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/contract.rs (target/debug/build/facilityos-core/504189b12278a0bc/out/facilityos_contract-504189b12278a0bc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/migrate.rs (target/debug/build/facilityos-core/1e86ce337aff175b/out/facilityos_migrate-1e86ce337aff175b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/seed_demo.rs (target/debug/build/facilityos-core/2a831ba0ee684490/out/facilityos_seed_demo-2a831ba0ee684490)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/worker.rs (target/debug/build/facilityos-core/0fd682ace33f1dae/out/facilityos_worker-0fd682ace33f1dae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/administration.rs (target/debug/build/facilityos-core/5b32c5239ef22d51/out/administration-5b32c5239ef22d51)
+
+running 18 tests
+test administration_http_contract_and_service_scoped_nursing ... ok
+test after_the_purge_the_old_token_and_context_are_refused ... ok
+test an_unreachable_clinical_store_is_503_without_receipt ... ok
+test assertion_signature_bindings_versions_and_self_review ... ok
+test configuration_versions_service_guards_and_cross_facility_denial ... ok
+test credential_renewal_preserves_current_duty_but_restriction_creates_coverage ... ok
+test expired_and_declined_invitations_cannot_activate ... ok
+test expiry_timer_retains_coverage_once_and_runtime_denies_before_timer ... ok
+test independent_credential_review_privilege_ceiling_and_duty ... ok
+test invitation_acceptance_subject_binding_and_no_implicit_clinical_access ... ok
+test only_user_service_may_purge ... ok
+test purge_deidentifies_the_member_and_answers_a_receipt ... ok
+test purge_ends_the_holders_patient_link ... ok
+test review_history_pages_do_not_repeat_or_drop_evidence ... ok
+test revocation_serializes_with_pending_assignment ... ok
+test signing_rechecks_suspension_after_external_signer ... ok
+test status_self_change_termination_and_last_admin_are_guarded ... ok
+test suspension_revokes_live_context_and_keeps_open_work_until_acceptance ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.31s
+
+     Running tests/api.rs (target/debug/build/facilityos-core/0f96dfda9bec546b/out/api-0f96dfda9bec546b)
+
+running 9 tests
+test api_invalid_unit_extra_fields_and_context_expiry ... ok
+test api_local_walkin_and_headers ... ok
+test context_requires_a_platform_session_identity ... ok
+test duplicate_database_routes_and_shared_production_credentials_fail ... ok
+test idempotent_replay_conflict_and_stale_version ... ok
+test operation_lookup_reauthorizes_the_resource ... ok
+test outbox_retries_keep_envelope_id_and_do_not_hold_locks ... ok
+test pool_routing_bounded_and_active_leases_not_evicted ... ok
+test web_and_tablet_transport ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.49s
+
+     Running tests/care_transfers.rs (target/debug/build/facilityos-core/d6224bf5753ddc30/out/care_transfers-d6224bf5753ddc30)
+
+running 6 tests
+test acceptance_rechecks_destination_service_and_pending_work_privileges ... ok
+test corrected_result_after_transfer_routes_to_current_service_and_retains_versions ... ok
+test cross_service_acceptance_moves_owned_work_once_and_preserves_requester ... ok
+test new_documentation_after_offer_blocks_acceptance_without_orphaning_it ... ok
+test refusal_retains_sender_and_is_recoverable_without_granting_chart_access ... ok
+test unavailable_destination_and_foreign_facility_receiver_are_refused ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.22s
+
+     Running tests/chart_prescribing.rs (target/debug/build/facilityos-core/2dc3b768ee101b96/out/chart_prescribing-2dc3b768ee101b96)
+
+running 20 tests
+test api_rejects_untrusted_fields_partial_codes_and_naive_time ... ok
+test cancel_replace_validity_and_responsibility ... ok
+test concurrent_corrections_do_not_branch ... ok
+test cross_patient_correction_and_closed_visit_and_service_denial ... ok
+test diagnosis_requires_own_open_encounter_but_allows_later_correction ... ok
+test draft_review_issue_and_what_each_role_sees ... ok
+test entered_in_error_preserves_content_and_rejects_forged_tombstone ... ok
+test frozen_review_carries_gateway_identity_and_sends_names_only ... ok
+test gateway_outage_is_unavailable_never_clean ... ok
+test literal_name_comparison_ignores_short_words ... ok
+test negative_unknown_and_stale_section_review ... ok
+test nursing_reports_cannot_overwrite_clinical_confirmation ... ok
+test prescribing_api_contract ... ok
+test privilege_revocation_blocks_review_retry_and_receipt ... ok
+test review_binds_recorded_allergies_and_goes_stale_with_the_chart ... ok
+test summary_across_visits_keeps_old_notes_scoped ... ok
+test typed_fact_provenance_correction_and_signing_staleness_allergy ... ok
+test typed_fact_provenance_correction_and_signing_staleness_condition ... ok
+test typed_fact_provenance_correction_and_signing_staleness_history ... ok
+test typed_fact_provenance_correction_and_signing_staleness_medication ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.67s
+
+     Running tests/clinical_journey.rs (target/debug/build/facilityos-core/0188b633bbd764ab/out/clinical_journey-0188b633bbd764ab)
+
+running 22 tests
+test chart_loads_one_visit_and_pages_older_visits ... ok
+test complete_requires_signed_docs_and_preserves_amendment ... ok
+test completed_tasks_do_not_keep_a_transferred_chart_or_receipt_visible ... ok
+test cross_patient_amendment_cannot_create_chart_record ... ok
+test eligibility_is_rechecked_after_lock_wait_before_effect ... ok
+test exact_payload_idempotency_and_version_conflict ... ok
+test handoff_atomic_owner_change_and_stale_offer ... ok
+test handoff_does_not_orphan_unfinished_documentation ... ok
+test postgres_concurrent_duplicate_patient_has_one_effect ... ok
+test postgres_sign_intent_race_issues_once ... ok
+test receipt_requires_original_visit_scope_even_with_another_visit ... ok
+test roster_pages_and_filters_by_service ... ok
+test scope_filters_direct_chart_and_operation_replay ... ok
+test selected_visit_must_be_authorized_for_the_same_patient ... ok
+test sign_finalization_rejects_changed_review_context_credential ... ok
+test sign_finalization_rejects_changed_review_context_draft ... ok
+test sign_finalization_rejects_changed_review_context_observation ... ok
+test signed_receipt_recovers_when_the_signer_is_unavailable ... ok
+test signer_io_outside_transaction_and_final_revocation ... ok
+test signing_review_binds_institutional_approval_and_key ... ok
+test task_retry_and_receipt_follow_current_owner ... ok
+test unlinked_walkin_to_signed_outcome_and_owned_followup ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.50s
+
+     Running tests/contract.rs (target/debug/build/facilityos-core/a23bad0c3fa0bdb4/out/contract-a23bad0c3fa0bdb4)
+
+running 3 tests
+test every_openapi_operation_is_routed ... ok
+test the_committed_document_is_canonical ... ok
+test the_route_inventory_is_real_and_equals_the_contract ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.14s
+
+     Running tests/front_door.rs (target/debug/build/facilityos-core/fd83536922745ded/out/front_door-fd83536922745ded)
+
+running 19 tests
+test account_link_is_confirmed_only_by_its_holder ... ok
+test claim_gives_one_clinician_responsibility ... ok
+test common_names_neither_hide_a_candidate_nor_skip_review ... ok
+test comparison_keys_ignore_order_case_marks_and_phone_prefix ... ok
+test concurrent_claims_have_one_winner ... ok
+test demographic_correction_keeps_history_and_rechecks_duplicates ... ok
+test duplicate_decision_blocks_new_visits_without_merging_and_can_be_reopened ... ok
+test duplicate_decision_merges_the_view_and_reopening_splits_it ... ok
+test front_door_api_contract ... ok
+test identifier_history_and_collision_review ... ok
+test link_code_guessing_is_limited_per_account ... ok
+test merged_view_gives_no_note_access_and_chains_stay_one_person ... ok
+test possible_duplicates_require_acknowledgement_and_open_review ... ok
+test queue_and_triage_are_limited_to_the_assigned_service ... ok
+test queue_orders_by_acuity_then_arrival_and_pages ... ok
+test repeated_check_in_and_unseen_outcome ... ok
+test search_uses_the_directory_scope ... ok
+test staff_end_expiry_and_api_contract ... ok
+test triage_is_append_only_evidence_and_invalidates_frozen_review ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.04s
+
+     Running tests/migrate.rs (target/debug/build/facilityos-core/d587fcf52131cb10/out/migrate-d587fcf52131cb10)
+
+running 3 tests
+test applies_heads_once_and_refuses_unknown_states ... ok
+test the_chain_preserves_the_alembic_revision_history ... ok
+test upgrades_legacy_databases_like_the_alembic_chain ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.88s
+
+     Running tests/orders_laboratory.rs (target/debug/build/facilityos-core/e7e2168957be73a0/out/orders_laboratory-e7e2168957be73a0)
+
+running 10 tests
+test accepted_coverage_carries_orders_and_unreviewed_results ... ok
+test amendment_creates_a_new_obligation ... ok
+test critical_result_is_raised_at_once_and_can_be_taken_over ... ok
+test handoff_carries_orders_and_unreviewed_results ... ok
+test laboratory_and_collection_are_limited_by_service ... ok
+test laboratory_finds_reported_orders_to_amend ... ok
+test order_to_verified_result_and_closed_review ... ok
+test orders_api_contract ... ok
+test rejected_specimen_returns_to_collection_and_cancel_rules ... ok
+test unacknowledged_result_escalates_after_the_configured_time ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.09s
+
+     Running tests/python_parity.rs (target/debug/build/facilityos-core/2b913b3e85b592de/out/python_parity-2b913b3e85b592de)
+
+running 5 tests
+test allergy_name_words_match_python ... ok
+test idempotency_payload_hashes_match_python ... ok
+test identifiers_normalize_like_python ... ok
+test name_keys_match_python ... ok
+test signing_payload_digest_matches_python ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/scheduling_escalation.rs (target/debug/build/facilityos-core/33e523a4b2b89126/out/scheduling_escalation-33e523a4b2b89126)
+
+running 20 tests
+test acknowledgement_is_recorded_once_and_resolution_follows_the_work ... ok
+test booking_protects_capacity_and_is_idempotent ... ok
+test check_in_creates_one_scheduled_visit ... ok
+test concurrent_bookings_cannot_exceed_capacity ... ok
+test escalation_api_contract ... ok
+test inbox_pages_in_overdue_order ... ok
+test notification_api_contract ... ok
+test opening_notifies_on_duty_service_staff_without_patient_content ... ok
+test overdue_required_task_reaches_the_service_without_chart_content ... ok
+test queue_and_clinician_capacity_with_emergency_and_override ... ok
+test raise_without_an_available_lead_tells_administration ... ok
+test reschedule_moves_the_place_atomically ... ok
+test routing_moves_a_waiting_visit_with_its_triage_and_escalation ... ok
+test routing_respects_destination_capacity ... ok
+test scheduling_api_contract ... ok
+test session_rules_and_closure ... ok
+test stopped_timers_are_visible_to_staff_administration_and_monitoring ... ok
+test task_owner_is_notified_even_off_duty ... ok
+test unacknowledged_escalation_is_raised_to_the_service_lead ... ok
+test waiting_visit_escalates_only_past_a_configured_limit ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.21s
+
+     Running tests/seed_demo.rs (target/debug/build/facilityos-core/b1c71f88bc7ed2d4/out/seed_demo-b1c71f88bc7ed2d4)
+
+running 1 test
+test seeds_only_an_isolated_demo_once_with_ordinary_evidence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.08s
+
+   Doc-tests facilityos
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

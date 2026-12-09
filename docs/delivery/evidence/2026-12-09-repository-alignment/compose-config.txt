@@ -1,0 +1,5 @@
+PASS base: Rust API/worker; existing namespace; API-only signing scope.
+PASS base + infra/docker/compose.rust.yml: Rust API/worker; existing namespace; API-only signing scope.
+PASS base + infra/docker/signing.example.yml: Rust API/worker; existing namespace; API-only signing scope.
+PASS base + infra/docker/compose.rust.yml + infra/docker/signing.example.yml: Rust API/worker; existing namespace; API-only signing scope.
+Configuration validation only. No containers, volumes, database changes or private configuration files used.

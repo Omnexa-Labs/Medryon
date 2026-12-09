@@ -1,0 +1,13 @@
+MEDRYON STATIC WIREFRAME CHECKS
+Date: 5 December 2026
+43 core desktop drawings + 4 institution variants + 4 tablet layouts; 13 overview boards.
+31 / 31 workspace profiles mapped; 12 / 12 workflow families mapped.
+158 screen connections resolve; all 47 desktop/configuration views reachable from entry/configuration roots.
+All 47 desktop/configuration views appear on overview boards.
+64 PNG previews have readable nonzero dimensions; 64 SVG sources have descriptions and no scripts/external resources.
+Tablet dimensions match 768x1024 or 1024x768 layout studies.
+Authoring line-wrap check: 0 warnings; design-note references resolve.
+Drawing assets: 9604066 bytes (9.16 MiB).
+
+Static file/mapping checks and local rasterisation only. See REVIEW_NOTES.txt for visual inspection and corrections.
+No application, browser interaction, clinical acceptance, interactive accessibility or physical-device test was run.

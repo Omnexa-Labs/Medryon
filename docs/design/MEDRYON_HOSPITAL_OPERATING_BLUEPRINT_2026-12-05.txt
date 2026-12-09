@@ -1,0 +1,170 @@
+MEDRYON HOSPITAL OPERATING BLUEPRINT
+Document: MDR-DES-001
+Date: 5 December 2026
+Stage: 1 - whole-institution operating structure
+Status: First design draft recorded from the reviewed conversation.
+
+Purpose
+
+Design Medryon from a comprehensive academic referral hospital down to its
+departments, professional teams, resources and scientific capabilities. The
+reference establishes breadth; each institution configures its own organisation
+and service delivery. Individual examples do not define the product baseline.
+
+This is an operating and system-design blueprint. The diagrams describe
+institutional functions and relationships; they do not specify architectural
+floor plans, mandatory reporting lines, clinical protocols or implemented features.
+
+Research basis:
+  MEDRYON_TOP_DOWN_HOSPITAL_REFERENCE_MODEL_2026-12-05.txt
+Next design step:
+  MEDRYON_INTERDEPARTMENT_WORKFLOWS_2026-12-05.txt
+
+1. WHOLE INSTITUTION
+
+The branches are configurable functions. A hospital can combine, divide or name
+departments according to its actual organisation. Clinical service families,
+physical locations, professional appointments and teams remain distinct concepts.
+
+```mermaid
+flowchart TD
+    A["Hospital organisation or network"]
+    A --> B["Institutional leadership and governance"]
+    A --> C["Facilities, campuses and participating sites"]
+
+    C --> D["Clinical services"]
+    C --> E["Hospital operations"]
+    C --> F["Education and medical science"]
+
+    D --> D1["Specialty departments<br/>Clinical programmes"]
+    D --> D2["Shared clinical services<br/>Diagnostics and treatment"]
+
+    E --> E1["Patient access and coordination<br/>Workforce and administration"]
+    E --> E2["Care locations and capacity<br/>Equipment and support services"]
+
+    F --> F1["Professional education<br/>Simulation and scientific tools"]
+    F --> F2["Research departments<br/>Studies and experiments"]
+
+    B -. "Policy, accountability and oversight" .-> D
+    B -. "Policy, accountability and oversight" .-> E
+    B -. "Policy, accountability and oversight" .-> F
+```
+
+2. CLINICAL SERVICE FAMILIES
+
+This catalogue is extensible. Its entries can become departments, combined
+departments, specialist centres, programmes or shared services. Availability is
+configured locally; the presence of a catalogue entry does not mean activation.
+
+```mermaid
+flowchart LR
+    A["Clinical service catalogue"]
+    A --> B["Emergency and acute care<br/>Emergency medicine, trauma<br/>Acute assessment and critical care"]
+    A --> C["Medical specialties<br/>Internal medicine, cardiology, respiratory<br/>Renal, gastrointestinal, endocrine and others"]
+    A --> D["Surgical specialties<br/>General, orthopaedic, vascular, cardiothoracic<br/>Neurosurgery, urology, transplant and others"]
+    A --> E["Perioperative and procedural services<br/>Anaesthesia, theatres, recovery<br/>Day surgery and procedure suites"]
+    A --> F["Women, children and reproductive health<br/>Obstetrics, gynaecology<br/>Paediatrics and neonatology"]
+    A --> G["Cancer and precision medicine<br/>Oncology, genetics<br/>Multidisciplinary treatment programmes"]
+    A --> H["Neurological and mental-health services<br/>Neurology, stroke, psychiatry<br/>Psychology and specialist assessment"]
+    A --> I["Laboratory and transfusion services<br/>Chemistry, haematology, microbiology<br/>Pathology, molecular diagnostics and blood bank"]
+    A --> J["Imaging and physiological diagnostics<br/>Radiology, nuclear medicine<br/>Cardiac, respiratory and neurological testing"]
+    A --> K["Pharmacy and medicines services<br/>Clinical review, reconciliation<br/>Dispensing, supply and monitoring"]
+    A --> L["Nursing and allied health<br/>Nursing, rehabilitation, therapies<br/>Nutrition, social work and palliative care"]
+```
+
+3. SHARED OPERATIONAL AND SCIENTIFIC FOUNDATIONS
+
+Shared functions connect across departments. Their authoritative records and
+resources are not duplicated for every specialty. An institution can provide a
+function itself, share it across sites or use an authorised external provider.
+
+```mermaid
+flowchart TD
+    A["Shared hospital foundations"]
+    A --> B["People and coordination"]
+    A --> C["Physical operations"]
+    A --> D["Medical science"]
+
+    B --> B1["Registration and appointments<br/>Admissions, transfers and discharge<br/>Records and patient liaison"]
+    B --> B2["Workforce appointments and credentials<br/>Privileges, supervision and duty coverage<br/>Team responsibilities"]
+    B --> B3["Finance and procurement<br/>Quality, safety and infection prevention<br/>Privacy, consent and audit"]
+
+    C --> C1["Wards, beds and clinics<br/>Theatres and procedure rooms<br/>Diagnostic locations"]
+    C --> C2["Equipment and maintenance<br/>Stores and sterile services<br/>Transport and environmental services"]
+
+    D --> D1["Education and team training<br/>Simulation environments<br/>Scenario review and debriefing"]
+    D --> D2["Clinical research and trials<br/>Biobanks and approved datasets<br/>Computational research"]
+    D --> D3["MedMD and scientific visualization<br/>Approved planning tools<br/>Digital twins and modelled scenarios"]
+```
+
+4. RELATIONSHIPS THAT SHAPE PROFESSIONAL WORKSPACES
+
+```mermaid
+flowchart TD
+    A["Departments and specialty services"]
+    A --> B["Authorised professional appointments"]
+    B --> C["Care teams and service teams"]
+
+    C --> D["Patient and case responsibilities"]
+    C --> E["Orders, referrals and consultations"]
+    C --> F["Resource and capacity requests"]
+    C --> G["Permitted scientific capabilities"]
+
+    E <--> H["Laboratory, imaging, pharmacy<br/>Therapy and other clinical services"]
+    F <--> I["Beds, theatres, rooms<br/>Equipment, staff and supplies"]
+
+    G --> J["Training and simulation"]
+    G --> K["Approved patient-specific planning"]
+    G --> L["Separately authorised research"]
+
+    D --> M["Professional workspaces"]
+    E --> M
+    F --> M
+    G --> M
+```
+
+Arrows describe operating relationships, not permission inheritance. Each action
+still requires the appropriate appointment, professional eligibility, privilege,
+purpose, patient/service relationship and applicable consent or lawful authority.
+Research access and patient-specific scientific inputs require separate grants.
+
+5. CONFIGURATION AND ACCESS RULES
+
+- A department, specialty, profession, location and team are separate entities.
+  Several specialties may share theatres, wards and diagnostic services.
+- A professional can hold several explicitly authorised appointments, including
+  supervised work, visiting practice, temporary coverage and multidisciplinary
+  care. Job title alone does not establish privileges.
+- One authorised workspace opens directly. Several authorisations allow selection
+  only among those workspaces. Selecting a department never creates authority.
+- Each professional workspace starts from relevant cases, worklists and tasks.
+  Laboratory, imaging, pharmacy, nursing, surgical and research work are distinct.
+- Institutional administration, delegated service management and professional
+  duties have separate scopes. Administrative access does not automatically open
+  clinical charts or approve a professional procedure.
+- Patient/team assignments, service requests, consultations and shared care can
+  establish different scoped responsibilities. Do not force all access through
+  a single patient-to-practitioner assignment.
+- Preserve tenant isolation and authorised inter-institution exchange. A hospital
+  network does not imply unrestricted access across facilities or tenants.
+- Service states include local, another network site, external provider,
+  temporarily unavailable and not offered. Compact institutions may combine real
+  functions without creating fictional departments.
+- Service suspension or retirement preserves history and outstanding work, with
+  explicit reassignment or handover. Optional scientific outages do not stop care.
+- Scientific tools are enabled by approved capability and intended use. Training,
+  patient-specific planning and research remain distinguishable.
+
+6. DESIGN SCOPE AND CONTINUATION
+
+This blueprint establishes the institution's structure. The next document maps
+how work crosses its boundaries, who owns each activity, what evidence completes
+it and what happens when a receiving service cannot act.
+
+Subsequent design stages: detailed professional workspace/authority matrix;
+connected wireframes; visual and interactive prototype; institution-configuration
+and professional workflow review. The deep-green active navigation indicator is
+retained as a later UI requirement.
+
+No application code, database, identity adapter or historical specification is
+changed by this blueprint. It is not clinical acceptance or production readiness.

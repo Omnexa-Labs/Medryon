@@ -1,0 +1,8 @@
+First full-suite attempt ended during compilation with tool exit code 143 (SIGTERM).
+No completed test results were emitted; this attempt is not a pass.
+The compiler also reported that an incremental session directory lock could not
+be created (ENOENT). No systemd-oomd entries were present for the preceding
+20 minutes. Cause is unconfirmed; memory pressure alone is not proof of OOM kill.
+The EXIT cleanup trap removed the owned tmpfs PostgreSQL container. No test
+container or Rust compiler from that attempt remained in the subsequent inventory.
+Retry uses one Cargo build job and one test thread, with a fresh owned PostgreSQL.

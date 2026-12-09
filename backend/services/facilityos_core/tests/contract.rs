@@ -9,11 +9,20 @@ use common::Harness;
 use serde_json::Value;
 
 const OPENAPI: &str = include_str!("../../../../packages/openapi/facilityos_service.json");
+const EXTENSIONS: &str =
+    include_str!("../../../../packages/openapi/facilityos_core_extensions.json");
+fn contract() -> Value {
+    facilityos::contract::merged(
+        &serde_json::from_str(OPENAPI).unwrap(),
+        Some(&serde_json::from_str(EXTENSIONS).unwrap()),
+    )
+    .unwrap()
+}
 
 #[tokio::test]
 async fn every_openapi_operation_is_routed() {
     let h = Harness::new().await;
-    let document: Value = serde_json::from_str(OPENAPI).unwrap();
+    let document = contract();
     let paths = document["paths"].as_object().unwrap();
     let mut checked = 0;
     let mut missing = Vec::new();
@@ -35,14 +44,17 @@ async fn every_openapi_operation_is_routed() {
             checked += 1;
         }
     }
-    assert_eq!(checked, 98, "the contract has 98 operations");
+    assert_eq!(
+        checked, 99,
+        "98 preserved operations and one Rust extension"
+    );
     assert!(missing.is_empty(), "unrouted operations: {missing:#?}");
 }
 
 #[tokio::test]
 async fn the_route_inventory_is_real_and_equals_the_contract() {
     let h = Harness::new().await;
-    let document: Value = serde_json::from_str(OPENAPI).unwrap();
+    let document = contract();
     let inventory = facilityos::api::inventory();
     assert_eq!(
         facilityos::contract::differences(&document, &inventory),
@@ -51,7 +63,7 @@ async fn the_route_inventory_is_real_and_equals_the_contract() {
     // The inventory is what the router answers, not a second list that could drift.
     assert_eq!(
         inventory.len(),
-        98 + facilityos::contract::UNDOCUMENTED.len()
+        99 + facilityos::contract::UNDOCUMENTED.len()
     );
     for (method, path) in &inventory {
         let concrete = path

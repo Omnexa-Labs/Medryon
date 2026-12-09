@@ -1,0 +1,356 @@
+MEDRYON INTERDEPARTMENT WORKFLOWS AND RESPONSIBILITY
+Document: MDR-DES-002
+Date: 5 December 2026
+Stage: 2 - first cross-department flow and responsibility draft
+Status: Proposed design for review; not clinical protocols or implementation.
+
+Predecessor: MEDRYON_HOSPITAL_OPERATING_BLUEPRINT_2026-12-05.txt
+Research: MEDRYON_TOP_DOWN_HOSPITAL_REFERENCE_MODEL_2026-12-05.txt
+
+1. DESIGN CONTRACT
+
+Map work across the comprehensive institution, then configure local delivery.
+Do not make one specialty, profession or fixed linear visit sequence the universal
+hospital workflow. Activities can branch, run concurrently and continue across
+shifts, sites, admissions and follow-up. Clinical timing and escalation thresholds
+belong to locally approved protocols; none is invented in this design.
+
+Keep separate:
+  Care responsibility: who is accountable for the relevant episode/care scope.
+  Service responsibility: who owns a requested investigation or treatment task.
+  Resource responsibility: who confirms capacity, equipment or materials.
+  Scientific responsibility: who owns an approved study, model or experiment.
+
+Accepting a laboratory request does not transfer overall patient care. Booking a
+bed does not record physical arrival. Delivering a message does not record clinical
+review. Sending a referral does not complete a transfer.
+
+2. MASTER CARE COORDINATION MAP
+
+The three request branches below are selected as needed and may operate in
+parallel. They are not mandatory steps for every patient. Urgent care runs while
+permitted identification/administrative reconciliation occurs; payment, optional
+AI, simulation and research must not become emergency-care gates.
+
+```mermaid
+flowchart TD
+    A["Appointment, referral or acute presentation"]
+    A --> B["Identify patient and episode<br/>Handle urgency and immediate escalation"]
+    B --> C["Establish accountable care team<br/>Assign relevant professional responsibilities"]
+    C --> D["Assessment and initial care<br/>According to urgency and local pathway"]
+
+    D --> E["Diagnostic requests<br/>Laboratory and imaging"]
+    D --> F["Treatment and professional referrals<br/>Pharmacy, therapy and other teams"]
+    D --> G["Procedural and capacity coordination<br/>Specialists, theatre, beds and equipment"]
+
+    E --> H["Review evidence and service responses<br/>Authorised care decisions"]
+    F --> H
+    G --> H
+    D --> H
+
+    H --> I["Deliver and monitor care<br/>Reassess and coordinate outstanding work"]
+    I --> D
+    I --> J{"Next care setting?"}
+    J --> K["Continue or admit<br/>Confirm team, capacity and receipt"]
+    J --> L["Transfer<br/>Receiving acceptance and handover"]
+    J --> M["Discharge or community care<br/>Follow-up and pending-work ownership"]
+    K --> I
+```
+
+3. CLOSED-LOOP SERVICE REQUEST
+
+Applies to requests for investigations, professional services and selected
+operational work. Each service retains its own fulfilment and verification
+stages. A laboratory specimen lifecycle is not an imaging acquisition lifecycle.
+
+```mermaid
+flowchart TD
+    A["Authorised request<br/>Patient/case, purpose, urgency and accountable sender"]
+    A --> B["Route to configured local, network or external service"]
+    B --> C{"Receiving service response"}
+    C -->|"Accepted"| D["Assign service owner<br/>Perform and record work"]
+    C -->|"Declined or unavailable"| E["Return reason to sender<br/>Choose alternative or escalate"]
+    C -->|"No confirmed response"| F["Keep unresolved<br/>Reconcile and escalate under local policy"]
+
+    D --> G["Required professional verification<br/>Release result or completion evidence"]
+    G --> H["Responsible recipient reviews<br/>Documents action and follow-up"]
+    H --> I["Close the request's required loop<br/>Retain related care responsibilities"]
+    G -->|"Critical information"| J["Urgent communication and escalation<br/>Track clinical acknowledgement separately"]
+    J --> H
+    I -->|"Later correction or amendment"| K["Preserve original and corrected versions<br/>Create renewed review work"]
+    K --> H
+```
+
+Request details: stable identifier, source and recipient, patient/episode or
+operational scope, authorised intent, urgency, named team/owner, requested service,
+relevant information, dependencies, local deadline/escalation rules, status,
+completion evidence, review outcome and history.
+
+Displayed progress must distinguish draft, submitted, received, accepted/declined,
+in progress, awaiting verification, released/completed, awaiting recipient review
+and resolved. Not every service uses all states. Cancellation, failure and
+uncertain outcome are explicit alternatives, with responsibility retained until
+their effects and required next steps are reconciled.
+
+4. REFERRAL, CONSULTATION, SHARED CARE AND TRANSFER
+
+Referral requests expertise. Consultation adds scoped advice/service. Shared care
+records concurrent responsibilities. Transfer changes specified responsibility.
+These interactions have different completion evidence and must remain distinct.
+
+```mermaid
+flowchart TD
+    A["Sending team retains current care responsibility"]
+    A --> B["Request consultation, shared care or transfer<br/>Include purpose, urgency and pending work"]
+    B --> C{"Receiving team decision"}
+    C -->|"Declined"| D["Sender retains responsibility<br/>Review alternative and escalate if needed"]
+    C -->|"Consultation or shared care accepted"| E["Record each team's scope<br/>Coordinate advice, actions and follow-up"]
+    C -->|"Transfer accepted"| F["Prepare handover<br/>Confirm destination and required resources"]
+    F --> G["Move patient where applicable<br/>Confirm receipt and responsibility handover"]
+    G --> H["Receiving team owns agreed care scope<br/>Outstanding work has explicit owners"]
+    F -->|"Delay, cancellation or lost confirmation"| I["Keep transfer unresolved<br/>Sending responsibility persists under local policy"]
+    E --> J["Record reviewed clinical decisions<br/>Retain named responsibilities"]
+```
+
+Transport dispatch, booking acceptance and physical arrival are separate facts.
+Cross-site exchange carries only authorised information through service agreements.
+Never infer access to another tenant from a referral or an organisation name.
+
+5. WORKFLOW FAMILY REGISTER
+
+W01 SCHEDULED / OUTPATIENT CARE
+  Entry: self/patient access process, professional referral or planned follow-up.
+  Coordination: appointments/registration -> appropriate clinical assessment ->
+  selected diagnostics/treatments/consultations -> evidence review -> care plan,
+  documentation and follow-up. Triage is used where appropriate to the pathway.
+  Care owner: designated episode team/professional within local responsibility.
+  Completion: relevant signed records, disposition and pending-work owners.
+
+W02 EMERGENCY / ACUTE CARE
+  Entry: acute presentation, ambulance or urgent internal escalation.
+  Coordination: urgent team activation and assessment/treatment, with parallel
+  diagnostics and capacity coordination; then observation, admission, transfer or
+  discharge as authorised. Reconcile identity and delayed documentation explicitly.
+  Care owner: current accountable acute team until agreed handover.
+  Completion: documented disposition and receiving responsibility where applicable.
+  Failure: alternate escalation/downtime routes, not optional-compute blocking.
+
+W03 INPATIENT / CRITICAL CARE
+  Entry: accepted admission or transfer to an inpatient care scope.
+  Coordination: appropriate bed/location and team -> receipt -> assessments,
+  multidisciplinary rounds, nursing/allied-health care, diagnostics and treatment
+  -> reassessment -> transfer/discharge planning. Location and care team may differ.
+  Care owner: recorded responsible teams/professionals for their respective scopes.
+  Completion: receiving handover or discharge arrangements; pending results and
+  tasks retain owners. Shift change does not close unfinished work.
+
+W04 SURGICAL / PROCEDURAL CARE
+  Entry: assessed procedural indication or urgent procedural need.
+  Coordination: appropriate surgical/procedural and anaesthetic assessment ->
+  consent/readiness -> planning -> staffing, theatre/room, equipment, sterile
+  materials and recovery-capacity coordination -> locally approved safety checks
+  -> intervention -> operative/procedural record -> recovery and handover.
+  Scientific planning: optional approved tools where relevant; not every procedure
+  has a simulator and urgent care does not wait for one.
+  Owners: procedural, anaesthetic and recovery teams for explicitly scoped duties.
+  Completion: required records, specimen/result follow-up and postoperative care.
+
+W05 LABORATORY / TRANSFUSION SERVICES
+  Entry: authorised request from internal or agreed external clinical service.
+  Coordination: collection/identification -> receipt and acceptance or rejection ->
+  processing and quality control -> permitted professional verification -> report
+  release -> clinical recipient review; critical information escalates separately.
+  Owners: collection, diagnostic and result-review responsibilities are explicit.
+  Completion: released evidence plus required recipient action/acknowledgement.
+  Variants: anatomical pathology, microbiology, molecular and transfusion pathways
+  have their own professional and traceability requirements; no universal test flow.
+
+W06 IMAGING / PHYSIOLOGICAL DIAGNOSTICS
+  Entry: authorised request or approved diagnostic programme.
+  Coordination: triage/protocol -> schedule and prerequisites -> acquisition ->
+  interpretation -> permitted reporting -> recipient review and action.
+  Owners: acquisition, interpretation and referring-care responsibilities differ.
+  Completion: verified report/evidence and required review; corrections reopen work.
+  Variants: interventional work includes relevant procedural responsibilities.
+
+W07 MEDICINES / PHARMACY
+  Entry: medication reconciliation or authorised prescription/medication order.
+  Coordination: prescribing -> professional review -> dispensing/supply ->
+  administration where applicable -> monitoring and reconciliation.
+  Owners: prescriber, pharmacist, dispenser, administering professional and care
+  team hold distinct scopes according to local privileges and policy.
+  Completion: each activity's evidence; dispensing is not administration.
+  Failure: stock issues, clarification, withheld doses and unknown outcomes remain
+  visible. Missing acknowledgement must not cause a repeated administration.
+
+W08 ALLIED HEALTH / REHABILITATION / SUPPORTIVE CARE
+  Entry: direct service access or professional referral as locally configured.
+  Coordination: service triage -> assessment/goals -> interventions -> reassessment
+  -> shared care, community handover or service discharge.
+  Owners: respective professionals and episode/care coordination team.
+  Completion: documented outcomes and continuing-care responsibilities.
+
+W09 DISCHARGE / COMMUNITY / VIRTUAL CARE
+  Entry: authorised change from current care setting or planned remote follow-up.
+  Coordination: shared readiness review -> reconciled information and medication
+  plan -> patient/carer communication -> named receiving/follow-up team -> agreed
+  exchange, appointments and pending-result handling.
+  Owners: sending team until agreed handover; explicit owners of unfinished work.
+  Completion: required discharge/handover evidence and continuing responsibilities.
+  MedAPP may be an external patient-facing integration; an account or phone is
+  not a prerequisite for manual professional care in the web/tablet system.
+
+W10 OPERATIONS / RESOURCES
+  Entry: care/service need for people, beds, space, equipment, materials or support.
+  Coordination: request -> check suitability, availability and maintenance/stock
+  status -> reserve/allocate -> fulfil -> record use/return/turnover as applicable.
+  Owners: accountable resource/service team and requesting team for clinical need.
+  Completion: actual fulfilment evidence; booking alone does not prove readiness.
+  Failure: conflicts, shortages, outages and alternative arrangements remain visible.
+  Includes sterile services, transport, engineering and environmental work without
+  forcing every operational request to contain patient-identifiable information.
+
+W11 EDUCATION / SIMULATION / SCIENTIFIC PLANNING
+  Entry: authorised training need, clinical planning question or scientific request.
+  Coordination: declare intended use -> permitted inputs/model -> scenario/run ->
+  labelled results/limitations -> qualified review or educational debriefing.
+  Owners: educational or scientific lead; treating professionals retain care duties.
+  Completion: reviewed artifact; no automatic diagnosis, order or procedure approval.
+
+W12 RESEARCH / CLINICAL STUDIES
+  Entry: protocol development and applicable institutional/ethics governance.
+  Coordination: approvals/site activation -> authorised recruitment/data -> study
+  visits or reproducible experiments -> scientific review -> controlled outputs.
+  Owners: delegated study team within approved protocol and data-use scopes.
+  Completion: reconciled study obligations, reviewed outputs and retention records.
+  A clinically relevant finding uses a separate reviewed return-of-results path.
+  Protocol approval and clinical treatment authorisation remain distinct.
+
+6. SCIENTIFIC CAPABILITY BOUNDARIES
+
+```mermaid
+flowchart TD
+    A["Professional or scientific question"] --> B{"Authorised purpose"}
+    B --> C["Training<br/>Synthetic or approved educational cases"]
+    B --> D["Patient-specific planning<br/>Authorised snapshot and reviewed inputs"]
+    B --> E["Research<br/>Approved protocol, data and study roles"]
+
+    C --> F["Appropriate permitted tools<br/>Model, scenario and provenance"]
+    D --> F
+    E --> F
+    F --> G["Execute and retain status<br/>Label outputs, uncertainty and limitations"]
+    G --> H{"Review within original purpose"}
+    H --> I["Educational outcome and debriefing"]
+    H --> J["Clinical evidence or proposal<br/>Independent professional authorisation"]
+    H --> K["Research artifact<br/>Controlled review and release"]
+```
+
+The common tooling box represents shared capability interfaces, not mixed data or
+shared authorisation. Clinical, training and research inputs/results stay scoped
+to their approved environments and purposes. Failed or incomplete computations
+remain failed or pending; they are never presented as completed clinical evidence.
+
+7. RESPONSIBILITY AND AUTHORITY MAP
+
+Institution management
+  Configure departments/services/resources and approved workforce arrangements.
+  Professional credential/privilege approval requires its designated authority.
+  Does not automatically read charts, prescribe, verify results or sign procedures.
+
+Delegated department/service leadership
+  Manage local queues, duty coverage, capacity, team allocations and escalation
+  within granted scope. Clinical access and clinical action privileges are separate.
+
+Care professionals and teams
+  Assess, initiate permitted work, review results, document/sign within privileges,
+  supervise or delegate where authorised, and retain named patient-care duties.
+
+Diagnostic, pharmacy and therapy professionals
+  Own accepted service activities and their professional evidence. Their worklists
+  and permitted record access follow service requests and care roles, not a copied
+  nursing patient panel or automatic hospital-wide access.
+
+Operational teams
+  Own service/resource fulfilment and capacity information, with minimum necessary
+  clinical context where a task requires it.
+
+Education and research teams
+  Own training programmes, studies and scientific artifacts under separate scopes.
+  Clinical appointments alone do not authorise research access.
+
+People may hold several appointments; changing workspace selects an existing
+scope. It does not self-assign a department, credential, clinical privilege or case.
+
+8. CROSS-CUTTING INTERRUPTION AND FAILURE BEHAVIOUR
+
+Unavailable service: show reason and alternatives; keep request/care owner until
+disposition. Local, network and external routing use actual service arrangements.
+
+Unanswered/critical request: retain pending state and escalate under approved
+local policy; notification delivery is distinct from professional acknowledgement.
+
+Handover/shift change: transfer agreed responsibility through confirmation, carrying
+pending results, medication issues and unfinished tasks. Record rejection/delay.
+
+Concurrent updates: show conflict and current state, preserve drafts and authorship.
+Never overwrite a signed record; amendments retain original and corrective history.
+
+Uncertain delivery/retry: query/reconcile actual outcome before repeating work.
+Preserve stable operation identity and idempotency; do not replay physical effects.
+
+Disconnection: distinguish saved locally, awaiting synchronisation, received and
+authoritatively committed. Approved offline capture preserves scope and requires
+reconciliation; missing confirmation never implies a delivered order.
+
+Revoked appointment or expired privilege: stop restricted actions; retain necessary
+handover/escalation and recovery paths. Do not silently discard owned patient work.
+
+Optional MedMD/scientific outage: essential care follows approved manual pathways.
+Simulation results and AI proposals remain separate from signed clinical records.
+
+9. CONFIGURATION WALKTHROUGHS TO REVIEW
+
+Comprehensive academic hospital: parallel services, several sites, shared resources,
+multiple professionals, advanced procedures, training and separately governed studies.
+
+General hospital: selected specialties with local shared services and external
+advanced-care referrals, using the same request/handover responsibilities.
+
+Compact clinic: combined real working unit and explicitly scoped multiple roles;
+appropriate direct consultation pathways and external diagnostic services.
+
+Specialist institution: deep specialty/procedural workflows without unrelated
+departments; preserve shared resources, aftercare and referral capabilities.
+
+Independent diagnostic service: external order intake, service-specific fulfilment,
+verification/reporting and sender acknowledgement; no fictional ward/admission flow.
+
+These are design walkthroughs still to review, not passed usability or clinical
+tests. Institution workflow activation requires local professional review.
+
+10. NEXT DESIGN OUTPUT
+
+Detailed professional workspace and authority matrix: for each appointment and
+service, identify starting worklist, patient/case context, available actions,
+required privileges, inbound/outbound requests, sign-off and recovery behaviour.
+Then draw connected wireframes across the reviewed workflows and configurations.
+Implementation remains a later stage; no application code is changed here.
+
+11. TRACEABILITY AND VERIFICATION LIMITS
+
+Sources within this checkout:
+  docs/Medryon_Master_Architecture.md, sections 3-9 and 11-12
+  docs/MED-ARCH-003_Clinical_Operating_Kernel.md, sections 8-9 and 12-17
+  docs/MED-ARCH-004_Institutional_and_Department_Architecture.md, sections 11-15
+  docs/medryon_architecture_unzipped/Medryon_Architecture/
+    MED-ARCH-006_Clinical_Workflow_Engine.md, sections 7-15
+    MED-ARCH-009_Medical_Research_Architecture.md
+    MED-ARCH-014_UI_UX_Information_Architecture.md
+    MED-ARCH-018_Medical_Simulation_Architecture.md
+    MED-ARCH-022_Surgical_and_Procedural_Simulation.md
+
+Architecture sources are proposed contracts. This design does not assert existing
+feature coverage, independent authentication, clinical validation or production
+readiness. Current identity-adapter and MedAPP integration boundaries are retained.
+It preserves the established Rust/Axum and React direction, with Python only for
+MedMD; no technology, database or deployment change is made in this design step.

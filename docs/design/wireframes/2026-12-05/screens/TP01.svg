@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 1024" width="768" height="1024" role="img" aria-labelledby="title description"><title id="title">TP01 Clinical case · tablet portrait</title><desc id="description">Patient identity and pending-work status stay visible; task sections and evidence remain reachable.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="768" height="1024" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="20" y="28" font-size="17" fill="#29332e" font-weight="600">TP01 / Clinical case · tablet portrait</text>
+<text x="20" y="53" font-size="13" fill="#65736b" font-weight="400">Tablet layout study · synthetic content</text>
+<rect x="12" y="76" width="744" height="864" rx="5" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="12" y="76" width="744" height="65" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="28" y="107" font-size="17" fill="#17573e" font-weight="600">Menu</text>
+<text x="109" y="104" font-size="17" fill="#29332e" font-weight="600">Assigned clinical service</text>
+<text x="109" y="126" font-size="12" fill="#65736b" font-weight="400">Fixed assigned context</text>
+<text x="599" y="108" font-size="14" fill="#65736b" font-weight="400">My assignment</text>
+<rect x="30" y="168" width="708" height="105" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="46" y="196" font-size="20" fill="#29332e" font-weight="600">Patient A · SYN-001</text>
+<text x="46" y="221" font-size="16" fill="#65736b" font-weight="400">Synthetic patient · original episode · assigned care scope</text>
+<text x="46" y="250" font-size="16" fill="#29332e" font-weight="400">Allergies: not recorded — review required</text>
+<text x="33" y="312" font-size="16" fill="#17573e" font-weight="600">Care summary</text>
+<path d="M30 325L175 325" fill="none" stroke="#17573e" stroke-width="4"/>
+<text x="208" y="312" font-size="16" fill="#65736b" font-weight="400">Requests</text>
+<text x="383" y="312" font-size="16" fill="#65736b" font-weight="400">Evidence</text>
+<text x="558" y="312" font-size="16" fill="#65736b" font-weight="400">Notes</text>
+<path d="M30 328L738 328" fill="none" stroke="#cdd4cf" />
+<rect x="30" y="349" width="708" height="390" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="30" y="349" width="708" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="46" y="374" font-size="14" fill="#29332e" font-weight="600">Active care task</text>
+<text x="48" y="417" font-size="17" fill="#29332e" font-weight="600">Current assessment</text>
+<rect x="48" y="433" width="672" height="55" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="62" y="463" font-size="15" fill="#65736b" font-weight="400">Professional documentation · unsigned</text>
+<text x="48" y="525" font-size="17" fill="#29332e" font-weight="600">Care responsibilities</text>
+<rect x="48" y="541" width="672" height="55" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="62" y="571" font-size="15" fill="#65736b" font-weight="400">Named care team and assigned duties</text>
+<text x="48" y="633" font-size="17" fill="#29332e" font-weight="600">Outstanding work</text>
+<rect x="48" y="649" width="672" height="55" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="62" y="679" font-size="15" fill="#65736b" font-weight="400">Linked requests, results and follow-up</text>
+<text x="30" y="757" font-size="17" fill="#29332e" font-weight="600">Evidence &amp; responsibilities</text>
+<rect x="493" y="732" width="245" height="40" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="505" y="757" font-size="15" fill="#29332e" font-weight="400">Open supporting context</text>
+<rect x="30" y="869" width="708" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="42" y="896" font-size="17" fill="#ffffff" font-weight="400">Save unsigned draft</text>
+<text x="30" y="856" font-size="13" fill="#65736b" font-weight="400">Original context and pending state retained</text>
+<text x="20" y="964" font-size="16" fill="#29332e" font-weight="400">Patient identity and pending-work status stay visible; task sections and</text>
+<text x="20" y="986.72" font-size="16" fill="#29332e" font-weight="400">evidence remain reachable.</text>
+</g></svg>

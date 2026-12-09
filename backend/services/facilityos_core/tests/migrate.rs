@@ -80,13 +80,13 @@ async fn applies_heads_once_and_refuses_unknown_states() {
         &tenant,
         &["--store", "tenant", "--authority", "clinic-a"],
     );
-    assert!(ok && out.contains("Applied fos_tenant_0013"), "{out}");
+    assert!(ok && out.contains("Applied fos_tenant_0014"), "{out}");
     let (ok, out) = migrate(
         &control,
         &tenant,
         &["--store", "tenant", "--authority", "clinic-a"],
     );
-    assert!(ok && out.contains("Already at fos_tenant_0013"), "{out}");
+    assert!(ok && out.contains("Already at fos_tenant_0014"), "{out}");
 
     // The immutability triggers came with the snapshot.
     let pool = sqlx::PgPool::connect(&database_url(&tenant)).await.unwrap();
@@ -225,7 +225,7 @@ async fn upgrades_legacy_databases_like_the_alembic_chain() {
         &[&args[..], &["--check"]].concat(),
     );
     assert!(
-        ok && out.contains("At fos_tenant_0001; 12 pending")
+        ok && out.contains("At fos_tenant_0001; 13 pending")
             && out.contains("fos_tenant_0002, ")
             && out.contains("Nothing changed"),
         "{out}"
@@ -234,7 +234,7 @@ async fn upgrades_legacy_databases_like_the_alembic_chain() {
 
     let (ok, out) = migrate(legacy_control, legacy_tenant, &args);
     assert!(
-        ok && out.contains("Upgraded from fos_tenant_0001 to fos_tenant_0013"),
+        ok && out.contains("Upgraded from fos_tenant_0001 to fos_tenant_0014"),
         "{out}"
     );
     let (ok, out) = migrate(legacy_control, legacy_tenant, &["--store", "control"]);
@@ -244,7 +244,7 @@ async fn upgrades_legacy_databases_like_the_alembic_chain() {
         "{out}"
     );
     let (ok, out) = migrate(legacy_control, legacy_tenant, &args);
-    assert!(ok && out.contains("Already at fos_tenant_0013"), "{out}");
+    assert!(ok && out.contains("Already at fos_tenant_0014"), "{out}");
 
     // The upgraded schemas equal the head snapshots given to new databases.
     create(fresh_control).await;
@@ -264,7 +264,7 @@ async fn upgrades_legacy_databases_like_the_alembic_chain() {
     assert!(upgraded.len() > 500, "{} schema facts", upgraded.len());
     assert_eq!(upgraded, fingerprint(&fresh_t).await);
     assert_eq!(version(&control).await, "fos_control_0003");
-    assert_eq!(version(&tenant).await, "fos_tenant_0013");
+    assert_eq!(version(&tenant).await, "fos_tenant_0014");
 
     // Existing records were carried forward with the values Alembic produced for the
     // same rows (recorded from the Python chain on 29 November 2026).
@@ -353,7 +353,7 @@ async fn upgrades_legacy_databases_like_the_alembic_chain() {
     }
 }
 
-/// The Rust chain is the Alembic history: same revision identifiers, same order.
+/// The preserved Alembic history remains an exact prefix; new revisions are Rust-owned.
 #[test]
 fn the_chain_preserves_the_alembic_revision_history() {
     let versions = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -382,7 +382,11 @@ fn the_chain_preserves_the_alembic_revision_history() {
             .collect();
         recorded.sort();
         let chain = store.chain();
-        assert_eq!(recorded.len(), chain.len());
+        assert_eq!(recorded.len(), if store == Store::Tenant { 13 } else { 3 });
+        assert_eq!(
+            chain.len(),
+            recorded.len() + usize::from(store == Store::Tenant)
+        );
         for (index, (id, parent)) in recorded.iter().enumerate() {
             assert_eq!(id, chain[index].id);
             let expected = index.checked_sub(1).map(|i| chain[i].id.to_string());

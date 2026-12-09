@@ -165,6 +165,7 @@ pub const ROLE_ACTIONS: &[(&str, &[&str])] = &[
             "work.read",
             "handoff.offer",
             "handoff.accept",
+            "handoff.decline",
             "visit.complete",
             "coverage.read",
             "coverage.accept",

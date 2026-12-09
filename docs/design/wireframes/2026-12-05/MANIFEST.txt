@@ -1,0 +1,64 @@
+MEDRYON CONNECTED WIREFRAME ASSETS
+Date: 5 December 2026
+Static low-fidelity design drawings. No application behaviour or clinical data.
+Desktop screens: 47
+Tablet variants: 4
+Overview boards: 13
+
+WF01 | Entry | Workspace access | WS-01, WS-06 | 
+WF02 | Entry | Your assigned workspaces | WS-01, WS-06 | 
+WF03 | Administration | Institution overview | WS-01 | W10
+WF04 | Administration | Department & service configuration | WS-01, WS-04 | W10
+WF05 | Administration | Staff appointments | WS-02 | W10
+WF06 | Administration | Professional authority review | WS-03 | W10
+WF07 | Coordination | Service coordination | WS-04 | W01, W02, W03, W04, W05, W06, W07, W08, W09, W10
+WF08 | Professional care | My clinical work | WS-06, WS-10, WS-26 | W01, W02, W03, W09
+WF09 | Professional care | Patient care workspace | WS-06, WS-09, WS-10, WS-26 | W01, W02, W03, W09
+WF10 | Professional care | Service request | WS-06, WS-04, WS-05 | W01, W02, W03, W05, W06, W08, W09, W10
+WF11 | Professional care | Evidence & result review | WS-06, WS-10 | W01, W02, W03, W05, W06, W09
+WF12 | Medicines | Medication order | WS-06, WS-16 | W07
+WF13 | Medicines | Pharmacy review & supply | WS-16, WS-17 | W07, W10
+WF14 | Medicines | Assigned medication administration | WS-09 | W07
+WF15 | Diagnostics | Laboratory service work | WS-11, WS-12, WS-13 | W05
+WF16 | Diagnostics | Specimen & analytical workbench | WS-11, WS-13 | W05
+WF17 | Diagnostics | Imaging acquisition work | WS-14 | W06
+WF18 | Diagnostics | Diagnostic reporting & verification | WS-12, WS-15 | W05, W06
+WF19 | Procedural care | Procedure case planning | WS-07, WS-08 | W04, W11
+WF20 | Procedural care | Theatre & procedure coordination | WS-20, WS-08 | W04, W10
+WF21 | Inpatient care | Ward & bed coordination | WS-19, WS-04 | W02, W03, W04, W09, W10
+WF22 | Continuity | Responsibility & handover | WS-04, WS-06, WS-07, WS-08, WS-09, WS-10, WS-19 | W01, W02, W03, W04, W07, W09
+WF23 | Allied health | Professional referral & care plan | WS-18 | W08, W09
+WF24 | Operations | Resource & support work | WS-21 | W10
+WF25 | Operations | Finance & procurement work | WS-22 | W10
+WF26 | Governance | Governance & review work | WS-23, WS-24 | W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W12
+WF27 | Operations | Integration & technical operations | WS-25 | W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12
+WF28 | Medical science | Education & simulation session | WS-26, WS-27 | W11
+WF29 | Medical science | Approved scientific planning | WS-07, WS-08, WS-06, WS-31 | W11
+WF30 | Medical science | Study & protocol workspace | WS-28 | W12
+WF31 | Medical science | Research data & experiments | WS-29 | W11, W12
+WF32 | Medical science | Research governance & review | WS-30 | W12
+WF33 | Medical science | Scientific capability governance | WS-31 | W11, W12
+WF34 | Supervision | Supervised work & sign-off | WS-26, WS-06, WS-28 | W01, W02, W03, W04, W05, W06, W07, W08, W09, W11, W12
+WF35 | Continuity | Unresolved work & recovery | WS-02, WS-04, WS-06, WS-09, WS-11, WS-16, WS-25 | W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12
+WF36 | Shared-service decisions | Receiving service response | WS-04, WS-11, WS-14, WS-18 | W05, W06, W08, W10
+WF37 | Continuity | Receiving handover review | WS-04, WS-06, WS-07, WS-08, WS-09, WS-10, WS-19 | W01, W02, W03, W04, W07, W09
+WF38 | Clinical sign-off | Review before clinical sign-off | WS-06, WS-07, WS-08, WS-09, WS-12, WS-15, WS-16 | W01, W02, W03, W04, W05, W06, W07, W08, W09
+WF39 | Continuity | Working access has changed | WS-02, WS-04, WS-06, WS-25 | W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12
+CF02 | Institution configuration | Compact practice work | WS-06, WS-09 | W01, W05, W06, W07, W09
+CF03 | Institution configuration | Independent diagnostic work | WS-11, WS-12, WS-14, WS-15 | W05, W06
+CF04 | Institution configuration | Specialist service work | WS-04, WS-06, WS-07, WS-08, WS-20 | W01, W04, W06, W09, W10
+CF05 | Institution configuration | Network / external service request | WS-06, WS-04 | W01, W05, W06, W08, W09, W10
+WF40 | Patient access | Patient access & arrivals | WS-05 | W01, W02, W03, W09
+WF41 | Patient access | Patient identity & episode intake | WS-05 | W01, W02, W03, W09
+WF42 | Professional care | Assessment & observations | WS-06, WS-09, WS-10 | W01, W02, W03
+WF43 | Continuity | Discharge & continuing care | WS-06, WS-09, WS-18, WS-19 | W03, W07, W08, W09
+
+TP01 | 768x1024 | WF09 | Clinical case · tablet portrait
+TL01 | 1024x768 | WF09 | Clinical case · tablet landscape
+TP02 | 768x1024 | WF16 | Laboratory work · tablet portrait
+TL02 | 1024x768 | WF05 | Appointments · tablet landscape
+
+Each screen and board has an editable SVG and PNG preview.
+Board thumbnails are navigation overviews; individual screens retain readable text.
+Connection targets appear in each desktop screen footer and in SCREEN_CONNECTIONS.txt.
+Rendering used existing local SVG rasterisation; no application server, package installation or backend was started.

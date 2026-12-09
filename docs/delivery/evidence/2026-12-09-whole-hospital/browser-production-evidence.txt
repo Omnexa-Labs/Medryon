@@ -1,0 +1,82 @@
+PRODUCTION BROWSER, 9 Dec 2026, synthetic local Rust/PostgreSQL + React
+Offer outpatient -> surgery blocked with HTTP 409 and visible Finish encounter documentation before offering responsibility. Sender retained patient and overdue follow-up.
+
+REFUSAL: receiver had no chart before acceptance; explicit refusal removed the offer from receiver inbox. Sender retained DEMO-0001, original signed note and overdue task, and saw receiver reason.
+[
+  {
+    "height": 1000,
+    "refusal": true,
+    "retained": true,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "height": 1024,
+    "refusal": true,
+    "retained": true,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "height": 768,
+    "refusal": true,
+    "retained": true,
+    "scrollWidth": 1009,
+    "width": 1024
+  }
+]
+
+ACCEPTANCE FORM: second offer visible only to named receiver; explicit review required.
+[
+  {
+    "acceptDisabled": true,
+    "height": 1000,
+    "offer": true,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "acceptDisabled": true,
+    "height": 1024,
+    "offer": true,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "acceptDisabled": true,
+    "height": 768,
+    "offer": true,
+    "scrollWidth": 1009,
+    "width": 1024
+  }
+]
+
+ACCEPTED: after explicit review the receiver gained DEMO-0001 chart, visit service surgery, overdue follow-up and existing open escalation. A browser defect hid the prior author's signed documentation. Fixed to display signed history read-only; amendment/edit controls remain absent for the receiver. Original signed text and timestamp visible after fix.
+[
+  {
+    "canAmend": false,
+    "height": 1000,
+    "original": true,
+    "scrollWidth": 1440,
+    "signed": true,
+    "width": 1440
+  },
+  {
+    "canAmend": false,
+    "height": 1024,
+    "original": true,
+    "scrollWidth": 753,
+    "signed": true,
+    "width": 768
+  },
+  {
+    "canAmend": false,
+    "height": 768,
+    "original": true,
+    "scrollWidth": 1009,
+    "signed": true,
+    "width": 1024
+  }
+]
+
+FORMER OWNER: after accepted transfer, switching back to the sending clinician showed no patient in current scope and no open tasks/offers. Refused historical offer no longer appeared as retained responsibility. Receiver now owns the pending follow-up.

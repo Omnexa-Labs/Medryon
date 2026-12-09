@@ -465,7 +465,11 @@ record! {
         sender_id: String,
         receiver_id: String,
         summary: String,
+        source_service: String,
+        target_service: String,
         status: String = s("offered"),
         accepted_at: Option<Timestamp>,
+        declined_at: Option<Timestamp>,
+        decision_reason: String,
     }
 }

@@ -1,0 +1,7 @@
+{
+  "stagedFiles": 288,
+  "totalBytes": 15731323,
+  "forbiddenArtifacts": [],
+  "credentialPatternFiles": []
+}
+Pattern-based local review, not a guarantee that every possible secret format can be detected.

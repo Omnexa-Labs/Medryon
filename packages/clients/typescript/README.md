@@ -1,35 +1,31 @@
-# `@medapp/api-types` — TypeScript API types (generated)
+# Medryon API types
 
-Request/response types for every backend service and the agent runtime, generated from
-[`packages/openapi/*.json`](../../openapi/README.md) by
-[openapi-typescript](https://openapi-ts.dev). One module per service:
+Generated TypeScript types for Medryon's Rust/Axum API. The package name
+`@facilityos/api-types` and module name `facilityos_service` remain compatible with
+existing consumers; they are not the current product name.
+
+The contract combines the frozen baseline
+[`facilityos_service.json`](../../openapi/facilityos_service.json) with additive
+[Rust extensions](../../openapi/facilityos_core_extensions.json). This package
+contains no MedAPP patient application or MedMD agent contract.
 
 ```ts
-import type { paths, components } from "@medapp/api-types/user_service";
-
-type Me = components["schemas"]["UserOut"];
-type Login = paths["/v1/auth/login"]["post"]["requestBody"]["content"]["application/json"];
+import type { paths, components } from "@facilityos/api-types/facilityos_service";
 ```
 
-Regenerate after any API change (also re-exports the specs):
+From the repository root:
 
-```bash
-make gen-clients            # scripts/gen-clients.sh
-bash scripts/gen-clients.sh --check   # CI mode: fail if src/ is stale
+```sh
+make install-frontend
+make contracts
+make contracts-check
 ```
 
-`src/` is generated output — do not edit it. `npm ci` here is part of
-`make install`; `npm run typecheck` compiles every generated module.
+The Rust `facilityos-contract` tool checks routed operations, canonical documents
+and generated output using the locked `openapi-typescript` tool. No database,
+Python service, sign-in or running API is needed. Request/response schemas remain
+explicitly maintained in the documents. Do not hand-edit `src/facilityos_service.ts`.
 
-## Adoption
-
-The mobile app (`frontend/mobile/MedAPP`) and the Next.js portals (`admin_web`, `hms_web`,
-`partner_web`, `pms_web`) still
-use hand-written typed fetch wrappers. They can adopt these types
-incrementally by adding `"@medapp/api-types": "file:../../packages/clients/typescript"`
-(one more `../` from `frontend/mobile/MedAPP`) to `package.json` and replacing local interface declarations with
-`components["schemas"][...]`. No runtime client is generated (deliberately:
-the portals proxy server-side and the mobile client owns auth/refresh).
-
-The former Dart placeholder was removed — the mobile app is React Native and
-nothing in the repo consumes a Dart client.
+`npm run typecheck` checks the package. External consumers use a pinned contract
+release or copy; they do not import this repository's backend or share tenant
+or identity authority. See the [current project README](../../../README.md).

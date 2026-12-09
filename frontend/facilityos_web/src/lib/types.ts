@@ -81,6 +81,14 @@ export interface Handoff extends RecordRef {
   visit_id: string;
   summary: string;
   status: string;
+  sender_id: string;
+  receiver_id: string;
+  source_service: string;
+  target_service: string;
+  decision_reason: string;
+  patient?: { display_name: string; mrn: string };
+  sender_name?: string;
+  receiver_name?: string;
 }
 export interface Intent extends RecordRef {
   draft_id: string;

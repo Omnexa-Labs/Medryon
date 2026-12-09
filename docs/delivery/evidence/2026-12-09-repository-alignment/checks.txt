@@ -1,0 +1,27 @@
+cd backend/services/facilityos_core && cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings
+    Checking facilityos-core v0.1.0 (/home/kcapocheers/Desktop/FacilityOS/backend/services/facilityos_core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 17s
+npm --prefix packages/portal-server run typecheck
+npm notice run @facilityos/portal-server@0.1.0 typecheck
+npm notice run tsc -p tsconfig.json --noEmit
+npm --prefix frontend/facilityos_web run typecheck
+npm notice run facilityos_web@0.1.0 typecheck
+npm notice run next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+npm --prefix frontend/facilityos_web run lint
+npm notice run facilityos_web@0.1.0 lint
+npm notice run eslint .
+
+/home/kcapocheers/Desktop/FacilityOS/frontend/facilityos_web/tests/observability-sdk.test.ts
+  99:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+✖ 1 problem (0 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
+npm --prefix packages/clients/typescript run typecheck
+npm notice run @facilityos/api-types@0.1.0 typecheck
+npm notice run tsc --noEmit -p tsconfig.json
+cd backend/services/facilityos_core && cargo run --locked --quiet --bin facilityos-contract -- --root /home/kcapocheers/Desktop/FacilityOS --check
+FacilityOS OpenAPI is current: 99 operations, all routed by the Rust core.
+FacilityOS TypeScript types are current.

@@ -439,7 +439,7 @@ export function LabWorkspace({
   return (
     <div className="app-shell">
       <header className="topbar">
-        <strong className="brand">MedAPP FacilityOS</strong>
+        <strong className="brand">Medryon</strong>
         <span className="facility-name">{identity.context!.label}</span>
         <div className="session-controls">
           <NotificationBell scope={identity.scope} />

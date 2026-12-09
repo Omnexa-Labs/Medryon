@@ -1,0 +1,401 @@
+MEDRYON: TOP-DOWN HOSPITAL REFERENCE MODEL AND FLOW RESEARCH
+Research date: 5 December 2026
+Status: Proposed product and workflow model for review. No implementation.
+
+1. DESIGN BASIS
+
+Start with a comprehensive academic referral hospital and its connected services.
+Describe the whole institution before choosing individual screens or a pilot
+specialty. Surgery, paediatrics, nursing and laboratory work are examples within
+the model; none defines the product baseline.
+
+The reference represents breadth of capability, not a hospital quality ranking.
+WHO describes quality through effectiveness, safety, people-centredness,
+timeliness, equity, integration and efficiency [S1]. A smaller specialist hospital
+can provide excellent care without operating every specialty.
+
+Use Singapore General Hospital (SGH) campus and its associated national specialty
+centres as a concrete organisational reference [S3], cross-checked against
+Cleveland Clinic's specialty/institute structure [S4]. These are references, not
+one organisation chart to copy. SGH explicitly describes linked national centres;
+do not assume every service belongs to one legal organisation or physical site.
+WHO's hospital description also includes referral networks, community care,
+education and research [S2].
+
+Medryon's existing master architecture already sets the broader product boundary:
+clinical operations, MedMD, medical research, simulation, digital twins and
+scientific visualisation. Institutional configurations also include independent
+practitioners, clinics, diagnostic centres, pharmacies and research institutions.
+The earlier nursing-only flow was too narrow for this boundary.
+
+2. TOP-DOWN ORGANISATION AND OPERATING RELATIONSHIPS
+
+Organisation or hospital network
+  -> Licensed facilities / campuses / participating sites
+    -> Configurable divisions and departments
+      -> Specialty services, programmes and professional appointments
+        -> Department and professional workspaces
+          -> Work queues, cases, tasks and authorised actions
+
+Alongside this organisation hierarchy, model separately:
+  - Physical wards, beds, theatres, clinics, rooms, devices and equipment.
+  - Nursing, pharmacy, diagnostics and allied-health services shared across units.
+  - Multidisciplinary care teams and patient/episode responsibility.
+  - External service providers and referral agreements.
+  - Research studies, training programmes and approved scientific capabilities.
+
+A department, specialty, professional role, ward, care team and physical location
+are different things. The model must allow multiple surgical specialties to use
+shared theatres and a laboratory to serve many departments. It must also permit
+locally combined departments and different naming conventions. [S3, S4; local
+MED-ARCH-004 sections 3, 5, 9, 12 and 14]
+
+3. COMPREHENSIVE CAPABILITY CATALOGUE
+
+This is a proposed Medryon catalogue synthesised from the local architecture and
+external references. Families below are planning groups, not mandatory divisions
+or a fixed menu. A service may be a department, a programme within a department,
+a shared service or an external partner depending on the institution.
+
+Patient access and continuity
+  Registration and identity; appointments; referrals; admissions; discharge;
+  health records and information release; patient liaison and complaints;
+  interpreter/accessibility support; community and virtual care.
+  Daily work: schedule, identify, register, route, coordinate and follow up.
+
+Emergency and acute care
+  Emergency medicine; ambulance/prehospital coordination; trauma; resuscitation;
+  acute assessment; observation; disaster response.
+  Daily work: triage, escalation, treatment, reassessment and disposition.
+
+Medical specialties
+  General/internal and family medicine; cardiology/electrophysiology; respiratory;
+  gastroenterology/hepatology; nephrology; endocrinology; rheumatology; infectious
+  diseases; geriatrics; clinical haematology; dermatology; allergy/immunology.
+  Daily work: clinics, consultations, investigations, rounds and ongoing care.
+
+Neurological and mental-health services
+  Neurology; stroke; neurophysiology; psychiatry; psychology; liaison services.
+  Daily work: assessments, specialist investigations, shared care and follow-up.
+
+Surgical specialties
+  General/colorectal; hepatobiliary/pancreatic; vascular; cardiothoracic;
+  neurosurgery; orthopaedics/trauma; urology; plastic/reconstructive/burns;
+  transplant; ENT/head-and-neck; ophthalmology; oral/maxillofacial and dental.
+  Daily work: consultations, case planning, waiting lists, procedures, operative
+  documentation, postoperative review and appropriate simulation/planning tools.
+
+Perioperative and procedural services
+  Anaesthesia; perioperative assessment; pain services; operating theatres;
+  recovery; day surgery; endoscopy and other procedure suites.
+  Daily work: readiness, consent coordination, staffing/resource checks, scheduling,
+  procedural safety processes and recovery handover. [S5, S6]
+
+Women, children and reproductive health
+  Obstetrics; gynaecology; maternal-fetal medicine; reproductive medicine;
+  paediatrics and paediatric specialties; neonatal care; paediatric critical care.
+  Daily work: specialty pathways, clinic/ward work, family involvement and follow-up.
+
+Critical and inpatient care
+  Adult/paediatric/neonatal critical care; high-dependency and enhanced care;
+  inpatient wards; bed management and patient flow.
+  Daily work: admission and bed allocation, multidisciplinary rounds, observations,
+  treatment, transfers and discharge readiness. Beds are physical resources;
+  responsible clinical service and current location remain separately visible.
+
+Cancer, genetics and advanced treatment
+  Medical, surgical and radiation oncology; tumour boards; clinical genetics;
+  genomic medicine; cell therapies and transplant programmes where provided.
+  Daily work: case conferences, treatment planning, protocol-specific authorisation,
+  coordination of treatment sessions and longitudinal monitoring.
+
+Laboratory medicine and transfusion
+  Clinical chemistry; haematology laboratory; microbiology/virology; anatomical
+  pathology/histology/cytology; immunology; molecular/genetic diagnostics;
+  specimen reception/phlebotomy; transfusion and blood-bank services.
+  Daily work: requests, collection, receipt/rejection, processing, quality control,
+  authorised review, report release, corrections and critical-result escalation.
+  SGH documents specimen intake, report states, urgent communication and EMR
+  distribution. These are distinct from a consultation workflow. [S7, S8]
+
+Imaging and physiological diagnostics
+  Diagnostic/interventional radiology; ultrasound; CT/MRI; nuclear medicine;
+  cardiopulmonary and neurophysiological testing where configured.
+  Daily work: referrals, protocol decisions, bookings, acquisition, interpretation,
+  authorised reporting, urgent findings and result review.
+
+Pharmacy and medicines management
+  Outpatient/inpatient/clinical pharmacy; formulary; reconciliation; dispensing;
+  supply/stock; specialist medicines and medication monitoring.
+  Daily work: order review, reconciliation, interventions, dispensing, counselling
+  and monitoring. SGH explicitly provides these professional services. [S9]
+
+Nursing and allied health
+  Ward/specialist/community nursing; physiotherapy; occupational/speech therapy;
+  dietetics; respiratory therapy; audiology; medical social work; rehabilitation;
+  palliative/supportive care.
+  Daily work: assigned care, service referrals, assessments, care plans, treatment,
+  medication administration when authorised, reassessment and handover.
+
+Operational support
+  Sterile services; procurement/stores; supply chain; equipment/biomedical
+  engineering; estates; cleaning/infection-safe environmental services; catering;
+  laundry; portering/transport; security; waste and mortuary services.
+  Daily work: requests, capacity, fulfilment, traceability, maintenance and escalation.
+  Map which functions Medryon owns and which existing operational systems provide.
+  NHS planning guidance explicitly includes sterile services and mortuary functions
+  alongside clinical departments. Its sterile-services guidance also considers
+  third-party provision. [S10, S11]
+
+Institutional administration and governance
+  Leadership; workforce; credential/privilege review; rostering; finance/billing;
+  quality/patient safety; infection prevention; consent/privacy; audit; IT and
+  integration management; emergency preparedness and performance review.
+  Daily work: configure services, approve appointments, oversee readiness, monitor
+  capacity/quality, manage incidents and reconcile unresolved work.
+
+Education, simulation and medical science
+  Professional education; clinical skills and team training; approved procedural
+  planning; simulation/digital twins; clinical trials; translational research;
+  biobanks; epidemiology; bioinformatics; computational pharmacology and modelling.
+  Daily work: approved training cases, scenario planning, study/protocol management,
+  authorised datasets, reproducible experiments and reviewed results.
+  SGH-campus SIMS facilities cover surgery, therapy, theatres, intensive care,
+  emergency and outpatient settings, including multidisciplinary work. [S12]
+
+4. DISTINCT WORK EXPERIENCES WITH SHARED CONTEXT
+
+Institution management: organisation/facility map, department readiness, workforce
+appointments, resources, service arrangements, governance and institution reporting.
+
+Department/service management: work queues, rota/duty coverage, incoming requests,
+capacity, escalations and team allocations within delegated authority.
+
+Professional work: appropriate tools for each appointment and scope. Examples:
+  - Surgeon: referrals, case lists, planning, theatre/procedure work and follow-up.
+  - Anaesthesia practitioner: assessments, procedural responsibilities and recovery.
+  - Nurse: assigned/shared care, observations, administration, plans and handover.
+  - Laboratory scientist: specimens, analytical work, QC and permitted verification.
+  - Radiographer/technologist: acquisition tasks and equipment workflow.
+  - Radiologist: protocol/interpretation/reporting work within privileges.
+  - Pharmacist: medication orders, reviews, dispensing, interventions and stock.
+  - Therapist: referrals, appointments, assessments, treatment and discharge plans.
+  - Researcher: studies, approved datasets, experiments and scientific review.
+These are illustrative views, not rigid job-title permission rules.
+
+Department appointment does not itself prove competence or grant every activity.
+Separate identity, employment/affiliation, professional eligibility, appointment,
+privilege, current duty/team relationship and purpose of access.
+
+One authorised workspace opens directly. Several appointments permit selection
+only among authorised workspaces. A selected department never grants new access.
+Temporary coverage, shared services and multidisciplinary care must be explicit.
+An administrative appointment does not automatically open clinical charts.
+
+Patient access cannot be modelled solely as one patient assigned to one named
+professional. It must cover authorised team care, consultations, diagnostic
+requests, on-call coverage, supervision and locally approved emergency access.
+Professional verification and procedure-signing privileges remain separate from
+administrative workspace assignment. [local MED-ARCH-004 sections 11 and 12]
+
+5. HOW DEPARTMENTS COMMUNICATE
+
+Use one authoritative patient/episode context within the hospital's security
+boundary, with scoped service records and visible ownership. External institutions
+exchange authorised records through agreements; a network-wide login does not
+imply unrestricted sharing.
+
+Five distinct interactions:
+  Service request/order: another service performs specified work; it does not
+  silently become the patient's overall responsible team.
+  Consultation: another professional contributes expertise with explicit scope.
+  Transfer: responsibility changes with receiving acceptance and handover.
+  Shared care: multiple teams hold recorded responsibilities concurrently.
+  Resource request: staff, room, bed, theatre, equipment or materials are requested.
+
+For each interaction define sender, recipient, patient/case context where relevant,
+purpose, urgency, requested work, status, responsible owner, deadline, result and
+acknowledgement. Preserve rejection, cancellation, correction and escalation.
+Chat alone must not act as an order, result acknowledgement or accepted transfer.
+Structured handover must communicate relevant information and responsibility;
+this is supported by the Australian Communicating for Safety Standard. [S13]
+
+Representative flow families, to be expanded into drawings:
+  Scheduled care: referral/appointment -> assessment -> parallel service requests
+  -> evidence review -> authorised plan -> treatment -> follow-up.
+  Acute care: arrival -> immediate acuity/escalation -> assessment/treatment in
+  parallel -> investigation -> admission, transfer or discharge.
+  Procedural care: indication -> assessment/readiness -> planning -> resources and
+  scheduling -> safety checks/procedure -> recovery -> ward/day-care discharge.
+  Diagnostics: request -> collection/acquisition -> receipt/readiness checks ->
+  processing/interpretation -> authorised release -> recipient review/escalation.
+  Medicines: authorised order -> professional review -> dispensing/supply ->
+  administration where applicable -> monitoring and reconciliation.
+  Rehabilitation: referral -> assessment/goals -> therapy -> reassessment ->
+  community handover/discharge.
+  Research: protocol/approval -> authorised recruitment/data -> study/experiment ->
+  scientific review -> controlled outputs and, separately, clinical translation.
+
+These are branching and concurrent workflow families, not one mandatory linear
+hospital pathway. Urgent care cannot wait for optional administrative or compute
+steps. Pending results and responsibility survive shift changes and discharge.
+
+6. SIMULATION AND MEDMD AS SHARED, GOVERNED CAPABILITIES
+
+Surface appropriate tools within the authorised department and case workflow,
+with a shared studio for deeper investigation. Do not make every user use the
+same simulation menu or assume every procedure has a validated simulator.
+
+Training: synthetic/approved educational cases, scenarios, teams and debriefing.
+Patient-specific planning: authorised patient snapshot/imaging, reviewed inputs,
+permitted model, scenario comparison, uncertainty and specialist review.
+Scientific research: approved research dataset, reproducible experiments and
+isolated outputs; research access is separately governed.
+
+Surgery is one application. Other proposed Medryon categories include physiology,
+pharmacology, rehabilitation biomechanics, emergency team training and disease
+models. Capability availability depends on implemented and approved use cases.
+SingHealth supports the breadth of training settings [S12]; it does not establish
+the validity of Medryon's proposed patient-specific computational models.
+
+The FDA's computational-modelling guidance concerns risk-informed credibility
+for first-principles models in medical-device submissions [S14]. It supports the
+need to state context and evidence; it is not universal approval for simulation
+or a claim that Medryon is certified.
+
+Follow local MED-ARCH-018/019/020/021/022/024 boundaries: observed, reconstructed,
+reference, simulated and hypothetical content remain distinguishable; model
+outputs do not automatically become signed clinical findings or orders. Essential
+care remains available during MedMD, research or simulation outages.
+
+7. ADAPTATION TO SMALLER OR DIFFERENT INSTITUTIONS
+
+For every service distinguish:
+  Provided on site; provided by another network site; provided by an external
+  partner; temporarily unavailable; not offered.
+
+Configure the real organisational units, staffing, locations, resources, operating
+hours, service arrangements and approved capabilities. Hide inapplicable daily
+navigation without concealing pending work or historical records.
+
+A small facility can combine general services under one working unit, enable
+several explicitly scoped professional appointments and route diagnostics to an
+external provider. It must not create fictional departments to satisfy the model.
+An independent laboratory can start at diagnostic intake and reporting without
+wards, theatres or a prescribing workflow. A specialist hospital can keep deep
+specialty functions while omitting unrelated clinical divisions.
+
+Supporting the larger reference hospital does not automatically prove usability
+for these institutions. Review both the comprehensive and compact configurations.
+Activation must check required people, privileges, resources and service links.
+Retiring a service must preserve history and safely reassign outstanding work.
+
+8. DRAWING SEQUENCE BEFORE ANY IMPLEMENTATION
+
+1. Whole-institution map: divisions, departments, services, locations and external
+   relationships. Show configurable combinations, not one fixed hospital tree.
+2. Responsibility map: institution management, delegated service management,
+   professional work, research/education and relevant patient-facing integration.
+3. Interdepartment flows: scheduled, acute, procedural, diagnostic, medicine,
+   inpatient, rehabilitation, community and scientific work, including failures.
+4. Workspace map: each professional/service starts with its real worklist and
+   actions; shared identity, patient context, communication and task conventions.
+5. Capability map: where MedMD, scientific visualisation, simulation and research
+   belong, with distinct purposes and permission boundaries.
+6. Adaptation drawings: full academic hospital, general hospital, compact clinic,
+   specialist facility, standalone diagnostic service and external referral path.
+7. Only then draw individual desktop/tablet screens for review. Preserve the
+   requested deep-green active-menu indicator. Keep institution administration
+   visibly separate from professional duties. No code is authorised by this note.
+
+Review questions for the drawings: Is every activity owned? Who receives and
+acknowledges a request? Can another shift safely continue? What happens when a
+service is absent, rejects work or loses connectivity? Does each profession have
+appropriate work tools? Can optional science fail without stopping care?
+
+9. LOCAL DOCUMENT RECONCILIATION
+
+Read for this research:
+  README.txt and docs/extraction/IMPLEMENTATION_STATUS.txt: current extraction and
+  identity boundaries, not the future whole-product capability claim.
+  docs/Medryon_Master_Architecture.md: vision, institution types and 19 domains.
+  docs/MED-ARCH-004_Institutional_and_Department_Architecture.md: institution
+  topology, configuration, workforce, shared services, referrals and collaboration.
+  docs/medryon_architecture_unzipped/Medryon_Architecture/
+    MED-ARCH-009_Medical_Research_Architecture.md
+    MED-ARCH-014_UI_UX_Information_Architecture.md
+    MED-ARCH-018_Medical_Simulation_Architecture.md
+    MED-ARCH-022_Surgical_and_Procedural_Simulation.md
+
+These architecture documents describe proposed contracts. Their existence is not
+proof of implementation. Historical specifications were not rewritten. This note
+corrects the product-design interpretation; it does not implement departments,
+authentication, workflows, simulation or a clinical release. No application code,
+dependencies, infrastructure or patient data were changed for this research.
+
+10. PRIMARY EXTERNAL SOURCES
+
+All consulted on 5 December 2026. Sources inform the proposed synthesis; no
+institution is claimed to run or endorse Medryon. No long verbatim extracts used.
+
+[S1] WHO, Quality of care
+https://www.who.int/health-topics/quality-of-care
+Use: dimensions of quality across institution sizes.
+
+[S2] WHO, Hospitals
+https://www.who.int/health-topics/hospitals
+Use: referral networks, coordination, education, research and community context.
+
+[S3] Singapore General Hospital, Our Specialties
+https://www.sgh.com.sg/our-specialties
+Use: clinical specialties, linked national centres, allied-health and team care.
+
+[S4] Cleveland Clinic, Institutes & Departments
+https://my.clevelandclinic.org/departments
+Use: broad specialty/service coverage and institutes grouping related departments.
+
+[S5] NHS England, Early screening, triaging, risk assessment and health optimisation
+in perioperative pathways
+https://www.england.nhs.uk/long-read/earlier-screening-risk-assessment-and-health-optimisation-in-perioperative-pathways/
+Use: coordinated perioperative preparation. Search-index text was available;
+direct page retrieval encountered a JavaScript verification page.
+
+[S6] WHO, Safe surgery: Tool and Resources
+https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources
+Use: team checks at procedural transitions and local implementation processes.
+
+[S7] SGH, Pathology
+https://www.sgh.com.sg/our-specialties/pathology
+Use: shared diagnostic service and external specimen reception.
+
+[S8] SGH, Laboratory Reports
+https://www.sgh.com.sg/our-specialties/pathology/pathology-lab-services/laboratory-reports
+Use: report states, urgent result communication and EMR distribution.
+
+[S9] SGH Pharmacy, Our Services
+https://www.sgh.com.sg/our-specialties/pharmacy/our-services
+Use: reconciliation, order review, dispensing, counselling and specialist services.
+
+[S10] NHS England, Health building notes
+https://www.england.nhs.uk/estates/health-building-notes/
+Use: physical hospital functions beyond consultation screens. Search-index text
+was available; direct page retrieval encountered JavaScript verification.
+
+[S11] NHS England, Health Building Note 13: Sterile services department
+https://www.england.nhs.uk/publication/planning-and-design-of-sterile-services-departments-hbn-13/
+https://www.england.nhs.uk/wp-content/uploads/2021/05/HBN_13.pdf
+Use: service planning and on-site/third-party provision options.
+
+[S12] SingHealth Academy, Simulation Facilities at Academia (SGH Campus)
+https://www.singhealthacademy.edu.sg/sims/simulation-facilities/simulation-facilities-academia
+Use: surgical, allied-health, acute-care and multidisciplinary training settings.
+
+[S13] Australian Commission on Safety and Quality in Health Care,
+Communicating for Safety Standard, especially actions 6.04 and 6.07-6.11
+https://www.safetyandquality.gov.au/national-standards/nsqhs-standards/communicating-safety-standard
+Use: structured handover, accountability and critical information communication.
+
+[S14] FDA, Assessing the Credibility of Computational Modeling and Simulation
+in Medical Device Submissions (final guidance, November 2023)
+https://www.fda.gov/regulatory-information/search-fda-guidance-documents/assessing-credibility-computational-modeling-and-simulation-medical-device-submissions
+Use: scope-specific, risk-informed model credibility; not product approval.

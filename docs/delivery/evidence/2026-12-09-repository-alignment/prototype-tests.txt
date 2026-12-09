@@ -1,0 +1,461 @@
+node --test docs/design/prototype/2026-12-06/src/*.test.mjs
+TAP version 13
+# Subtest: all five configurations support local arrival and actual professional allocation
+ok 1 - all five configurations support local arrival and actual professional allocation
+  ---
+  duration_ms: 59.993041
+  type: 'test'
+  ...
+# Subtest: temporary urgent identity permits arrival and retains a reconciliation task
+ok 2 - temporary urgent identity permits arrival and retains a reconciliation task
+  ---
+  duration_ms: 1.231047
+  type: 'test'
+  ...
+# Subtest: department membership alone does not reveal another person's patient
+ok 3 - department membership alone does not reveal another person's patient
+  ---
+  duration_ms: 25.898224
+  type: 'test'
+  ...
+# Subtest: sending an offer does not expose the chart or change responsibility
+ok 4 - sending an offer does not expose the chart or change responsibility
+  ---
+  duration_ms: 28.940951
+  type: 'test'
+  ...
+# Subtest: accepted cross-service transfer moves owner and preserves history
+ok 5 - accepted cross-service transfer moves owner and preserves history
+  ---
+  duration_ms: 10.03485
+  type: 'test'
+  ...
+# Subtest: consultation acceptance adds a scope without transferring overall care
+ok 6 - consultation acceptance adds a scope without transferring overall care
+  ---
+  duration_ms: 30.198428
+  type: 'test'
+  ...
+# Subtest: refusal retains sender, reason and unresolved duty
+ok 7 - refusal retains sender, reason and unresolved duty
+  ---
+  duration_ms: 1.05727
+  type: 'test'
+  ...
+# Subtest: only the named current receiver can decide
+ok 8 - only the named current receiver can decide
+  ---
+  duration_ms: 14.01169
+  type: 'test'
+  ...
+# Subtest: care relationship and action-specific approval remain separate
+ok 9 - care relationship and action-specific approval remain separate
+  ---
+  duration_ms: 7.546546
+  type: 'test'
+  ...
+# Subtest: retained author draft blocks offered and late-accepted transfers
+ok 10 - retained author draft blocks offered and late-accepted transfers
+  ---
+  duration_ms: 4.492194
+  type: 'test'
+  ...
+# Subtest: operation replay has one effect and payload conflict is refused
+ok 11 - operation replay has one effect and payload conflict is refused
+  ---
+  duration_ms: 20.054848
+  type: 'test'
+  ...
+# Subtest: cross-institution actions and external local entry are refused
+ok 12 - cross-institution actions and external local entry are refused
+  ---
+  duration_ms: 6.834456
+  type: 'test'
+  ...
+# Subtest: a diagnostic appointment cannot silently take overall clinical care
+ok 13 - a diagnostic appointment cannot silently take overall clinical care
+  ---
+  duration_ms: 0.947141
+  type: 'test'
+  ...
+# Subtest: supervised contribution keeps original author and requires its named supervisor
+ok 14 - supervised contribution keeps original author and requires its named supervisor
+  ---
+  duration_ms: 26.63408
+  type: 'test'
+  ...
+# Subtest: Laboratory investigation: connected named-owner lifecycle retains evidence
+ok 15 - Laboratory investigation: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 41.124032
+  type: 'test'
+  ...
+# Subtest: Imaging investigation: connected named-owner lifecycle retains evidence
+ok 16 - Imaging investigation: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 32.08582
+  type: 'test'
+  ...
+# Subtest: Medicines lifecycle: connected named-owner lifecycle retains evidence
+ok 17 - Medicines lifecycle: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 16.070612
+  type: 'test'
+  ...
+# Subtest: Procedure & recovery: connected named-owner lifecycle retains evidence
+ok 18 - Procedure & recovery: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 26.53623
+  type: 'test'
+  ...
+# Subtest: Bed & capacity coordination: connected named-owner lifecycle retains evidence
+ok 19 - Bed & capacity coordination: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 12.164781
+  type: 'test'
+  ...
+# Subtest: Professional referral: connected named-owner lifecycle retains evidence
+ok 20 - Professional referral: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 7.040797
+  type: 'test'
+  ...
+# Subtest: Discharge & continuing care: connected named-owner lifecycle retains evidence
+ok 21 - Discharge & continuing care: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 55.333012
+  type: 'test'
+  ...
+# Subtest: Network / external referral: connected named-owner lifecycle retains evidence
+ok 22 - Network / external referral: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 41.4652
+  type: 'test'
+  ...
+# Subtest: Resource & support request: connected named-owner lifecycle retains evidence
+ok 23 - Resource & support request: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 34.451063
+  type: 'test'
+  ...
+# Subtest: Finance & procurement: connected named-owner lifecycle retains evidence
+ok 24 - Finance & procurement: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 10.079816
+  type: 'test'
+  ...
+# Subtest: Safety, quality & privacy review: connected named-owner lifecycle retains evidence
+ok 25 - Safety, quality & privacy review: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 10.582135
+  type: 'test'
+  ...
+# Subtest: Integration recovery: connected named-owner lifecycle retains evidence
+ok 26 - Integration recovery: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 20.643355
+  type: 'test'
+  ...
+# Subtest: Education & simulation session: connected named-owner lifecycle retains evidence
+ok 27 - Education & simulation session: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 17.42349
+  type: 'test'
+  ...
+# Subtest: Scientific planning preparation: connected named-owner lifecycle retains evidence
+ok 28 - Scientific planning preparation: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 4.819417
+  type: 'test'
+  ...
+# Subtest: Study & protocol coordination: connected named-owner lifecycle retains evidence
+ok 29 - Study & protocol coordination: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 4.263445
+  type: 'test'
+  ...
+# Subtest: Research experiment manifest: connected named-owner lifecycle retains evidence
+ok 30 - Research experiment manifest: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 7.450132
+  type: 'test'
+  ...
+# Subtest: Scientific capability governance: connected named-owner lifecycle retains evidence
+ok 31 - Scientific capability governance: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 6.824653
+  type: 'test'
+  ...
+# Subtest: Supervised contribution: connected named-owner lifecycle retains evidence
+ok 32 - Supervised contribution: connected named-owner lifecycle retains evidence
+  ---
+  duration_ms: 5.462489
+  type: 'test'
+  ...
+# Subtest: unallocated patients, wrong institution and appointment without separate privilege are blocked
+ok 33 - unallocated patients, wrong institution and appointment without separate privilege are blocked
+  ---
+  duration_ms: 2.901515
+  type: 'test'
+  ...
+# Subtest: receiving decision cannot be performed by sender; refusal preserves care owner
+ok 34 - receiving decision cannot be performed by sender; refusal preserves care owner
+  ---
+  duration_ms: 2.318452
+  type: 'test'
+  ...
+# Subtest: returned work requires original sender revision and retains the refusal reason
+ok 35 - returned work requires original sender revision and retains the refusal reason
+  ---
+  duration_ms: 3.711194
+  type: 'test'
+  ...
+# Subtest: amendment retains original evidence and reopens recipient review
+ok 36 - amendment retains original evidence and reopens recipient review
+  ---
+  duration_ms: 3.97238
+  type: 'test'
+  ...
+# Subtest: uncertain outcome blocks progression until reconciliation; same operation is idempotent
+ok 37 - uncertain outcome blocks progression until reconciliation; same operation is idempotent
+  ---
+  duration_ms: 18.659784
+  type: 'test'
+  ...
+# Subtest: drafts remain bound to item and author and do not produce audit noise
+ok 38 - drafts remain bound to item and author and do not produce audit noise
+  ---
+  duration_ms: 2.226207
+  type: 'test'
+  ...
+# Subtest: revoked appointments lose scoped visibility and cannot complete pending work
+ok 39 - revoked appointments lose scoped visibility and cannot complete pending work
+  ---
+  duration_ms: 2.570036
+  type: 'test'
+  ...
+# Subtest: handover rebinds care follow-up, preserves requester and rejects unapproved receiver
+ok 40 - handover rebinds care follow-up, preserves requester and rejects unapproved receiver
+  ---
+  duration_ms: 3.234837
+  type: 'test'
+  ...
+# Subtest: compact: fixture respects isolated configured services
+ok 41 - compact: fixture respects isolated configured services
+  ---
+  duration_ms: 4.198959
+  type: 'test'
+  ...
+# Subtest: specialist: fixture respects isolated configured services
+ok 42 - specialist: fixture respects isolated configured services
+  ---
+  duration_ms: 23.118271
+  type: 'test'
+  ...
+# Subtest: diagnostic: fixture respects isolated configured services
+ok 43 - diagnostic: fixture respects isolated configured services
+  ---
+  duration_ms: 30.410256
+  type: 'test'
+  ...
+# Subtest: network: fixture respects isolated configured services
+ok 44 - network: fixture respects isolated configured services
+  ---
+  duration_ms: 19.065805
+  type: 'test'
+  ...
+# Subtest: discharge changes disposition while retaining pending diagnostic ownership
+ok 45 - discharge changes disposition while retaining pending diagnostic ownership
+  ---
+  duration_ms: 26.854994
+  type: 'test'
+  ...
+# Subtest: unsigned documentation blocks disposition without removing pending work
+ok 46 - unsigned documentation blocks disposition without removing pending work
+  ---
+  duration_ms: 12.915464
+  type: 'test'
+  ...
+# Subtest: declined work returns to sender and needs an explicit alternative to close
+ok 47 - declined work returns to sender and needs an explicit alternative to close
+  ---
+  duration_ms: 40.959
+  type: 'test'
+  ...
+# Subtest: drafts remain bound to original patient and author
+ok 48 - drafts remain bound to original patient and author
+  ---
+  duration_ms: 8.454943
+  type: 'test'
+  ...
+# Subtest: service acceptance does not transfer overall care
+ok 49 - service acceptance does not transfer overall care
+  ---
+  duration_ms: 21.71857
+  type: 'test'
+  ...
+# Subtest: repeat submission keeps one request and one event
+ok 50 - repeat submission keeps one request and one event
+  ---
+  duration_ms: 9.379409
+  type: 'test'
+  ...
+# Subtest: unconfirmed delivery blocks analysis until reconciled
+ok 51 - unconfirmed delivery blocks analysis until reconciled
+  ---
+  duration_ms: 18.296531
+  type: 'test'
+  ...
+# Subtest: handover retains sender until named receiver accepts
+ok 52 - handover retains sender until named receiver accepts
+  ---
+  duration_ms: 46.07974
+  type: 'test'
+  ...
+# Subtest: report release and clinical review remain separate
+ok 53 - report release and clinical review remain separate
+  ---
+  duration_ms: 9.603357
+  type: 'test'
+  ...
+# Subtest: revoked access preserves but prevents draft writes
+ok 54 - revoked access preserves but prevents draft writes
+  ---
+  duration_ms: 8.262702
+  type: 'test'
+  ...
+# Subtest: signoff requires confirmation and current actor
+ok 55 - signoff requires confirmation and current actor
+  ---
+  duration_ms: 2.564248
+  type: 'test'
+  ...
+# Subtest: corrupted local data falls back without crashing
+ok 56 - corrupted local data falls back without crashing
+  ---
+  duration_ms: 3.87218
+  type: 'test'
+  ...
+# Subtest: requests and responsibility stay with their original patient
+ok 57 - requests and responsibility stay with their original patient
+  ---
+  duration_ms: 2.096338
+  type: 'test'
+  ...
+# Subtest: delivery reconciliation stays within technical authority
+ok 58 - delivery reconciliation stays within technical authority
+  ---
+  duration_ms: 3.091993
+  type: 'test'
+  ...
+# Subtest: service draft retains live owner and version
+ok 59 - service draft retains live owner and version
+  ---
+  duration_ms: 67.293236
+  type: 'test'
+  ...
+# Subtest: activation needs separate reviewer and all prerequisites, then retains previous version
+ok 60 - activation needs separate reviewer and all prerequisites, then retains previous version
+  ---
+  duration_ms: 38.972048
+  type: 'test'
+  ...
+# Subtest: pending duties block suspension and delivery changes
+ok 61 - pending duties block suspension and delivery changes
+  ---
+  duration_ms: 54.937683
+  type: 'test'
+  ...
+# Subtest: external service requires named provider and different readiness from local service
+ok 62 - external service requires named provider and different readiness from local service
+  ---
+  duration_ms: 13.429874
+  type: 'test'
+  ...
+# Subtest: compact practice has real combined services and no fabricated department requirement
+ok 63 - compact practice has real combined services and no fabricated department requirement
+  ---
+  duration_ms: 17.684862
+  type: 'test'
+  ...
+# Subtest: diagnostic institution does not depend on wards or clinical consultation
+ok 64 - diagnostic institution does not depend on wards or clinical consultation
+  ---
+  duration_ms: 8.724447
+  type: 'test'
+  ...
+# Subtest: a draft appointment grants no workspace; workforce approval grants context without privileges
+ok 65 - a draft appointment grants no workspace; workforce approval grants context without privileges
+  ---
+  duration_ms: 52.103939
+  type: 'test'
+  ...
+# Subtest: multiple approved appointments expose only that person's actual scopes
+ok 66 - multiple approved appointments expose only that person's actual scopes
+  ---
+  duration_ms: 16.834799
+  type: 'test'
+  ...
+# Subtest: future, expired, ended and unavailable appointments do not open workspaces
+ok 67 - future, expired, ended and unavailable appointments do not open workspaces
+  ---
+  duration_ms: 18.589698
+  type: 'test'
+  ...
+# Subtest: invalid dates, duplicate overlapping appointments and missing supervisors are rejected
+ok 68 - invalid dates, duplicate overlapping appointments and missing supervisors are rejected
+  ---
+  duration_ms: 19.999649
+  type: 'test'
+  ...
+# Subtest: professional decision is separate and remains action-specific
+ok 69 - professional decision is separate and remains action-specific
+  ---
+  duration_ms: 11.573918
+  type: 'test'
+  ...
+# Subtest: ending an appointment cannot discard unresolved owned work
+ok 70 - ending an appointment cannot discard unresolved owned work
+  ---
+  duration_ms: 11.080914
+  type: 'test'
+  ...
+# Subtest: institution-scoped identifiers cannot mutate another institution
+ok 71 - institution-scoped identifiers cannot mutate another institution
+  ---
+  duration_ms: 0.986999
+  type: 'test'
+  ...
+# Subtest: workforce cannot be assigned to an external-provider arrangement
+ok 72 - workforce cannot be assigned to an external-provider arrangement
+  ---
+  duration_ms: 22.554079
+  type: 'test'
+  ...
+# Subtest: department creation never activates services or grants appointments
+ok 73 - department creation never activates services or grants appointments
+  ---
+  duration_ms: 0.811069
+  type: 'test'
+  ...
+# Subtest: returned appointment can be revised without losing the decision or granting early access
+ok 74 - returned appointment can be revised without losing the decision or granting early access
+  ---
+  duration_ms: 6.593279
+  type: 'test'
+  ...
+# Subtest: new service remains unactivated and existing approved appointments cannot be overwritten
+ok 75 - new service remains unactivated and existing approved appointments cannot be overwritten
+  ---
+  duration_ms: 1.626628
+  type: 'test'
+  ...
+1..75
+# tests 75
+# suites 0
+# pass 75
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2096.516877

@@ -4,8 +4,8 @@ import { PostHogPageviews } from "@/lib/observability/pageviews";
 import { connection } from "next/server";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "MedAPP FacilityOS",
-  description: "Facility clinical workspace",
+  title: "Medryon",
+  description: "Medryon hospital workspace for web and tablet",
   robots: { index: false, follow: false },
 };
 export default async function RootLayout({

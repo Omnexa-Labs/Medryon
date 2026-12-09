@@ -1,0 +1,76 @@
+   Compiling facilityos-core v0.1.0 (/home/kcapocheers/Desktop/FacilityOS/backend/services/facilityos_core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4m 55s
+     Running tests/care_transfers.rs (target/debug/build/facilityos-core/d6224bf5753ddc30/out/care_transfers-d6224bf5753ddc30)
+
+running 6 tests
+test acceptance_rechecks_destination_service_and_pending_work_privileges ... ok
+test corrected_result_after_transfer_routes_to_current_service_and_retains_versions ... ok
+test cross_service_acceptance_moves_owned_work_once_and_preserves_requester ... ok
+test new_documentation_after_offer_blocks_acceptance_without_orphaning_it ... ok
+test refusal_retains_sender_and_is_recoverable_without_granting_chart_access ... ok
+test unavailable_destination_and_foreign_facility_receiver_are_refused ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.62s
+
+     Running tests/clinical_journey.rs (target/debug/build/facilityos-core/0188b633bbd764ab/out/clinical_journey-0188b633bbd764ab)
+
+running 22 tests
+test chart_loads_one_visit_and_pages_older_visits ... ok
+test complete_requires_signed_docs_and_preserves_amendment ... ok
+test completed_tasks_do_not_keep_a_transferred_chart_or_receipt_visible ... ok
+test cross_patient_amendment_cannot_create_chart_record ... ok
+test eligibility_is_rechecked_after_lock_wait_before_effect ... ok
+test exact_payload_idempotency_and_version_conflict ... ok
+test handoff_atomic_owner_change_and_stale_offer ... ok
+test handoff_does_not_orphan_unfinished_documentation ... ok
+test postgres_concurrent_duplicate_patient_has_one_effect ... ok
+test postgres_sign_intent_race_issues_once ... ok
+test receipt_requires_original_visit_scope_even_with_another_visit ... ok
+test roster_pages_and_filters_by_service ... ok
+test scope_filters_direct_chart_and_operation_replay ... ok
+test selected_visit_must_be_authorized_for_the_same_patient ... ok
+test sign_finalization_rejects_changed_review_context_credential ... ok
+test sign_finalization_rejects_changed_review_context_draft ... ok
+test sign_finalization_rejects_changed_review_context_observation ... ok
+test signed_receipt_recovers_when_the_signer_is_unavailable ... ok
+test signer_io_outside_transaction_and_final_revocation ... ok
+test signing_review_binds_institutional_approval_and_key ... ok
+test task_retry_and_receipt_follow_current_owner ... ok
+test unlinked_walkin_to_signed_outcome_and_owned_followup ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.92s
+
+     Running tests/contract.rs (target/debug/build/facilityos-core/a23bad0c3fa0bdb4/out/contract-a23bad0c3fa0bdb4)
+
+running 3 tests
+test every_openapi_operation_is_routed ... ok
+test the_committed_document_is_canonical ... ok
+test the_route_inventory_is_real_and_equals_the_contract ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.46s
+
+     Running tests/migrate.rs (target/debug/build/facilityos-core/d587fcf52131cb10/out/migrate-d587fcf52131cb10)
+
+running 3 tests
+test applies_heads_once_and_refuses_unknown_states ... ok
+test the_chain_preserves_the_alembic_revision_history ... ok
+test upgrades_legacy_databases_like_the_alembic_chain ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.90s
+
+     Running tests/orders_laboratory.rs (target/debug/build/facilityos-core/e7e2168957be73a0/out/orders_laboratory-e7e2168957be73a0)
+
+running 10 tests
+test accepted_coverage_carries_orders_and_unreviewed_results ... ok
+test amendment_creates_a_new_obligation ... ok
+test critical_result_is_raised_at_once_and_can_be_taken_over ... ok
+test handoff_carries_orders_and_unreviewed_results ... ok
+test laboratory_and_collection_are_limited_by_service ... ok
+test laboratory_finds_reported_orders_to_amend ... ok
+test order_to_verified_result_and_closed_review ... ok
+test orders_api_contract ... ok
+test rejected_specimen_returns_to_collection_and_cancel_rules ... ok
+test unacknowledged_result_escalates_after_the_configured_time ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.35s
+

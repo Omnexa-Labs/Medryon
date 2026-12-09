@@ -1,9 +1,15 @@
-FACILITYOS CLINICAL CORE (RUST)
+MEDRYON CLINICAL CORE (RUST / AXUM)
 
-The Rust/Axum implementation of the FacilityOS core API and worker. It replaces the
-Python service in backend/services/facilityos_service without changing the databases,
-the HTTP contract or the clinical rules. Architecture and decisions:
-docs/architecture/0002_RUST_CORE.txt.
+The current Medryon core API and worker, implemented in Rust/Axum. It preserves the
+historical database and HTTP contract baseline and adds governed Rust-owned changes.
+backend/services/facilityos_service is the frozen Python reference. Current decisions:
+docs/architecture/0006_RUST_OPERATIONAL_TOOLING.txt and
+docs/architecture/0007_CARE_RESPONSIBILITY_TRANSFERS.txt. Start with README.md and
+docs/IMPLEMENTATION_STATUS.txt at the repository root for current product scope.
+The source directory, binaries and FACILITYOS_* settings retain compatibility names.
+Cargo currently uses edition 2021 and declares rust-version 1.85; no edition upgrade
+is implied by the product rename. MedMD agents are deferred; new Medryon backend
+work belongs here in Rust, not in the frozen Python reference.
 
 Layout
 
@@ -14,20 +20,23 @@ Layout
   src/api             Axum routes (the executable route inventory), extractors, middleware
   src/bin             facilityos-api, facilityos-worker, facilityos-migrate, facilityos-bootstrap,
                       facilityos-seed-demo (synthetic fixture), facilityos-contract (contract tooling)
-  schema              frozen head snapshots (fos_control_0003 / fos_tenant_0013) and, in
+  schema              frozen head snapshots (fos_control_0003 / fos_tenant_0014) and, in
                       schema/chain, the frozen SQL of every revision of the preserved history
-  tests               integration suites ported from the Python tests, plus Python parity checks
+  tests               Rust integration suites, reference parity and additive Rust capabilities
 
 Configuration
 
-The same FACILITYOS_* variables as the Python service (see ../facilityos_service/.env.example).
+Use the retained FACILITYOS_* variables (.env.example in this directory for direct
+Rust execution; root .env.example for Compose). Copy the appropriate template to
+private .env, configure its empty values and keep credentials out of Git.
 SQLAlchemy URLs (postgresql+asyncpg://) are accepted. Additional runtime settings:
 FACILITYOS_BIND (default 0.0.0.0:8021), FACILITYOS_REQUEST_TIMEOUT_SECONDS (30),
 FACILITYOS_CONTROL_POOL_SIZE (10) and FACILITYOS_TENANT_POOL_SIZE (5 per authority).
 
-Commands (from this directory)
+Commands (from this directory; the built binaries are in target/release)
 
   cargo build --release --locked --bins
+  export PATH="$PWD/target/release:$PATH"
   facilityos-migrate --store control
   facilityos-migrate --store tenant --authority <operator-configured authority>
   facilityos-bootstrap --authority ... --facility <UUID> --admin-subject <UUID> \
@@ -53,7 +62,7 @@ in schema/chain and regenerate the head snapshot; never edit an existing revisio
       prints no token. Not shipped in the container image. Synthetic tokens and
       eligibility dates are fixtures, not workforce authentication or eligibility.
   facilityos-contract --root REPOSITORY_ROOT [--check]
-      Verifies that the committed OpenAPI document and the route inventory are the same
+      Verifies that the frozen OpenAPI baseline plus Rust extensions and route inventory are the same
       set of operations, keeps the document canonical and generates the TypeScript types
       (make contracts / make contracts-check). No database or network.
 
@@ -67,8 +76,8 @@ Never point it at a clinical database. Lint: cargo fmt --check; cargo clippy -- 
 
 Container
 
-  docker build -f backend/services/facilityos_core/Dockerfile -t facilityos/core-rs:local .
+  docker build -f backend/services/facilityos_core/Dockerfile -t medryon/core:local .
 
 Run from the repository root. One image holds all four binaries (non-root, uid 10001).
-The Compose override infra/docker/compose.rust.yml swaps the API and worker to this image
-(make app-up-rust). Never run the Python and Rust writers against one deployment at once.
+Base Compose (infra/docker/compose.yml) uses this Rust image for API and worker
+(make app-up). compose.rust.yml and make app-up-rust remain compatibility aliases. Never run the Python and Rust writers against one deployment at once.

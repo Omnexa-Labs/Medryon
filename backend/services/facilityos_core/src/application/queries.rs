@@ -332,11 +332,37 @@ pub async fn work(ws: &Workspace, after: Option<&str>, limit: usize) -> AppResul
             ("status", "offered".to_sql()),
         ])
         .await?;
+    let outgoing = uow.outgoing_handoffs(&member).await?;
+    let mut incoming_items = Vec::new();
+    let mut outgoing_items = Vec::new();
+    for (records, items) in [
+        (&handoffs, &mut incoming_items),
+        (&outgoing, &mut outgoing_items),
+    ] {
+        for handoff in records {
+            let scope: Scope = uow.get(&handoff.scope_id).await?;
+            if scope.ended_at.is_some()
+                || scope.holder_id != handoff.sender_id
+                || (handoff.status == "offered" && scope.version != handoff.scope_version)
+            {
+                continue;
+            }
+            let patient: Patient = uow.get(&handoff.patient_id).await?;
+            let sender: Membership = uow.get(&handoff.sender_id).await?;
+            let receiver: Membership = uow.get(&handoff.receiver_id).await?;
+            let mut item = public(handoff);
+            item["patient"] = json!({"display_name": patient.display_name, "mrn": patient.mrn});
+            item["sender_name"] = json!(sender.display_name);
+            item["receiver_name"] = json!(receiver.display_name);
+            items.push(item);
+        }
+    }
     uow.commit().await?;
     let next = (rows.len() > limit).then(|| rows[limit - 1].id.clone());
     Ok(json!({
         "items": rows.iter().take(limit).map(public).collect::<Vec<_>>(),
-        "handoffs": handoffs.iter().map(public).collect::<Vec<_>>(),
+        "handoffs": incoming_items,
+        "outgoing_handoffs": outgoing_items,
         "next_cursor": next,
     }))
 }

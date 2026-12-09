@@ -30,7 +30,7 @@ use crate::infrastructure::db::Uow;
 use crate::services::Services;
 
 pub const CONTROL_HEAD: &str = "fos_control_0003";
-pub const TENANT_HEAD: &str = "fos_tenant_0013";
+pub const TENANT_HEAD: &str = "fos_tenant_0014";
 /// Bodies above this are refused; the BFF forwards at most 64 KiB.
 pub const MAX_BODY_BYTES: usize = 1 << 20;
 const REQUEST_ID: &str = "x-request-id";

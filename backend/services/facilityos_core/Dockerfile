@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
-# FacilityOS clinical core (Rust). Build from the repository root:
-#   docker build -f backend/services/facilityos_core/Dockerfile -t facilityos/core-rs:local .
+# Medryon clinical core (Rust/Axum). Build from the repository root:
+#   docker build -f backend/services/facilityos_core/Dockerfile -t medryon/core:local .
 # The API, worker, migrate and bootstrap binaries share this image. No signing key or
 # environment file is copied into it; mount the institutional key into the API only.
 ARG RUST_IMAGE=rust:1-slim-bookworm

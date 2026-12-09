@@ -90,7 +90,7 @@ export function Administration({
   return (
     <div className="app-shell">
       <header className="topbar">
-        <strong className="brand">MedAPP FacilityOS</strong>
+        <strong className="brand">Medryon</strong>
         <span className="facility-name">
           {config?.facility.display_name ?? identity.context!.label}
         </span>
@@ -143,7 +143,7 @@ export function Administration({
                   <h2>Overdue work raised to services</h2>
                   {!timersRunning ? (
                     <p className="chart-warning" role="alert">
-                      The FacilityOS worker is not running. Duty expiry and
+                      The Medryon worker is not running. Duty expiry and
                       escalation of overdue work have stopped. Ask the operator
                       to restart it.
                     </p>

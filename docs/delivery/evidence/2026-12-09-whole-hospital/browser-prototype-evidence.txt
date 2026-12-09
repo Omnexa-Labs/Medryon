@@ -1,0 +1,219 @@
+9 December 2026 — UI interactions, synthetic data only
+Completed laboratory request: requester submission; named analytical acceptance; specimen receipt; quality checks; report release; separate clinical review; follow-up resolved.
+WORK-001 · Synthetic diagnostic follow-up
+Synthetic Avery Patient · SYN-102
+Reported · Synthetic data
+Resolved
+
+Synthetic investigation to demonstrate named laboratory acceptance and clinical review. No real patient information.
+
+Requesting owner
+Dr Morgan Reed
+Current step owner
+Dr Morgan Reed
+Care responsibility
+Retained by the episode owner; a service request does not transfer it
+1
+Submit request
+Dr Morgan Reed
+Recorded
+2
+Accept service duty
+Avery Shah
+Recorded
+3
+Record specimen receipt
+Avery Shah
+Recorded
+4
+Record analytical checks
+Avery Shah
+Recorded
+5
+Release report version
+Avery Shah
+Recorded
+6
+Record clinical review
+Dr Morgan Reed
+Recorded
+7
+Resolve follow-up
+Dr Morgan Reed
+Recorded
+Evidence versions (7)
+Version 1 · Submit requestDr Morgan Reed
+
+SYN-REQUEST-1: scoped synthetic diagnostic question; requester retains care.
+
+Version 2 · Accept service dutyAvery Shah
+
+SYN-LAB-1: Accept service duty completed with synthetic source and identity references; no real measurements.
+
+Version 3 · Record specimen receiptAvery Shah
+
+SYN-LAB-1: Record specimen receipt completed with synthetic source and identity references; no real measurements.
+
+Version 4 · Record analytical checksAvery Shah
+
+SYN-LAB-1: Record analytical checks completed with synthetic source and identity references; no real measurements.
+
+Version 5 · Release report versionAvery Shah
+
+SYN-LAB-1: Release report version completed with synthetic source and identity references; no real measurements.
+
+Version 6 · Record clinical reviewDr Morgan Reed
+
+SYN-REVIEW-1: Record clinical review recorded; current owner retains any separate episode duties.
+
+Version 7 · Resolve follow-upDr Morgan Reed
+
+SYN-REVIEW-1: Resolve follow-up recorded; current owner retains any separate episode duties.
+
+Decision history (8)
+
+Local prototype state only. No legal signature, clinical order, financial transaction, external delivery or scientific computation is performed.
+
+Medication revision after fix:
+WORK-003 · Synthetic revision verification
+Synthetic Avery Patient · SYN-102
+Reported · Synthetic data
+Revised draft
+
+SYN-MED-3 corrected synthetic schedule reference, awaiting original prescriber reconfirmation.
+
+Requesting owner
+Dr Morgan Reed
+Current step owner
+Dr Morgan Reed
+Care responsibility
+Retained by the episode owner; a service request does not transfer it
+1
+Confirm order version
+Dr Morgan Reed
+2
+Record pharmacy review
+Riley Chen
+3
+Record supply
+Riley Chen
+4
+Record administration
+Noah Blake
+5
+Record monitoring review
+Dr Morgan Reed
+Confirm order version
+
+Synthetic medicine, formulation, dose, route, schedule, indication and safety-review evidence
+
+Decision evidence
+I reviewed the original context, evidence and this version. This is a simulated decision.
+Confirm order version
+Record uncertain outcome
+Evidence versions (1)
+Version 1 · Confirm order versionDr Morgan Reed
+
+SYN-MED-3 original synthetic formulation, schedule and safety evidence.
+
+Decision history (6)
+
+Local prototype state only. No legal signature, clinical order, financial transaction, external delivery or scientific computation is performed.
+
+Corrected medicines loop complete:
+WORK-003 · Synthetic revision verification
+Synthetic Avery Patient · SYN-102
+Reported · Synthetic data
+Resolved
+
+SYN-MED-3 corrected synthetic schedule reference, awaiting original prescriber reconfirmation.
+
+Requesting owner
+Dr Morgan Reed
+Current step owner
+Dr Morgan Reed
+Care responsibility
+Retained by the episode owner; a service request does not transfer it
+1
+Confirm order version
+Dr Morgan Reed
+Recorded
+2
+Record pharmacy review
+Riley Chen
+Recorded
+3
+Record supply
+Riley Chen
+Recorded
+4
+Record administration
+Noah Blake
+Recorded
+5
+Record monitoring review
+Dr Morgan Reed
+Recorded
+Evidence versions (6)
+Version 1 · Confirm order versionDr Morgan Reed
+
+SYN-MED-3 original synthetic formulation, schedule and safety evidence.
+
+Version 2 · Confirm order versionDr Morgan Reed
+
+SYN-MED-3 current corrected version reviewed again by its original prescriber; synthetic only.
+
+Version 3 · Record pharmacy reviewRiley Chen
+
+SYN-PHARM-3 Record pharmacy review against reconfirmed current version and synthetic stock reference.
+
+Version 4 · Record supplyRiley Chen
+
+SYN-PHARM-3 Record supply against reconfirmed current version and synthetic stock reference.
+
+Version 5 · Record administrationNoah Blake
+
+SYN-ADMIN-3: synthetic administration outcome recorded by the allocated nursing appointment with original identity and order version.
+
+Version 6 · Record monitoring reviewDr Morgan Reed
+
+SYN-MONITOR-3: synthetic monitoring and reconciliation reviewed; this medicines loop is complete.
+
+Decision history (11)
+
+Local prototype state only. No legal signature, clinical order, financial transaction, external delivery or scientific computation is performed.
+
+Assigned care context checks after assessment confirmation:
+[
+  {
+    "context": "Synthetic Avery Patient · SYN-102Reported · Clinical careAllergies: not recorded — review required",
+    "contextBottom": 136,
+    "contextTop": 88,
+    "headerBottom": 88,
+    "height": 1000,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "context": "Synthetic Avery Patient · SYN-102Reported · Clinical careAllergies: not recorded — review required",
+    "contextBottom": 172,
+    "contextTop": 100.5,
+    "headerBottom": 64,
+    "height": 1024,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "context": "Synthetic Avery Patient · SYN-102Reported · Clinical careAllergies: not recorded — review required",
+    "contextBottom": 156.5,
+    "contextTop": 108.5,
+    "headerBottom": 72,
+    "height": 768,
+    "scrollWidth": 1009,
+    "width": 1024
+  }
+]
+
+DRAFT RECOVERY: typed an unsigned SYN-102 Morgan assessment, returned to My allocated work, reopened the same patient and reloaded the page. Original draft, author workspace and SYN-102 context remained visible.
+
+EDUCATION WORKFLOW: WORK-004 created by Drew Sage with independent reviewer Dr Cameron Wells. Submission changed current step owner to Cameron and left author unable to approve. Cameron actual assigned workspace showed this item and no patient chart. Separate approval returned the next step to Drew. Debrief resolved 3/3 stages, preserving 3 authored evidence versions and 4 history entries. No engine or MedMD execution.

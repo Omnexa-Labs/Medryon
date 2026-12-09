@@ -42,6 +42,7 @@ pub fn parse_input(action: &str, payload: &Value) -> AppResult<(&'static str, Op
         "task.complete" => with!("task.complete", EvidenceInput),
         "handoff.offer" => with!("handoff.offer", HandoffInput),
         "handoff.accept" => bare!("handoff.accept"),
+        "handoff.decline" => with!("handoff.decline", ReasonInput),
         "observation.record" => with!("observation.record", ObservationInput),
         "note.edit" => with!("note.edit", NoteInput),
         "note.update" => with!("note.update", EditNoteInput),

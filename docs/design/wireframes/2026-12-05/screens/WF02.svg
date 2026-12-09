@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title description"><title id="title">WF02 Your assigned workspaces</title><desc id="description">Only explicit active appointments appear. A single appointment opens directly. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF02 / Entry</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Your assigned workspaces</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="1152" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="46" y="126" font-size="14" fill="#29332e" font-weight="600">Staff access</text>
+<text x="46" y="146" font-size="11" fill="#65736b" font-weight="400">Entry · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Existing authorised appointments</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Enter selected workspace</text>
+<text x="48" y="209" font-size="22" fill="#29332e" font-weight="600">Your assigned workspaces</text>
+<rect x="48" y="271" width="1104" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="48" y="271" width="1104" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="64" y="296" font-size="14" fill="#29332e" font-weight="600">Active appointments in this design fixture</text>
+<rect x="68" y="330" width="1064" height="77" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="86" y="357" font-size="17" fill="#29332e" font-weight="600">Institution administration</text>
+<text x="86" y="383" font-size="12" fill="#65736b" font-weight="400">Administrative appointment · Active</text>
+<rect x="962" y="347" width="150" height="40" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="974" y="369" font-size="12" fill="#29332e" font-weight="400">Enter workspace</text>
+<rect x="68" y="422" width="1064" height="77" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="86" y="449" font-size="17" fill="#29332e" font-weight="600">Assigned clinical service</text>
+<text x="86" y="475" font-size="12" fill="#65736b" font-weight="400">Professional appointment · Active</text>
+<rect x="962" y="439" width="150" height="40" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="974" y="461" font-size="12" fill="#29332e" font-weight="400">Enter workspace</text>
+<rect x="68" y="514" width="1064" height="77" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="86" y="541" font-size="17" fill="#29332e" font-weight="600">Assigned diagnostic service</text>
+<text x="86" y="567" font-size="12" fill="#65736b" font-weight="400">Reporting appointment · Active</text>
+<rect x="962" y="531" width="150" height="40" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="974" y="553" font-size="12" fill="#29332e" font-weight="400">Enter workspace</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Only explicit active appointments appear. A single appointment opens directly.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF03: Administration appointment · WF08: Clinical appointment · WF15: Diagnostic appointment</text>
+</g></svg>

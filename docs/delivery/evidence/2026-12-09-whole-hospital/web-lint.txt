@@ -1,0 +1,9 @@
+npm notice run facilityos_web@0.1.0 lint
+npm notice run eslint .
+
+/home/kcapocheers/Desktop/FacilityOS/frontend/facilityos_web/tests/observability-sdk.test.ts
+  99:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+✖ 1 problem (0 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+

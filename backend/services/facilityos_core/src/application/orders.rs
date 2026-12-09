@@ -56,13 +56,49 @@ pub async fn transfer_work(
 ) -> AppResult<()> {
     let facility = c.actor.facility_id.clone();
     let (orders, reviews) = open_work(&mut c.uow, &facility, sender_id, visit_id).await?;
+    let receiver: Membership = c.load(receiver_id).await?;
     for mut order in orders {
         order.owner_id = receiver_id.into();
         c.change(&mut order).await?;
     }
     for mut review in reviews {
         review.owner_id = receiver_id.into();
+        review.service = receiver.service.clone();
         c.change(&mut review).await?;
+        move_escalation(c, SUBJECT, &review.id, &receiver).await?;
+    }
+    Ok(())
+}
+
+/// Keep an unresolved alert visible in the service that now owns the work.
+/// Earlier acknowledgements and escalation evidence remain intact.
+pub async fn move_escalation(
+    c: &mut Context<'_>,
+    kind: &str,
+    id: &str,
+    receiver: &Membership,
+) -> AppResult<()> {
+    let alerts: Vec<Escalation> = c
+        .uow
+        .find(&[
+            ("subject_kind", kind.to_sql()),
+            ("subject_id", id.to_sql()),
+            ("status", "open".to_sql()),
+        ])
+        .await?;
+    for mut alert in alerts {
+        if alert.service != receiver.service {
+            alert.service = receiver.service.clone();
+            c.change(&mut alert).await?;
+            announce(
+                &mut c.uow,
+                &alert,
+                std::slice::from_ref(&receiver.id),
+                c.at,
+                "responsibility_transferred",
+            )
+            .await?;
+        }
     }
     Ok(())
 }
@@ -200,12 +236,15 @@ pub async fn create_review(
             settle(c, SUBJECT, &previous.id, "result_amended").await?;
         }
     }
-    // Responsibility may have moved since the order was reported; the current holder owns it.
+    // Follow the visit's current accountable service after an accepted transfer.
+    // A historical requesting service or an unrelated concurrent scope must not
+    // select the recipient of a new result version.
+    let visit: Visit = c.load(&order.visit_id).await?;
     let scopes: Vec<Scope> = c
         .uow
         .find(&[
             ("visit_id", order.visit_id.to_sql()),
-            ("service", order.requester_service.to_sql()),
+            ("service", visit.service.to_sql()),
             ("ended_at", null()),
         ])
         .await?;
@@ -213,6 +252,7 @@ pub async fn create_review(
         .first()
         .map(|s| s.holder_id.clone())
         .unwrap_or_else(|| order.owner_id.clone());
+    let owner: Membership = c.load(&owner_id).await?;
     let review = ResultReview {
         facility_id: order.facility_id.clone(),
         patient_id: order.patient_id.clone(),
@@ -222,7 +262,7 @@ pub async fn create_review(
         result_revision: result.revision,
         critical: result.critical,
         owner_id,
-        service: order.requester_service.clone(),
+        service: owner.service.clone(),
         created_at: c.at,
         ..Default::default()
     };

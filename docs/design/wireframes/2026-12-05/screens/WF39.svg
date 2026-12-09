@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title description"><title id="title">WF39 Working access has changed</title><desc id="description">Revocation hides protected content. Recovery cannot bypass expired or removed privileges. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF39 / Continuity</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Working access has changed</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="1152" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="46" y="126" font-size="14" fill="#29332e" font-weight="600">Staff access and recovery</text>
+<text x="46" y="146" font-size="11" fill="#65736b" font-weight="400">Access requires a current authorised assignment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Staff session</text>
+<rect x="932" y="183" width="220" height="49.599999999999994" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Contact authorised service</text>
+<text x="944" y="222.04" font-size="12" fill="#ffffff" font-weight="400">support</text>
+<text x="48" y="209" font-size="22" fill="#29332e" font-weight="600">Working access has changed</text>
+<rect x="158" y="271" width="884" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="158" y="271" width="884" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="174" y="296" font-size="14" fill="#29332e" font-weight="600">Assigned workspace access</text>
+<text x="186" y="359" font-size="24" fill="#29332e" font-weight="600">This working context is unavailable</text>
+<text x="186" y="403" font-size="15" fill="#65736b" font-weight="400">Restricted content is hidden. Protected drafts and outstanding duties require authorised</text>
+<text x="186" y="424.3" font-size="15" fill="#65736b" font-weight="400">recovery or reassignment.</text>
+<rect x="186" y="516" width="270" height="52.4" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="198" y="539" font-size="13" fill="#29332e" font-weight="400">Contact authorised service</text>
+<text x="198" y="557.46" font-size="13" fill="#29332e" font-weight="400">support</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Revocation hides protected content. Recovery cannot bypass expired or removed privileges.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF35: Authorised recovery / reassignment process · WF02: Other still-authorised appointments, if any</text>
+</g></svg>

@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 1259" width="1440" height="1259" role="img" aria-labelledby="title description"><title id="title">Procedure planning → resource coordination → receiving capacity → handover</title><desc id="description">Connected screen overview; full-size individual screens are stored alongside this board.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="1259" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="35" font-size="23" fill="#29332e" font-weight="600">Medryon · connected wireframe overview</text>
+<text x="24" y="72" font-size="17" fill="#65736b" font-weight="400">Procedure planning → resource coordination → receiving capacity → handover</text>
+<text x="24" y="100" font-size="13" fill="#65736b" font-weight="400">Read screen connections in the notes below each view. Individual drawings retain full-size text.</text>
+<svg x="24" y="125" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF19-title WF19-description"><title id="WF19-title">WF19 Procedure case planning</title><desc id="WF19-description">Procedure planning has separate clinical, anaesthetic, resource and scientific responsibilities. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF19 / Procedural care</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Procedure case planning</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<text x="44" y="264" font-size="12" fill="#65736b" font-weight="400">Case work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Readiness</text>
+<rect x="24" y="353" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="353" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="374" font-size="12" fill="#17573e" font-weight="600">Procedure plans</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Follow-up</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Handover</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned procedural service</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Procedural care · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Procedural / anaesthetic</text>
+<text x="932" y="140.62" font-size="11" fill="#65736b" font-weight="400">professional</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Record planning decision</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Procedure case planning</text>
+<rect x="228" y="271" width="924" height="78" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<text x="244" y="299" font-size="16" fill="#29332e" font-weight="600">Patient A · SYN-001</text>
+<text x="244" y="324" font-size="12" fill="#65736b" font-weight="400">Synthetic patient · original episode · assigned care scope</text>
+<text x="244" y="339" font-size="12" fill="#29332e" font-weight="400">Allergies: not recorded — review required</text>
+<text x="232" y="382" font-size="12" fill="#17573e" font-weight="600">Current work</text>
+<path d="M228 394L333 394" fill="none" stroke="#17573e" stroke-width="3"/>
+<text x="360" y="382" font-size="12" fill="#65736b" font-weight="400">Evidence</text>
+<text x="488" y="382" font-size="12" fill="#65736b" font-weight="400">History</text>
+<path d="M228 397L1152 397" fill="none" stroke="#cdd4cf" />
+<rect x="228" y="413" width="656" height="327" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="413" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="438" font-size="14" fill="#29332e" font-weight="600">Current work</text>
+<text x="244" y="476" font-size="12" fill="#29332e" font-weight="600">Indication and assessment</text>
+<rect x="244" y="488" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="511" font-size="12" fill="#65736b" font-weight="400">Case scope and accountable professionals</text>
+<text x="244" y="544.75" font-size="12" fill="#29332e" font-weight="600">Readiness and consent evidence</text>
+<rect x="244" y="556.75" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="579.75" font-size="12" fill="#65736b" font-weight="400">Required local assessment and review</text>
+<text x="244" y="613.5" font-size="12" fill="#29332e" font-weight="600">Planning evidence</text>
+<rect x="244" y="625.5" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="648.5" font-size="12" fill="#65736b" font-weight="400">Source imaging, relevant reports and options</text>
+<text x="244" y="682.25" font-size="12" fill="#29332e" font-weight="600">Requested resources</text>
+<rect x="244" y="694.25" width="624" height="39" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="717.25" font-size="12" fill="#65736b" font-weight="400">Staff, procedure space, supplies and recovery</text>
+<rect x="904" y="413" width="248" height="327" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="413" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="438" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="472" font-size="11" fill="#65736b" font-weight="400">Planning tool</text>
+<text x="920" y="492" font-size="12" fill="#29332e" font-weight="400">Approved intended use only</text>
+<text x="920" y="561" font-size="11" fill="#65736b" font-weight="400">Clinical decision</text>
+<text x="920" y="581" font-size="12" fill="#29332e" font-weight="400">Separate from simulation</text>
+<text x="920" y="598.04" font-size="12" fill="#29332e" font-weight="400">outcome</text>
+<text x="920" y="650" font-size="11" fill="#65736b" font-weight="400">Urgent care</text>
+<text x="920" y="670" font-size="12" fill="#29332e" font-weight="400">Independent of optional compute</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Procedure planning has separate clinical, anaesthetic, resource and scientific responsibilities.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF20: Request theatre / procedure coordination · WF29: Open approved planning tool · WF22: Prepare recovery / ward handover</text>
+</g></svg>
+<text x="29" y="663" font-size="15" fill="#29332e" font-weight="600">WF19 · Procedure case planning</text>
+<svg x="738" y="125" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF20-title WF20-description"><title id="WF20-title">WF20 Theatre &amp; procedure coordination</title><desc id="WF20-description">Scheduling does not authorise an intervention or prove its completion. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF20 / Procedural care</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Theatre &amp; procedure coordination</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<text x="44" y="264" font-size="12" fill="#65736b" font-weight="400">Procedure lists</text>
+<rect x="24" y="298" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="298" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="319" font-size="12" fill="#17573e" font-weight="600">Readiness</text>
+<text x="44" y="374" font-size="12" fill="#65736b" font-weight="400">Capacity &amp; resources</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Exceptions</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">History</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned procedure-service coordination</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Procedural care · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Theatre / service coordinator</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Review case readiness</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Theatre &amp; procedure coordination</text>
+<rect x="228" y="271" width="656" height="410" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Worklist</text>
+<rect x="228" y="311" width="656" height="38" rx="0" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="242" y="334" font-size="11" fill="#65736b" font-weight="600">Dependency</text>
+<text x="530.64" y="334" font-size="11" fill="#65736b" font-weight="600">Responsible team</text>
+<text x="720.88" y="334" font-size="11" fill="#65736b" font-weight="600">State</text>
+<text x="242" y="375" font-size="12" fill="#29332e" font-weight="600">Clinical readiness</text>
+<text x="530.64" y="375" font-size="12" fill="#65736b" font-weight="400">Procedural / anaesthetic</text>
+<text x="530.64" y="392.04" font-size="12" fill="#65736b" font-weight="400">teams</text>
+<text x="720.88" y="375" font-size="12" fill="#65736b" font-weight="400">Review required</text>
+<path d="M228 430.75L884 430.75" fill="none" stroke="#cdd4cf" />
+<text x="242" y="455.75" font-size="12" fill="#29332e" font-weight="600">Staff and room</text>
+<text x="530.64" y="455.75" font-size="12" fill="#65736b" font-weight="400">Duty / capacity owners</text>
+<text x="720.88" y="455.75" font-size="12" fill="#65736b" font-weight="400">Confirmation pending</text>
+<path d="M228 511.5L884 511.5" fill="none" stroke="#cdd4cf" />
+<text x="242" y="536.5" font-size="12" fill="#29332e" font-weight="600">Equipment and sterile supply</text>
+<text x="530.64" y="536.5" font-size="12" fill="#65736b" font-weight="400">Support services</text>
+<text x="720.88" y="536.5" font-size="12" fill="#65736b" font-weight="400">Traceability required</text>
+<path d="M228 592.25L884 592.25" fill="none" stroke="#cdd4cf" />
+<text x="242" y="617.25" font-size="12" fill="#29332e" font-weight="600">Recovery destination</text>
+<text x="530.64" y="617.25" font-size="12" fill="#65736b" font-weight="400">Receiving service</text>
+<text x="720.88" y="617.25" font-size="12" fill="#65736b" font-weight="400">Acceptance pending</text>
+<path d="M228 673L884 673" fill="none" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Booking</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Not proof of procedure</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Unmet prerequisite</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Named owner and escalation</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Change</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">Reason and downstream</text>
+<text x="920" y="641.1266666666668" font-size="13" fill="#29332e" font-weight="400">reconciliation</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Scheduling does not authorise an intervention or prove its completion.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF19: Return clinical readiness issue · WF24: Resolve resource dependency · WF21: Coordinate recovery / ward capacity</text>
+</g></svg>
+<text x="743" y="663" font-size="15" fill="#29332e" font-weight="600">WF20 · Theatre &amp; procedure coordination</text>
+<svg x="24" y="687" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF21-title WF21-description"><title id="WF21-title">WF21 Ward &amp; bed coordination</title><desc id="WF21-description">Capacity, arrival and clinical receipt are different facts. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF21 / Inpatient care</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Ward &amp; bed coordination</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<rect x="24" y="243" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="243" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="264" font-size="12" fill="#17573e" font-weight="600">Admissions &amp;</text>
+<text x="44" y="281.04" font-size="12" fill="#17573e" font-weight="600">transfers</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Capacity</text>
+<text x="44" y="374" font-size="12" fill="#65736b" font-weight="400">Arrival &amp; receipt</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Discharge</text>
+<text x="44" y="446.04" font-size="12" fill="#65736b" font-weight="400">coordination</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">Exceptions</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Assigned care-flow service</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Inpatient care · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Bed / ward coordinator</text>
+<rect x="932" y="183" width="220" height="40" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Review allocation request</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Ward &amp; bed coordination</text>
+<rect x="228" y="271" width="656" height="410" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Worklist</text>
+<rect x="228" y="311" width="656" height="38" rx="0" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="242" y="334" font-size="11" fill="#65736b" font-weight="600">Request / location</text>
+<text x="530.64" y="334" font-size="11" fill="#65736b" font-weight="600">Responsible owner</text>
+<text x="720.88" y="334" font-size="11" fill="#65736b" font-weight="600">State</text>
+<text x="242" y="375" font-size="12" fill="#29332e" font-weight="600">Admission request A</text>
+<text x="530.64" y="375" font-size="12" fill="#65736b" font-weight="400">Receiving clinical team</text>
+<text x="720.88" y="375" font-size="12" fill="#65736b" font-weight="400">Acceptance required</text>
+<path d="M228 430.75L884 430.75" fill="none" stroke="#cdd4cf" />
+<text x="242" y="455.75" font-size="12" fill="#29332e" font-weight="600">Suitable bed / location</text>
+<text x="530.64" y="455.75" font-size="12" fill="#65736b" font-weight="400">Capacity coordinator</text>
+<text x="720.88" y="455.75" font-size="12" fill="#65736b" font-weight="400">Check readiness</text>
+<path d="M228 511.5L884 511.5" fill="none" stroke="#cdd4cf" />
+<text x="242" y="536.5" font-size="12" fill="#29332e" font-weight="600">Transport / arrival</text>
+<text x="530.64" y="536.5" font-size="12" fill="#65736b" font-weight="400">Transport and receiving</text>
+<text x="530.64" y="553.54" font-size="12" fill="#65736b" font-weight="400">team</text>
+<text x="720.88" y="536.5" font-size="12" fill="#65736b" font-weight="400">Not confirmed</text>
+<path d="M228 592.25L884 592.25" fill="none" stroke="#cdd4cf" />
+<text x="242" y="617.25" font-size="12" fill="#29332e" font-weight="600">Pending discharge work</text>
+<text x="530.64" y="617.25" font-size="12" fill="#65736b" font-weight="400">Named professional</text>
+<text x="530.64" y="634.29" font-size="12" fill="#65736b" font-weight="400">owners</text>
+<text x="720.88" y="617.25" font-size="12" fill="#65736b" font-weight="400">Open</text>
+<path d="M228 673L884 673" fill="none" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Bed location</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Separate from care department</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Care responsibility</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Transfers through handover</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Allocation</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">Does not prove physical</text>
+<text x="920" y="641.1266666666668" font-size="13" fill="#29332e" font-weight="400">arrival</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Capacity, arrival and clinical receipt are different facts.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF22: Confirm care handover · WF24: Request transport / readiness · WF09: Receiving professional case view</text>
+</g></svg>
+<text x="29" y="1225" font-size="15" fill="#29332e" font-weight="600">WF21 · Ward &amp; bed coordination</text>
+<svg x="738" y="687" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="690" height="518" role="img" aria-labelledby="WF22-title WF22-description"><title id="WF22-title">WF22 Responsibility &amp; handover</title><desc id="WF22-description">Sending, receiving acceptance, physical arrival and responsibility transfer are tracked separately. Static design wireframe; synthetic content.</desc><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="900" rx="0" fill="#f4f5f4" stroke="none" />
+<text x="24" y="27" font-size="13" fill="#65736b" font-weight="600">WF22 / Continuity</text>
+<text x="24" y="58" font-size="23" fill="#29332e" font-weight="600">Responsibility &amp; handover</text>
+<text x="24" y="79" font-size="12" fill="#65736b" font-weight="400">Low-fidelity design · synthetic content · proposed layout</text>
+<rect x="24" y="100" width="1152" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="24" y="100" width="180" height="685" rx="6" fill="#ffffff" stroke="#cdd4cf" />
+<text x="44" y="138" font-size="24" fill="#17573e" font-weight="600">medryon.</text>
+<text x="44" y="177" font-size="12" fill="#29332e" font-weight="600">Reference Hospital</text>
+<text x="44" y="199" font-size="10" fill="#65736b" font-weight="400">Assigned working area</text>
+<path d="M24 224L204 224" fill="none" stroke="#cdd4cf" />
+<text x="44" y="264" font-size="12" fill="#65736b" font-weight="400">My work</text>
+<text x="44" y="319" font-size="12" fill="#65736b" font-weight="400">Responsibilities</text>
+<rect x="24" y="353" width="180" height="48" rx="0" fill="#edf3ef" stroke="none" />
+<rect x="24" y="353" width="5" height="48" rx="0" fill="#17573e" stroke="none" />
+<text x="44" y="374" font-size="12" fill="#17573e" font-weight="600">Pending acceptance</text>
+<text x="44" y="429" font-size="12" fill="#65736b" font-weight="400">Escalations</text>
+<text x="44" y="484" font-size="12" fill="#65736b" font-weight="400">History</text>
+<text x="44" y="747" font-size="10" fill="#65736b" font-weight="400">Scoped appointment</text>
+<text x="44" y="766" font-size="10" fill="#65736b" font-weight="400">Design fixture</text>
+<rect x="204" y="100" width="972" height="62" rx="0" fill="#ffffff" stroke="#cdd4cf" />
+<text x="226" y="126" font-size="14" fill="#29332e" font-weight="600">Original care / service responsibility</text>
+<text x="226" y="146" font-size="11" fill="#65736b" font-weight="400">Continuity · active appointment</text>
+<text x="932" y="125" font-size="11" fill="#65736b" font-weight="400">Named sending or receiving</text>
+<text x="932" y="140.62" font-size="11" fill="#65736b" font-weight="400">professional</text>
+<rect x="932" y="183" width="220" height="49.599999999999994" rx="4" fill="#17573e" stroke="#17573e" />
+<text x="944" y="205" font-size="12" fill="#ffffff" font-weight="400">Send for receiving</text>
+<text x="944" y="222.04" font-size="12" fill="#ffffff" font-weight="400">acceptance</text>
+<text x="228" y="209" font-size="22" fill="#29332e" font-weight="600">Responsibility &amp; handover</text>
+<rect x="228" y="271" width="656" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="228" y="271" width="656" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="244" y="296" font-size="14" fill="#29332e" font-weight="600">Current work</text>
+<text x="244" y="334" font-size="12" fill="#29332e" font-weight="600">Scope being handed over</text>
+<rect x="244" y="346" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="369" font-size="12" fill="#65736b" font-weight="400">Patient, episode, duties and current owner</text>
+<text x="244" y="425" font-size="12" fill="#29332e" font-weight="600">Receiving team / professional</text>
+<rect x="244" y="437" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="460" font-size="12" fill="#65736b" font-weight="400">Eligible recipient for the specified responsibility</text>
+<text x="244" y="516" font-size="12" fill="#29332e" font-weight="600">Outstanding work</text>
+<rect x="244" y="528" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="551" font-size="12" fill="#65736b" font-weight="400">Pending results, treatment issues and tasks</text>
+<text x="244" y="607" font-size="12" fill="#29332e" font-weight="600">Summary and effective timing</text>
+<rect x="244" y="619" width="624" height="56" rx="3" fill="#ffffff" stroke="#cdd4cf" />
+<text x="255" y="642" font-size="12" fill="#65736b" font-weight="400">Required clinical / service context</text>
+<rect x="904" y="271" width="248" height="469" rx="4" fill="#ffffff" stroke="#cdd4cf" />
+<rect x="904" y="271" width="248" height="39" rx="4" fill="#f1f3f1" stroke="#cdd4cf" />
+<text x="920" y="296" font-size="14" fill="#29332e" font-weight="600">Working context</text>
+<text x="920" y="330" font-size="11" fill="#65736b" font-weight="400">Sending state</text>
+<text x="920" y="350" font-size="13" fill="#29332e" font-weight="400">Responsibility retained</text>
+<text x="920" y="466.33333333333337" font-size="11" fill="#65736b" font-weight="400">Receiving state</text>
+<text x="920" y="486.33333333333337" font-size="13" fill="#29332e" font-weight="400">Awaiting explicit acceptance</text>
+<text x="920" y="602.6666666666667" font-size="11" fill="#65736b" font-weight="400">Unanswered handover</text>
+<text x="920" y="622.6666666666667" font-size="13" fill="#29332e" font-weight="400">Escalate under local policy</text>
+<text x="24" y="814" font-size="13" fill="#29332e" font-weight="400">Sending, receiving acceptance, physical arrival and responsibility transfer are tracked separately.</text>
+<text x="24" y="857" font-size="11" fill="#65736b" font-weight="400">Connections — WF09: Receiving care workspace after accepted scope · WF11: Pending result-review duty · WF35: Declined or interrupted handover · WF37: Named receiver reviews and</text>
+<text x="24" y="872.62" font-size="11" fill="#65736b" font-weight="400">accepts responsibility</text>
+</g></svg>
+<text x="743" y="1225" font-size="15" fill="#29332e" font-weight="600">WF22 · Responsibility &amp; handover</text>
+</g></svg>

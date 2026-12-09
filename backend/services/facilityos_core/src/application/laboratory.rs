@@ -115,7 +115,8 @@ pub async fn reject(c: &mut Context<'_>) -> AppResult<AnyRecord> {
     c.change(&mut specimen).await?;
     order.status = "requested".into();
     c.change(&mut order).await?;
-    // A specimen has no service of its own; the notice belongs to the requesting service.
+    // A specimen has no service of its own; notify its current responsible owner.
+    let owner: Membership = c.load(&order.owner_id).await?;
     let source = Source {
         kind: "specimen",
         id: &specimen.id,
@@ -128,7 +129,7 @@ pub async fn reject(c: &mut Context<'_>) -> AppResult<AnyRecord> {
         &order.owner_id,
         "specimen_rejected",
         c.at,
-        Some(&order.requester_service),
+        Some(&owner.service),
     )
     .await?;
     Ok(specimen.into())

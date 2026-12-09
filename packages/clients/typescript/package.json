@@ -2,7 +2,7 @@
   "name": "@facilityos/api-types",
   "version": "0.1.0",
   "private": true,
-  "description": "FacilityOS-owned generated API types.",
+  "description": "Medryon generated API types; legacy package name retained for compatibility.",
   "type": "module",
   "files": [
     "src"

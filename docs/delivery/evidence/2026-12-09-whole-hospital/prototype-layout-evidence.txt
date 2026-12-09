@@ -1,0 +1,989 @@
+[
+  {
+    "view": "WF01",
+    "heading": "Workspace access",
+    "mainWidth": 1184,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "view": "WF02",
+    "heading": "Staff entry review",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF03",
+    "heading": "Institution overview",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF04",
+    "heading": "Departments & services",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF05",
+    "heading": "Staff appointments",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF06",
+    "heading": "Professional authority review",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF07",
+    "heading": "Service coordination",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF08",
+    "heading": "Professional work review",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF09",
+    "heading": "Patient care workspace",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF10",
+    "heading": "Service request",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF11",
+    "heading": "Evidence & result review",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF12",
+    "heading": "Medication order",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF13",
+    "heading": "Pharmacy review & supply",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF14",
+    "heading": "Assigned medication administration",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF15",
+    "heading": "Laboratory service work",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF16",
+    "heading": "Specimen & analytical workbench",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF17",
+    "heading": "Imaging acquisition work",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF18",
+    "heading": "Diagnostic reporting & verification",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF19",
+    "heading": "Procedure case planning",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF20",
+    "heading": "Theatre & procedure coordination",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF21",
+    "heading": "Ward & bed coordination",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF22",
+    "heading": "Responsibility & handover",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF23",
+    "heading": "Professional referral & care plan",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF24",
+    "heading": "Resource & support work",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF25",
+    "heading": "Finance & procurement work",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF26",
+    "heading": "Governance & review work",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF27",
+    "heading": "Integration & technical operations",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF28",
+    "heading": "Education & simulation session",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF29",
+    "heading": "Approved scientific planning",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF30",
+    "heading": "Study & protocol workspace",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF31",
+    "heading": "Research data & experiments",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF32",
+    "heading": "Research governance & review",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF33",
+    "heading": "Scientific capability governance",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF34",
+    "heading": "Supervised work & sign-off",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF35",
+    "heading": "Unresolved work & recovery",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF36",
+    "heading": "Receiving service response",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF37",
+    "heading": "Receiving handover review",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF38",
+    "heading": "Review before clinical sign-off",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "CF02",
+    "heading": "Professional work review",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "CF03",
+    "heading": "Independent diagnostic work",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "CF04",
+    "heading": "Specialist service work",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "CF05",
+    "heading": "Network / external service request",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF40",
+    "heading": "Patient arrival & intake",
+    "mainWidth": 1184,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "view": "WF41",
+    "heading": "Patient arrival & intake",
+    "mainWidth": 1184,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "view": "WF42",
+    "heading": "Assessment & observations",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF43",
+    "heading": "Discharge & continuing care",
+    "mainWidth": 1169,
+    "scrollWidth": 1425,
+    "width": 1440
+  },
+  {
+    "view": "WF01",
+    "heading": "Workspace access",
+    "mainWidth": 768,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "view": "WF02",
+    "heading": "Staff entry review",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF03",
+    "heading": "Institution overview",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF04",
+    "heading": "Departments & services",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF05",
+    "heading": "Staff appointments",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF06",
+    "heading": "Professional authority review",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF07",
+    "heading": "Service coordination",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF08",
+    "heading": "Professional work review",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF09",
+    "heading": "Patient care workspace",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF10",
+    "heading": "Service request",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF11",
+    "heading": "Evidence & result review",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF12",
+    "heading": "Medication order",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF13",
+    "heading": "Pharmacy review & supply",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF14",
+    "heading": "Assigned medication administration",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF15",
+    "heading": "Laboratory service work",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF16",
+    "heading": "Specimen & analytical workbench",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF17",
+    "heading": "Imaging acquisition work",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF18",
+    "heading": "Diagnostic reporting & verification",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF19",
+    "heading": "Procedure case planning",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF20",
+    "heading": "Theatre & procedure coordination",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF21",
+    "heading": "Ward & bed coordination",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF22",
+    "heading": "Responsibility & handover",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF23",
+    "heading": "Professional referral & care plan",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF24",
+    "heading": "Resource & support work",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF25",
+    "heading": "Finance & procurement work",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF26",
+    "heading": "Governance & review work",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF27",
+    "heading": "Integration & technical operations",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF28",
+    "heading": "Education & simulation session",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF29",
+    "heading": "Approved scientific planning",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF30",
+    "heading": "Study & protocol workspace",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF31",
+    "heading": "Research data & experiments",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF32",
+    "heading": "Research governance & review",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF33",
+    "heading": "Scientific capability governance",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF34",
+    "heading": "Supervised work & sign-off",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF35",
+    "heading": "Unresolved work & recovery",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF36",
+    "heading": "Receiving service response",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF37",
+    "heading": "Receiving handover review",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF38",
+    "heading": "Review before clinical sign-off",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "CF02",
+    "heading": "Professional work review",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "CF03",
+    "heading": "Independent diagnostic work",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "CF04",
+    "heading": "Specialist service work",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "CF05",
+    "heading": "Network / external service request",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF40",
+    "heading": "Patient arrival & intake",
+    "mainWidth": 768,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "view": "WF41",
+    "heading": "Patient arrival & intake",
+    "mainWidth": 768,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "view": "WF42",
+    "heading": "Assessment & observations",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF43",
+    "heading": "Discharge & continuing care",
+    "mainWidth": 753,
+    "scrollWidth": 753,
+    "width": 768
+  },
+  {
+    "view": "WF01",
+    "heading": "Workspace access",
+    "mainWidth": 1024,
+    "scrollWidth": 1024,
+    "width": 1024
+  },
+  {
+    "view": "WF02",
+    "heading": "Staff entry review",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF03",
+    "heading": "Institution overview",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF04",
+    "heading": "Departments & services",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF05",
+    "heading": "Staff appointments",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF06",
+    "heading": "Professional authority review",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF07",
+    "heading": "Service coordination",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF08",
+    "heading": "Professional work review",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF09",
+    "heading": "Patient care workspace",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF10",
+    "heading": "Service request",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF11",
+    "heading": "Evidence & result review",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF12",
+    "heading": "Medication order",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF13",
+    "heading": "Pharmacy review & supply",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF14",
+    "heading": "Assigned medication administration",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF15",
+    "heading": "Laboratory service work",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF16",
+    "heading": "Specimen & analytical workbench",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF17",
+    "heading": "Imaging acquisition work",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF18",
+    "heading": "Diagnostic reporting & verification",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF19",
+    "heading": "Procedure case planning",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF20",
+    "heading": "Theatre & procedure coordination",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF21",
+    "heading": "Ward & bed coordination",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF22",
+    "heading": "Responsibility & handover",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF23",
+    "heading": "Professional referral & care plan",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF24",
+    "heading": "Resource & support work",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF25",
+    "heading": "Finance & procurement work",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF26",
+    "heading": "Governance & review work",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF27",
+    "heading": "Integration & technical operations",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF28",
+    "heading": "Education & simulation session",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF29",
+    "heading": "Approved scientific planning",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF30",
+    "heading": "Study & protocol workspace",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF31",
+    "heading": "Research data & experiments",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF32",
+    "heading": "Research governance & review",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF33",
+    "heading": "Scientific capability governance",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF34",
+    "heading": "Supervised work & sign-off",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF35",
+    "heading": "Unresolved work & recovery",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF36",
+    "heading": "Receiving service response",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF37",
+    "heading": "Receiving handover review",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF38",
+    "heading": "Review before clinical sign-off",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "CF02",
+    "heading": "Professional work review",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "CF03",
+    "heading": "Independent diagnostic work",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "CF04",
+    "heading": "Specialist service work",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "CF05",
+    "heading": "Network / external service request",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF40",
+    "heading": "Patient arrival & intake",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF41",
+    "heading": "Patient arrival & intake",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF42",
+    "heading": "Assessment & observations",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF43",
+    "heading": "Discharge & continuing care",
+    "mainWidth": 1009,
+    "scrollWidth": 1009,
+    "width": 1024
+  },
+  {
+    "view": "WF39",
+    "heading": "Working access has changed",
+    "height": 1000,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "view": "WF39",
+    "heading": "Working access has changed",
+    "height": 1024,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "view": "WF39",
+    "heading": "Working access has changed",
+    "height": 768,
+    "scrollWidth": 1024,
+    "width": 1024
+  }
+]

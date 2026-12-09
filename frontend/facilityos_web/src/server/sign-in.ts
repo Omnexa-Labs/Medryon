@@ -87,7 +87,7 @@ export async function signIn(request: NextRequest, verifying = false) {
           headers: {
             "Content-Type": "application/json",
             "X-Device-Id": deviceId,
-            "X-Device-Name": "MedAPP FacilityOS web",
+            "X-Device-Name": "Medryon web",
           },
           body: JSON.stringify(payload),
         },

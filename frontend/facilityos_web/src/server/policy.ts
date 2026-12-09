@@ -52,6 +52,7 @@ const allowed: Record<string, RegExp[]> = {
     new RegExp(`^tasks/${uuid}/complete$`),
     new RegExp(`^responsibility-scopes/${uuid}/handoffs$`),
     new RegExp(`^handoffs/${uuid}/accept$`),
+    new RegExp(`^handoffs/${uuid}/decline$`),
   ],
   PATCH: [
     new RegExp(`^notes/${uuid}$`),

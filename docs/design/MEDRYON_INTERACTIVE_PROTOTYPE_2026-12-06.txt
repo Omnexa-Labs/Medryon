@@ -1,0 +1,137 @@
+MEDRYON WHOLE-HOSPITAL INTERACTIVE PROTOTYPE
+Document: MDR-DES-005
+Date: 6 December 2026
+Status: First visual / interactive review candidate. Clinical acceptance pending.
+Predecessors: MDR-DES-001, MDR-DES-002, MDR-DES-003 and MDR-DES-004.
+
+DELIVERABLE
+
+  docs/design/prototype/2026-12-06/index.html
+  Self-contained React design prototype; open directly in a browser.
+  Source, build/preview scripts, licensed font, design specification and three
+  generated concepts are alongside it. Final HTML: 404,509 bytes at validation.
+  No production application or backend source, schema or contracts were changed.
+
+  Journey guide sits outside the product shell. It exposes nine grouped review
+  journeys and the 47-view catalogue. Moving to another actor explicitly previews
+  that separate appointment. The practitioner header is fixed, with no unrestricted
+  hospital department selector. The two-context entry scenario shows only two
+  existing explicit appointments. Administrative work excludes clinical charts.
+
+COVERAGE AND INTERACTION DEPTH
+
+  All 43 core views plus four institution variants are connected and inspectable.
+  The inherited mapping covers 31 professional profiles, 12 workflow families and
+  158 diagram connections, with no missing destination IDs. These counts establish
+  design coverage, not completed features, clinical safety or specialist acceptance.
+
+  Detailed local simulations: clinical draft save/recovery; service request,
+  receiving acceptance, report release and clinical review; sender/receiver
+  responsibility; review before simulated sign-off; uncertain-delivery reconciliation;
+  access revocation; institution/service and staff-assignment drafts.
+  Drafts, requests, handovers and simulated sign-off remain scoped to sample patient.
+
+  Procedure, imaging, medicines, allied health, operations, governance, supervision
+  and research screens show the mapped working context, related work and editable
+  draft patterns. They are thinner walkthroughs, not completed specialist workflows.
+  Science shows an honest unloaded state; it generates no anatomy or clinical advice.
+
+ACTUAL VERIFICATION
+
+  Build: passed using checkout React/Vite and a 512 MiB Node heap cap.
+  Initial build failed on missing JSX-runtime alias; the alias was added, rebuilt
+  and verified. No dependency installation or application server was needed.
+  Model checks: 11 passed, 0 failed, run to completion in the foreground.
+
+  Browser: Codex in-app browser through cua_repl; no Playwright fallback used.
+  Page title and URL matched; meaningful first render; no framework error overlay;
+  no captured application warnings/errors during the final browser checks.
+
+  Desktop: all 47 views opened through the visible Journey guide at 1487x1058.
+  Tablet portrait: all 47 at 768x1024.
+  Tablet landscape: all 47 at 1024x768.
+  All had meaningful headings/content and no horizontal document overflow.
+  A 390x844 smoke check also covered worklist, case, services and planning.
+  Narrow smoke checks do not establish supported phone workflows.
+  Final typography changes were rechecked on the affected desktop worklist and
+  portrait case; the wider catalogue was not unnecessarily rerun after CSS-only edits.
+
+  Exercised paths and observed results:
+    - Worklist attention filter reduced visible rows to the two attention tasks.
+    - Editing a clinical note then leaving prompted save/continue; text survived
+      reload under its original patient and author.
+    - Empty service question was rejected. Submission disabled repeat submission.
+    - A separate laboratory actor accepted the service; overall care stayed with
+      General Medicine. Report release did not complete the clinical review step.
+    - Offering handover retained the sender. Named receiving acceptance changed
+      ownership to the receiving care team.
+    - Sign-off confirmation was disabled until explicit review confirmation.
+      The resulting record remained labelled simulated, without a real signature.
+    - Patient B opened a separate empty request, REQ-SYN-002, after Patient A had
+      submitted REQ-SYN-001; Patient A's question did not appear in Patient B's view.
+    - Revocation removed protected text fields and patient content. Restoring the
+      synthetic appointment recovered the original retained clinical draft.
+    - Unconfirmed delivery stayed unresolved until a separate technical operator
+      reconciled the original outcome. No new request was created to retry it.
+    - Service and assignment forms saved draft rows; no privilege was granted.
+    - Tablet navigation opened only the current appointment's menu. Escape closed
+      the drawer and restored focus. Dialog Escape returned focus to Journey guide.
+    - Scrolling the portrait case kept patient identity pinned; the task action bar
+      remained reachable with 44px controls.
+
+VISUAL COMPARISON / FIDELITY LEDGER
+
+  Inspected generated concepts and final actual screenshots with view_image.
+  Native desktop concept dimensions: 1487x1058. Tablet reference was generated at
+  1086x1448 despite its requested 768x1024; browser checked the actual target size.
+  Browser screenshot(fullPage:false) captured a cropped IAB surface initially;
+  fullPage and explicit clip captures were used for reliable final evidence.
+
+  Compared copy: worklist navigation, headings, table labels and task actions kept.
+  Compared composition: sidebar, institutional header, aligned work table and
+  continuity rows retained; admin table has a distinct selected-service rail.
+  Compared palette: true-white surfaces, cool gray workspace, forest active marker
+  and solid buttons; no substituted cream, artwork or background colour overlay.
+  Compared typography: local Inter and explicit control type; increased desktop
+  worklist title/task typography and adjusted tablet section spacing after review.
+  Compared icons: restrained consistent outline icons for navigation and actions.
+  Compared responsive behaviour: drawer, single-column task content, original
+  patient/specimen banner and visible task actions; portrait/landscape inspected.
+
+  Intentional deviations: corrected synthetic counts to four actual tasks (4/2/2),
+  solid buttons, compact consistent icon/status treatment, reviewer-only navigation
+  strip, extra unsigned-draft feedback, and state-dependent request/owner text.
+  Above-fold copy adds only that recorded review chrome and actual dynamic state.
+  The implementation follows the selected visual direction; it is not a claim of
+  pixel-identical generated typography. No unresolved material layout defect was
+  observed in the final representative captures. Independent design review pending.
+
+EVIDENCE
+
+  Actual check outputs and screenshots are outside tracked application source:
+  /home/kcapocheers/.codex/visualizations/2026/11/14/01a1db33-b0e7-7eb3-baa3-63714e21f266/medryon-interactive-20261206/
+    BUILD_CHECKS.txt, MODEL_CHECKS.txt, INVENTORY_CHECKS.txt, BROWSER_CHECKS.txt
+    INTERACTION_CHECKS.txt
+    clinical-desktop-final.jpg, administration-desktop-final.jpg,
+    clinical-tablet-final.jpg, clinical-tablet-landscape.jpg,
+    appointments-tablet-landscape.jpg, laboratory-tablet-portrait.jpg,
+    revoked-access.jpg
+
+RESOURCE / SECURITY BOUNDARY
+
+  Synthetic data only. No accounts, patient records, keys or environment files used.
+  No new Python path. No production auth, clinical signature or MedMD API called.
+  The existing external MedAPP identity boundary remains unchanged.
+  Preview binds only 127.0.0.1:4176, has a 96 MiB Node heap cap, blocks network
+  connections from the page and exits automatically after two hours. This small
+  preview is retained for review; it is the only owned delivery process left running.
+  Build outputs were removed after embedding; no Docker volumes or databases created.
+  Synthetic browser state was reset for handoff; temporary superseded captures removed.
+
+NEXT STAGE
+
+  Review the whole-hospital journeys, authority transitions and all four institution
+  variants with stakeholders. Resolve the 21 pending professional review scenarios
+  in MDR-DES-003, then agree the first production slice. Clinical/specialist usability,
+  real-device accessibility, screen-reader and backend integration validation remain
+  outstanding. No production porting work is authorised or claimed by this design step.

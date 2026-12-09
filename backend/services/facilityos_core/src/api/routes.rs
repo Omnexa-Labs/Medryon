@@ -158,6 +158,7 @@ target_route!(task, "task.create", CREATED, TaskInput);
 target_route!(complete_task, "task.complete", OK, EvidenceInput);
 target_route!(offer_handoff, "handoff.offer", CREATED, HandoffInput);
 target_route!(accept_handoff, "handoff.accept", OK);
+target_route!(decline_handoff, "handoff.decline", OK, ReasonInput);
 target_route!(complete_visit, "visit.complete", OK, DispositionInput);
 
 // --- administration ----------------------------------------------------------------
@@ -599,6 +600,7 @@ fn tables() -> (Table, Table) {
         .route("/my-work", get(my_work))
         .route("/responsibility-scopes/{id}/handoffs", post(offer_handoff))
         .route("/handoffs/{id}/accept", post(accept_handoff))
+        .route("/handoffs/{id}/decline", post(decline_handoff))
         .route("/operations/{id}", get(operation))
         .route("/administration/configuration", get(configuration))
         .route("/administration/escalations", get(escalation_summary))
